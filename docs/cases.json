@@ -1,0 +1,11 @@
+[
+  {"id": "S1", "title": "UE access, simulated PHY", "minutes": 2,
+   "text": "One UE registers, sets up a PDU session, pings the data network and deregisters, three times. The radio is simulated, so this is the quickest look at the signalling.",
+   "parts": ["5G core", "CU-CP", "CU-UP", "DU", "UE"]},
+  {"id": "S2-FDD", "title": "UE access over the real PHY, FDD 20 MHz", "minutes": 2,
+   "text": "The same procedure over the physical layer of the base station and of the UE, with a channel simulator between them. What one side sends and the other receives is compared.",
+   "parts": ["5G core", "CU-CP", "CU-UP", "DU", "DU PHY", "O-RU", "Channel", "UE PHY", "UE"]},
+  {"id": "S2-TDD", "title": "UE access over the real PHY, TDD 40 MHz", "minutes": 2,
+   "text": "As S2-FDD, but on a TDD carrier with 30 kHz subcarrier spacing.",
+   "parts": ["5G core", "CU-CP", "CU-UP", "DU", "DU PHY", "O-RU", "Channel", "UE PHY", "UE"]}
+]

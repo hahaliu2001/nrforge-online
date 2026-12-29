@@ -1,0 +1,82 @@
+# An issue with the title `Run <case>` runs this case and gets the result as a comment.
+# Only the job `run` sees the secret, and only this repository's own code runs; the text of an issue is never executed.
+name: Run
+run-name: ${{ github.event_name == 'issues' && format('Request {0}', github.event.issue.number) || format('By hand, {0}', inputs.case) }}
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      case:
+        type: choice
+        options: [S1, S2-FDD, S2-TDD]
+permissions: {}
+jobs:
+  accept:
+    if: github.event_name == 'issues' && startsWith(github.event.issue.title, 'Run ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    outputs:
+      case: ${{ steps.accept.outputs.case }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: accept
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ github.event.issue.title }}
+          NUMBER: ${{ github.event.issue.number }}
+          USER_LOGIN: ${{ github.event.issue.user.login }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 tools/request.py accept
+  run:
+    needs: accept
+    if: always() && (github.event_name == 'workflow_dispatch' || needs.accept.outputs.case != '')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      state: ${{ steps.result.outputs.state }}
+      text: ${{ steps.result.outputs.text }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Packages and kernel
+        run: |
+          sudo apt-get update -q > /dev/null
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q tcpdump tshark libssl3t64 libzmq5 iproute2 iputils-ping > /dev/null
+          sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0
+          sudo modprobe sctp || true
+      - name: Programs
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          LAB: 86ec32180d4680840a6524bac7b3f1d97ee392fa
+        run: |
+          { gh auth setup-git && git init -q ~/lab && cd ~/lab && git fetch -q --depth 1 https://github.com/hahaliu2001/NRForge-Lab "$LAB" && git checkout -q FETCH_HEAD; } > ~/setup.txt 2>&1 \
+            || { echo 'The test system could not be read: check the token.'; exit 1; }
+          /usr/bin/python3 ./lab setup >> ~/setup.txt 2>&1 || { echo 'The programs could not be installed.'; exit 1; }
+      - name: Run the test
+        env:
+          CASE: ${{ needs.accept.outputs.case || inputs.case }}
+        run: cd ~/lab && { /usr/bin/python3 ./lab run "$CASE" > ~/run.txt 2>&1 || true; }
+      - id: result
+        run: python3 tools/request.py result
+  report:
+    needs: [accept, run]
+    if: always() && needs.accept.outputs.case != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          STATE: ${{ needs.run.outputs.state }}
+          RESULT: ${{ needs.run.outputs.text }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 tools/request.py report
