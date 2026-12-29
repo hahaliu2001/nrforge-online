@@ -1,0 +1,40 @@
+name: Kernel check
+on: workflow_dispatch
+permissions: {}
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: The machine as it is
+        run: |
+          uname -r; nproc; free -m; df -h /
+          sysctl kernel.apparmor_restrict_unprivileged_userns || true
+          python3 -c "import socket; socket.socket(socket.AF_INET, socket.SOCK_STREAM, 132); print('SCTP: yes')" || echo 'SCTP: not yet'
+          unshare --user --map-root-user --net true && echo 'user namespace: yes' || echo 'user namespace: not yet'
+          ls -l /dev/net/tun || true
+      - name: Prepare
+        run: |
+          sudo modprobe sctp || { sudo apt-get update -q; sudo apt-get install -y -q "linux-modules-extra-$(uname -r)"; sudo modprobe sctp; }
+          sudo modprobe tun || true
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: SCTP, TUN and named network namespaces without root
+        run: |
+          cat > check.sh <<'S'
+          set -ex
+          mount -t tmpfs none /run
+          ip link set lo up
+          ip tuntap add dev t0 mode tun
+          ip addr add 10.9.0.1/24 dev t0
+          ip netns add ue
+          ip link set t0 netns ue
+          ip -n ue link show t0
+          python3 - <<'P'
+          import socket
+          s = socket.socket(socket.AF_INET, socket.SOCK_STREAM, 132); s.bind(('127.0.0.1', 38412)); s.listen()
+          c = socket.socket(socket.AF_INET, socket.SOCK_STREAM, 132); c.connect(('127.0.0.1', 38412))
+          a, _ = s.accept(); c.sendall(b'hello'); assert a.recv(9) == b'hello'; print('SCTP association: ok')
+          P
+          S
+          unshare --user --map-root-user --net --mount --pid --fork --mount-proc bash check.sh
+          echo 'All kernel features work.' >> "$GITHUB_STEP_SUMMARY"
