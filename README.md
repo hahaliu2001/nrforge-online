@@ -9,7 +9,7 @@ A request is an issue with the title `Run <case>`. GitHub Actions runs the case 
 | `open.txt` | The cases that everyone can run |
 | `lab.txt` | The commit of the test system that the runs use |
 | `docs/` | The site, written by `python3 tools/build.py LAB`; do not edit it |
-| `tools/thirdparty.py` | Installs the third-party software of a case; GitHub caches what was built |
+| `tools/thirdparty.py` | Installs the third-party software of a case |
 | `web/` | What the site has in place of the server of the test system |
 | `tools/` | The generator, the handling of requests, and trials of cases before they are opened |
 

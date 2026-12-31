@@ -99,11 +99,11 @@ class Request(unittest.TestCase):
         self.assertGreater(len(both), 90)
         self.assertTrue(all(set(cases[i]['thirdparty']) == {'open5gs', 'ueransim'} for i in both))
 
-    def test_what_is_built_for_a_processor_or_a_kernel_is_not_used_on_another(self):
-        self.assertEqual(key(['ueransim', 'open5gs'], b'1', 'a', 'x'), key(['open5gs', 'ueransim'], b'1', 'b', 'y'))
-        self.assertNotEqual(key(['oai'], b'1', 'a', 'x'), key(['oai'], b'1', 'b', 'x'))
-        self.assertNotEqual(key(['free5gc'], b'1', 'a', 'x'), key(['free5gc'], b'1', 'a', 'y'))
-        self.assertNotEqual(key(['open5gs'], b'1', 'a', 'x'), key(['open5gs'], b'2', 'a', 'x'))
+    def test_oai_of_one_processor_is_not_used_on_another(self):
+        self.assertEqual(key(['ueransim', 'open5gs'], b'1', 'a'), '')
+        self.assertEqual(key(['oai', 'open5gs'], b'1', 'a'), key(['oai'], b'1', 'a'))
+        self.assertNotEqual(key(['oai'], b'1', 'a'), key(['oai'], b'1', 'b'))
+        self.assertNotEqual(key(['oai'], b'1', 'a'), key(['oai'], b'2', 'a'))
 
 
 if __name__ == '__main__':

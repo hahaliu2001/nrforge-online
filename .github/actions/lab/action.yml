@@ -26,14 +26,15 @@ runs:
       env:
         PRODUCTS: ${{ inputs.products }}
       run: python3 tools/thirdparty.py key $PRODUCTS
-    - if: inputs.products != ''
+    - if: steps.key.outputs.key != ''
       uses: actions/cache@v6
       with:
-        path: ~/nrforge-lab/thirdparty
+        path: ~/nrforge-lab/thirdparty/openairinterface5g-*
         key: ${{ steps.key.outputs.key }}
     - if: inputs.products != ''
       shell: bash
       env:
         PRODUCTS: ${{ inputs.products }}
+        GH_TOKEN: ${{ inputs.token }}
       run: |
         /usr/bin/python3 tools/thirdparty.py install $PRODUCTS > ~/thirdparty.txt 2>&1 || { tail -n 30 ~/thirdparty.txt; echo 'The third-party software could not be installed.'; exit 1; }

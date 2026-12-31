@@ -63,20 +63,22 @@ There are now 439 cases only for third-party software, most of them added later.
 </tbody>
 </table></div>
 <p>The version of each product is fixed and its source code is not changed. Another version may not work: the test scripts find the software by directory name, and the configuration is written for this version.</p>
-<p>We do not provide source code or programs of this software; it is only downloaded from its official addresses. Each product has its own licence, for example Open5GS and UERANSIM are AGPL-3.0. Check this yourself before use.</p>
+<p>We do not offer source code or programs of this software to the public; download it from its official addresses. The private release repository keeps compiled programs, for tests by those who have access; their source code is unchanged. Each product has its own licence, for example Open5GS and UERANSIM are AGPL-3.0. Check this yourself before use.</p>
 <h2 id="automatic-installation">Automatic installation</h2>
 <p>First complete the installation, so that S1 passes. In the NRForge-Lab directory, list which of the five products are installed:</p>
 <pre><code class="language-bash">./lab thirdparty
 </code></pre>
-<p>Download, compile and check the selected software. The names are <code>ueransim</code>, <code>open5gs</code>, <code>free5gc</code>, <code>oai</code>, <code>ocudu</code>; you can give several:</p>
+<p>Download and check the selected software; without compiled programs it is compiled from the source code. The names are <code>ueransim</code>, <code>open5gs</code>, <code>free5gc</code>, <code>oai</code>, <code>ocudu</code>; you can give several:</p>
 <pre><code class="language-bash">./lab thirdparty ueransim open5gs
 </code></pre>
-<p>Install everything, about 40 minutes plus the download:</p>
+<p>Install everything; about 40 minutes plus the download if all of it must be compiled:</p>
 <pre><code class="language-bash">./lab thirdparty all
 </code></pre>
 <ul>
 <li>When it needs <code>sudo</code> to install system packages, it first lists the commands and runs them only after asking. Only Ubuntu 24.04 is supported. Do not put <code>sudo</code> in front yourself.</li>
 <li>Open5GS and free5GC need MongoDB, so the MongoDB package source is added.</li>
+<li>If the private release repository can be read, UERANSIM, Open5GS, free5GC and OCUDU are downloaded as compiled programs, otherwise they are compiled. OAI and the kernel module of free5GC are always compiled on this computer.</li>
+<li>The downloaded OCUDU runs on every CPU with AVX2. It is not optimised for this computer, so it is somewhat slower than one you compile yourself.</li>
 <li>It compiles only one product at a time, with 2 threads; no cases can be run during this time.</li>
 <li>After an interruption or a failure, run the same command again and it continues; what is already installed is skipped. The logs are in <code>~/nrforge-lab/thirdparty/log/</code>.</li>
 <li>The kernel module of free5GC is compiled too, but <strong>you must load it yourself</strong>, again after every restart of WSL: the command is shown at the end, and <code>./lab thirdparty</code> shows it too. After WSL updates the kernel, run <code>./lab thirdparty free5gc</code> again.</li>
@@ -175,7 +177,7 @@ There are now 439 cases only for third-party software, most of them added later.
 <p>Compiling C++ takes much memory: with too many compiler threads, the memory of WSL is used up and all of WSL restarts. So all commands here use only 2 threads (<code>-j2</code>).</p>
 <ul>
 <li>Compile only one product at a time, and run no cases while compiling.</li>
-<li>OCUDU and OAI are optimised for the CPU of the machine. Compile them on the machine that runs them; they can not be copied to another machine.</li>
+<li>OCUDU and OAI compiled with the commands here are optimised for the CPU of the machine and can not be copied to another machine.</li>
 </ul>
 <p>Measured on 2026-12-28 on a WSL2 with 24 cores and 15 GB of memory, with 2 threads at the lowest priority:</p>
 <div class="table"><table>

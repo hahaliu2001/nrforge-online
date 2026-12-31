@@ -60,20 +60,22 @@
 </tbody>
 </table></div>
 <p>每个软件都固定版本，源码不改。换成别的版本可能不能用：测试脚本按目录名找它们，配置也是按这个版本写的。</p>
-<p>我们不提供这些软件的源码或程序，只从它们的官方地址下载。它们各有自己的许可证，例如 Open5GS 和 UERANSIM 是 AGPL-3.0，使用前请自己确认。</p>
+<p>我们不对外提供这些软件的源码或程序，请从它们的官方地址下载。私有的发布仓库里存了编译好的程序，只供有权限的人测试用，源码没有改动。它们各有自己的许可证，例如 Open5GS 和 UERANSIM 是 AGPL-3.0，使用前请自己确认。</p>
 <h2 id="自动安装">自动安装</h2>
 <p>先完成安装，S1 能通过。在 NRForge-Lab 的目录里，列出五个软件装了没有：</p>
 <pre><code class="language-bash">./lab thirdparty
 </code></pre>
-<p>下载、编译并检查选中的软件，名称是 <code>ueransim</code>、<code>open5gs</code>、<code>free5gc</code>、<code>oai</code>、<code>ocudu</code>，可以写几个：</p>
+<p>下载并检查选中的软件，没有编译好的程序时从源码编译，名称是 <code>ueransim</code>、<code>open5gs</code>、<code>free5gc</code>、<code>oai</code>、<code>ocudu</code>，可以写几个：</p>
 <pre><code class="language-bash">./lab thirdparty ueransim open5gs
 </code></pre>
-<p>全部安装，约 40 分钟，另加下载：</p>
+<p>全部安装；都要自己编译时约 40 分钟，另加下载：</p>
 <pre><code class="language-bash">./lab thirdparty all
 </code></pre>
 <ul>
 <li>要用 <code>sudo</code> 安装系统软件包时，它先列出命令，问过才执行。只支持 Ubuntu 24.04。不要在前面自己加 <code>sudo</code>。</li>
 <li>Open5GS 和 free5GC 要 MongoDB，所以会添加 MongoDB 的软件源。</li>
+<li>能读取私有的发布仓库时，UERANSIM、Open5GS、free5GC 和 OCUDU 直接下载编译好的程序，读不到就自动改为编译。OAI 和 free5GC 的内核模块总是在本机编译。</li>
+<li>下载的 OCUDU 能在有 AVX2 的 CPU 上运行，没有按本机的 CPU 优化，会比自己编译的慢一些。</li>
 <li>一次只编译一个，用 2 个线程；这时不能跑用例。</li>
 <li>中断或失败后，再运行一次同样的命令会接着做；已经装好的会跳过。日志在 <code>~/nrforge-lab/thirdparty/log/</code>。</li>
 <li>free5GC 的内核模块也会编译，但<strong>加载要自己做</strong>，每次重启 WSL 后都要：它在最后显示命令，<code>./lab thirdparty</code> 也会显示。WSL 更新内核后，再运行一次 <code>./lab thirdparty free5gc</code>。</li>
@@ -172,7 +174,7 @@
 <p>C++ 编译很占内存：编译线程开得太多，会把 WSL 的内存用完，WSL 会整个重启。所以这里的命令都只用 2 个线程（<code>-j2</code>）。</p>
 <ul>
 <li>一次只编译一个软件，编译时不要跑用例。</li>
-<li>OCUDU 和 OAI 按本机的 CPU 优化，要在运行它的机器上编译，不能拷到另一台机器用。</li>
+<li>照这里的命令编译的 OCUDU 和 OAI 按本机的 CPU 优化，不能拷到另一台机器用。</li>
 </ul>
 <p>2026-12-28 在一台 24 核、15 GB 内存的 WSL2 上，用 2 个线程、最低优先级测得：</p>
 <div class="table"><table>
