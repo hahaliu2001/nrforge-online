@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X1-2TAC: NRForge-5GC with UERANSIM: Moving to another tracking area · NRForge-Lab</title>
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab documentation</strong><a href="/nrforge-online/">Home</a><a id="language" lang="zh-CN" href="../case-X1-2TAC.html">中文</a></header>
+<div class="columns">
+<nav aria-label="Chapters"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="compare.html">Comparison</a><a href="tests.html" aria-current="page">Test cases</a><a href="pcap.html">Reading a pcap</a><a href="interop.html">Interworking</a><a href="failures.html">Failing cases</a><a href="thirdparty.html">Third-party software</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="x1-2tac-nrforge-5gc-with-ueransim-moving-to-another-tracking-area">X1-2TAC: NRForge-5GC with UERANSIM: Moving to another tracking area</h1>
+<p>Category: Interworking with other systems</p>
+<p>The core has 2 tracking areas. An idle UE moves to a gNB in the other tracking area and must do a mobility registration update, keeping session and address. If the core gives the UE both tracking areas from the start (Open5GS), no new registration is needed and data restores the connection.</p>
+<p><strong>Can not run:</strong> NRForge-5GC has only one tracking area; use Open5GS or free5GC as the core instead</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>The UE connects in tracking area 1 and goes idle</li>
+<li>gNB 1 stops, the UE finds the gNB of tracking area 2</li>
+<li>The type of the registration request is mobility updating and the core accepts; if no re-registration is needed, it is a Service Request</li>
+<li>The same session, ping 10 times</li>
+</ol>
+<h2 id="run">Run</h2>
+<p>Select this case on the test page and press &quot;Start the test&quot;, or use the command line:</p>
+<pre><code class="language-bash">./lab run X1-2TAC
+</code></pre>
+<p>About 1 minute. Uses NRForge-5GC, <a href="thirdparty-ueransim.html">UERANSIM</a>. Test script: this repository, <code>nrlab/ueransim_setup.py --case N1</code>, started by <code>nrlab/external.py</code> of this repository.</p>
+<h2 id="with-another-core">With another core</h2>
+<p>The same steps and checks without any NRForge program, for comparison:</p>
+<ul>
+<li><code>X0-O5GS-UERANSIM-2TAC</code>: Open5GS</li>
+<li><code>X0-F5GC-UERANSIM-2TAC</code>: free5GC, needs root</li>
+</ul>
+<p><a href="tests.html#how-to-read-the-results">How to read the results</a> · <a href="pcap.html">Reading a pcap</a></p>
+</main>
+<aside aria-label="On this page"><a href="#steps">Steps</a><a href="#run">Run</a><a href="#with-another-core">With another core</a></aside>
+</div>
+<script src="../docs.js"></script>
+</body>
+</html>

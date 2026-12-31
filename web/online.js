@@ -1,0 +1,75 @@
+'use strict';
+// The pages of NRForge-Lab ask a server on the same computer. Here the answers come from a file and from the requests at GitHub:
+// an issue with the label `run` is a run, and a comment of the bot below it has the result. Text of an issue is only ever shown as text.
+(() => {
+  const BASE = '{{BASE}}', REPO = '{{REPO}}', API = `https://api.github.com/repos/${REPO}/issues`;
+  const EVERY = 120000, KEPT = 'nrforge-online-runs', BOT = 'github-actions[bot]', real = window.fetch.bind(window);  // GitHub answers 60 questions an hour without an account
+  let fixed = null, issues = [], asked = 0, message = '';
+  const results = new Map();  // of the runs that have ended
+
+  const kept = () => { try { return JSON.parse(sessionStorage.getItem(KEPT)) || {}; } catch { return {}; } };
+  async function github(url) {
+    const reply = await real(url, {headers: {Accept: 'application/vnd.github+json'}});
+    if (!reply.ok) throw new Error([403, 429].includes(reply.status) ? 'GitHub 限制了查询次数，结果要晚一些才能更新' : '读不到 GitHub 上的结果，请稍后再试');
+    return reply.json();
+  }
+
+  async function look() {
+    const old = kept();  // another page of this site has just asked
+    if (old.asked > asked) ({asked, issues} = old);
+    if (Date.now() - asked < EVERY) return;
+    asked = Date.now();
+    try {
+      issues = (await github(`${API}?state=all&labels=run&per_page=100`)).map(i => ({number: i.number, title: i.title, state: i.state, labels: i.labels.map(l => l.name), created: i.created_at, closed: i.closed_at}));
+      message = '';
+    } catch (problem) { message = problem instanceof TypeError ? '读不到 GitHub 上的结果，请稍后再试' : problem.message; }
+    sessionStorage.setItem(KEPT, JSON.stringify({asked, issues}));
+  }
+
+  function run(i) {
+    const id = i.title.replace(/^Run /, ''), one = fixed.cases.find(c => c.id === id);
+    if (!one) return null;
+    const started = Date.parse(i.created) / 1000;
+    return {id: String(i.number), case: id, title: one.title, started, state: i.state === 'open' ? 'RUNNING' : i.labels.includes('PASS') ? 'PASS' : i.labels.includes('FAIL') ? 'FAIL' : 'NOT RUN',
+      seconds: Math.round((i.state === 'open' ? Date.now() : Date.parse(i.closed)) / 1000 - started), link: `https://github.com/${REPO}/issues/${Number(i.number)}`, combo: fixed.combo, checks: []};
+  }
+
+  function read(text) {  // what tools/request.py writes
+    const combo = /NRForge ([\w.-]+) \(RAN (\w+), PHY (\w+), 5GC (\w+)\)/.exec(text), others = /5GC \w+\)((?:, [\w .()-]+)*)\.$/m.exec(text)?.[1], seconds = /checks passed, (\d+) s/.exec(text);
+    const capture = new RegExp(`\\((https://github\\.com/${REPO}/actions/runs/\\d+/artifacts/\\d+)\\)`).exec(text);
+    return {...(capture ? {capture: capture[1]} : {}), combo: combo ? {name: combo[1], ran: combo[2], phy: combo[3], fivegc: combo[4]} : {ran: '?', phy: '?', fivegc: '?'}, ...(others ? {thirdparty: others.slice(2).split(', ')} : {}), ...(seconds ? {seconds: Number(seconds[1])} : {}),
+      checks: [...text.matchAll(/^(PASS|FAIL|INFO)  (.*)$/gm)].map(m => ({status: m[1], text: m[2]}))};
+  }
+
+  async function answer(path) {
+    fixed ??= await (await real(`${BASE}/state.json`)).json();
+    if (path === '/api/state') {
+      await look();
+      const runs = issues.map(run).filter(Boolean), last = {};
+      for (const r of runs) if (r.state !== 'NOT RUN') last[r.case] ??= {id: r.id, state: r.state, started: r.started};
+      return {...fixed, runs: runs.slice(0, 30), last, waiting: [], batch: [], paused: false, message};
+    }
+    const number = /^\/api\/runs\/(\d+)$/.exec(path)?.[1], issue = issues.find(i => String(i.number) === number), one = issue && run(issue);
+    if (!one) throw new Error('没有这个结果');
+    if (one.state === 'RUNNING') return one;
+    if (!results.has(number)) {
+      const found = (await github(`${API}/${number}/comments?per_page=100`)).filter(c => c.user.login === BOT).map(c => read(c.body)).filter(r => r.checks.length);
+      results.set(number, found.at(-1) || {});
+    }
+    const all = {...one, ...results.get(number)};
+    if (Date.now() / 1000 - one.started > 30 * 86400) delete all.capture;  // GitHub has deleted it
+    return all;
+  }
+
+  window.fetch = async (path, options) => {
+    if (typeof path !== 'string' || !path.startsWith('/api/')) return real(path, options);
+    try {
+      const data = await answer(path);
+      return {ok: true, json: async () => data};
+    } catch (problem) {
+      if (problem instanceof TypeError) throw problem;
+      return {ok: false, json: async () => ({error: problem.message})};
+    }
+  };
+  globalThis.ONLINE = {extra: c => 60 + 90 * c.thirdparty.length, wireshark: english => `${BASE}/files/${english ? 'en/' : ''}nrforge-wireshark.zip`, limit: {{LIMIT}}, request: c => `https://github.com/${REPO}/issues/new?${new URLSearchParams({title: `Run ${c.id}`, body: `Press "Create" to run ${c.id}. The result is posted here and on the page.`})}`};
+})();

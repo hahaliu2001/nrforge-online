@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 798" font-family="system-ui,sans-serif">
+<style>
+.z{fill:#f3f5f8;stroke:#dce1e8}.b{fill:#fff;stroke:#1f5fbf;stroke-width:1.5}.e{fill:#fff;stroke:#5d6878;stroke-width:1.5;stroke-dasharray:5 3}
+.l{fill:none;stroke:#5d6878;stroke-width:1.5}.t{fill:#1b2330;font-size:15px;font-weight:600;text-anchor:middle}.s{fill:#5d6878;font-size:12px;text-anchor:middle}
+.i{fill:#1f5fbf;font-size:13px}.h{fill:#5d6878;font-size:13px;font-weight:600}
+@media (prefers-color-scheme:dark){.z{fill:#151a21;stroke:#2e3743}.b,.e{fill:#1f2731}.b{stroke:#7fb0f5}.e,.l{stroke:#9aa5b4}.t{fill:#e4e8ee}.s,.h{fill:#9aa5b4}.i{fill:#7fb0f5}}
+</style>
+<rect class="z" x="20" y="16" width="880" height="128" rx="8"/><text class="h" x="32" y="36">NRForge-5GC</text>
+<rect class="b" x="60" y="72" width="110" height="46" rx="6"/>
+<text class="t" x="115.0" y="100.0">UDM</text>
+<rect class="b" x="250" y="72" width="110" height="46" rx="6"/>
+<text class="t" x="305.0" y="100.0">AMF</text>
+<rect class="b" x="440" y="72" width="110" height="46" rx="6"/>
+<text class="t" x="495.0" y="100.0">SMF</text>
+<rect class="b" x="630" y="72" width="110" height="46" rx="6"/>
+<text class="t" x="685.0" y="100.0">UPF</text>
+<path class="l" d="M170 95L250 95"/>
+<text class="i" text-anchor="middle" x="210.0" y="88.0">SBI</text>
+<path class="l" d="M360 95L440 95"/>
+<text class="i" text-anchor="middle" x="400.0" y="88.0">SBI</text>
+<path class="l" d="M550 95L630 95"/>
+<text class="i" text-anchor="middle" x="590.0" y="88.0">N4</text>
+<rect class="e" x="776" y="72" width="116" height="46" rx="6"/>
+<text class="t" x="834.0" y="100.0">Data network</text>
+<path class="l" d="M740 95L776 95"/>
+<text class="i" text-anchor="middle" x="758.0" y="88.0">N6</text>
+<path class="l" d="M115 72V56H495V72"/><text class="i" text-anchor="middle" x="305" y="50">SBI</text>
+<rect class="z" x="20" y="184" width="880" height="176" rx="8"/><text class="h" x="32" y="204">NRForge-RAN (gNB)</text>
+<rect class="b" x="250" y="220" width="110" height="46" rx="6"/>
+<text class="t" x="305.0" y="239">CU-CP</text><text class="s" x="305.0" y="256">RRC, PDCP</text>
+<rect class="b" x="630" y="220" width="110" height="46" rx="6"/>
+<text class="t" x="685.0" y="239">CU-UP</text><text class="s" x="685.0" y="256">SDAP, PDCP</text>
+<rect class="b" x="440" y="300" width="110" height="46" rx="6"/>
+<text class="t" x="495.0" y="319">DU</text><text class="s" x="495.0" y="336">RLC, MAC</text>
+<path class="l" d="M305 118L305 220"/>
+<text class="i" text-anchor="start" x="313.0" y="163.0">N2 (NGAP)</text>
+<path class="l" d="M685 118L685 220"/>
+<text class="i" text-anchor="start" x="693.0" y="163.0">N3 (GTP-U)</text>
+<path class="l" d="M360 243L630 243"/>
+<text class="i" text-anchor="middle" x="495.0" y="236.0">E1</text>
+<path class="l" d="M305 266V323H440"/><text class="i" text-anchor="middle" x="372" y="316">F1-C</text>
+<path class="l" d="M685 266V323H550"/><text class="i" text-anchor="middle" x="618" y="316">F1-U</text>
+<path class="l" d="M495 346V384M230 412V384H495M690 412V384H495"/><text class="i" x="503" y="378">FAPI</text>
+<rect class="z" x="20" y="392" width="400" height="132" rx="8"/><text class="h" x="32" y="412"></text>
+<text class="h" x="32" y="516">Simulated PHY (case S1)</text>
+<rect class="b" x="130" y="412" width="200" height="46" rx="6"/>
+<text class="t" x="230.0" y="431">nrforge-vchan</text><text class="s" x="230.0" y="448">passes on transport blocks</text>
+<rect class="z" x="440" y="392" width="460" height="264" rx="8"/><text class="h" x="452" y="412"></text>
+<text class="h" x="452" y="648">Real PHY (case S2)</text>
+<rect class="b" x="620" y="412" width="140" height="46" rx="6"/>
+<text class="t" x="690.0" y="431">DU-PHY</text><text class="s" x="690.0" y="448">gNB upper PHY</text>
+<path class="l" d="M690 458L690 478"/>
+<text class="i" text-anchor="start" x="698.0" y="472.0">Fronthaul 7.2x</text>
+<rect class="b" x="620" y="478" width="140" height="46" rx="6"/>
+<text class="t" x="690.0" y="497">O-RU</text><text class="s" x="690.0" y="514">gNB lower PHY</text>
+<path class="l" d="M620 501L590 501"/>
+<rect class="e" x="452" y="478" width="138" height="46" rx="6"/>
+<text class="t" x="521.0" y="497">Channel simulator</text><text class="s" x="521.0" y="514">noise, fading</text>
+<path class="l" d="M525 524L525 548"/>
+<rect class="b" x="460" y="548" width="130" height="46" rx="6"/>
+<text class="t" x="525.0" y="567">UE RU</text><text class="s" x="525.0" y="584">UE lower PHY</text>
+<path class="l" d="M590 571L620 571"/>
+<rect class="b" x="620" y="548" width="140" height="46" rx="6"/>
+<text class="t" x="690.0" y="567">UE PHY</text><text class="s" x="690.0" y="584">UE upper PHY</text>
+<rect class="z" x="20" y="696" width="880" height="86" rx="8"/><text class="h" x="32" y="716">UE</text>
+<rect class="b" x="250" y="714" width="200" height="46" rx="6"/>
+<text class="t" x="350.0" y="733">nrforge-ue</text><text class="s" x="350.0" y="750">RRC, PDCP, RLC, MAC</text>
+<rect class="b" x="620" y="714" width="140" height="46" rx="6"/>
+<text class="t" x="690.0" y="733">UE NAS</text><text class="s" x="690.0" y="750">registration, sessions</text>
+<path class="l" d="M450 737L620 737"/>
+<text class="i" text-anchor="middle" x="535.0" y="730.0">NAS-RRC</text>
+<path class="l" d="M230 458V676H310V714"/>
+<path class="l" d="M690 594V676H390V714"/><text class="i" text-anchor="middle" x="540" y="690">U1</text>
+</svg>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SES-STATIC-IP：按签约分配固定地址（模拟 PHY） · NRForge-Lab</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab 文档</strong><a href="/nrforge-online/">首页</a><a id="language" lang="en" href="en/case-SES-STATIC-IP.html">English</a></header>
+<div class="columns">
+<nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html">功能</a><a href="compare.html">功能对比</a><a href="tests.html" aria-current="page">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="ses-static-ip-按签约分配固定地址-模拟-phy">SES-STATIC-IP：按签约分配固定地址（模拟 PHY）</h1>
+<p>分类：会话和 QoS</p>
+<p>UE1 的签约里有固定地址 10.0.0.77，每次都要得到它；UE2 得到别的地址。</p>
+<p><strong>不能运行：</strong> NRForge-5GC 不能按签约分配地址；请改用 Open5GS 或 free5GC 作核心网</p>
+<h2 id="步骤">步骤</h2>
+<ol>
+<li>2 个 UE 接入、注册、建立会话，地址符合签约</li>
+<li>UE1 去注册，再注册，地址相同</li>
+<li>各 ping 5 次</li>
+</ol>
+<h2 id="运行">运行</h2>
+<p>在测试页面选这个用例，点“开始测试”；或者用命令行：</p>
+<pre><code class="language-bash">./lab run SES-STATIC-IP
+</code></pre>
+<p>约 2 分钟。用到 NRForge-RAN、NRForge-5GC。测试脚本：本仓库 <code>nrlab/core_steps.py</code> 的 <code>static_address</code>，判定标准也在里面。</p>
+<p><a href="tests.html#%E6%80%8E%E6%A0%B7%E7%9C%8B%E7%BB%93%E6%9E%9C">怎样看结果</a> · <a href="pcap.html">怎样看 pcap</a></p>
+</main>
+<aside aria-label="本页内容"><a href="#步骤">步骤</a><a href="#运行">运行</a></aside>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

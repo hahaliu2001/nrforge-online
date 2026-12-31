@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAirInterface（OAI） · NRForge-Lab</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab 文档</strong><a href="/nrforge-online/">首页</a><a id="language" lang="en" href="en/thirdparty-oai.html">English</a></header>
+<div class="columns">
+<nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html">功能</a><a href="compare.html">功能对比</a><a href="tests.html">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part" aria-current="page">OAI</a></nav>
+<main>
+<h1 id="openairinterface-oai">OpenAirInterface（OAI）</h1>
+<p>第三方的基站和终端，都有完整的物理层。终端用来测我们的基站，基站用来测我们的终端，两个一起可以测我们的 5GC。许可证 CSSL v1.0，官方网站 <a href="https://openairinterface.org">https://openairinterface.org</a>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>版本</td>
+<td>2026.w50，提交 <code>3d5e6488</code></td>
+</tr>
+<tr>
+<td>源码</td>
+<td><a href="https://github.com/duranta-project/openairinterface5g">https://github.com/duranta-project/openairinterface5g</a></td>
+</tr>
+<tr>
+<td>需要 root</td>
+<td>只有安装软件包时</td>
+</tr>
+</tbody>
+</table></div>
+<p>基站（<code>nr-softmodem</code>）和终端（<code>nr-uesoftmodem</code>）在同一份源码里，一起编译。</p>
+<p>第 1 到第 3 步可以用一条命令代替：<code>./lab thirdparty oai</code>，见<a href="thirdparty.html#%E8%87%AA%E5%8A%A8%E5%AE%89%E8%A3%85">自动安装</a>。手工做时，先完成<a href="thirdparty.html#%E5%87%86%E5%A4%87">第三方软件的准备</a>。</p>
+<h2 id="1-安装依赖">1. 安装依赖</h2>
+<pre><code class="language-bash">sudo apt install -y automake autoconf libtool patch flex bison xxd zlib1g-dev libconfig-dev libreadline-dev libsctp-dev libssl-dev libyaml-cpp-dev libzmq3-dev
+</code></pre>
+<p>还要 SIMDE 的头文件，用 OAI 指定的版本：</p>
+<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty/deps &amp;&amp; git clone https://github.com/simd-everywhere/simde-no-tests.git simde &amp;&amp; git -C simde checkout 1c68d9ad60bf63f3fb527c4ee3b2319d828ffcc6
+</code></pre>
+<p>这几步代替 OAI 自己的 <code>build_oai -I</code>，那个命令会用 root 把文件装进 <code>/usr</code> 和 <code>/opt</code>。</p>
+<h2 id="2-下载和编译">2. 下载和编译</h2>
+<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty &amp;&amp; git clone --depth 1 --branch 2026.w50 https://github.com/duranta-project/openairinterface5g.git openairinterface5g-2026.w50
+</code></pre>
+<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty/openairinterface5g-2026.w50 &amp;&amp; CPATH=$HOME/nrforge-lab/thirdparty/deps cmake -S . -B build -G Ninja -DOAI_ZMQ=ON -DENABLE_TELNETSRV=ON -DAUTO_DOWNLOAD_ASN1C=ON
+</code></pre>
+<pre><code class="language-bash">CPATH=$HOME/nrforge-lab/thirdparty/deps ninja -C ~/nrforge-lab/thirdparty/openairinterface5g-2026.w50/build -j2 nr-softmodem nr-uesoftmodem rfsimulator oai_zmqdevif params_libconfig ldpc dfts telnetsrv
+</code></pre>
+<ul>
+<li><code>CPATH</code> 让编译器找到 SIMDE，两条命令都要。</li>
+<li><code>OAI_ZMQ</code> 用来接 OCUDU，<code>ENABLE_TELNETSRV</code> 用来让基站释放空闲的 UE 和开始切换。</li>
+</ul>
+<h2 id="3-确认编译成功">3. 确认编译成功</h2>
+<pre><code class="language-bash">ls ~/nrforge-lab/thirdparty/openairinterface5g-2026.w50/build/nr-softmodem ~/nrforge-lab/thirdparty/openairinterface5g-2026.w50/build/nr-uesoftmodem ~/nrforge-lab/thirdparty/openairinterface5g-2026.w50/build/librfsimulator.so ~/nrforge-lab/thirdparty/openairinterface5g-2026.w50/build/liboai_zmqdevif.so ~/nrforge-lab/thirdparty/openairinterface5g-2026.w50/build/libtelnetsrv_ci.so
+</code></pre>
+<p>应列出 5 个文件，没有报错。前两个是基站和终端，后面是 rfsimulator、ZeroMQ 和 telnet 的模块。再检查用例能不能跑，应显示“可以运行”：</p>
+<pre><code class="language-bash">./lab check X5-ATTACH
+</code></pre>
+<h2 id="4-跑一个用例">4. 跑一个用例</h2>
+<p>OAI 终端接我们的基站和 5GC：注册、会话、ping、去注册。</p>
+<p>在 NRForge-Lab 的目录里运行，或者在网页的“第三方互通”里点击：</p>
+<pre><code class="language-bash">./lab run X5-ATTACH
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>组合</th>
+<th>接入</th>
+<th>双向各 2 Mbit/s</th>
+<th>空闲和寻呼</th>
+<th>断链后重建</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OAI 终端接我们的基站</td>
+<td><a href="case-X5-ATTACH.html">X5-ATTACH</a></td>
+<td><a href="case-X5-LOAD.html">X5-LOAD</a></td>
+<td><a href="case-X5-IDLE.html">X5-IDLE</a></td>
+<td><a href="case-X5-REEST.html">X5-REEST</a></td>
+</tr>
+<tr>
+<td>OAI 基站接我们的终端</td>
+<td><a href="case-X7-ATTACH.html">X7-ATTACH</a></td>
+<td><a href="case-X7-LOAD.html">X7-LOAD</a></td>
+<td><a href="case-X7-IDLE.html">X7-IDLE</a></td>
+<td><a href="case-X7-REEST.html">X7-REEST</a></td>
+</tr>
+<tr>
+<td>OAI 基站和 OAI 终端</td>
+<td>包括在右边</td>
+<td><a href="case-X2-OAI-LOAD.html">X2-OAI-LOAD</a></td>
+<td><a href="case-X2-OAI-IDLE.html">X2-OAI-IDLE</a></td>
+<td>没有</td>
+</tr>
+<tr>
+<td>OCUDU 基站和 OAI 终端</td>
+<td>包括在右边</td>
+<td><a href="case-X2-OCUDU-LOAD.html">X2-OCUDU-LOAD</a></td>
+<td><a href="case-X2-OCUDU-IDLE.html">X2-OCUDU-IDLE</a></td>
+<td>没有</td>
+</tr>
+</tbody>
+</table></div>
+<p>更多功能：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>用例</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-X5-NEA1.html">X5-NEA1</a></td>
+<td>加密，NEA1 和 NIA1（真实 PHY）</td>
+</tr>
+<tr>
+<td><a href="case-X5-NEA2.html">X5-NEA2</a></td>
+<td>加密，NEA2 和 NIA2（真实 PHY）</td>
+</tr>
+<tr>
+<td><a href="case-X5-UPI.html">X5-UPI</a></td>
+<td>用户数据完整性保护（真实 PHY）</td>
+</tr>
+<tr>
+<td><a href="case-X5-K3.html">X5-K3</a></td>
+<td>最小 K1、K2 为 3（真实 PHY）</td>
+</tr>
+<tr>
+<td><a href="case-X5-TRS.html">X5-TRS</a></td>
+<td>跟踪参考信号 TRS（真实 PHY）</td>
+</tr>
+<tr>
+<td><a href="case-X5-APCSI.html">X5-APCSI</a></td>
+<td>非周期 CSI（真实 PHY）</td>
+</tr>
+<tr>
+<td><a href="case-X5-CSIIM.html">X5-CSIIM</a></td>
+<td>CSI-IM 干扰测量（真实 PHY）</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-NEA2.html">X2-OAI-NEA2</a></td>
+<td>加密，NEA2 和 NIA2</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-UPI.html">X2-OAI-UPI</a></td>
+<td>用户数据完整性保护</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-HO-F1.html">X2-OAI-HO-F1</a></td>
+<td>OAI 基站的 2 个 DU 间切换（F1）</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-HO-NG.html">X2-OAI-HO-NG</a></td>
+<td>2 个 OAI 基站间切换，经过 AMF（NG）</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-HO-XN.html">X2-OAI-HO-XN</a></td>
+<td>2 个 OAI 基站间切换（Xn）</td>
+</tr>
+<tr>
+<td><code>X2-OAI-…</code></td>
+<td>接我们的 5GC，更多流程：多个会话和终端、错误处理、空闲和寻呼、多次切换、重启和断线，共 42 个，例如 <a href="case-X2-OAI-4PDU.html">X2-OAI-4PDU</a></td>
+</tr>
+<tr>
+<td><a href="case-X5-2UE.html">X5-2UE</a></td>
+<td>2 个终端同时在线（真实 PHY）</td>
+</tr>
+<tr>
+<td><a href="case-X5-DU-REEST.html">X5-DU-REEST</a></td>
+<td>失去小区后，在另一个 DU 的小区重建连接（真实 PHY）</td>
+</tr>
+<tr>
+<td><a href="case-X5-CHANNEL.html">X5-CHANNEL</a></td>
+<td>中间加上 NRForge 的信道模拟器，不加损伤，只确认能连接（真实 PHY）</td>
+</tr>
+<tr>
+<td><code>X0-O5GS-OAI-…</code>、<code>X0-F5GC-OAI-…</code></td>
+<td>核心网换成 Open5GS 或 free5GC，接 OAI 终端，没有我们的程序：各 85 个，例如 <a href="case-X0-O5GS-OAI-IDLE.html">X0-O5GS-OAI-IDLE</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>OAI 终端接我们的基站：信道和小区</strong></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>用例</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-X5-CH-NOISE.html">X5-CH-NOISE</a></td>
+<td>NRForge 射频模拟器，加噪声</td>
+</tr>
+<tr>
+<td><a href="case-X5-CH-DELAY.html">X5-CH-DELAY</a></td>
+<td>NRForge 射频模拟器，时延 3 km</td>
+</tr>
+<tr>
+<td><a href="case-X5-CH-CFO.html">X5-CH-CFO</a></td>
+<td>NRForge 射频模拟器，频偏</td>
+</tr>
+<tr>
+<td><a href="case-X5-CH-TDLA.html">X5-CH-TDLA</a></td>
+<td>NRForge 射频模拟器，TDL-A</td>
+</tr>
+<tr>
+<td><a href="case-X5-CH-TDLC.html">X5-CH-TDLC</a></td>
+<td>NRForge 射频模拟器，TDL-C</td>
+</tr>
+<tr>
+<td><a href="case-X5-CH-TDLC-10HZ.html">X5-CH-TDLC-10HZ</a></td>
+<td>NRForge 射频模拟器，TDL-C 衰落</td>
+</tr>
+<tr>
+<td><a href="case-X5-OAISIM-AWGN.html">X5-OAISIM-AWGN</a></td>
+<td>OAI rfsimulator，下行 AWGN</td>
+</tr>
+<tr>
+<td><a href="case-X5-OAISIM-TDLA.html">X5-OAISIM-TDLA</a></td>
+<td>OAI rfsimulator，下行 TDL-A</td>
+</tr>
+<tr>
+<td><a href="case-X5-OAISIM-TDLC.html">X5-OAISIM-TDLC</a></td>
+<td>OAI rfsimulator，下行 TDL-C</td>
+</tr>
+<tr>
+<td><a href="case-X5-CELL-FDD-20M.html">X5-CELL-FDD-20M</a></td>
+<td>FDD 20 MHz</td>
+</tr>
+<tr>
+<td><a href="case-X5-CELL-TDD-20M.html">X5-CELL-TDD-20M</a></td>
+<td>TDD 20 MHz</td>
+</tr>
+<tr>
+<td><a href="case-X5-CELL-TDD-100M.html">X5-CELL-TDD-100M</a></td>
+<td>TDD 100 MHz</td>
+</tr>
+<tr>
+<td><a href="case-X5-TDD-8D1U.html">X5-TDD-8D1U</a></td>
+<td>TDD 下行多：8 下 1 上</td>
+</tr>
+<tr>
+<td><a href="case-X5-TDD-4D5U.html">X5-TDD-4D5U</a></td>
+<td>TDD 上行多：4 下 5 上</td>
+</tr>
+<tr>
+<td><a href="case-X5-TDD-2PATTERNS.html">X5-TDD-2PATTERNS</a></td>
+<td>TDD 双图样</td>
+</tr>
+<tr>
+<td><a href="case-X5-MIMO-2L.html">X5-MIMO-2L</a></td>
+<td>下行 2 层</td>
+</tr>
+<tr>
+<td><a href="case-X5-MIMO-4L.html">X5-MIMO-4L</a></td>
+<td>下行 4 层。<strong>不能运行</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>OAI 基站接我们的终端：加密、信道和小区</strong></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>用例</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-X7-NEA1.html">X7-NEA1</a></td>
+<td>加密 NEA1</td>
+</tr>
+<tr>
+<td><a href="case-X7-NEA2.html">X7-NEA2</a></td>
+<td>加密 NEA2</td>
+</tr>
+<tr>
+<td><a href="case-X7-UPI.html">X7-UPI</a></td>
+<td>用户面完整性保护</td>
+</tr>
+<tr>
+<td><a href="case-X7-CH-IDEAL.html">X7-CH-IDEAL</a></td>
+<td>NRForge 射频模拟器，理想信道</td>
+</tr>
+<tr>
+<td><a href="case-X7-CH-NOISE.html">X7-CH-NOISE</a></td>
+<td>NRForge 射频模拟器，加噪声</td>
+</tr>
+<tr>
+<td><a href="case-X7-CH-DELAY.html">X7-CH-DELAY</a></td>
+<td>NRForge 射频模拟器，时延 3 km</td>
+</tr>
+<tr>
+<td><a href="case-X7-CH-CFO.html">X7-CH-CFO</a></td>
+<td>NRForge 射频模拟器，频偏</td>
+</tr>
+<tr>
+<td><a href="case-X7-CH-TDLA.html">X7-CH-TDLA</a></td>
+<td>NRForge 射频模拟器，TDL-A</td>
+</tr>
+<tr>
+<td><a href="case-X7-CH-TDLC.html">X7-CH-TDLC</a></td>
+<td>NRForge 射频模拟器，TDL-C</td>
+</tr>
+<tr>
+<td><a href="case-X7-CH-TDLC-10HZ.html">X7-CH-TDLC-10HZ</a></td>
+<td>NRForge 射频模拟器，TDL-C 衰落</td>
+</tr>
+<tr>
+<td><a href="case-X7-OAISIM-AWGN.html">X7-OAISIM-AWGN</a></td>
+<td>OAI rfsimulator，上行 AWGN</td>
+</tr>
+<tr>
+<td><a href="case-X7-OAISIM-TDLA.html">X7-OAISIM-TDLA</a></td>
+<td>OAI rfsimulator，上行 TDL-A</td>
+</tr>
+<tr>
+<td><a href="case-X7-OAISIM-TDLC.html">X7-OAISIM-TDLC</a></td>
+<td>OAI rfsimulator，上行 TDL-C</td>
+</tr>
+<tr>
+<td><a href="case-X7-CELL-FDD-20M.html">X7-CELL-FDD-20M</a></td>
+<td>FDD 20 MHz</td>
+</tr>
+<tr>
+<td><a href="case-X7-CELL-TDD-20M.html">X7-CELL-TDD-20M</a></td>
+<td>TDD 20 MHz</td>
+</tr>
+<tr>
+<td><a href="case-X7-CELL-TDD-100M.html">X7-CELL-TDD-100M</a></td>
+<td>TDD 100 MHz</td>
+</tr>
+<tr>
+<td><a href="case-X7-TDD-8D1U.html">X7-TDD-8D1U</a></td>
+<td>TDD 下行多：8 下 1 上</td>
+</tr>
+<tr>
+<td><a href="case-X7-TDD-4D5U.html">X7-TDD-4D5U</a></td>
+<td>TDD 上行多：4 下 5 上</td>
+</tr>
+<tr>
+<td><a href="case-X7-TDD-2PATTERNS.html">X7-TDD-2PATTERNS</a></td>
+<td>TDD 双图样</td>
+</tr>
+<tr>
+<td><a href="case-X7-MIMO-2L.html">X7-MIMO-2L</a></td>
+<td>下行 2 层。<strong>不能运行</strong></td>
+</tr>
+<tr>
+<td><a href="case-X7-MIMO-4L.html">X7-MIMO-4L</a></td>
+<td>下行 4 层。<strong>不能运行</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="射频接口">射频接口</h2>
+<p>没有射频硬件，都用 OAI 的 rfsimulator：采样通过 TCP 传输。中间有一个小程序调整定时、幅度和节奏，由脚本自动启动。信道有两种加法，多数用例都不加：</p>
+<ul>
+<li><strong>OAI 自己的信道模型</strong>（选项 <code>chanmod</code>）：由接收信号的 OAI 程序计算。OAI 只当终端时（<code>X5-OAISIM-…</code>）只有下行有信道，只当基站时（<code>X7-OAISIM-…</code>）只有上行有。</li>
+<li><strong>NRForge-PHY 的信道模拟器</strong> <code>nrforge_rfsim_channel</code>（<code>X5-CHANNEL</code>、<code>X5-CH-…</code>、<code>X7-CH-…</code>）：放在中间，上下行都能加噪声、时延、多径、多普勒和频偏。</li>
+</ul>
+<p>只有接 OCUDU 时用 ZeroMQ。</p>
+<p>我们的 PHY 比实时慢得多，所以有我们的基站或终端时，速率按空口的时间算，用例也久一些。</p>
+<h2 id="配置">配置</h2>
+<p><strong>OAI 基站</strong>：n78 TDD，30 kHz，40 MHz（106 PRB），以 OAI 自带的 rfsimulator 配置为底。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完整性算法</td>
+<td>只有 NIA1</td>
+<td>两边都支持</td>
+</tr>
+<tr>
+<td><code>prach_ConfigurationIndex</code></td>
+<td>17（格式 0）</td>
+<td>短前导只在 <code>X7-TDD-8D1U</code> 里用，已通过</td>
+</tr>
+<tr>
+<td><code>do_CSIRS</code>、<code>do_SRS</code></td>
+<td>关掉</td>
+<td>我们的终端不支持 OAI 的那几种配置</td>
+</tr>
+<tr>
+<td>PDCP 和 RLC 序号</td>
+<td>12 位</td>
+<td>我们的终端只支持 12 位</td>
+</tr>
+<tr>
+<td><code>min_rxtxtime</code></td>
+<td>3</td>
+<td>OAI 终端要求 K2 不小于 3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>OAI 终端接我们的基站时</strong>，我们的基站：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PUCCH 符号数</td>
+<td>2</td>
+<td>避开 OAI 终端的 PUCCH 格式 3，见下面</td>
+</tr>
+<tr>
+<td>UCI 兼容（<code>--uci-compat</code>）</td>
+<td>打开</td>
+<td>适应 OAI 终端的 UCI</td>
+</tr>
+<tr>
+<td>链路自适应</td>
+<td>关掉</td>
+<td>先用最简单的配置</td>
+</tr>
+</tbody>
+</table></div>
+<p>普通用户启动时没有实时优先级，也不能锁定很多内存。脚本用 <code>setpriv</code> 和 <code>prlimit</code> 处理，不需要 root。</p>
+<h2 id="终端不支持的功能">终端不支持的功能</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PDSCH 交织</td>
+<td>基站不会对它使用交织，所以这个功能没有第三方验证</td>
+</tr>
+<tr>
+<td>K1、K2 小于 3</td>
+<td>缺省不支持。脚本用 <code>--ue-capability-rx2tx 2</code> 改成 2</td>
+</tr>
+<tr>
+<td>PUCCH 格式 3</td>
+<td>发送有错，见下面</td>
+</tr>
+<tr>
+<td>接我们的基站时切换</td>
+<td>终端测不到邻区，不上报事件 A3，见下面</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="已知问题">已知问题</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>软件</th>
+<th>问题</th>
+<th>影响和处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OAI 终端</td>
+<td>PUCCH 格式 3 的加扰和部分 QPSK 符号不符合 TS 38.211</td>
+<td>3 位以上的 HARQ-ACK 收不到。让基站用 2 个符号的 PUCCH，就不会用格式 3</td>
+</tr>
+<tr>
+<td>OAI 终端</td>
+<td>去注册消息有两处字段不符合 TS 24.501</td>
+<td>我们的 5GC 放宽了检查</td>
+</tr>
+<tr>
+<td>OAI 终端</td>
+<td>声明支持 RRC_INACTIVE，收到进入该状态的命令时却自己退出</td>
+<td>让核心网不发 RRC_INACTIVE 的辅助信息，终端就进入 RRC_IDLE；<code>X5-IDLE</code> 这样做，通过</td>
+</tr>
+<tr>
+<td>OAI 终端</td>
+<td>基站没有列出邻区 PCI 时，终端自己搜索。它从所在小区的同步信号误判出 8 个不存在的小区，占满全部 8 个位置，而且不清除，真正的邻区再也进不来</td>
+<td>接我们的基站时不会切换。我们的基站不列邻区 PCI，规范允许。用重建代替：<code>X5-DU-REEST</code></td>
+</tr>
+<tr>
+<td>OAI 基站</td>
+<td>不认识 AMF Configuration Update，以及寻呼后的 UE Context Modification Request</td>
+<td>各回一条 Error Indication，不影响业务。脚本核对数目和原因，多一条都算失败</td>
+</tr>
+<tr>
+<td>OAI 基站</td>
+<td>UE 不活动时不会自己释放连接</td>
+<td>空闲用例通过 telnet 命令 <code>rrc ctx_rel_req</code> 触发</td>
+</tr>
+</tbody>
+</table></div>
+</main>
+<aside aria-label="本页内容"><a href="#1-安装依赖">1. 安装依赖</a><a href="#2-下载和编译">2. 下载和编译</a><a href="#3-确认编译成功">3. 确认编译成功</a><a href="#4-跑一个用例">4. 跑一个用例</a><a href="#射频接口">射频接口</a><a href="#配置">配置</a><a href="#终端不支持的功能">终端不支持的功能</a><a href="#已知问题">已知问题</a></aside>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

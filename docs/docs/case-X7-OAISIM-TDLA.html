@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X7-OAISIM-TDLA：NRForge-5GC 和 NRForge-UE 接 OAI 基站：OAI rfsimulator，上行 TDL-A（真实 PHY） · NRForge-Lab</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab 文档</strong><a href="/nrforge-online/">首页</a><a id="language" lang="en" href="en/case-X7-OAISIM-TDLA.html">English</a></header>
+<div class="columns">
+<nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html">功能</a><a href="compare.html">功能对比</a><a href="tests.html" aria-current="page">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="x7-oaisim-tdla-nrforge-5gc-和-nrforge-ue-接-oai-基站-oai-rfsimulator-上行-tdl-a-真实-phy">X7-OAISIM-TDLA：NRForge-5GC 和 NRForge-UE 接 OAI 基站：OAI rfsimulator，上行 TDL-A（真实 PHY）</h1>
+<p>分类：与外部系统互通</p>
+<p>多径 TDL-A，时延扩展 30 ns，加噪声。OAI 的程序只对自己收到的信号加信道，这里 OAI 是基站，所以只有上行有信道。</p>
+<p><strong>已知的结果：</strong> OAI 2026.w50 的缺陷：信道模型 TDL-A 到 TDL-E 没有分配保存多普勒相位的内存，程序一用到就崩溃。</p>
+<h2 id="步骤">步骤</h2>
+<ol>
+<li>接入、注册、建立会话</li>
+<li>ping 10 次</li>
+<li>双向各 2 Mbit/s（按空口时间）</li>
+<li>去注册</li>
+<li>OAI 基站报告用上了这个信道模型</li>
+</ol>
+<h2 id="运行">运行</h2>
+<p>在测试页面选这个用例，点“开始测试”；或者用命令行：</p>
+<pre><code class="language-bash">./lab run X7-OAISIM-TDLA
+</code></pre>
+<p>约 3 分钟。用到 NRForge-RAN、NRForge-PHY、NRForge-5GC、<a href="thirdparty-oai.html">OAI</a>。测试脚本：本仓库 <code>nrlab/radio_interop.py --case A7 --simulator oai --channel TDL-A</code>，由本仓库的 <code>nrlab/external.py</code> 启动。</p>
+<p><a href="tests.html#%E6%80%8E%E6%A0%B7%E7%9C%8B%E7%BB%93%E6%9E%9C">怎样看结果</a> · <a href="pcap.html">怎样看 pcap</a></p>
+</main>
+<aside aria-label="本页内容"><a href="#步骤">步骤</a><a href="#运行">运行</a></aside>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

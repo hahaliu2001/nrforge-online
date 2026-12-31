@@ -1,0 +1,39 @@
+name: The test system
+description: Packages, kernel settings and the programs of the version in lab.txt. Nothing of the private repositories is printed.
+inputs:
+  token: {description: Reads the private repositories, required: true}
+  products: {description: Third-party software with spaces between, default: ''}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        sudo apt-get update -q > /dev/null
+        sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q tcpdump tshark libssl3t64 libzmq5 iproute2 iputils-ping > /dev/null
+        sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0
+        sudo modprobe sctp || true
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+      run: |
+        LAB=$(cat lab.txt)
+        { gh auth setup-git && git init -q ~/lab && cd ~/lab && git fetch -q --depth 1 https://github.com/hahaliu2001/NRForge-Lab "$LAB" && git checkout -q FETCH_HEAD; } > ~/setup.txt 2>&1 \
+          || { echo 'The test system could not be read: check the token.'; exit 1; }
+        /usr/bin/python3 ./lab setup >> ~/setup.txt 2>&1 || { echo 'The programs could not be installed.'; exit 1; }
+    - id: key
+      if: inputs.products != ''
+      shell: bash
+      env:
+        PRODUCTS: ${{ inputs.products }}
+      run: python3 tools/thirdparty.py key $PRODUCTS
+    - if: inputs.products != ''
+      uses: actions/cache@v6
+      with:
+        path: ~/nrforge-lab/thirdparty
+        key: ${{ steps.key.outputs.key }}
+    - if: inputs.products != ''
+      shell: bash
+      env:
+        PRODUCTS: ${{ inputs.products }}
+      run: |
+        /usr/bin/python3 tools/thirdparty.py install $PRODUCTS > ~/thirdparty.txt 2>&1 || { tail -n 30 ~/thirdparty.txt; echo 'The third-party software could not be installed.'; exit 1; }

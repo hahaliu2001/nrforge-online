@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDLE-SIG-SIM: Service Request for signalling first, then the session (simulated PHY) · NRForge-Lab</title>
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab documentation</strong><a href="/nrforge-online/">Home</a><a id="language" lang="zh-CN" href="../case-IDLE-SIG-SIM.html">中文</a></header>
+<div class="columns">
+<nav aria-label="Chapters"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="compare.html">Comparison</a><a href="tests.html" aria-current="page">Test cases</a><a href="pcap.html">Reading a pcap</a><a href="interop.html">Interworking</a><a href="failures.html">Failing cases</a><a href="thirdparty.html">Third-party software</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="idle-sig-sim-service-request-for-signalling-first-then-the-session-simulated-phy">IDLE-SIG-SIM: Service Request for signalling first, then the session (simulated PHY)</h1>
+<p>Category: Idle, paging and INACTIVE</p>
+<p>After the idle UE changes cell, it first sends a Service Request without a session, resuming signalling only. When downlink data arrives later, the core resumes the session without paging.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>The UE connects, wait for it to be idle</li>
+<li>The UE reselects to the DU2 cell</li>
+<li>The UE sends a Service Request without a session: there is a connection but no user plane</li>
+<li>Ping 5 times from the data network, the session recovers on the same connection</li>
+<li>Ping 5 times</li>
+</ol>
+<h2 id="run">Run</h2>
+<p>Select this case on the test page and press &quot;Start the test&quot;, or use the command line:</p>
+<pre><code class="language-bash">./lab run IDLE-SIG-SIM
+</code></pre>
+<p>About 2 minutes. Uses NRForge-RAN, NRForge-5GC. Test script: this repository, <code>idle_signalling</code> in <code>nrlab/ran_ported.py</code>, which also holds the pass criteria.</p>
+<p><a href="tests.html#how-to-read-the-results">How to read the results</a> · <a href="pcap.html">Reading a pcap</a></p>
+</main>
+<aside aria-label="On this page"><a href="#steps">Steps</a><a href="#run">Run</a></aside>
+</div>
+<script src="../docs.js"></script>
+</body>
+</html>

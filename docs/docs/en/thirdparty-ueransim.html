@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UERANSIM · NRForge-Lab</title>
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab documentation</strong><a href="/nrforge-online/">Home</a><a id="language" lang="zh-CN" href="../thirdparty-ueransim.html">中文</a></header>
+<div class="columns">
+<nav aria-label="Chapters"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="compare.html">Comparison</a><a href="tests.html">Test cases</a><a href="pcap.html">Reading a pcap</a><a href="interop.html">Interworking</a><a href="failures.html">Failing cases</a><a href="thirdparty.html">Third-party software</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part" aria-current="page">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="ueransim">UERANSIM</h1>
+<p>A third-party gNB and UE, used to test our 5GC. It has no real air interface: the gNB and the UE pass messages over UDP, so it can not connect to our gNB or UE.
+Licence AGPL-3.0.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Version</td>
+<td>v3.4.0, commit <code>29cfa891</code></td>
+</tr>
+<tr>
+<td>Source</td>
+<td><a href="https://github.com/aligungr/UERANSIM">https://github.com/aligungr/UERANSIM</a></td>
+</tr>
+<tr>
+<td>Needs root</td>
+<td>Only to install the software packages</td>
+</tr>
+</tbody>
+</table></div>
+<p>One command can replace steps 1 to 3: <code>./lab thirdparty ueransim</code>, see <a href="thirdparty.html#automatic-installation">Automatic installation</a>. If you do it by hand, first complete the <a href="thirdparty.html#preparation">preparation for third-party software</a>.</p>
+<h2 id="1-install-the-dependencies">1. Install the dependencies</h2>
+<pre><code class="language-bash">sudo apt install -y libsctp-dev
+</code></pre>
+<h2 id="2-download-and-build">2. Download and build</h2>
+<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty &amp;&amp; git clone --depth 1 --branch v3.4.0 https://github.com/aligungr/UERANSIM.git UERANSIM-v3.4.0
+</code></pre>
+<pre><code class="language-bash">make -C ~/nrforge-lab/thirdparty/UERANSIM-v3.4.0 build JOBS=2
+</code></pre>
+<p>Without <code>JOBS=2</code> it builds with all CPUs.</p>
+<h2 id="3-check-that-the-build-succeeded">3. Check that the build succeeded</h2>
+<pre><code class="language-bash">~/nrforge-lab/thirdparty/UERANSIM-v3.4.0/build/nr-gnb --version
+</code></pre>
+<p>It should show <code>v3.4.0</code>. Then check whether the case can run; the command should print &quot;It can run&quot;:</p>
+<pre><code class="language-bash">./lab check X1-2GNB
+</code></pre>
+<h2 id="4-run-a-case">4. Run a case</h2>
+<p>Our 5GC with 2 UERANSIM gNBs, each with 1 UE: registration, session, ping, 2 Mbit/s in each direction, deregistration.</p>
+<p>Run it in the directory of NRForge-Lab, or click it on the web page &quot;Third-party interworking&quot;:</p>
+<pre><code class="language-bash">./lab run X1-2GNB
+</code></pre>
+<p><a href="case-X8-2GNB.html">X8-2GNB</a> connects NRForge-RAN and the UERANSIM gNB to NRForge-5GC at the same time, each with 1 UE of its own; when one of them is stopped, the other is not affected.</p>
+<p>More functions, 111 in total. In each case the core can also be replaced by Open5GS or free5GC. Then no NRForge program takes part, and the steps and checks are the same, for comparison:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Content</th>
+<th>Open5GS</th>
+<th>free5GC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-X1-RESYNC.html">X1-RESYNC</a></td>
+<td>Authentication resynchronisation</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-REREG.html">X1-REREG</a></td>
+<td>Register again after deregistration</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-UE-RESTART.html">X1-UE-RESTART</a></td>
+<td>Registration again after a sudden UE restart</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-UL.html">X1-IDLE-UL</a></td>
+<td>Uplink data in idle</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-DL.html">X1-IDLE-DL</a></td>
+<td>Downlink data in idle</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-PERIODIC.html">X1-PERIODIC</a></td>
+<td>Periodic registration</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ALGORITHMS.html">X1-ALGORITHMS</a></td>
+<td>Three ciphering and integrity algorithms</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ALGORITHMS-MIXED.html">X1-ALGORITHMS-MIXED</a></td>
+<td>6 combinations with different integrity and ciphering algorithm numbers</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ALGORITHM-ORDER.html">X1-ALGORITHM-ORDER</a></td>
+<td>Algorithm selection by the core's order</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-EAP.html">X1-EAP</a></td>
+<td>EAP-AKA' authentication</td>
+<td>Can not run</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-SUCI.html">X1-SUCI</a></td>
+<td>SUCI encryption, profiles A and B</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-DEREG-5G-OFF.html">X1-DEREG-5G-OFF</a></td>
+<td>Deregistration when the UE switches off 5G</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-DEREG.html">X1-IDLE-DEREG</a></td>
+<td>Deregistration while idle</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-OTHER-GNB.html">X1-IDLE-OTHER-GNB</a></td>
+<td>Moving to another gNB while idle</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-2TAC.html">X1-2TAC</a></td>
+<td>Moving to another tracking area</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-REREG-10.html">X1-REREG-10</a></td>
+<td>Deregister and register again 10 times</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ROUTING-ID.html">X1-ROUTING-ID</a></td>
+<td>SUCI with another routing indicator</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-MNC-3.html">X1-MNC-3</a></td>
+<td>3-digit MNC</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-SECURITY.html">X1-IDLE-SECURITY</a></td>
+<td>Security context reused after recovery from idle</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-IMEISV.html">X1-IMEISV</a></td>
+<td>UE reports the IMEISV</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-8UE.html">X1-IDLE-8UE</a></td>
+<td>8 UEs going idle and recovering at the same time</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-PDU.html">X1-IDLE-PDU</a></td>
+<td>New session requested while idle</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-PAGING-NO-ANSWER.html">X1-PAGING-NO-ANSWER</a></td>
+<td>No answer to paging</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-PAGING-SECOND.html">X1-PAGING-SECOND</a></td>
+<td>First paging missed, answered after it is sent again</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-PAGING-DATA.html">X1-PAGING-DATA</a></td>
+<td>Downlink packets buffered during paging are not lost</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-PAGING-2GNB.html">X1-PAGING-2GNB</a></td>
+<td>Two gNBs paging at the same time</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-10.html">X1-IDLE-10</a></td>
+<td>Idle and recovery 10 times</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-GNB-RESTART.html">X1-IDLE-GNB-RESTART</a></td>
+<td>gNB restart while idle</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-UE-RESTART.html">X1-IDLE-UE-RESTART</a></td>
+<td>Sudden UE restart while idle</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-2GNB.html">X1-2GNB</a></td>
+<td>2 gNBs, 1 UE on each</td>
+<td><a href="case-X0-O5GS-UERANSIM.html">X0-O5GS-UERANSIM</a></td>
+<td><a href="case-X0-F5GC-UERANSIM.html">X0-F5GC-UERANSIM</a></td>
+</tr>
+<tr>
+<td><a href="case-X1-GNB-SAME-ID.html">X1-GNB-SAME-ID</a></td>
+<td>2 gNBs using the same ID</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-GNB-FAIL.html">X1-GNB-FAIL</a></td>
+<td>One gNB stops, the other is not affected</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-GNB-RESTART.html">X1-GNB-RESTART</a></td>
+<td>gNB restart while carrying data</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-8GNB.html">X1-8GNB</a></td>
+<td>8 gNBs</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-8UE.html">X1-8UE</a></td>
+<td>8 UEs</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-COME-AND-GO.html">X1-COME-AND-GO</a></td>
+<td>Some UEs arrive while others leave</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-16UE.html">X1-16UE</a></td>
+<td>16 UEs (32 with Open5GS and free5GC)</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-2PDU.html">X1-2PDU</a></td>
+<td>1 UE with 2 sessions</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-PDU-AGAIN.html">X1-PDU-AGAIN</a></td>
+<td>Session released and established again</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-2PDU-SAME-DNN.html">X1-2PDU-SAME-DNN</a></td>
+<td>2 sessions on the same data network</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-2PDU-IDLE.html">X1-2PDU-IDLE</a></td>
+<td>Idle and paging with 2 sessions</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-PDU-RELEASE-ALL.html">X1-PDU-RELEASE-ALL</a></td>
+<td>Release of all sessions at once</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-PDU-NO-DNN.html">X1-PDU-NO-DNN</a></td>
+<td>Session request without a DNN</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-PDU-NO-SLICE.html">X1-PDU-NO-SLICE</a></td>
+<td>Session request without a slice</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-2PDU-RELEASE-DATA.html">X1-2PDU-RELEASE-DATA</a></td>
+<td>Releasing one session while another carries data</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-2PDU-DATA.html">X1-2PDU-DATA</a></td>
+<td>2 sessions carrying data at the same time</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-15PDU.html">X1-15PDU</a></td>
+<td>15 sessions</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-2SLICE.html">X1-2SLICE</a></td>
+<td>1 session on each of 2 slices</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-STATIC-IP.html">X1-STATIC-IP</a></td>
+<td>Fixed address assigned from the subscription</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-AMBR.html">X1-AMBR</a></td>
+<td>Session rate limit</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-SMALL-POOL.html">X1-SMALL-POOL</a></td>
+<td>Addresses used up</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ADDRESS-AGAIN.html">X1-ADDRESS-AGAIN</a></td>
+<td>Addresses can be reused</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-2FLOW.html">X1-2FLOW</a></td>
+<td>2 QoS flows in 1 session</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-KEY.html">X1-ERR-KEY</a></td>
+<td>Wrong key</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-OPC.html">X1-ERR-OPC</a></td>
+<td>Wrong OPc</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-NO-ALGORITHM.html">X1-ERR-NO-ALGORITHM</a></td>
+<td>No common integrity algorithm</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-NO-CIPHERING.html">X1-ERR-NO-CIPHERING</a></td>
+<td>No common ciphering algorithm</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-KEY-3.html">X1-ERR-KEY-3</a></td>
+<td>Repeated attempts by a UE with the wrong key</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-KEY-FIXED.html">X1-ERR-KEY-FIXED</a></td>
+<td>Access after the key is corrected</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-EAP-KEY.html">X1-ERR-EAP-KEY</a></td>
+<td>Wrong key with EAP-AKA'</td>
+<td>Can not run</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-SUCI-KEY-ID.html">X1-ERR-SUCI-KEY-ID</a></td>
+<td>SUCI public key ID does not exist</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-SUCI-KEY.html">X1-ERR-SUCI-KEY</a></td>
+<td>Wrong SUCI public key</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-UNKNOWN.html">X1-ERR-UNKNOWN</a></td>
+<td>Subscriber not in the core</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-DISABLED.html">X1-ERR-DISABLED</a></td>
+<td>Subscriber disabled</td>
+<td>Can not run</td>
+<td>Can not run</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-DNN.html">X1-ERR-DNN</a></td>
+<td>Wrong DNN</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-DNN-SUBSCRIPTION.html">X1-ERR-DNN-SUBSCRIPTION</a></td>
+<td>DNN not subscribed</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-DNN-SLICE.html">X1-ERR-DNN-SLICE</a></td>
+<td>DNN not in the requested slice</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-PDU-LIMIT.html">X1-ERR-PDU-LIMIT</a></td>
+<td>Session limit exceeded</td>
+<td>Can not run</td>
+<td>Can not run</td>
+</tr>
+<tr>
+<td><a href="case-X1-NEW-SUBSCRIPTION.html">X1-NEW-SUBSCRIPTION</a></td>
+<td>Registration again after a subscription change</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-SLICE.html">X1-ERR-SLICE</a></td>
+<td>Request for a slice that does not exist</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-ALL-SLICES.html">X1-ERR-ALL-SLICES</a></td>
+<td>None of the requested slices available</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-SLICE-PARTLY.html">X1-SLICE-PARTLY</a></td>
+<td>Only some of the requested slices available</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-PLMN.html">X1-ERR-PLMN</a></td>
+<td>Wrong gNB PLMN</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-TAC.html">X1-ERR-TAC</a></td>
+<td>Wrong gNB tracking area</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-GNB-SLICE.html">X1-ERR-GNB-SLICE</a></td>
+<td>Wrong gNB slice</td>
+<td>Yes</td>
+<td>Can not run</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-GNB-LIMIT.html">X1-ERR-GNB-LIMIT</a></td>
+<td>Number of gNBs reaches the limit</td>
+<td>Yes</td>
+<td>Can not run</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-UE-LIMIT.html">X1-ERR-UE-LIMIT</a></td>
+<td>Number of UEs reaches the limit</td>
+<td>Yes</td>
+<td>Can not run</td>
+</tr>
+<tr>
+<td><a href="case-X1-CORE-RESTART.html">X1-CORE-RESTART</a></td>
+<td>Recovery after a 5GC restart</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-RESTART-SQN.html">X1-RESTART-SQN</a></td>
+<td>Authentication sequence number does not go back after a core restart</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-AMF-RESTART.html">X1-AMF-RESTART</a></td>
+<td>Restart of the AMF only</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-SMF-RESTART.html">X1-SMF-RESTART</a></td>
+<td>Restart of the SMF only</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-UPF-RESTART.html">X1-UPF-RESTART</a></td>
+<td>Restart of the UPF only</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-DATABASE-RESTART.html">X1-DATABASE-RESTART</a></td>
+<td>Restart of the subscriber database only</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-AMF-NO-ANSWER.html">X1-AMF-NO-ANSWER</a></td>
+<td>AMF does not answer during registration</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-SMF-NO-ANSWER.html">X1-SMF-NO-ANSWER</a></td>
+<td>SMF does not answer during session establishment</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-SMF-DOWN-REG.html">X1-SMF-DOWN-REG</a></td>
+<td>UE registration while the SMF is stopped</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-UPF-DOWN-PDU.html">X1-UPF-DOWN-PDU</a></td>
+<td>Session request while the UPF is stopped</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-DATABASE-DOWN.html">X1-DATABASE-DOWN</a></td>
+<td>Registration while the subscriber database is stopped</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-N2-CUT.html">X1-N2-CUT</a></td>
+<td>N2 connection lost</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-N3-CUT.html">X1-N3-CUT</a></td>
+<td>N3 down for a few seconds</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-NW-DEREG.html">X1-NW-DEREG</a></td>
+<td>Network-initiated deregistration</td>
+<td>Yes</td>
+<td>Can not run</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-NW-DEREG.html">X1-IDLE-NW-DEREG</a></td>
+<td>Network deregistration while idle</td>
+<td>Yes</td>
+<td>Can not run</td>
+</tr>
+<tr>
+<td><a href="case-X1-2PDU-NW-DEREG.html">X1-2PDU-NW-DEREG</a></td>
+<td>Network deregistration with 2 sessions</td>
+<td>Yes</td>
+<td>Can not run</td>
+</tr>
+<tr>
+<td><a href="case-X1-IMPLICIT-DEREG.html">X1-IMPLICIT-DEREG</a></td>
+<td>Implicit deregistration after a long silence</td>
+<td>Yes</td>
+<td>Can not run</td>
+</tr>
+<tr>
+<td><a href="case-X1-TCP.html">X1-TCP</a></td>
+<td>TCP in both directions</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-WRONG-SOURCE.html">X1-WRONG-SOURCE</a></td>
+<td>Sending with another UE's source address</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-20FLOWS.html">X1-20FLOWS</a></td>
+<td>20 data flows at the same time</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-FRAGMENTS.html">X1-FRAGMENTS</a></td>
+<td>Fragmentation of large packets</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-MTU.html">X1-MTU</a></td>
+<td>Packets exactly at and above the MTU</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-UE-TO-UE.html">X1-UE-TO-UE</a></td>
+<td>2 UEs communicating with each other</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-GONE-UE-DATA.html">X1-GONE-UE-DATA</a></td>
+<td>Downlink data of a vanished UE is not sent to others</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-PDU-DEREG.html">X1-RACE-PDU-DEREG</a></td>
+<td>Deregistration during session establishment</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-PDU-LEAVE.html">X1-RACE-PDU-LEAVE</a></td>
+<td>gNB releases the UE during session establishment</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-RELEASE-LEAVE.html">X1-RACE-RELEASE-LEAVE</a></td>
+<td>gNB releases the UE during session release</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-PAGING-UL.html">X1-RACE-PAGING-UL</a></td>
+<td>UE has uplink data just as it is paged</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-PAGING-DEREG.html">X1-RACE-PAGING-DEREG</a></td>
+<td>UE deregisters while being paged</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-DEREG.html">X1-RACE-DEREG</a></td>
+<td>Network and UE deregister at the same time</td>
+<td>Yes</td>
+<td>Can not run</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-UE-GONE.html">X1-RACE-UE-GONE</a></td>
+<td>UE disappears during authentication</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-GNB-GONE.html">X1-RACE-GNB-GONE</a></td>
+<td>gNB goes down during authentication</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-TWICE.html">X1-RACE-TWICE</a></td>
+<td>Same subscriber registers from another gNB before registration completes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-RELEASE-PDU.html">X1-RACE-RELEASE-PDU</a></td>
+<td>One session being established while another is released</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>For another core, replace <code>X1-</code> in the ID by <code>X0-O5GS-UERANSIM-</code> or <code>X0-F5GC-UERANSIM-</code>, for example:</p>
+<pre><code class="language-bash">./lab run X0-O5GS-UERANSIM-8UE
+</code></pre>
+<ul>
+<li>Install that core first: <a href="thirdparty-open5gs.html">Open5GS</a>, <a href="thirdparty-free5gc.html">free5GC</a>. free5GC needs root; the web page shows the command to run in a terminal.</li>
+<li>Some cores lack a function; then that case can not run, and the page states the reason. 90 cases can run with our 5GC, 107 with Open5GS and 101 with free5GC.</li>
+<li>For some situations the specifications do not define a single behaviour, for example how to handle a failure. The case only decides whether the UE works in the end; what the core actually does is shown, but not used for the verdict.</li>
+<li><code>X1-RACE-…</code> makes two procedures collide. The timing can not be controlled exactly, so each case does several rounds with different intervals.</li>
+<li><code>X1-IMPLICIT-DEREG</code> has to wait for a timer of the core, about 12 minutes.</li>
+<li>The result is decided from the capture and the logs of UERANSIM. With our 5GC, checks of the AMF log are added.</li>
+</ul>
+<p>On 2026-12-29 the former <code>X1-STEPS</code> was split into 5 cases (<code>X1-RESYNC</code>, <code>X1-REREG</code>, <code>X1-UE-RESTART</code>, <code>X1-IDLE-UL</code>, <code>X1-IDLE-DL</code>), 98 more were added, and all cases were made to support the three cores. For the results after this change see <a href="interop.html">interworking results</a>.</p>
+<h2 id="configuration">Configuration</h2>
+<p>In <code>thirdparty/ueransim/</code> of NRForge-Lab: <code>gnb.yaml</code> is the gNB, <code>ue.yaml</code> is the UE. Compared with the examples that come with UERANSIM, note:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ignoreStreamIds</code></td>
+<td><code>true</code></td>
+<td>Do not check the SCTP stream number</td>
+</tr>
+<tr>
+<td><code>protectionScheme</code></td>
+<td>0</td>
+<td>Our 5GC supports only SUCI without encryption</td>
+</tr>
+<tr>
+<td><code>opType</code></td>
+<td><code>OPC</code></td>
+<td>The test subscribers are given with OPc, not OP</td>
+</tr>
+<tr>
+<td><code>useNamespace</code></td>
+<td><code>true</code></td>
+<td>The UE has its own network namespace; otherwise packets sent to the data network would be received directly by the local machine</td>
+</tr>
+<tr>
+<td><code>sst</code></td>
+<td>1, no <code>sd</code></td>
+<td>The default slice of our 5GC</td>
+</tr>
+</tbody>
+</table></div>
+<p>The script gives the second gNB and UE other addresses and another subscriber.</p>
+<p>Some cases also need a change in the configuration of the core. The change is valid only for this run and is not written to the installation directory; <code>nrlab/core_changes.py</code> makes it:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X1-PERIODIC</code></td>
+<td>T3512 changed to 60 seconds</td>
+</tr>
+<tr>
+<td><code>X1-ALGORITHMS</code></td>
+<td>The core offers ciphering and integrity algorithms 1, 2 and 3</td>
+</tr>
+<tr>
+<td><code>X1-RESYNC</code></td>
+<td>The authentication sequence number of free5GC starts from 0. The first sequence number of the other two is already too old</td>
+</tr>
+<tr>
+<td>Cases with 2 sessions</td>
+<td>A second data network <code>nrforge-lab2</code> is added</td>
+</tr>
+<tr>
+<td><code>X1-ERR-NO-CIPHERING</code></td>
+<td>The core offers only NEA2</td>
+</tr>
+<tr>
+<td><code>X1-EAP</code>, <code>X1-ERR-EAP-KEY</code></td>
+<td>Subscription changed to EAP-AKA'</td>
+</tr>
+<tr>
+<td><code>X1-MNC-3</code></td>
+<td>PLMN changed to 001/010</td>
+</tr>
+<tr>
+<td><code>X1-2TAC</code></td>
+<td>Tracking area 2 is added</td>
+</tr>
+<tr>
+<td><code>X1-2SLICE</code>, <code>X1-ERR-DNN-SLICE</code></td>
+<td>Slice 2 is added, also in the subscription</td>
+</tr>
+<tr>
+<td><code>X1-15PDU</code></td>
+<td>Our AMF allows 15 sessions</td>
+</tr>
+<tr>
+<td><code>X1-STATIC-IP</code>, <code>X1-AMBR</code>, <code>X1-2FLOW</code></td>
+<td>In the subscription: a fixed address, a rate limit of 1 Mbit/s, a second QoS flow</td>
+</tr>
+<tr>
+<td><code>X1-SMALL-POOL</code>, <code>X1-ADDRESS-AGAIN</code></td>
+<td>Address pool changed to /29</td>
+</tr>
+<tr>
+<td><code>X1-ERR-DISABLED</code>, <code>X1-ERR-DNN-SUBSCRIPTION</code>, <code>X1-NEW-SUBSCRIPTION</code></td>
+<td>The first subscriber is disabled, or has no subscription to the second data network</td>
+</tr>
+<tr>
+<td><code>X1-ERR-GNB-LIMIT</code>, <code>X1-ERR-UE-LIMIT</code>, <code>X1-16UE</code></td>
+<td>Limits on the number of gNBs and UEs, more subscribers (16 for NRForge-5GC, 32 for the others)</td>
+</tr>
+<tr>
+<td><code>X1-N2-CUT</code></td>
+<td>Shorter SCTP timers, so that a lost connection is found within ten-odd seconds</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="known-problems">Known problems</h2>
+<ul>
+<li>The gNB can not answer the AMF Configuration Update. Our AMF only logs a timeout; the later procedures are not affected.</li>
+<li>At its first registration the UE answers &quot;synchronisation failure&quot;; it succeeds after the AMF resynchronises. This one extra authentication in the capture is normal.</li>
+<li>When the UE registers again immediately after deregistration, the first request is lost; it tries again by itself after about 10 seconds.</li>
+<li>After an AMF restart the gNB does not reconnect by itself. <code>X1-CORE-RESTART</code> restarts the gNB.</li>
+<li>After a 5GC restart, the service request of the UE is rejected (cause 9). It registers again, but still believes that the old session exists and does not request a new one. The case establishes a new session with <code>ps-establish</code> of <code>nr-cli</code>.</li>
+<li>The UE attaches only to its own PLMN, so &quot;a subscriber from another network&quot; can not be tested.</li>
+<li>The UE requests the sessions in its configuration file again by itself, also after a release. <code>X1-PDU-AGAIN</code> simply waits for this request.</li>
+</ul>
+</main>
+<aside aria-label="On this page"><a href="#1-install-the-dependencies">1. Install the dependencies</a><a href="#2-download-and-build">2. Download and build</a><a href="#3-check-that-the-build-succeeded">3. Check that the build succeeded</a><a href="#4-run-a-case">4. Run a case</a><a href="#configuration">Configuration</a><a href="#known-problems">Known problems</a></aside>
+</div>
+<script src="../docs.js"></script>
+</body>
+</html>

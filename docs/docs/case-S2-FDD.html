@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2-FDD：UE 接入（真实 PHY，FDD 20 MHz） · NRForge-Lab</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab 文档</strong><a href="/nrforge-online/">首页</a><a id="language" lang="en" href="en/case-S2-FDD.html">English</a></header>
+<div class="columns">
+<nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html">功能</a><a href="compare.html">功能对比</a><a href="tests.html" aria-current="page">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="s2-fdd-ue-接入-真实-phy-fdd-20-mhz">S2-FDD：UE 接入（真实 PHY，FDD 20 MHz）</h1>
+<p>分类：接入和多用户</p>
+<p>同样的接入流程，空口用 NRForge 的基站 PHY、射频单元和 UE PHY，经过信道模拟器。两端逐个比较收发的数据。</p>
+<h2 id="步骤">步骤</h2>
+<ol>
+<li>启动私有 5GC、基站、信道模拟器和 UE</li>
+<li>小区搜索、系统消息、随机接入</li>
+<li>NAS 注册和 PDU 会话建立</li>
+<li>ping 数据网络</li>
+<li>去注册，重复 3 轮</li>
+</ol>
+<h2 id="运行">运行</h2>
+<p>在测试页面选这个用例，点“开始测试”；或者用命令行：</p>
+<pre><code class="language-bash">./lab run S2-FDD
+</code></pre>
+<p>约 1 分钟。用到 NRForge-RAN、NRForge-PHY、NRForge-5GC。测试脚本：NRForge-RAN <code>tools/interop/run_interop.py B1</code>。</p>
+<p><a href="tests.html#%E6%80%8E%E6%A0%B7%E7%9C%8B%E7%BB%93%E6%9E%9C">怎样看结果</a> · <a href="pcap.html">怎样看 pcap</a></p>
+</main>
+<aside aria-label="本页内容"><a href="#步骤">步骤</a><a href="#运行">运行</a></aside>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

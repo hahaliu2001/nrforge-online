@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X8-2GNB: NRForge-5GC with NRForge-RAN and a UERANSIM gNB at the same time (simulated PHY) · NRForge-Lab</title>
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab documentation</strong><a href="/nrforge-online/">Home</a><a id="language" lang="zh-CN" href="../case-X8-2GNB.html">中文</a></header>
+<div class="columns">
+<nav aria-label="Chapters"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="compare.html">Comparison</a><a href="tests.html" aria-current="page">Test cases</a><a href="pcap.html">Reading a pcap</a><a href="interop.html">Interworking</a><a href="failures.html">Failing cases</a><a href="thirdparty.html">Third-party software</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="x8-2gnb-nrforge-5gc-with-nrforge-ran-and-a-ueransim-gnb-at-the-same-time-simulated-phy">X8-2GNB: NRForge-5GC with NRForge-RAN and a UERANSIM gNB at the same time (simulated PHY)</h1>
+<p>Category: Interworking with other systems</p>
+<p>gNBs from both vendors connect to one core at the same time, each with its own 1 UE. Both sides must have connectivity; when one gNB stops, the UE on the other gNB is not affected.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>NRForge-RAN and its UE connect: register, establish a session</li>
+<li>The UERANSIM gNB (with a different ID) performs NG Setup, its UE registers and establishes a session, the two addresses differ</li>
+<li>The two UEs ping at the same time, all must be answered</li>
+<li>Stop the UERANSIM gNB, meanwhile our UE pings 10 times, loses none and stays registered</li>
+<li>The UERANSIM gNB restarts, its UE recovers data</li>
+<li>Stop NRForge-RAN, ping of the UERANSIM UE is not affected</li>
+</ol>
+<h2 id="run">Run</h2>
+<p>Select this case on the test page and press &quot;Start the test&quot;, or use the command line:</p>
+<pre><code class="language-bash">./lab run X8-2GNB
+</code></pre>
+<p>About 2 minutes. Uses NRForge-RAN, NRForge-5GC, <a href="thirdparty-ueransim.html">UERANSIM</a>. Test script: this repository, <code>mixed_gnbs</code> in <code>nrlab/scenario.py</code>, which also holds the pass criteria.</p>
+<p><a href="tests.html#how-to-read-the-results">How to read the results</a> · <a href="pcap.html">Reading a pcap</a></p>
+</main>
+<aside aria-label="On this page"><a href="#steps">Steps</a><a href="#run">Run</a></aside>
+</div>
+<script src="../docs.js"></script>
+</body>
+</html>

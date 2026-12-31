@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X0-O5GS-OAI-CORESET0: Open5GS with OAI gNB and OAI UE: CORESET 0 of 2 symbols (no NRForge program) · NRForge-Lab</title>
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab documentation</strong><a href="/nrforge-online/">Home</a><a id="language" lang="zh-CN" href="../case-X0-O5GS-OAI-CORESET0.html">中文</a></header>
+<div class="columns">
+<nav aria-label="Chapters"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="compare.html">Comparison</a><a href="tests.html" aria-current="page">Test cases</a><a href="pcap.html">Reading a pcap</a><a href="interop.html">Interworking</a><a href="failures.html">Failing cases</a><a href="thirdparty.html">Third-party software</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="x0-o5gs-oai-coreset0-open5gs-with-oai-gnb-and-oai-ue-coreset-0-of-2-symbols-no-nrforge-program">X0-O5GS-OAI-CORESET0: Open5GS with OAI gNB and OAI UE: CORESET 0 of 2 symbols (no NRForge program)</h1>
+<p>Category: Interworking with other systems</p>
+<p>48 PRBs; the default is 1 symbol.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Start the core and the gNB, the UE connects, registers and establishes a session</li>
+<li>Ping 10 times</li>
+<li>2 Mbit/s in each direction for 10 seconds, packet loss no more than 1%</li>
+<li>Ping 10 times with 1372 bytes</li>
+<li>The UE deregisters</li>
+</ol>
+<h2 id="run">Run</h2>
+<p>Select this case on the test page and press &quot;Start the test&quot;, or use the command line:</p>
+<pre><code class="language-bash">./lab run X0-O5GS-OAI-CORESET0
+</code></pre>
+<p>About 1 minute. Uses NRForge-RAN, NRForge-5GC, <a href="thirdparty-open5gs.html">Open5GS</a>, <a href="thirdparty-oai.html">OAI</a>. Test script: this repository, <code>nrlab/radio_cases.py --case K15 --gnb oai --radio CORESET0</code>, started by <code>nrlab/external.py</code> of this repository.</p>
+<h2 id="with-another-core">With another core</h2>
+<p>The same steps and checks without any NRForge program, for comparison:</p>
+<ul>
+<li><code>X0-F5GC-OAI-CORESET0</code>: free5GC, needs root</li>
+</ul>
+<p><a href="tests.html#how-to-read-the-results">How to read the results</a> · <a href="pcap.html">Reading a pcap</a></p>
+</main>
+<aside aria-label="On this page"><a href="#steps">Steps</a><a href="#run">Run</a><a href="#with-another-core">With another core</a></aside>
+</div>
+<script src="../docs.js"></script>
+</body>
+</html>

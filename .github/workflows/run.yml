@@ -8,8 +8,8 @@ on:
   workflow_dispatch:
     inputs:
       case:
-        type: choice
-        options: [S1, S2-FDD, S2-TDD]
+        description: A case of open.txt
+        required: true
 permissions: {}
 jobs:
   accept:
@@ -35,34 +35,39 @@ jobs:
     needs: accept
     if: always() && (github.event_name == 'workflow_dispatch' || needs.accept.outputs.case != '')
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 60  # a few minutes, unless third-party software has to be built
     permissions:
       contents: read
     outputs:
       state: ${{ steps.result.outputs.state }}
       text: ${{ steps.result.outputs.text }}
+      capture: ${{ steps.capture.outputs.artifact-url }}
     steps:
       - uses: actions/checkout@v7
-      - name: Packages and kernel
-        run: |
-          sudo apt-get update -q > /dev/null
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q tcpdump tshark libssl3t64 libzmq5 iproute2 iputils-ping > /dev/null
-          sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0
-          sudo modprobe sctp || true
-      - name: Programs
+      - id: products
         env:
-          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
-          LAB: 86ec32180d4680840a6524bac7b3f1d97ee392fa
-        run: |
-          { gh auth setup-git && git init -q ~/lab && cd ~/lab && git fetch -q --depth 1 https://github.com/hahaliu2001/NRForge-Lab "$LAB" && git checkout -q FETCH_HEAD; } > ~/setup.txt 2>&1 \
-            || { echo 'The test system could not be read: check the token.'; exit 1; }
-          /usr/bin/python3 ./lab setup >> ~/setup.txt 2>&1 || { echo 'The programs could not be installed.'; exit 1; }
+          CASE: ${{ needs.accept.outputs.case || inputs.case }}
+        run: python3 tools/request.py products
+      - uses: ./.github/actions/lab
+        with:
+          token: ${{ secrets.RELEASES_TOKEN }}
+          products: ${{ steps.products.outputs.products }}
       - name: Run the test
         env:
           CASE: ${{ needs.accept.outputs.case || inputs.case }}
-        run: cd ~/lab && { /usr/bin/python3 ./lab run "$CASE" > ~/run.txt 2>&1 || true; }
+        run: |
+          cd ~/lab && { /usr/bin/python3 ./lab run "$CASE" > ~/run.txt 2>&1 || true; }
+          sudo chown -R "$USER" ~/nrforge-lab/runs  # a case with free5GC runs as root
       - id: result
         run: python3 tools/request.py result
+      - id: capture
+        if: always() && steps.result.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ needs.accept.outputs.case || inputs.case }}
+          path: ~/capture/*.pcap
+          retention-days: 30
   report:
     needs: [accept, run]
     if: always() && needs.accept.outputs.case != ''
@@ -78,5 +83,6 @@ jobs:
           NUMBER: ${{ github.event.issue.number }}
           STATE: ${{ needs.run.outputs.state }}
           RESULT: ${{ needs.run.outputs.text }}
+          CAPTURE: ${{ needs.run.outputs.capture }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python3 tools/request.py report

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAN-F1-CUT-OTHER：没有终端的 DU 的 F1 中断（模拟 PHY） · NRForge-Lab</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab 文档</strong><a href="/nrforge-online/">首页</a><a id="language" lang="en" href="en/case-RAN-F1-CUT-OTHER.html">English</a></header>
+<div class="columns">
+<nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html">功能</a><a href="compare.html">功能对比</a><a href="tests.html" aria-current="page">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="ran-f1-cut-other-没有终端的-du-的-f1-中断-模拟-phy">RAN-F1-CUT-OTHER：没有终端的 DU 的 F1 中断（模拟 PHY）</h1>
+<p>分类：重建和故障恢复</p>
+<p>第二个 DU 的 F1 中断时，第一个 DU 的 UE 不受影响。恢复后 UE 能切换过去。</p>
+<h2 id="步骤">步骤</h2>
+<ol>
+<li>UE 接入，ping 5 次</li>
+<li>断开 DU2 的 F1，UE 仍然能 ping</li>
+<li>恢复 F1，没有释放 UE</li>
+<li>UE 切换到 DU2，ping 5 次</li>
+</ol>
+<h2 id="运行">运行</h2>
+<p>在测试页面选这个用例，点“开始测试”；或者用命令行：</p>
+<pre><code class="language-bash">./lab run RAN-F1-CUT-OTHER
+</code></pre>
+<p>约 2 分钟。用到 NRForge-RAN、NRForge-5GC。测试脚本：本仓库 <code>nrlab/ran_steps.py</code> 的 <code>f1_cut_other</code>，判定标准也在里面。</p>
+<p><a href="tests.html#%E6%80%8E%E6%A0%B7%E7%9C%8B%E7%BB%93%E6%9E%9C">怎样看结果</a> · <a href="pcap.html">怎样看 pcap</a></p>
+</main>
+<aside aria-label="本页内容"><a href="#步骤">步骤</a><a href="#运行">运行</a></aside>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

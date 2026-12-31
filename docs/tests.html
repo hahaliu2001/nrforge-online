@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NRForge System 测试用例 · NRForge-Lab</title>
+<link rel="stylesheet" href="/nrforge-online/lab.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com">
+<script src="/nrforge-online/online.js"></script>
+<script src="/nrforge-online/lang.js"></script>
+</head>
+<body>
+<header>
+  <h1>NRForge-Lab</h1>
+  <nav class="site" aria-label="页面">
+    <a href="/nrforge-online/">首页</a>
+    <a href="/nrforge-online/tests.html" aria-current="page">NRForge System 测试用例</a>
+    <a href="/nrforge-online/interop.html">第三方互通</a>
+    <a href="/nrforge-online/docs/index.html">文档</a>
+  </nav>
+  <p id="machine" class="quiet"></p>
+</header>
+<p id="message" role="alert" hidden></p>
+<main>
+  <nav aria-label="分类和结果">
+    <div id="queue"></div>
+    <h2>NRForge System 测试用例</h2>
+    <div id="categories"></div>
+    <h2>以前的结果</h2>
+    <div id="runs"></div>
+  </nav>
+  <section id="detail">
+    <form id="filters" role="search" hidden>
+      <input id="text" type="search" placeholder="搜索名称、编号或说明，例如 MIMO" aria-label="搜索用例">
+      <select id="phy" aria-label="PHY">
+        <option value="">全部 PHY</option><option value="real">真实 PHY</option><option value="simulated">模拟 PHY</option>
+      </select>
+      <select id="result" aria-label="最近的结果">
+        <option value="">全部结果</option><option value="PASS">通过</option><option value="FAIL">没有通过</option><option value="none">还没跑过</option>
+      </select>
+    </form>
+    <div id="view" aria-live="polite"></div>
+  </section>
+</main>
+<script src="/nrforge-online/lab.js"></script>
+</body>
+</html>

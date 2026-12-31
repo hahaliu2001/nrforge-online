@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACC-8UE-LOAD: Traffic from 8 UEs at the same time (simulated PHY) · NRForge-Lab</title>
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab documentation</strong><a href="/nrforge-online/">Home</a><a id="language" lang="zh-CN" href="../case-ACC-8UE-LOAD.html">中文</a></header>
+<div class="columns">
+<nav aria-label="Chapters"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="compare.html">Comparison</a><a href="tests.html" aria-current="page">Test cases</a><a href="pcap.html">Reading a pcap</a><a href="interop.html">Interworking</a><a href="failures.html">Failing cases</a><a href="thirdparty.html">Third-party software</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="acc-8ue-load-traffic-from-8-ues-at-the-same-time-simulated-phy">ACC-8UE-LOAD: Traffic from 8 UEs at the same time (simulated PHY)</h1>
+<p>Category: Access and several UEs</p>
+<p>8 UEs have uplink and downlink UDP at the same time, including above capacity, to check whether scheduling is fair and whether it recovers after the load.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>8 UEs connect and establish sessions</li>
+<li>Ping 3 times</li>
+<li>All UEs run uplink and downlink traffic at the same time</li>
+<li>After exceeding the capacity, confirm that the link recovers</li>
+</ol>
+<h2 id="run">Run</h2>
+<p>Select this case on the test page and press &quot;Start the test&quot;, or use the command line:</p>
+<pre><code class="language-bash">./lab run ACC-8UE-LOAD
+</code></pre>
+<p>About 4 minutes. Uses NRForge-RAN, NRForge-5GC. Test script: NRForge-RAN <code>tools/interop/run_interop.py A8</code>.</p>
+<p><a href="tests.html#how-to-read-the-results">How to read the results</a> · <a href="pcap.html">Reading a pcap</a></p>
+</main>
+<aside aria-label="On this page"><a href="#steps">Steps</a><a href="#run">Run</a></aside>
+</div>
+<script src="../docs.js"></script>
+</body>
+</html>

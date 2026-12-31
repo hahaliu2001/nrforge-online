@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>功能 · NRForge-Lab</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab 文档</strong><a href="/nrforge-online/">首页</a><a id="language" lang="en" href="en/features.html">English</a></header>
+<div class="columns">
+<nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html" aria-current="page">功能</a><a href="compare.html">功能对比</a><a href="tests.html">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="功能">功能</h1>
+<p>NRForge 由几个系统组成，下面先按系统列出各自支持的功能，再按主题给出每项功能的缺省设置、限制、验收日期和出处。和 Open5GS、free5GC、OCUDU、OAI、UERANSIM 的比较见<a href="compare.html">功能对比</a>。</p>
+<h2 id="nrforge-5gc-核心网">NRForge-5GC：核心网</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>支持</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>网元</td>
+<td>AMF、SMF、UDM（含鉴权）、UPF，各是一个进程</td>
+</tr>
+<tr>
+<td>注册</td>
+<td>首次、周期性和移动性注册；终端或网络发起的去注册；更新配置和临时标识</td>
+</tr>
+<tr>
+<td>安全</td>
+<td>5G-AKA，重新同步；NAS 完整性保护 NIA1，不加密；可以下发用户面安全策略</td>
+</tr>
+<tr>
+<td>会话</td>
+<td>IPv4；一个终端多个会话、多个数据网（DNN）；多条 QoS 流，包括 GBR；网络发起的总速率修改</td>
+</tr>
+<tr>
+<td>空闲</td>
+<td>业务请求；寻呼和重发；空闲时缓存下行数据；给基站 RRC_INACTIVE 的辅助信息</td>
+</tr>
+<tr>
+<td>移动</td>
+<td>Xn 切换（Path Switch）；N2 切换，直接和间接转发</td>
+</tr>
+<tr>
+<td>基站管理</td>
+<td>NG Setup、NG Reset（接收）、双方的配置更新、Error Indication</td>
+</tr>
+<tr>
+<td>规模</td>
+<td>缺省最多 8 个基站、32 个在线终端</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nrforge-ran-基站">NRForge-RAN：基站</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>支持</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构</td>
+<td>CU-CP、CU-UP、DU 各是一个进程；NG、F1、E1、Xn 都是标准协议；一个 CU 可以带两个 DU</td>
+</tr>
+<tr>
+<td>小区</td>
+<td>FDD 15 kHz，10 到 50 MHz；TDD 30 kHz，15 到 100 MHz；多种 TDD 比例和双周期；SSB 周期可选</td>
+</tr>
+<tr>
+<td>调度</td>
+<td>多个终端；链路自适应；HARQ；大带宽；按优先级和 GBR；下行多用户 MIMO</td>
+</tr>
+<tr>
+<td>承载</td>
+<td>RLC AM、UM；ROHC；一个终端多个会话和承载；重建后补发数据</td>
+</tr>
+<tr>
+<td>空口安全</td>
+<td>加密 NEA1、NEA2，完整性保护 NIA1、NIA2，信令和用户数据都可以</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>RRC_IDLE、RRC_INACTIVE、寻呼、连接态 DRX、RRC 重建（同一基站内）</td>
+</tr>
+<tr>
+<td>移动</td>
+<td>DU 之间、经 Xn、经核心网的切换；异频测量和切换；无竞争随机接入</td>
+</tr>
+<tr>
+<td>规模</td>
+<td>每个 DU 最多 8 个终端</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nrforge-ue-终端">NRForge-UE：终端</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>支持</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>协议层</td>
+<td>NAS、RRC、SDAP、PDCP、RLC、MAC，加上 NRForge-PHY 的终端物理层</td>
+</tr>
+<tr>
+<td>NAS</td>
+<td>注册、鉴权（检查网络）、安全模式、业务请求、去注册；会话的建立、修改、释放；IPv4</td>
+</tr>
+<tr>
+<td>RRC</td>
+<td>小区搜索和重选、寻呼、测量上报、切换、重建、RRC_INACTIVE</td>
+</tr>
+<tr>
+<td>承载和安全</td>
+<td>和 NRForge-RAN 相同：RLC AM、UM，ROHC，NEA1、2，NIA1、2</td>
+</tr>
+<tr>
+<td>用户数据</td>
+<td>每个终端一个 TUN 接口，可以用普通的程序收发数据</td>
+</tr>
+<tr>
+<td>能接的基站</td>
+<td>NRForge-RAN、OCUDU、OAI</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nrforge-phy-基站和终端的物理层">NRForge-PHY：基站和终端的物理层</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>支持</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构</td>
+<td>DU-PHY 和 O-RU 按 O-RAN 7.2x 分开；终端侧是 UE PHY 和 UE RU</td>
+</tr>
+<tr>
+<td>信道和信号</td>
+<td>SSB、PDCCH、PDSCH、CSI-RS、TRS；PRACH、PUCCH 格式 0 到 3、PUSCH、SRS</td>
+</tr>
+<tr>
+<td>调制和编码</td>
+<td>QPSK 到 256QAM；LDPC、Polar；上行 CP-OFDM 和 DFT-s-OFDM</td>
+</tr>
+<tr>
+<td>MIMO</td>
+<td>下行最多 4 层，上行最多 2 层，下行多用户</td>
+</tr>
+<tr>
+<td>CSI</td>
+<td>CQI、PMI、RI；周期和非周期上报；CSI-IM</td>
+</tr>
+<tr>
+<td>跟踪</td>
+<td>定时和频偏跟踪，上行定时提前量，开环和闭环功控</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="信道模拟">信道模拟</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>支持</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>信道模拟器</td>
+<td>噪声、时延、频偏和时钟误差、路损（可随时间变化）、TDL-A 到 TDL-E 衰落、下行干扰</td>
+</tr>
+<tr>
+<td>接第三方</td>
+<td>OAI 终端、OAI 基站和 OCUDU 基站也可以经过它连接</td>
+</tr>
+<tr>
+<td>模拟 PHY</td>
+<td>不算波形，直接转交传输块；适合看信令</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p>下面的表整理自各仓库 2026-12-27 的记录，2026-12-31 按 1.0.3 的用例结果更新，只列已经验收的功能。当前的版本组合包含这些功能。</p>
+<p><strong>出处怎么看：</strong> “PHY 27”是 NRForge-PHY <code>planning/ROADMAP.md</code> 功能表的第 27 行，“RAN H-29”是 NRForge-RAN <code>TASKS.md</code> 的任务编号，“5GC 3”是 NRForge-5GC <code>docs/interop-features.md</code> 的第 3 节。日期是验收日期。</p>
+<p><strong>“缺省”怎么看：</strong> “关”表示要在小区配置里打开，用例说明里没有提到的都按缺省运行。</p>
+<p>本测试系统的用例按功能分类，见<a href="tests.html">测试用例</a>。</p>
+<h2 id="小区和物理层">小区和物理层</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>缺省</th>
+<th>说明和限制</th>
+<th>验收</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FDD 15 kHz，20 MHz；TDD 30 kHz，40 MHz</td>
+<td>可选</td>
+<td>106 PRB；用例 S2-FDD、S2-TDD</td>
+<td>2026-12-11</td>
+<td>PHY R1</td>
+</tr>
+<tr>
+<td>TDD 100 MHz</td>
+<td>可选</td>
+<td>273 PRB，验证的是单 UE 下行</td>
+<td>2026-12-15</td>
+<td>RAN H-8</td>
+</tr>
+<tr>
+<td>TDD 双周期（5+5、10+10 ms）</td>
+<td>可选</td>
+<td></td>
+<td>2026-12-12</td>
+<td>PHY 3</td>
+</tr>
+<tr>
+<td>大带宽调度</td>
+<td>12 PRB</td>
+<td>要在配置里打开；上行最多 106 PRB</td>
+<td>12-12、12-16</td>
+<td>PHY 路线图、12</td>
+</tr>
+<tr>
+<td>链路自适应（CQI、SRS）</td>
+<td>开</td>
+<td>S2 用例里关闭</td>
+<td>2026-12-11</td>
+<td>PHY 路线图</td>
+</tr>
+<tr>
+<td>256QAM，下行和上行</td>
+<td>开</td>
+<td>UE 要上报这项能力</td>
+<td>2026-12-13</td>
+<td>PHY 5、6</td>
+</tr>
+<tr>
+<td>下行 MIMO，2 层和 4 层</td>
+<td>单层</td>
+<td>固定天线矩阵加噪声；4 层在 100 MHz 下 1106 Mb/s（空口时间）</td>
+<td>12-14 到 12-18</td>
+<td>PHY 9、11、18</td>
+</tr>
+<tr>
+<td>上行 MIMO，2 层</td>
+<td>单层</td>
+<td>固定天线矩阵加噪声</td>
+<td>2026-12-16</td>
+<td>PHY 10</td>
+</tr>
+<tr>
+<td>下行多用户 MIMO</td>
+<td>关</td>
+<td>2 个 UE，每个 1 或 2 层</td>
+<td>2026-12-18</td>
+<td>PHY 22</td>
+</tr>
+<tr>
+<td>上行 DFT-s-OFDM，含 Msg3</td>
+<td>关</td>
+<td>单层，最高 64QAM</td>
+<td>12-14、12-17</td>
+<td>PHY 8、16</td>
+</tr>
+<tr>
+<td>PUCCH 短格式和 4 到 14 符号</td>
+<td>14 符号</td>
+<td>没有格式 4</td>
+<td>12-14、12-21</td>
+<td>PHY 7、28</td>
+</tr>
+<tr>
+<td>PRACH 短格式 A1、A2、A3、B4</td>
+<td>格式 0</td>
+<td></td>
+<td>2026-12-21</td>
+<td>PHY 30</td>
+</tr>
+<tr>
+<td>HARQ-ACK 码本，UCI 随 PUSCH 发</td>
+<td>开</td>
+<td></td>
+<td>2026-12-13</td>
+<td>PHY 4</td>
+</tr>
+<tr>
+<td>上行闭环功控</td>
+<td>开</td>
+<td></td>
+<td>2026-12-11</td>
+<td>PHY 路线图</td>
+</tr>
+<tr>
+<td>上行开环功控、功率爬升、PHR</td>
+<td>关</td>
+<td></td>
+<td>2026-12-21</td>
+<td>PHY 31</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="信道和跟踪">信道和跟踪</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>缺省</th>
+<th>说明和限制</th>
+<th>验收</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多径衰落（TDL-A 到 TDL-E）</td>
+<td>关</td>
+<td>信道模拟器的选项；五种都有用例；TDL-B 100 ns 和 TDL-C 300 ns 测过 10 和 100 Hz，其他是 30 ns、10 Hz</td>
+<td>2026-12-25</td>
+<td>PHY 36</td>
+</tr>
+<tr>
+<td>定时和频偏跟踪</td>
+<td>关</td>
+<td>时钟误差验证到 0.5 ppm</td>
+<td>2026-12-25</td>
+<td>PHY 35</td>
+</tr>
+<tr>
+<td>TRS</td>
+<td>关</td>
+<td>每 40 个时隙一组</td>
+<td>2026-12-25</td>
+<td>PHY 37</td>
+</tr>
+<tr>
+<td>PDSCH 交织</td>
+<td>关</td>
+<td>只用于 DCI 1_1；OAI 终端没有解交织，不能配合使用</td>
+<td>2026-12-26</td>
+<td>PHY 38</td>
+</tr>
+<tr>
+<td>非周期 CSI，含 part 2</td>
+<td>关</td>
+<td>只有宽带报告</td>
+<td>2026-12-26</td>
+<td>PHY 39</td>
+</tr>
+<tr>
+<td>CSI-IM 和零功率 CSI-RS</td>
+<td>关</td>
+<td>有干扰时 CQI 准确，吞吐没有提高</td>
+<td>2026-12-27</td>
+<td>PHY 40</td>
+</tr>
+<tr>
+<td>上面各项同时打开</td>
+<td>–</td>
+<td>单个 UE，20 和 40 MHz；没有测多 UE 和 100 MHz</td>
+<td>2026-12-27</td>
+<td>PHY 41</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="连接和移动性">连接和移动性</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>缺省</th>
+<th>说明和限制</th>
+<th>验收</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>注册、PDU 会话、去注册</td>
+<td>–</td>
+<td>用例 S1、S2</td>
+<td>–</td>
+<td>RAN 已有基础</td>
+</tr>
+<tr>
+<td>多个 UE</td>
+<td>–</td>
+<td>最多 8 个；模拟 PHY 测过 8 个，真实 PHY 测过 4 个（ACC-4UE-TDD）</td>
+<td>12-12、12-15</td>
+<td>PHY 2、RAN H-3</td>
+</tr>
+<tr>
+<td>寻呼，RRC_IDLE 和 RRC_INACTIVE</td>
+<td>开</td>
+<td>Ns 不大于 1</td>
+<td>2026-12-14 完成</td>
+<td>RAN P-1 到 P-3</td>
+</tr>
+<tr>
+<td>空闲时有上行数据，自动恢复</td>
+<td>开</td>
+<td></td>
+<td>2026-12-15</td>
+<td>RAN H-7</td>
+</tr>
+<tr>
+<td>切换：DU 之间</td>
+<td>–</td>
+<td>FDD 和 TDD</td>
+<td>2026-12-13</td>
+<td>PHY 1</td>
+</tr>
+<tr>
+<td>切换：基站之间，经 Xn 或核心网</td>
+<td>–</td>
+<td>FDD 和 TDD</td>
+<td>2026-12-15 完成</td>
+<td>RAN H-1</td>
+</tr>
+<tr>
+<td>RRC 重建</td>
+<td>开</td>
+<td>只在同一个基站内保留连接</td>
+<td>2026-12-15 完成</td>
+<td>RAN H-2</td>
+</tr>
+<tr>
+<td>重建后补发中断的数据</td>
+<td>开</td>
+<td>只用于 AM 承载</td>
+<td>2026-12-16</td>
+<td>PHY 13</td>
+</tr>
+<tr>
+<td>连接态 DRX</td>
+<td>开</td>
+<td>长周期 40 ms，短周期 20 ms</td>
+<td>2026-12-17</td>
+<td>PHY 15</td>
+</tr>
+<tr>
+<td>无竞争随机接入，PDCCH order</td>
+<td>关</td>
+<td></td>
+<td>2026-12-17</td>
+<td>PHY 17</td>
+</tr>
+<tr>
+<td>异频测量和切换，测量间隔</td>
+<td>关</td>
+<td>A1、A2、A4 事件</td>
+<td>2026-12-23</td>
+<td>PHY 34</td>
+</tr>
+</tbody>
+</table></div>
+<p>切换测试用两条独立的物理层链，能验证流程和目标小区的真实接入，不能验证小区之间的干扰。</p>
+<h2 id="承载和-qos">承载和 QoS</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>缺省</th>
+<th>说明和限制</th>
+<th>验收</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RLC AM 承载</td>
+<td>开</td>
+<td></td>
+<td>–</td>
+<td>RAN 已有基础</td>
+</tr>
+<tr>
+<td>RLC UM 承载</td>
+<td>关</td>
+<td>6 位序号</td>
+<td>2026-12-18</td>
+<td>PHY 20</td>
+</tr>
+<tr>
+<td>ROHC 头压缩</td>
+<td>关</td>
+<td>IPv4 和 UDP 头，单向模式；没有和外部实现对接过</td>
+<td>2026-12-18</td>
+<td>PHY 19</td>
+</tr>
+<tr>
+<td>每个 UE 多个会话、多条 QoS 流</td>
+<td>1 个、1 条</td>
+<td>真实 PHY 测过 2 个会话、3 条流（MS-3FLOW-FDD），模拟 PHY 测过 4 个会话（SES-4PDU）</td>
+<td>2026-12-22</td>
+<td>PHY 32</td>
+</tr>
+<tr>
+<td>按优先级和 GBR 调度</td>
+<td>关</td>
+<td>严格优先级，过载时低优先级可能为 0</td>
+<td>2026-12-23</td>
+<td>PHY 33</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="安全">安全</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>缺省</th>
+<th>说明和限制</th>
+<th>验收</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5G-AKA 鉴权，NAS 完整性保护</td>
+<td>开</td>
+<td>NIA1；NAS 不加密</td>
+<td>–</td>
+<td>5GC 4、5</td>
+</tr>
+<tr>
+<td>空口信令完整性保护</td>
+<td>关</td>
+<td>NIA1、NIA2</td>
+<td>12-19</td>
+<td>RAN H-24、PHY 25</td>
+</tr>
+<tr>
+<td>空口加密</td>
+<td>关</td>
+<td>NEA1、NEA2，信令和用户数据</td>
+<td>2026-12-19</td>
+<td>PHY 25</td>
+</tr>
+<tr>
+<td>用户数据完整性保护</td>
+<td>关</td>
+<td>NIA1、NIA2</td>
+<td>2026-12-20</td>
+<td>PHY 26</td>
+</tr>
+<tr>
+<td>打开安全后的切换、重建和 RRC_INACTIVE</td>
+<td>随上面</td>
+<td>切换用真实 PHY 测过（MOB-XN-SEC、MOB-NG-SEC），其余用模拟 PHY</td>
+<td>2026-12-20</td>
+<td>PHY 27</td>
+</tr>
+</tbody>
+</table></div>
+<p>空口安全缺省全部关闭，用的是空算法 NIA0 和 NEA0，所以缺省的抓包可以直接看到全部内容。</p>
+<h2 id="核心网">核心网</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>说明和限制</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NGAP</td>
+<td>覆盖 Open5GS AMF 处理的全部 25 个过程，另加 AMF Configuration Update</td>
+<td>5GC 3</td>
+</tr>
+<tr>
+<td>注册更新、业务请求、寻呼、去注册</td>
+<td>去注册可由 UE 或网络发起</td>
+<td>5GC 4</td>
+</tr>
+<tr>
+<td>PDU 会话</td>
+<td>只有 IPv4</td>
+<td>5GC 4</td>
+</tr>
+<tr>
+<td>Xn 和 N2 切换</td>
+<td>N2 切换支持直接和间接转发</td>
+<td>5GC 3</td>
+</tr>
+<tr>
+<td>C++ 版</td>
+<td>与 RAN、PHY 的互通测试 2026-12-18 验收；本测试系统从 1.0.1 起用这一版</td>
+<td>PHY 23</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="不支持">不支持</h2>
+<p><strong>物理层和空口：</strong> FR2（毫米波）、多个 BWP、载波聚合、双连接、PT-RS、DM-RS 类型 2 和双符号、波束管理、配置授权和 SPS、时隙聚合、PUCCH 格式 4、子带 CSI（评估后不做）、覆盖增强。</p>
+<p><strong>移动性：</strong> 跨基站的 RRC 重建、条件切换、DAPS 切换、两步随机接入、L1/L2 触发的移动性、INACTIVE 态小数据传输、与 LTE 互操作。</p>
+<p><strong>核心网：</strong> NRF、AUSF、PCF、NSSF、标准的 PFCP 和 SBI、NAS 加密、SUCI 加密（Profile A、B）、EAP-AKA'、IPv6、多切片、IMS、短信、紧急注册、多个 AMF、IP 分片、固定 IP 地址、UPF 限速。</p>
+<p><strong>系统：</strong> 真实射频、商用手机、实时运行、RedCap、NTN、定位、侧链路、多播广播、非授权频谱。</p>
+<p>出处：NRForge-PHY <code>planning/ROADMAP.md</code>“不支持”一节，NRForge-5GC <code>docs/interop-features.md</code> 第 10 节。</p>
+</main>
+<aside aria-label="本页内容"><a href="#nrforge-5gc-核心网">NRForge-5GC：核心网</a><a href="#nrforge-ran-基站">NRForge-RAN：基站</a><a href="#nrforge-ue-终端">NRForge-UE：终端</a><a href="#nrforge-phy-基站和终端的物理层">NRForge-PHY：基站和终端的物理层</a><a href="#信道模拟">信道模拟</a><a href="#小区和物理层">小区和物理层</a><a href="#信道和跟踪">信道和跟踪</a><a href="#连接和移动性">连接和移动性</a><a href="#承载和-qos">承载和 QoS</a><a href="#安全">安全</a><a href="#核心网">核心网</a><a href="#不支持">不支持</a></aside>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

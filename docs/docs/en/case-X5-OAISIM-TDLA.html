@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X5-OAISIM-TDLA: NRForge-5GC and NRForge-RAN with OAI UE: OAI rfsimulator, downlink TDL-A (real PHY) · NRForge-Lab</title>
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab documentation</strong><a href="/nrforge-online/">Home</a><a id="language" lang="zh-CN" href="../case-X5-OAISIM-TDLA.html">中文</a></header>
+<div class="columns">
+<nav aria-label="Chapters"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="compare.html">Comparison</a><a href="tests.html" aria-current="page">Test cases</a><a href="pcap.html">Reading a pcap</a><a href="interop.html">Interworking</a><a href="failures.html">Failing cases</a><a href="thirdparty.html">Third-party software</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="x5-oaisim-tdla-nrforge-5gc-and-nrforge-ran-with-oai-ue-oai-rfsimulator-downlink-tdl-a-real-phy">X5-OAISIM-TDLA: NRForge-5GC and NRForge-RAN with OAI UE: OAI rfsimulator, downlink TDL-A (real PHY)</h1>
+<p>Category: Interworking with other systems</p>
+<p>Multipath TDL-A, delay spread 30 ns, with noise. OAI programs apply the channel only to the signal they receive; here OAI is the UE, so only the downlink has a channel.</p>
+<p><strong>Known result:</strong> OAI 2026.w50 defect: the channel models TDL-A to TDL-E do not allocate the memory that holds the Doppler phase, and the program crashes as soon as it uses them.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Connect, register, establish a session</li>
+<li>Ping 10 times</li>
+<li>2 Mbit/s in each direction (by air time)</li>
+<li>Deregister</li>
+<li>The OAI UE reports that this channel model is in use</li>
+</ol>
+<h2 id="run">Run</h2>
+<p>Select this case on the test page and press &quot;Start the test&quot;, or use the command line:</p>
+<pre><code class="language-bash">./lab run X5-OAISIM-TDLA
+</code></pre>
+<p>About 3 minutes. Uses NRForge-RAN, NRForge-PHY, NRForge-5GC, <a href="thirdparty-oai.html">OAI</a>. Test script: this repository, <code>nrlab/radio_interop.py --case A5 --simulator oai --channel TDL-A</code>, started by <code>nrlab/external.py</code> of this repository.</p>
+<p><a href="tests.html#how-to-read-the-results">How to read the results</a> · <a href="pcap.html">Reading a pcap</a></p>
+</main>
+<aside aria-label="On this page"><a href="#steps">Steps</a><a href="#run">Run</a></aside>
+</div>
+<script src="../docs.js"></script>
+</body>
+</html>

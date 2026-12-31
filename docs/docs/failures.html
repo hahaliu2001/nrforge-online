@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>失败的用例和原因 · NRForge-Lab</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab 文档</strong><a href="/nrforge-online/">首页</a><a id="language" lang="en" href="en/failures.html">English</a></header>
+<div class="columns">
+<nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html">功能</a><a href="compare.html">功能对比</a><a href="tests.html">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html">互通</a><a href="failures.html" aria-current="page">失败的用例</a><a href="thirdparty.html">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="失败的用例和原因">失败的用例和原因</h1>
+<p>有些用例已经知道会失败，有些组合根本不能运行。这一页按“原因在谁”列出它们。内容来自用例文件，和每个用例页面里“已知的结果”相同。</p>
+<ul>
+<li><strong>会失败</strong>：用例能运行，但至少一项检查不通过。失败仍然显示为失败，不会因为原因已知就算通过。</li>
+<li><strong>不能运行</strong>：缺少用例需要的功能或配置，测试页面里不能选。</li>
+</ul>
+<p>我们没有修改第三方的源码。怎样避开第三方的问题，见<a href="interop.html#%E7%AC%AC%E4%B8%89%E6%96%B9%E8%BD%AF%E4%BB%B6%E7%9A%84%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98">第三方软件的已知问题</a>。各系统支持哪些功能，见<a href="compare.html">功能对比</a>。</p>
+<h2 id="总览">总览</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>原因在谁</th>
+<th>会失败的用例</th>
+<th>不能运行的用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NRForge</td>
+<td>0</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Open5GS</td>
+<td>13</td>
+<td>9</td>
+</tr>
+<tr>
+<td>free5GC</td>
+<td>52</td>
+<td>24</td>
+</tr>
+<tr>
+<td>UERANSIM</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>OCUDU</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>OAI</td>
+<td>34</td>
+<td>1</td>
+</tr>
+<tr>
+<td>测试方法</td>
+<td>0</td>
+<td>28</td>
+</tr>
+<tr>
+<td>合计</td>
+<td>101</td>
+<td>98</td>
+</tr>
+</tbody>
+</table></div>
+<p>一共有 1468 个用例。</p>
+<h2 id="会失败-open5gs">会失败：Open5GS</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>原因</th>
+<th>用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open5GS 2.8.0 的 SMF 重启后重新使用会话编号。AMF 释放一个终端的旧会话时，删掉了另一个终端的新会话</td>
+<td><a href="case-REC-SMF-RESTART.html">REC-SMF-RESTART-O5GS</a></td>
+</tr>
+<tr>
+<td>N2 断开再连上后，Open5GS 2.8.0 在新的连接上释放旧连接的终端，基站不认识它，回 Error Indication</td>
+<td><a href="case-REC-N2-CUT.html">REC-N2-CUT-O5GS</a></td>
+</tr>
+<tr>
+<td>Open5GS 2.8.0 的 SMF 暂停后恢复，UPF 不再处理它的会话请求</td>
+<td><a href="case-REC-SMF-NO-ANSWER.html">REC-SMF-NO-ANSWER-O5GS</a></td>
+</tr>
+<tr>
+<td>Open5GS 2.8.0 仍留着已离开的终端的上下文，占着名额；它的 AMF 在这个用例里还会异常退出</td>
+<td><a href="case-ERR-UE-LIMIT.html">ERR-UE-LIMIT-O5GS</a></td>
+</tr>
+<tr>
+<td>Configuration Update Command 丢失后，Open5GS 2.8.0 不重发：定时器 T3555 到期时，它的 AMF 找不到这个终端</td>
+<td><a href="case-LOST-CONFIG.html">LOST-CONFIG-O5GS</a></td>
+</tr>
+<tr>
+<td>Configuration Update Complete 丢失后，Open5GS 2.8.0 不认识它刚分配的新临时标识，用原因值 9 拒绝终端</td>
+<td><a href="case-LOST-CONFIG-COMPLETE.html">LOST-CONFIG-COMPLETE-O5GS</a></td>
+</tr>
+<tr>
+<td>Open5GS 2.8.0 只接受业务请求，没有建立终端的安全上下文，就要求基站建会话。基站按 TS 38.331 5.3.1.1 拒绝，Open5GS 随后释放终端</td>
+<td><a href="case-IDLE-SIG-FDD.html">IDLE-SIG-FDD-O5GS</a></td>
+</tr>
+<tr>
+<td>终端去注册后，Open5GS 2.8.0 仍留着它的上下文，占着名额，新的终端接入不了</td>
+<td><a href="case-X1-ERR-UE-LIMIT.html">X0-O5GS-UERANSIM-ERR-UE-LIMIT</a></td>
+</tr>
+<tr>
+<td>Open5GS 2.8.0 的 SMF 重启后，新会话的请求先出错，时限内建不起来</td>
+<td><a href="case-X1-SMF-RESTART.html">X0-O5GS-UERANSIM-SMF-RESTART</a></td>
+</tr>
+<tr>
+<td>Open5GS 2.8.0 的 SMF 暂停后恢复，UPF 不再处理它的会话请求（日志：cannot handle PFCP message type[50]）</td>
+<td><a href="case-X1-SMF-NO-ANSWER.html">X0-O5GS-UERANSIM-SMF-NO-ANSWER</a></td>
+</tr>
+<tr>
+<td>核心网让基站释放终端以后，又给这个终端发消息，基站回 Error Indication</td>
+<td><a href="case-X1-RACE-RELEASE-LEAVE.html">X0-O5GS-UERANSIM-RACE-RELEASE-LEAVE</a></td>
+</tr>
+<tr>
+<td>Open5GS 2.8.0 让基站释放同一个终端两次，第二次基站回 Error Indication；另外 UERANSIM 有时在得到 AMF 的编号之前就发上行 NAS，消息里没有这个编号，Open5GS 回 Error Indication</td>
+<td><a href="case-X1-RACE-DEREG.html">X0-O5GS-UERANSIM-RACE-DEREG</a></td>
+</tr>
+<tr>
+<td>同一个用户在两个基站注册时，Open5GS 2.8.0 连发两次鉴权请求，收到第二个“同步失败”后拒绝终端（原因值 111）</td>
+<td><a href="case-X1-RACE-TWICE.html">X0-O5GS-UERANSIM-RACE-TWICE</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="会失败-free5gc">会失败：free5GC</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>原因</th>
+<th>用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>free5GC 4.3.0 寻呼到终端以后，没有把缓存的下行数据送给它；有的用例里之后的数据也不通</td>
+<td><a href="case-S6.html">S6-F5GC</a>、<a href="case-IDLE-SEC.html">IDLE-SEC-F5GC</a>、<a href="case-IDLE-RESEL-FDD.html">IDLE-RESEL-FDD-F5GC</a>、<a href="case-IDLE-LATE-FDD.html">IDLE-LATE-FDD-F5GC</a>、<a href="case-IDLE-SIG-FDD.html">IDLE-SIG-FDD-F5GC</a>、<a href="case-IDLE-4UE.html">IDLE-4UE-F5GC</a>、<a href="case-IDLE-SECOND.html">IDLE-SECOND-F5GC</a>、<a href="case-IDLE-2GNB.html">IDLE-2GNB-F5GC</a>、<a href="case-IDLE-DATA.html">IDLE-DATA-F5GC</a>、<a href="case-X0-O5GS-OCUDU-IDLE.html">X0-F5GC-OCUDU-IDLE</a>、<a href="case-X0-O5GS-OCUDU-IDLE-3X.html">X0-F5GC-OCUDU-IDLE-3X</a>、<a href="case-X0-O5GS-OCUDU-IDLE-2PDU.html">X0-F5GC-OCUDU-IDLE-2PDU</a>、<a href="case-X0-O5GS-OCUDU-IDLE-BUFFER.html">X0-F5GC-OCUDU-IDLE-BUFFER</a>、<a href="case-X0-O5GS-OCUDU-IDLE-NEA2.html">X0-F5GC-OCUDU-IDLE-NEA2</a>、<a href="case-X0-O5GS-OCUDU-IDLE-FDD.html">X0-F5GC-OCUDU-IDLE-FDD</a>、<a href="case-X0-O5GS-OAI-IDLE.html">X0-F5GC-OAI-IDLE</a>、<a href="case-X0-O5GS-OAI-IDLE-3X.html">X0-F5GC-OAI-IDLE-3X</a>、<a href="case-X0-O5GS-OAI-IDLE-2PDU.html">X0-F5GC-OAI-IDLE-2PDU</a>、<a href="case-X0-O5GS-OAI-IDLE-BUFFER.html">X0-F5GC-OAI-IDLE-BUFFER</a>、<a href="case-X0-O5GS-OAI-IDLE-2UE.html">X0-F5GC-OAI-IDLE-2UE</a>、<a href="case-X0-O5GS-OAI-IDLE-NEA2.html">X0-F5GC-OAI-IDLE-NEA2</a>、<a href="case-X0-O5GS-OAI-IDLE-FDD.html">X0-F5GC-OAI-IDLE-FDD</a></td>
+</tr>
+<tr>
+<td>free5GC 4.3.0 的 NG 切换不成功</td>
+<td><a href="case-MOB-NG.html">MOB-NG-F5GC</a>、<a href="case-MOB-NG-PHY.html">MOB-NG-PHY-F5GC</a>、<a href="case-MOB-NG-4UE.html">MOB-NG-4UE-F5GC</a>、<a href="case-X0-O5GS-OAI-HO-NG.html">X0-F5GC-OAI-HO-NG</a>、<a href="case-X0-O5GS-OAI-HO-NG-NEA2.html">X0-F5GC-OAI-HO-NG-NEA2</a>、<a href="case-X0-O5GS-OAI-HO-NG-2PDU.html">X0-F5GC-OAI-HO-NG-2PDU</a>、<a href="case-X0-O5GS-OAI-HO-NG-5X.html">X0-F5GC-OAI-HO-NG-5X</a></td>
+</tr>
+<tr>
+<td>free5GC 4.3.0 的 SMF 拒绝了会话，但 AMF 不告诉终端，终端只能重发请求</td>
+<td><a href="case-X1-SMALL-POOL.html">X0-F5GC-UERANSIM-SMALL-POOL</a>、<a href="case-X1-ERR-DNN-SUBSCRIPTION.html">X0-F5GC-UERANSIM-ERR-DNN-SUBSCRIPTION</a>、<a href="case-X1-ERR-DNN-SLICE.html">X0-F5GC-UERANSIM-ERR-DNN-SLICE</a>、<a href="case-X1-NEW-SUBSCRIPTION.html">X0-F5GC-UERANSIM-NEW-SUBSCRIPTION</a>、<a href="case-X1-UPF-DOWN-PDU.html">X0-F5GC-UERANSIM-UPF-DOWN-PDU</a></td>
+</tr>
+<tr>
+<td>free5GC 4.3.0 的 SMF 拒绝了会话，但 AMF 不告诉终端</td>
+<td><a href="case-ERR-DNN-SUB.html">ERR-DNN-SUB-F5GC</a>、<a href="case-SES-NEW-SUB.html">SES-NEW-SUB-F5GC</a></td>
+</tr>
+<tr>
+<td>free5GC 4.3.0 等不到终端的回答，忘掉了终端，但没有让基站释放它，之后基站的消息得到 Error Indication</td>
+<td><a href="case-LOST-AUTH-ALL.html">LOST-AUTH-ALL-F5GC</a>、<a href="case-LOST-SMC-COMPLETE.html">LOST-SMC-COMPLETE-F5GC</a></td>
+</tr>
+<tr>
+<td>free5GC 4.3.0 的 AMF 联系不上 SMF 时不回答终端的会话请求，OAI 终端也不重发</td>
+<td><a href="case-X0-O5GS-OCUDU-SMF-LATE.html">X0-F5GC-OCUDU-SMF-LATE</a>、<a href="case-X0-O5GS-OAI-SMF-LATE.html">X0-F5GC-OAI-SMF-LATE</a></td>
+</tr>
+<tr>
+<td>终端请求的切片不支持时，free5GC 4.3.0 想把它转给别的 AMF：发给基站的 Reroute NAS Request 被 Wireshark 判为格式错误，基站不认识，终端没有得到拒绝</td>
+<td><a href="case-X1-ERR-ALL-SLICES.html">X0-F5GC-UERANSIM-ERR-ALL-SLICES</a>、<a href="case-X1-SLICE-PARTLY.html">X0-F5GC-UERANSIM-SLICE-PARTLY</a></td>
+</tr>
+<tr>
+<td>free5GC 的 UPF 不会送出 UE 空闲时缓存的下行包，所以寻呼成功后仍缺这几个包</td>
+<td><a href="case-X4-IDLE.html">X4-IDLE</a></td>
+</tr>
+<tr>
+<td>free5GC 的 AMF 有两个缺陷：一次切换失败后，把后面的切换请求当成重复而丢掉；检查切片时用了还没有收到的位置信息，所以切换总是失败</td>
+<td><a href="case-X4-NG.html">X4-NG</a></td>
+</tr>
+<tr>
+<td>终端还连着时在另一个基站发 Service Request，free5GC 4.3.0 用原因值 9 拒绝</td>
+<td><a href="case-REC-SRV-REQ.html">REC-SRV-REQ-F5GC</a></td>
+</tr>
+<tr>
+<td>另一个终端用同一个用户重新注册时，free5GC 4.3.0 把以前保存的终端能力发给基站，基站不再询问，所以仍按 1 层发送</td>
+<td><a href="case-DL-2L-FDD.html">DL-2L-FDD-F5GC</a></td>
+</tr>
+<tr>
+<td>SMF 重启后，free5GC 4.3.0 的 AMF 仍记着旧会话，终端用同一个编号请求新会话时得不到回答</td>
+<td><a href="case-X0-O5GS-OCUDU-SMF-RESTART.html">X0-F5GC-OCUDU-SMF-RESTART</a></td>
+</tr>
+<tr>
+<td>空闲的终端在另一个跟踪区注册后，free5GC 4.3.0 没有恢复会话的用户面，数据不通</td>
+<td><a href="case-X1-2TAC.html">X0-F5GC-UERANSIM-2TAC</a></td>
+</tr>
+<tr>
+<td>free5GC 4.3.0 寻呼时，第一个下行包没有送到终端</td>
+<td><a href="case-X1-PAGING-DATA.html">X0-F5GC-UERANSIM-PAGING-DATA</a></td>
+</tr>
+<tr>
+<td>free5GC 4.3.0 的 SMF 在第二条流的 PDR 里把默认流的 QER 排在前面，内核模块 gtp5g 0.10.2 只取第一个 QER 的 QFI，所以下行数据都标成第一条流</td>
+<td><a href="case-X1-2FLOW.html">X0-F5GC-UERANSIM-2FLOW</a></td>
+</tr>
+<tr>
+<td>free5GC 4.3.0 拒绝未知的用户时用原因值 22 和 12，不是 3</td>
+<td><a href="case-X1-ERR-UNKNOWN.html">X0-F5GC-UERANSIM-ERR-UNKNOWN</a></td>
+</tr>
+<tr>
+<td>核心网让基站释放终端以后，又给这个终端发消息，基站回 Error Indication</td>
+<td><a href="case-X1-RACE-RELEASE-LEAVE.html">X0-F5GC-UERANSIM-RACE-RELEASE-LEAVE</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="会失败-ueransim">会失败：UERANSIM</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>原因</th>
+<th>用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open5GS 2.8.0 先建立会话，再用“修改会话”加第二条流；UERANSIM 3.4.0 不回应修改</td>
+<td><a href="case-X1-2FLOW.html">X0-O5GS-UERANSIM-2FLOW</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="会失败-ocudu">会失败：OCUDU</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>原因</th>
+<th>用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OCUDU 的 PUCCH 格式 3 只从符号 0 开始发，这个用例要求的位置它不支持</td>
+<td><a href="case-X6-PUCCH-F3.html">X6-PUCCH-F3</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="会失败-oai">会失败：OAI</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>原因</th>
+<th>用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OAI 2026.w50 的缺陷：信道模型 TDL-A 到 TDL-E 没有分配保存多普勒相位的内存，程序一用到就崩溃</td>
+<td><a href="case-X0-O5GS-OAI-TDL-A.html">X0-O5GS-OAI-TDL-A</a>、<a href="case-X0-O5GS-OAI-TDL-B.html">X0-O5GS-OAI-TDL-B</a>、<a href="case-X0-O5GS-OAI-TDL-C.html">X0-O5GS-OAI-TDL-C</a>、<a href="case-X0-O5GS-OAI-TDL-D.html">X0-O5GS-OAI-TDL-D</a>、<a href="case-X0-O5GS-OAI-TDL-E.html">X0-O5GS-OAI-TDL-E</a>、<a href="case-X0-O5GS-OAI-MIMO-2X2-TDL-A.html">X0-O5GS-OAI-MIMO-2X2-TDL-A</a>、<a href="case-X5-OAISIM-TDLA.html">X5-OAISIM-TDLA</a>、<a href="case-X5-OAISIM-TDLC.html">X5-OAISIM-TDLC</a>、<a href="case-X7-OAISIM-TDLA.html">X7-OAISIM-TDLA</a>、<a href="case-X7-OAISIM-TDLC.html">X7-OAISIM-TDLC</a>、<a href="case-X0-O5GS-OAI-TDL-A.html">X0-F5GC-OAI-TDL-A</a>、<a href="case-X0-O5GS-OAI-TDL-B.html">X0-F5GC-OAI-TDL-B</a>、<a href="case-X0-O5GS-OAI-TDL-C.html">X0-F5GC-OAI-TDL-C</a>、<a href="case-X0-O5GS-OAI-TDL-D.html">X0-F5GC-OAI-TDL-D</a>、<a href="case-X0-O5GS-OAI-TDL-E.html">X0-F5GC-OAI-TDL-E</a>、<a href="case-X0-O5GS-OAI-MIMO-2X2-TDL-A.html">X0-F5GC-OAI-MIMO-2X2-TDL-A</a></td>
+</tr>
+<tr>
+<td>OAI 终端的缺陷：密钥链的计数 NCC 只有 3 位，从 7 回到 0 时终端没有正确处理，之后的切换失败</td>
+<td><a href="case-X0-O5GS-OAI-HO-NG-5X.html">X0-O5GS-OAI-HO-NG-5X</a>、<a href="case-X0-O5GS-OAI-HO-XN-5X.html">X0-O5GS-OAI-HO-XN-5X</a>、<a href="case-X2-OAI-HO-NG-5X.html">X2-OAI-HO-NG-5X</a>、<a href="case-X2-OAI-HO-XN-5X.html">X2-OAI-HO-XN-5X</a>、<a href="case-X0-O5GS-OAI-HO-XN-5X.html">X0-F5GC-OAI-HO-XN-5X</a></td>
+</tr>
+<tr>
+<td>OAI 2026.w50 的基站先于核心网启动时，不会再次尝试 NG Setup</td>
+<td><a href="case-X0-O5GS-OAI-RAN-FIRST.html">X0-O5GS-OAI-RAN-FIRST</a>、<a href="case-X2-OAI-RAN-FIRST.html">X2-OAI-RAN-FIRST</a>、<a href="case-X0-O5GS-OAI-RAN-FIRST.html">X0-F5GC-OAI-RAN-FIRST</a></td>
+</tr>
+<tr>
+<td>OAI 终端的问题：用 DFT-s-OFDM 时，它按 PRB 在载波里的位置取参考信号，而不是从序列的开头取，所以只有从 PRB 0 开始的发送是对的；它的 Msg3 也不按小区号计算序列的组号。OCUDU 基站把 Msg3 放在 PRB 4，解不出</td>
+<td><a href="case-X0-O5GS-OCUDU-DFTS.html">X0-O5GS-OCUDU-DFTS</a>、<a href="case-X0-O5GS-OCUDU-DFTS.html">X0-F5GC-OCUDU-DFTS</a></td>
+</tr>
+<tr>
+<td>DCI 1_0 和 0_0 一样长。OAI 终端在一个时隙里找到其中一个后，就不再找同样长度的另一个，所以同时有上下行调度时丢掉上行授权。这是 OAI 终端的问题</td>
+<td><a href="case-X0-O5GS-OCUDU-FALLBACK-DCI.html">X0-O5GS-OCUDU-FALLBACK-DCI</a>、<a href="case-X0-O5GS-OCUDU-FALLBACK-DCI.html">X0-F5GC-OCUDU-FALLBACK-DCI</a></td>
+</tr>
+<tr>
+<td>OAI 基站发给终端的两条 NAS 消息次序颠倒，OAI 终端把后到的一条当成完整性错误丢掉，会话 1 建不起来</td>
+<td><a href="case-X2-OAI-ERR-DNN.html">X2-OAI-ERR-DNN</a>、<a href="case-X0-O5GS-OAI-ERR-DNN.html">X0-F5GC-OAI-ERR-DNN</a></td>
+</tr>
+<tr>
+<td>OAI 基站几乎同时建立多个会话时，发给终端的 NAS 消息次序颠倒，OAI 终端把后到的一条当成完整性错误丢掉，这时少一个会话。不是每次都发生</td>
+<td><a href="case-X0-O5GS-OAI-4PDU.html">X0-O5GS-OAI-4PDU</a></td>
+</tr>
+<tr>
+<td>终端空闲后被寻呼，OAI 终端只恢复会话 2，会话 1 的下行数据没有地方送</td>
+<td><a href="case-X0-O5GS-OAI-IDLE-2PDU.html">X0-O5GS-OAI-IDLE-2PDU</a></td>
+</tr>
+<tr>
+<td>SMF 5 秒没有回答时，NRForge-5GC 的 AMF 把会话请求退还终端（原因值 90，没有转发），终端仍然是注册状态。OAI 终端不处理这条退回，也不重发请求，所以一直没有会话</td>
+<td><a href="case-X2-OAI-SMF-LATE.html">X2-OAI-SMF-LATE</a></td>
+</tr>
+<tr>
+<td>OAI 终端的限制：PUCCH 格式 2 只占 2 个 PRB、反馈较长时，它断言退出（Aggregation level 2 for PUCCH 2 encoding）。报告两层和 ping 都正常</td>
+<td><a href="case-X5-MIMO-2L.html">X5-MIMO-2L</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="时好时坏的用例">时好时坏的用例</h2>
+<p>这些用例有时通过，有时失败，多数和各程序收发消息的先后有关；没有算进上面的总数：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>用例</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X1-RACE-TWICE</code></td>
+<td>同一用户在两个基站同时注册，NRForge-5GC 保留后完成的那个。后来的终端先完成时会被释放，UERANSIM 之后不会恢复。4 次里失败 1 次</td>
+</tr>
+<tr>
+<td><code>IDLE-DEREG-F5GC</code></td>
+<td>会话刚建好时，free5GC 有时不回第一个 ping。4 次里失败 1 次；原因是推断，没有证实</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-SMF-LATE.html">X2-OCUDU-SMF-LATE</a></td>
+<td>SMF 5 秒没有回答时，NRForge-5GC 的 AMF 把会话请求退还终端（原因值 90，没有转发），终端仍然是注册状态。OAI 终端不处理这条退回，也不重发请求，所以一直没有会话。</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-4PDU.html">X2-OAI-4PDU</a></td>
+<td>OAI 基站几乎同时建立多个会话时，发给终端的 NAS 消息次序颠倒，OAI 终端把后到的一条当成完整性错误丢掉，这时少一个会话。不是每次都发生。</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-4PDU.html">X0-F5GC-OAI-4PDU</a></td>
+<td>OAI 基站几乎同时建立多个会话时，发给终端的 NAS 消息次序颠倒，OAI 终端把后到的一条当成完整性错误丢掉，这时少一个会话。不是每次都发生。</td>
+</tr>
+<tr>
+<td><a href="case-X3-DU-REEST.html">X3-DU-REEST</a></td>
+<td>切换回来后约 10 秒没有数据，这个核心网不支持 RRC_INACTIVE，基站就把 UE 释放到空闲；测试脚本这时发的第一个 ping 可能丢掉。不是切换失败</td>
+</tr>
+<tr>
+<td><a href="case-X4-DU-REEST.html">X4-DU-REEST</a></td>
+<td>切换回来后约 10 秒没有数据，这个核心网不支持 RRC_INACTIVE，基站就把 UE 释放到空闲；测试脚本这时发的第一个 ping 可能丢掉。不是切换失败</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="不能运行-nrforge">不能运行：NRForge</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>原因</th>
+<th>用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NRForge-5GC 的 AMF、SMF、UPF 必须一起重启；请改用 Open5GS 或 free5GC 作核心网</td>
+<td><a href="case-REC-AMF-RESTART.html">REC-AMF-RESTART</a>、<a href="case-REC-SMF-RESTART.html">REC-SMF-RESTART</a>、<a href="case-REC-UPF-RESTART.html">REC-UPF-RESTART</a>、<a href="case-X1-AMF-RESTART.html">X1-AMF-RESTART</a>、<a href="case-X1-SMF-RESTART.html">X1-SMF-RESTART</a>、<a href="case-X1-UPF-RESTART.html">X1-UPF-RESTART</a></td>
+</tr>
+<tr>
+<td>NRForge-5GC 的 AMF、SMF、UPF 必须一起重启；请看整个核心网重启的用例，或用 Open5GS、free5GC 作核心网</td>
+<td><a href="case-X2-OCUDU-AMF-RESTART.html">X2-OCUDU-AMF-RESTART</a>、<a href="case-X2-OCUDU-SMF-RESTART.html">X2-OCUDU-SMF-RESTART</a>、<a href="case-X2-OCUDU-UPF-RESTART.html">X2-OCUDU-UPF-RESTART</a>、<a href="case-X2-OAI-AMF-RESTART.html">X2-OAI-AMF-RESTART</a>、<a href="case-X2-OAI-SMF-RESTART.html">X2-OAI-SMF-RESTART</a>、<a href="case-X2-OAI-UPF-RESTART.html">X2-OAI-UPF-RESTART</a></td>
+</tr>
+<tr>
+<td>NRForge-5GC 的 NAS 信令固定用 128-NIA1，不加密，没有别的算法可选；请改用 Open5GS 或 free5GC 作核心网</td>
+<td><a href="case-SEC-NAS-NO-CIPHER.html">SEC-NAS-NO-CIPHER</a>、<a href="case-X1-ALGORITHMS.html">X1-ALGORITHMS</a>、<a href="case-X1-ALGORITHMS-MIXED.html">X1-ALGORITHMS-MIXED</a>、<a href="case-X1-ALGORITHM-ORDER.html">X1-ALGORITHM-ORDER</a>、<a href="case-X1-ERR-NO-CIPHERING.html">X1-ERR-NO-CIPHERING</a></td>
+</tr>
+<tr>
+<td>NRForge-5GC 只支持明文的 SUCI；请改用 Open5GS 或 free5GC 作核心网</td>
+<td><a href="case-X1-SUCI.html">X1-SUCI</a>、<a href="case-X1-ERR-SUCI-KEY-ID.html">X1-ERR-SUCI-KEY-ID</a>、<a href="case-X1-ERR-SUCI-KEY.html">X1-ERR-SUCI-KEY</a></td>
+</tr>
+<tr>
+<td>没有找到 NRForge-5GC 的隐式去注册定时器；请改用 Open5GS 作核心网</td>
+<td><a href="case-IDLE-IMPLICIT.html">IDLE-IMPLICIT</a>、<a href="case-X1-IMPLICIT-DEREG.html">X1-IMPLICIT-DEREG</a></td>
+</tr>
+<tr>
+<td>NRForge-5GC 不能按签约分配地址；请改用 Open5GS 或 free5GC 作核心网</td>
+<td><a href="case-SES-STATIC-IP.html">SES-STATIC-IP</a>、<a href="case-X1-STATIC-IP.html">X1-STATIC-IP</a></td>
+</tr>
+<tr>
+<td>NRForge-5GC 的 UPF 丢弃 IP 分片；请改用 Open5GS 或 free5GC 作核心网</td>
+<td><a href="case-DATA-FRAGMENTS.html">DATA-FRAGMENTS</a>、<a href="case-X1-FRAGMENTS.html">X1-FRAGMENTS</a></td>
+</tr>
+<tr>
+<td>NRForge-5GC 只支持 5G-AKA；请改用 free5GC 作核心网</td>
+<td><a href="case-X1-EAP.html">X1-EAP</a>、<a href="case-X1-ERR-EAP-KEY.html">X1-ERR-EAP-KEY</a></td>
+</tr>
+<tr>
+<td>NRForge-5GC 只有一个切片；请改用 Open5GS 或 free5GC 作核心网</td>
+<td><a href="case-X1-2SLICE.html">X1-2SLICE</a>、<a href="case-X1-ERR-DNN-SLICE.html">X1-ERR-DNN-SLICE</a></td>
+</tr>
+<tr>
+<td>NRForge-5GC 注册时不检查切片；请改用 Open5GS 或 free5GC 作核心网</td>
+<td><a href="case-X1-ERR-ALL-SLICES.html">X1-ERR-ALL-SLICES</a>、<a href="case-X1-SLICE-PARTLY.html">X1-SLICE-PARTLY</a></td>
+</tr>
+<tr>
+<td>OAI 基站给终端配两个 CSI 报告，NRForge-UE 只发最后一个（SSB-RSRP），基站收不到层数（RI），一直只用 1 层</td>
+<td><a href="case-X7-MIMO-2L.html">X7-MIMO-2L</a>、<a href="case-X7-MIMO-4L.html">X7-MIMO-4L</a></td>
+</tr>
+<tr>
+<td>NRForge-5GC 只有一个跟踪区；请改用 Open5GS 或 free5GC 作核心网</td>
+<td><a href="case-X1-2TAC.html">X1-2TAC</a></td>
+</tr>
+<tr>
+<td>NRForge-5GC 在 NG Setup 时不检查切片；请改用 Open5GS 作核心网</td>
+<td><a href="case-X1-ERR-GNB-SLICE.html">X1-ERR-GNB-SLICE</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="不能运行-open5gs">不能运行：Open5GS</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>原因</th>
+<th>用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>这个核心网不给基站发 RRC_INACTIVE 的辅助信息，所以终端不会进入 RRC_INACTIVE</td>
+<td><a href="case-MOB-XN.html">MOB-XN-O5GS</a>、<a href="case-IDLE-PAGING-FDD.html">IDLE-PAGING-FDD-O5GS</a></td>
+</tr>
+<tr>
+<td>这个核心网不能停用 5G 用户</td>
+<td><a href="case-ERR-DISABLED.html">ERR-DISABLED-O5GS</a>、<a href="case-X1-ERR-DISABLED.html">X0-O5GS-UERANSIM-ERR-DISABLED</a></td>
+</tr>
+<tr>
+<td>没有找到这个核心网的每个终端会话数上限</td>
+<td><a href="case-SES-LIMIT.html">SES-LIMIT-O5GS</a>、<a href="case-X1-ERR-PDU-LIMIT.html">X0-O5GS-UERANSIM-ERR-PDU-LIMIT</a></td>
+</tr>
+<tr>
+<td>Open5GS 不支持 EAP-AKA'，把它当成 5G-AKA 处理</td>
+<td><a href="case-X1-EAP.html">X0-O5GS-UERANSIM-EAP</a>、<a href="case-X1-ERR-EAP-KEY.html">X0-O5GS-UERANSIM-ERR-EAP-KEY</a></td>
+</tr>
+<tr>
+<td>Open5GS 寻呼 3 次后放弃；终端晚回应时它不恢复会话，要等终端自己有数据</td>
+<td><a href="case-IDLE-LATE-FDD.html">IDLE-LATE-FDD-O5GS</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="不能运行-free5gc">不能运行：free5GC</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>原因</th>
+<th>用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>free5GC 的 AMF 只删除自己的记录，不通知终端，所以没有网络发起的去注册</td>
+<td><a href="case-ACC-NW-DEREG.html">ACC-NW-DEREG-F5GC</a>、<a href="case-RACE-DEREG.html">RACE-DEREG-F5GC</a>、<a href="case-LOST-DEREG-REQ.html">LOST-DEREG-REQ-F5GC</a>、<a href="case-LOST-DEREG-ACCEPT.html">LOST-DEREG-ACCEPT-F5GC</a>、<a href="case-IDLE-NW-DEREG.html">IDLE-NW-DEREG-F5GC</a>、<a href="case-SES-2PDU-NW-DEREG.html">SES-2PDU-NW-DEREG-F5GC</a>、<a href="case-X1-NW-DEREG.html">X0-F5GC-UERANSIM-NW-DEREG</a>、<a href="case-X1-IDLE-NW-DEREG.html">X0-F5GC-UERANSIM-IDLE-NW-DEREG</a>、<a href="case-X1-2PDU-NW-DEREG.html">X0-F5GC-UERANSIM-2PDU-NW-DEREG</a>、<a href="case-X1-RACE-DEREG.html">X0-F5GC-UERANSIM-RACE-DEREG</a></td>
+</tr>
+<tr>
+<td>free5GC 没有基站数和终端数的上限</td>
+<td><a href="case-ERR-UE-LIMIT.html">ERR-UE-LIMIT-F5GC</a>、<a href="case-X1-ERR-GNB-LIMIT.html">X0-F5GC-UERANSIM-ERR-GNB-LIMIT</a>、<a href="case-X1-ERR-UE-LIMIT.html">X0-F5GC-UERANSIM-ERR-UE-LIMIT</a></td>
+</tr>
+<tr>
+<td>这个核心网不给基站发 RRC_INACTIVE 的辅助信息，所以终端不会进入 RRC_INACTIVE</td>
+<td><a href="case-MOB-XN.html">MOB-XN-F5GC</a>、<a href="case-IDLE-PAGING-FDD.html">IDLE-PAGING-FDD-F5GC</a></td>
+</tr>
+<tr>
+<td>这个核心网不能停用 5G 用户</td>
+<td><a href="case-ERR-DISABLED.html">ERR-DISABLED-F5GC</a>、<a href="case-X1-ERR-DISABLED.html">X0-F5GC-UERANSIM-ERR-DISABLED</a></td>
+</tr>
+<tr>
+<td>free5GC 寻呼之后不给终端新的临时标识</td>
+<td><a href="case-LOST-CONFIG.html">LOST-CONFIG-F5GC</a>、<a href="case-LOST-CONFIG-COMPLETE.html">LOST-CONFIG-COMPLETE-F5GC</a></td>
+</tr>
+<tr>
+<td>没有找到 free5GC 的隐式去注册定时器</td>
+<td><a href="case-IDLE-IMPLICIT.html">IDLE-IMPLICIT-F5GC</a>、<a href="case-X1-IMPLICIT-DEREG.html">X0-F5GC-UERANSIM-IMPLICIT-DEREG</a></td>
+</tr>
+<tr>
+<td>没有找到这个核心网的每个终端会话数上限</td>
+<td><a href="case-SES-LIMIT.html">SES-LIMIT-F5GC</a>、<a href="case-X1-ERR-PDU-LIMIT.html">X0-F5GC-UERANSIM-ERR-PDU-LIMIT</a></td>
+</tr>
+<tr>
+<td>free5GC 在 NG Setup 时不检查切片</td>
+<td><a href="case-X1-ERR-GNB-SLICE.html">X0-F5GC-UERANSIM-ERR-GNB-SLICE</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="不能运行-oai">不能运行：OAI</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>原因</th>
+<th>用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OAI 终端最多收 2 层，并且 4 天线的 CSI 报告要用 PUCCH 格式 3，OAI 终端发的格式 3 不符合标准，基站收不到</td>
+<td><a href="case-X5-MIMO-4L.html">X5-MIMO-4L</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="不能运行-测试方法">不能运行：测试方法</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>原因</th>
+<th>用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>测试脚本还不会给 free5GC 配置用户面的安全要求</td>
+<td><a href="case-MOB-XN-SEC.html">MOB-XN-SEC-F5GC</a>、<a href="case-MOB-NG-SEC.html">MOB-NG-SEC-F5GC</a>、<a href="case-MOB-NG-SEC-SIM.html">MOB-NG-SEC-SIM-F5GC</a>、<a href="case-MOB-10X.html">MOB-10X-F5GC</a>、<a href="case-ERR-POLICY.html">ERR-POLICY-F5GC</a>、<a href="case-IDLE-UPI.html">IDLE-UPI-F5GC</a>、<a href="case-UPI-REQ.html">UPI-REQ-F5GC</a>、<a href="case-UPI-PREF.html">UPI-PREF-F5GC</a>、<a href="case-UPI-OFF.html">UPI-OFF-F5GC</a>、<a href="case-UPI-ONLY.html">UPI-ONLY-F5GC</a></td>
+</tr>
+<tr>
+<td>测试脚本还不会给 free5GC 配置多个会话</td>
+<td><a href="case-SES-2PDU.html">SES-2PDU-F5GC</a>、<a href="case-SES-2FLOW.html">SES-2FLOW-F5GC</a>、<a href="case-SES-2UE.html">SES-2UE-F5GC</a>、<a href="case-SES-IDLE.html">SES-IDLE-F5GC</a>、<a href="case-SES-HO-XN.html">SES-HO-XN-F5GC</a>、<a href="case-SES-HO-NG.html">SES-HO-NG-F5GC</a></td>
+</tr>
+<tr>
+<td>这个用例由 NRForge-5GC 自己的控制接口发起</td>
+<td><a href="case-ACC-NAS.html">ACC-NAS-O5GS</a>、<a href="case-SES-MODIFY.html">SES-MODIFY-O5GS</a>、<a href="case-ACC-NAS.html">ACC-NAS-F5GC</a>、<a href="case-SES-MODIFY.html">SES-MODIFY-F5GC</a></td>
+</tr>
+<tr>
+<td>测试脚本还不会给这个核心网配置保证速率和优先级的 QoS 流</td>
+<td><a href="case-QOS-GBR-DL.html">QOS-GBR-DL-O5GS</a>、<a href="case-QOS-PRIORITY.html">QOS-PRIORITY-O5GS</a>、<a href="case-QOS-GBR-DL.html">QOS-GBR-DL-F5GC</a>、<a href="case-QOS-PRIORITY.html">QOS-PRIORITY-F5GC</a></td>
+</tr>
+<tr>
+<td>测试脚本还不认识 free5GC 在这一步的日志或原因值</td>
+<td><a href="case-ERR-KEY.html">ERR-KEY-F5GC</a>、<a href="case-ERR-UNKNOWN-UE.html">ERR-UNKNOWN-UE-F5GC</a>、<a href="case-ERR-DNN.html">ERR-DNN-F5GC</a>、<a href="case-ERR-CORE-RESTART.html">ERR-CORE-RESTART-F5GC</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="遇到这里没有的失败">遇到这里没有的失败</h2>
+<ol>
+<li>先看结果页最上面列出的失败检查，再看同一次运行的日志和抓包，见<a href="tests.html#%E6%80%8E%E6%A0%B7%E7%9C%8B%E7%BB%93%E6%9E%9C">怎样看结果</a>和<a href="pcap.html">看 pcap</a>。</li>
+<li>重跑一次。电脑很忙或内存不足时，程序会变慢，用例可能因为等待超时而失败；结果页会写出运行时的 CPU 和内存。</li>
+<li>两次都失败，而且不在这一页里，就是还没有分析过的问题。</li>
+</ol>
+</main>
+<aside aria-label="本页内容"><a href="#总览">总览</a><a href="#会失败-open5gs">会失败：Open5GS</a><a href="#会失败-free5gc">会失败：free5GC</a><a href="#会失败-ueransim">会失败：UERANSIM</a><a href="#会失败-ocudu">会失败：OCUDU</a><a href="#会失败-oai">会失败：OAI</a><a href="#时好时坏的用例">时好时坏的用例</a><a href="#不能运行-nrforge">不能运行：NRForge</a><a href="#不能运行-open5gs">不能运行：Open5GS</a><a href="#不能运行-free5gc">不能运行：free5GC</a><a href="#不能运行-oai">不能运行：OAI</a><a href="#不能运行-测试方法">不能运行：测试方法</a><a href="#遇到这里没有的失败">遇到这里没有的失败</a></aside>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

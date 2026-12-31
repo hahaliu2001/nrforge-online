@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature comparison · NRForge-Lab</title>
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab documentation</strong><a href="/nrforge-online/">Home</a><a id="language" lang="zh-CN" href="../compare.html">中文</a></header>
+<div class="columns">
+<nav aria-label="Chapters"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="compare.html" aria-current="page">Comparison</a><a href="tests.html">Test cases</a><a href="pcap.html">Reading a pcap</a><a href="interop.html">Interworking</a><a href="failures.html">Failing cases</a><a href="thirdparty.html">Third-party software</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="feature-comparison">Feature comparison</h1>
+<p>Which features NRForge and several common open-source 5G programs support. There are three tables: core, gNB and UE. For the features of NRForge itself and their acceptance records see <a href="features.html">Features</a>.</p>
+<p><strong>How to read the tables:</strong></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Mark</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>✓</td>
+<td>Supported</td>
+</tr>
+<tr>
+<td>Partial</td>
+<td>Partly supported; the scope is given after it</td>
+</tr>
+<tr>
+<td>✗</td>
+<td>Not supported, or not found in the source code</td>
+</tr>
+<tr>
+<td>?</td>
+<td>Not clarified</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Versions compared: Open5GS 2.8.0, free5GC 4.3.0 (kernel module gtp5g 0.10.2), OCUDU release_26_10, OpenAirInterface (OAI) 2026.w50, UERANSIM 3.4.0. Later versions may differ.</li>
+<li>The third-party information comes from reading their source code and documents (2026-12-31). &quot;✓&quot; means that the code exists, not that we tested all of it. &quot;tested&quot; means that cases passed in this test system; what was tested but failed is also stated, for the reasons see <a href="failures.html">Failing cases</a>.</li>
+<li>More features does not mean better. NRForge is for learning and testing; Open5GS, free5GC, OCUDU and OAI can connect to real radio equipment, and their scale is also much larger.</li>
+</ul>
+<h2 id="core">Core</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>NRForge-5GC</th>
+<th>Open5GS</th>
+<th>free5GC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network functions</td>
+<td>AMF, SMF, UDM, UPF (authentication is in the UDM)</td>
+<td>AMF, SMF, UPF, AUSF, UDM, UDR, PCF, NRF, NSSF, SCP, SEPP, BSF, plus a complete 4G core</td>
+<td>AMF, SMF, UPF, AUSF, UDM, UDR, PCF, NRF, NSSF, SCP, BSF, CHF, NEF, N3IWF, TNGF</td>
+</tr>
+<tr>
+<td>Standard SBI (HTTP/2) and NRF</td>
+<td>✗ Private HTTP/JSON</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Standard N4 (PFCP)</td>
+<td>✗ Private HTTP/JSON</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>5G-AKA</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+</tr>
+<tr>
+<td>EAP-AKA'</td>
+<td>✗</td>
+<td>✗</td>
+<td>✓ tested</td>
+</tr>
+<tr>
+<td>Concealed user identity (SUCI Profile A, B)</td>
+<td>✗ Plain text only</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+</tr>
+<tr>
+<td>NAS ciphering</td>
+<td>✗ NEA0 only</td>
+<td>✓ NEA1, 2, 3</td>
+<td>✓ NEA1, 2, 3</td>
+</tr>
+<tr>
+<td>NAS integrity protection</td>
+<td>Partial: NIA1</td>
+<td>✓ NIA1, 2, 3</td>
+<td>✓ NIA1, 2, 3</td>
+</tr>
+<tr>
+<td>Session types</td>
+<td>IPv4</td>
+<td>IPv4, IPv6, IPv4v6</td>
+<td>IPv4; the code accepts IPv6, but the gNB signalling and the kernel module have only IPv4</td>
+</tr>
+<tr>
+<td>IP fragments</td>
+<td>✗ Dropped</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+</tr>
+<tr>
+<td>Several sessions</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+</tr>
+<tr>
+<td>Several slices</td>
+<td>✗ One</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+</tr>
+<tr>
+<td>Several tracking areas</td>
+<td>✗ One</td>
+<td>✓ tested</td>
+<td>Partial: data does not get through after an idle UE changes the tracking area</td>
+</tr>
+<tr>
+<td>Several QoS flows, GBR flows</td>
+<td>✓ tested, set in the configuration, no PCF</td>
+<td>✓ Decided by the PCF</td>
+<td>✓ Decided by the PCF; in the tests all downlink packets were marked as the first flow</td>
+</tr>
+<tr>
+<td>QoS change during a session, started by the network</td>
+<td>Partial: only the total rate</td>
+<td>✓</td>
+<td>✗ Changes only the rules of the UPF, does not inform the UE and the gNB</td>
+</tr>
+<tr>
+<td>Session modification started by the UE</td>
+<td>✗ Always rejected</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Rate limit by AMBR, MBR in the UPF</td>
+<td>✗</td>
+<td>✗ Only stores the values</td>
+<td>Partial: in the kernel module, off by default</td>
+</tr>
+<tr>
+<td>User plane security policy</td>
+<td>✓ tested</td>
+<td>✓ tested, one setting for the whole network</td>
+<td>✓ Set per user</td>
+</tr>
+<tr>
+<td>Xn handover</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+</tr>
+<tr>
+<td>N2 handover</td>
+<td>✓ tested, direct and indirect forwarding</td>
+<td>✓ tested</td>
+<td>Exists, but always failed in the tests</td>
+</tr>
+<tr>
+<td>Change of AMF, several AMFs</td>
+<td>✗</td>
+<td>Partial: the context is transferred at registration, no handover between AMFs</td>
+<td>Partial: same as on the left</td>
+</tr>
+<tr>
+<td>Paging, repeated paging</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+</tr>
+<tr>
+<td>Buffering of downlink data during paging</td>
+<td>✓ tested, 16 packets per session</td>
+<td>✓ tested, 64 packets</td>
+<td>Exists, but in the tests the buffered packets were not delivered</td>
+</tr>
+<tr>
+<td>Deregistration started by the network</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+<td>✗ Only deletes its own record</td>
+</tr>
+<tr>
+<td>Assistance information for RRC_INACTIVE</td>
+<td>✓ tested</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>NG Reset</td>
+<td>Partial: receiving</td>
+<td>Partial: receiving</td>
+<td>Partial: receiving</td>
+</tr>
+<tr>
+<td>Overload indication (Overload Start)</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Public warning (PWS)</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Fixed IP address per user</td>
+<td>✗</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+</tr>
+<tr>
+<td>Charging</td>
+<td>✗</td>
+<td>Partial: Diameter Gy, needs an external system; no CHF</td>
+<td>✓ CHF</td>
+</tr>
+<tr>
+<td>Roaming</td>
+<td>✗</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>IMS, VoNR</td>
+<td>✗</td>
+<td>✓ IMS is external</td>
+<td>?</td>
+</tr>
+<tr>
+<td>5G SMS, emergency calls, positioning</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Interworking with 4G (N26)</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Non-3GPP access (Wi-Fi etc.)</td>
+<td>✗</td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Several UPFs</td>
+<td>✗</td>
+<td>Partial: can be selected, no uplink classifier</td>
+<td>✓ With uplink classifier (UL CL)</td>
+</tr>
+<tr>
+<td>Scale</td>
+<td>By default 8 gNBs, 32 online UEs</td>
+<td>By default 1024 UEs, configurable</td>
+<td>No upper limit found</td>
+</tr>
+<tr>
+<td>Subscription data and interface</td>
+<td>Files, web management</td>
+<td>MongoDB, web management</td>
+<td>MongoDB, web management</td>
+</tr>
+<tr>
+<td>Needs root in this test system</td>
+<td>No</td>
+<td>No</td>
+<td>Yes, and a kernel module must be installed</td>
+</tr>
+<tr>
+<td>Language, licence</td>
+<td>C++, free to use, source code not public</td>
+<td>C, AGPL-3.0</td>
+<td>Go, Apache-2.0; kernel module GPL-2.0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What NRForge-5GC is good for:</strong> showing complete procedures together with NRForge-RAN, including the RRC_INACTIVE assistance information that neither Open5GS nor free5GC has; all interfaces can be captured, and it runs on one computer without root.
+<strong>What it is not good for:</strong> if you need the standard interfaces between network functions (SBI, PFCP), NAS ciphering, several slices, IPv6 or a large number of users, use Open5GS or free5GC.</p>
+<h2 id="gnb">gNB</h2>
+<p>The gNB of UERANSIM has no physical layer, MAC, RLC or PDCP. It only passes on RRC messages and user data over UDP, so it is not in this table, see <a href="#what-ueransim-simulates">below</a>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>NRForge-RAN and NRForge-PHY</th>
+<th>OCUDU</th>
+<th>OAI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standalone (SA)</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+</tr>
+<tr>
+<td>Non-standalone (NSA)</td>
+<td>✗</td>
+<td>✗</td>
+<td>Partial: unstable, only one UE</td>
+</tr>
+<tr>
+<td>Separate CU and DU (F1)</td>
+<td>✓ tested</td>
+<td>✓</td>
+<td>✓ tested</td>
+</tr>
+<tr>
+<td>Separate CU-CP and CU-UP (E1)</td>
+<td>✓ tested</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Xn</td>
+<td>✓ tested, with data forwarding</td>
+<td>✓</td>
+<td>Partial: handover works (tested), no data forwarding</td>
+</tr>
+<tr>
+<td>Fronthaul O-RAN 7.2x</td>
+<td>✓ Only with our own O-RU</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>FAPI</td>
+<td>✓ A subset of SCF 222</td>
+<td>Partial: internal use only</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Real radio</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Real-time operation</td>
+<td>✗ Slower than real time</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>RF simulation</td>
+<td>✓ tested</td>
+<td>✓ ZeroMQ, tested</td>
+<td>✓ rfsimulator, tested</td>
+</tr>
+<tr>
+<td>Simulated channel</td>
+<td>✓ tested: noise, delay, frequency offset, path loss, TDL-A to E, interference</td>
+<td>✗</td>
+<td>✓ Has noise and TDL; in the tests TDL crashed as soon as it was used</td>
+</tr>
+<tr>
+<td>FR1 bandwidth, FDD 15 kHz</td>
+<td>10 to 50 MHz</td>
+<td>5 to 50 MHz</td>
+<td>5 to 50 MHz</td>
+</tr>
+<tr>
+<td>FR1 bandwidth, TDD 30 kHz</td>
+<td>15 to 100 MHz</td>
+<td>10 to 100 MHz</td>
+<td>5 to 100 MHz</td>
+</tr>
+<tr>
+<td>Millimetre wave (FR2)</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>TDD with two patterns</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+</tr>
+<tr>
+<td>Downlink layers</td>
+<td>4, tested</td>
+<td>4, tested</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Uplink layers</td>
+<td>2, tested</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Downlink multi-user MIMO</td>
+<td>✓ tested, 2 UEs</td>
+<td>✗</td>
+<td>Partial: in the physical layer, not in the scheduler</td>
+</tr>
+<tr>
+<td>256QAM, downlink and uplink</td>
+<td>✓ tested</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Uplink DFT-s-OFDM, including Msg3</td>
+<td>✓ tested</td>
+<td>✓</td>
+<td>✓ tested</td>
+</tr>
+<tr>
+<td>PUCCH formats</td>
+<td>0, 1, 2, 3</td>
+<td>0, 1, 2, 3, 4</td>
+<td>0, 2</td>
+</tr>
+<tr>
+<td>PRACH short formats</td>
+<td>A1, A2, A3, B4</td>
+<td>A1, A2, A3, B4, C0, C2</td>
+<td>Exist; which ones was not clarified</td>
+</tr>
+<tr>
+<td>Two-step random access</td>
+<td>✗</td>
+<td>✓</td>
+<td>Partial: only with the OAI UE</td>
+</tr>
+<tr>
+<td>Contention-free random access</td>
+<td>✓ tested</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Link adaptation</td>
+<td>✓ tested, by CQI and SRS</td>
+<td>✓ By CQI, SINR</td>
+<td>✓ By block error rate or SINR</td>
+</tr>
+<tr>
+<td>Uplink power control, PHR</td>
+<td>✓ tested, open loop and closed loop</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>TRS</td>
+<td>✓ tested</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Aperiodic CSI</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>CSI-IM, zero-power CSI-RS</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+<td>Partial: has CSI-IM</td>
+</tr>
+<tr>
+<td>PDSCH interleaving</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>PT-RS</td>
+<td>✗</td>
+<td>Partial: physical layer only</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Beam management</td>
+<td>✗ One SSB</td>
+<td>Partial: basic functions</td>
+<td>Partial: predefined beams</td>
+</tr>
+<tr>
+<td>Carrier aggregation</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Several BWPs</td>
+<td>✗</td>
+<td>✗</td>
+<td>✓ Switched by RRC</td>
+</tr>
+<tr>
+<td>RLC AM, UM</td>
+<td>✓ tested</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>ROHC header compression</td>
+<td>✓ tested, UDP/IP</td>
+<td>Partial: needs an external library</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Several bearers and QoS flows</td>
+<td>✓ tested</td>
+<td>✓ One flow per bearer</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>GBR and priority scheduling</td>
+<td>✓ tested</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Scheduling by slice</td>
+<td>✗</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Air interface security algorithms</td>
+<td>NEA1, 2, NIA1, 2, tested</td>
+<td>NEA, NIA 1, 2, 3</td>
+<td>NEA1, 2, NIA1, 2</td>
+</tr>
+<tr>
+<td>Integrity protection of user data</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+</tr>
+<tr>
+<td>Connected mode DRX</td>
+<td>✓ tested</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>RRC_IDLE and paging</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+</tr>
+<tr>
+<td>RRC_INACTIVE</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>RRC re-establishment, same gNB</td>
+<td>✓ tested</td>
+<td>✓</td>
+<td>Partial: in another cell of the same DU the connection is set up anew</td>
+</tr>
+<tr>
+<td>RRC re-establishment, between gNBs</td>
+<td>✗</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Handover: between DUs, Xn, N2</td>
+<td>✓ tested</td>
+<td>✓</td>
+<td>✓ tested</td>
+</tr>
+<tr>
+<td>Conditional handover</td>
+<td>✗</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Inter-frequency measurement and handover, measurement gaps</td>
+<td>✓ tested</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Non-terrestrial networks (NTN)</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>RedCap</td>
+<td>✗</td>
+<td>✗</td>
+<td>Partial: initial support</td>
+</tr>
+<tr>
+<td>Positioning</td>
+<td>✗</td>
+<td>Partial</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Public warning</td>
+<td>✗</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>E2 interface (RIC)</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Several PLMNs</td>
+<td>✗</td>
+<td>✓</td>
+<td>Partial: SIB1 sends only one</td>
+</tr>
+<tr>
+<td>Scale</td>
+<td>At most 8 UEs per DU</td>
+<td>512 UEs in the example configuration</td>
+<td>By default 16, up to 100 after a change and a new build</td>
+</tr>
+<tr>
+<td>Language, licence</td>
+<td>C++ (the physical layer has C), free to use, source code not public</td>
+<td>C++, BSD 3-Clause Open MPI</td>
+<td>C, CSSL v1.0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What NRForge-RAN is good for:</strong> seeing every step inside the gNB. There are captures of F1, E1, Xn, FAPI and the air interface; the channel simulator can add fading, frequency offset and interference, and the results are repeatable; the signalling procedures are fairly complete, for example RRC_INACTIVE, DRX and GBR scheduling.
+<strong>What it is not good for:</strong> connecting to real radio and phones, real-time performance, millimetre wave, large numbers of users.</p>
+<h2 id="ue">UE</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>NRForge-UE</th>
+<th>OAI UE</th>
+<th>UERANSIM UE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Real physical layer, MAC, RLC, PDCP</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗ See <a href="#what-ueransim-simulates">below</a></td>
+</tr>
+<tr>
+<td>Real radio</td>
+<td>✗</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Bandwidth</td>
+<td>FDD 10 to 50 MHz, TDD 15 to 100 MHz</td>
+<td>FR1 5 to 100 MHz, FR2</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Downlink layers</td>
+<td>4, tested</td>
+<td>2</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Uplink layers</td>
+<td>2, tested</td>
+<td>2</td>
+<td>–</td>
+</tr>
+<tr>
+<td>256QAM, downlink and uplink</td>
+<td>✓ tested</td>
+<td>✓</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Uplink DFT-s-OFDM, including Msg3</td>
+<td>✓ tested</td>
+<td>Exists; in the tests only transmissions that start at PRB 0 were correct</td>
+<td>–</td>
+</tr>
+<tr>
+<td>PUCCH formats</td>
+<td>0, 1, 2, 3</td>
+<td>0, 2; 1, 3, 4 not fully tested</td>
+<td>–</td>
+</tr>
+<tr>
+<td>TRS, CSI-IM, aperiodic CSI</td>
+<td>✓ tested</td>
+<td>✓</td>
+<td>–</td>
+</tr>
+<tr>
+<td>PDSCH interleaving</td>
+<td>✓ tested</td>
+<td>✗ No deinterleaving found</td>
+<td>–</td>
+</tr>
+<tr>
+<td>PT-RS</td>
+<td>✗</td>
+<td>✓</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Uplink power control, PHR</td>
+<td>✓ tested</td>
+<td>✓</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Connected mode DRX</td>
+<td>✓ tested</td>
+<td>✗</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Carrier aggregation</td>
+<td>✗</td>
+<td>✗</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Several BWPs</td>
+<td>✗</td>
+<td>Partial: selected by RRC</td>
+<td>–</td>
+</tr>
+<tr>
+<td>RLC AM, UM</td>
+<td>✓ tested</td>
+<td>✓</td>
+<td>–</td>
+</tr>
+<tr>
+<td>ROHC header compression</td>
+<td>✓ tested</td>
+<td>✗</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Air interface security algorithms</td>
+<td>NEA1, 2, NIA1, 2, tested</td>
+<td>NEA1, 2, NIA1, 2</td>
+<td>✗ No security on the air interface</td>
+</tr>
+<tr>
+<td>Integrity protection of user data</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>5G-AKA</td>
+<td>✓ tested, checks the network, no resynchronisation</td>
+<td>Partial: no check of the network and no resynchronisation found</td>
+<td>✓ Checks the network, supports resynchronisation</td>
+</tr>
+<tr>
+<td>EAP-AKA'</td>
+<td>✗</td>
+<td>✗</td>
+<td>✓ tested</td>
+</tr>
+<tr>
+<td>SUCI</td>
+<td>Plain text</td>
+<td>Plain text, Profile A</td>
+<td>Plain text, Profile A, B, tested</td>
+</tr>
+<tr>
+<td>NAS ciphering</td>
+<td>✗ NEA0 only</td>
+<td>NEA1, 2</td>
+<td>NEA1, 2, 3, tested</td>
+</tr>
+<tr>
+<td>NAS integrity protection</td>
+<td>NIA1</td>
+<td>NIA1, 2</td>
+<td>NIA1, 2, 3, tested</td>
+</tr>
+<tr>
+<td>Periodic registration</td>
+<td>✓ tested</td>
+<td>✗</td>
+<td>✓ tested</td>
+</tr>
+<tr>
+<td>Deregistration started by the network</td>
+<td>✓ tested</td>
+<td>✗</td>
+<td>✓ tested</td>
+</tr>
+<tr>
+<td>Service request, paging</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+</tr>
+<tr>
+<td>Session modification, started by the network</td>
+<td>✓ tested</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Session types</td>
+<td>IPv4</td>
+<td>IPv4, IPv6, IPv4v6, Ethernet</td>
+<td>IPv4</td>
+</tr>
+<tr>
+<td>Several sessions</td>
+<td>✓ 4 tested</td>
+<td>✓ 4 tested, occasionally one is missing when they are established at the same time</td>
+<td>✓ 15 tested</td>
+</tr>
+<tr>
+<td>Emergency registration</td>
+<td>✗</td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Cell reselection</td>
+<td>✓ tested</td>
+<td>✗</td>
+<td>Partial: selects again, without the standard criteria</td>
+</tr>
+<tr>
+<td>RRC_INACTIVE</td>
+<td>✓ tested</td>
+<td>✗ Exits when it receives it</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>RRC re-establishment</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Handover: between DUs, Xn, N2</td>
+<td>✓ tested</td>
+<td>✓ tested</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Measurement gaps, inter-frequency</td>
+<td>✓ tested</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Conditional handover</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Non-terrestrial networks (NTN)</td>
+<td>✗</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Sidelink</td>
+<td>✗</td>
+<td>Partial: without a gNB</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Several UEs in one process</td>
+<td>✗ One process per UE, at most 8</td>
+<td>✓</td>
+<td>✓ At most 512</td>
+</tr>
+<tr>
+<td>Language, licence</td>
+<td>C++, free to use, source code not public</td>
+<td>C, CSSL v1.0</td>
+<td>C++, AGPL-3.0 or commercial licence</td>
+</tr>
+</tbody>
+</table></div>
+<p>OCUDU has no UE of its own; the tests use the OAI UE or NRForge-UE.</p>
+<h2 id="what-ueransim-simulates">What UERANSIM simulates</h2>
+<p>UERANSIM has a gNB and a UE and is used to test the core. It has a complete NAS and the N2 and N3 interfaces. Between gNB and UE there is no air interface; RRC messages and user data are passed directly over UDP.</p>
+<ul>
+<li><strong>What it does not have:</strong> physical layer, MAC, RLC, PDCP, SDAP, air interface security, measurements, handover, F1, E1, Xn.</li>
+<li><strong>Supported on N2:</strong> NG Setup, paging, establishment and release of sessions, UE context, AMF configuration update, overload indication.</li>
+<li><strong>Not supported on N2:</strong> handover, Path Switch, NG Reset, session modification.</li>
+</ul>
+<p>Our &quot;simulated PHY&quot; is different: it skips only the physical layer; MAC, RLC, PDCP, RRC and air interface security are all real, see <a href="index.html#two-kinds-of-phy">Two kinds of PHY</a>.</p>
+</main>
+<aside aria-label="On this page"><a href="#core">Core</a><a href="#gnb">gNB</a><a href="#ue">UE</a><a href="#what-ueransim-simulates">What UERANSIM simulates</a></aside>
+</div>
+<script src="../docs.js"></script>
+</body>
+</html>

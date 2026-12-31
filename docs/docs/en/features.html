@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features · NRForge-Lab</title>
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab documentation</strong><a href="/nrforge-online/">Home</a><a id="language" lang="zh-CN" href="../features.html">中文</a></header>
+<div class="columns">
+<nav aria-label="Chapters"><a href="index.html">Overview</a><a href="features.html" aria-current="page">Features</a><a href="compare.html">Comparison</a><a href="tests.html">Test cases</a><a href="pcap.html">Reading a pcap</a><a href="interop.html">Interworking</a><a href="failures.html">Failing cases</a><a href="thirdparty.html">Third-party software</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="features">Features</h1>
+<p>NRForge consists of several systems. Below, the features of each system are listed first, by system. Then the default setting, limits, acceptance date and source of each feature are given by topic.
+For the comparison with Open5GS, free5GC, OCUDU, OAI and UERANSIM, see <a href="compare.html">Feature comparison</a>.</p>
+<h2 id="nrforge-5gc-core">NRForge-5GC: core</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Supported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network functions</td>
+<td>AMF, SMF, UDM (with authentication), UPF, each one a process</td>
+</tr>
+<tr>
+<td>Registration</td>
+<td>Initial, periodic and mobility registration; deregistration started by the UE or the network; update of the configuration and the temporary identity</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>5G-AKA, resynchronisation; NAS integrity protection NIA1, no ciphering; can send a user plane security policy</td>
+</tr>
+<tr>
+<td>Sessions</td>
+<td>IPv4; several sessions and several data networks (DNN) per UE; several QoS flows, including GBR; change of the aggregate rate started by the network</td>
+</tr>
+<tr>
+<td>Idle</td>
+<td>Service Request; paging and its repetition; buffering of downlink data while idle; assistance information for RRC_INACTIVE to the gNB</td>
+</tr>
+<tr>
+<td>Mobility</td>
+<td>Xn handover (Path Switch); N2 handover, direct and indirect forwarding</td>
+</tr>
+<tr>
+<td>gNB management</td>
+<td>NG Setup, NG Reset (receiving), configuration update from both sides, Error Indication</td>
+</tr>
+<tr>
+<td>Scale</td>
+<td>By default at most 8 gNBs and 32 online UEs</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nrforge-ran-gnb">NRForge-RAN: gNB</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Supported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structure</td>
+<td>CU-CP, CU-UP and DU are each one process; NG, F1, E1 and Xn are all standard protocols; one CU can have two DUs</td>
+</tr>
+<tr>
+<td>Cell</td>
+<td>FDD 15 kHz, 10 to 50 MHz; TDD 30 kHz, 15 to 100 MHz; several TDD ratios and dual periods; selectable SSB period</td>
+</tr>
+<tr>
+<td>Scheduling</td>
+<td>Several UEs; link adaptation; HARQ; large bandwidth; by priority and GBR; downlink multi-user MIMO</td>
+</tr>
+<tr>
+<td>Bearers</td>
+<td>RLC AM, UM; ROHC; several sessions and bearers per UE; data is sent again after re-establishment</td>
+</tr>
+<tr>
+<td>Air interface security</td>
+<td>Ciphering NEA1, NEA2 and integrity protection NIA1, NIA2, for both signalling and user data</td>
+</tr>
+<tr>
+<td>States</td>
+<td>RRC_IDLE, RRC_INACTIVE, paging, connected-mode DRX, RRC re-establishment (within the same gNB)</td>
+</tr>
+<tr>
+<td>Mobility</td>
+<td>Handover between DUs, over Xn and through the core; inter-frequency measurement and handover; contention-free random access</td>
+</tr>
+<tr>
+<td>Scale</td>
+<td>At most 8 UEs per DU</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nrforge-ue-ue">NRForge-UE: UE</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Supported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protocol layers</td>
+<td>NAS, RRC, SDAP, PDCP, RLC, MAC, plus the UE physical layer of NRForge-PHY</td>
+</tr>
+<tr>
+<td>NAS</td>
+<td>Registration, authentication (checks the network), security mode, Service Request, deregistration; establishment, modification and release of sessions; IPv4</td>
+</tr>
+<tr>
+<td>RRC</td>
+<td>Cell search and reselection, paging, measurement reports, handover, re-establishment, RRC_INACTIVE</td>
+</tr>
+<tr>
+<td>Bearers and security</td>
+<td>Same as NRForge-RAN: RLC AM, UM, ROHC, NEA1, 2, NIA1, 2</td>
+</tr>
+<tr>
+<td>User data</td>
+<td>One TUN interface per UE; ordinary programs can send and receive data over it</td>
+</tr>
+<tr>
+<td>gNBs it can connect to</td>
+<td>NRForge-RAN, OCUDU, OAI</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nrforge-phy-physical-layer-of-gnb-and-ue">NRForge-PHY: physical layer of gNB and UE</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Supported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structure</td>
+<td>DU-PHY and O-RU are split according to O-RAN 7.2x; on the UE side there are UE PHY and UE RU</td>
+</tr>
+<tr>
+<td>Channels and signals</td>
+<td>SSB, PDCCH, PDSCH, CSI-RS, TRS; PRACH, PUCCH formats 0 to 3, PUSCH, SRS</td>
+</tr>
+<tr>
+<td>Modulation and coding</td>
+<td>QPSK to 256QAM; LDPC, Polar; uplink CP-OFDM and DFT-s-OFDM</td>
+</tr>
+<tr>
+<td>MIMO</td>
+<td>At most 4 layers in downlink, at most 2 layers in uplink, multi-user in downlink</td>
+</tr>
+<tr>
+<td>CSI</td>
+<td>CQI, PMI, RI; periodic and aperiodic reports; CSI-IM</td>
+</tr>
+<tr>
+<td>Tracking</td>
+<td>Tracking of timing and frequency offset, uplink timing advance, open-loop and closed-loop power control</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="channel-simulation">Channel simulation</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Supported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Channel simulator</td>
+<td>Noise, delay, frequency offset and clock error, path loss (can change over time), TDL-A to TDL-E fading, downlink interference</td>
+</tr>
+<tr>
+<td>With third-party software</td>
+<td>The OAI UE, the OAI gNB and the OCUDU gNB can also connect through it</td>
+</tr>
+<tr>
+<td>Simulated PHY</td>
+<td>Computes no waveform and passes transport blocks on directly; suitable for looking at signalling</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p>The tables below are compiled from the records of each repository of 2026-12-27, and were updated on 2026-12-31 with the case results of 1.0.3. They list only features that have been accepted. The current version set contains these features.</p>
+<p><strong>How to read the source:</strong> &quot;PHY 27&quot; is row 27 of the feature table in NRForge-PHY <code>planning/ROADMAP.md</code>, &quot;RAN H-29&quot; is a task number in NRForge-RAN <code>TASKS.md</code>,
+and &quot;5GC 3&quot; is section 3 of NRForge-5GC <code>docs/interop-features.md</code>. The date is the acceptance date.</p>
+<p><strong>How to read &quot;Default&quot;:</strong> &quot;Off&quot; means that the feature must be turned on in the cell configuration. Whatever a case description does not mention runs with the default.</p>
+<p>The cases of this test system are grouped by feature, see <a href="tests.html">Test cases</a>.</p>
+<h2 id="cell-and-physical-layer">Cell and physical layer</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Default</th>
+<th>Description and limits</th>
+<th>Accepted</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FDD 15 kHz, 20 MHz; TDD 30 kHz, 40 MHz</td>
+<td>Selectable</td>
+<td>106 PRB; cases S2-FDD, S2-TDD</td>
+<td>2026-12-11</td>
+<td>PHY R1</td>
+</tr>
+<tr>
+<td>TDD 100 MHz</td>
+<td>Selectable</td>
+<td>273 PRB; verified for the downlink of a single UE</td>
+<td>2026-12-15</td>
+<td>RAN H-8</td>
+</tr>
+<tr>
+<td>TDD dual period (5+5, 10+10 ms)</td>
+<td>Selectable</td>
+<td></td>
+<td>2026-12-12</td>
+<td>PHY 3</td>
+</tr>
+<tr>
+<td>Large bandwidth scheduling</td>
+<td>12 PRB</td>
+<td>Must be turned on in the configuration; at most 106 PRB in uplink</td>
+<td>12-12, 12-16</td>
+<td>PHY roadmap, 12</td>
+</tr>
+<tr>
+<td>Link adaptation (CQI, SRS)</td>
+<td>On</td>
+<td>Turned off in the S2 cases</td>
+<td>2026-12-11</td>
+<td>PHY roadmap</td>
+</tr>
+<tr>
+<td>256QAM, downlink and uplink</td>
+<td>On</td>
+<td>The UE must report this capability</td>
+<td>2026-12-13</td>
+<td>PHY 5, 6</td>
+</tr>
+<tr>
+<td>Downlink MIMO, 2 and 4 layers</td>
+<td>Single layer</td>
+<td>Fixed antenna matrix plus noise; 4 layers reach 1106 Mb/s at 100 MHz (air interface time)</td>
+<td>12-14 to 12-18</td>
+<td>PHY 9, 11, 18</td>
+</tr>
+<tr>
+<td>Uplink MIMO, 2 layers</td>
+<td>Single layer</td>
+<td>Fixed antenna matrix plus noise</td>
+<td>2026-12-16</td>
+<td>PHY 10</td>
+</tr>
+<tr>
+<td>Downlink multi-user MIMO</td>
+<td>Off</td>
+<td>2 UEs, 1 or 2 layers each</td>
+<td>2026-12-18</td>
+<td>PHY 22</td>
+</tr>
+<tr>
+<td>Uplink DFT-s-OFDM, including Msg3</td>
+<td>Off</td>
+<td>Single layer, up to 64QAM</td>
+<td>12-14, 12-17</td>
+<td>PHY 8, 16</td>
+</tr>
+<tr>
+<td>PUCCH short formats and 4 to 14 symbols</td>
+<td>14 symbols</td>
+<td>No format 4</td>
+<td>12-14, 12-21</td>
+<td>PHY 7, 28</td>
+</tr>
+<tr>
+<td>PRACH short formats A1, A2, A3, B4</td>
+<td>Format 0</td>
+<td></td>
+<td>2026-12-21</td>
+<td>PHY 30</td>
+</tr>
+<tr>
+<td>HARQ-ACK codebook, UCI sent on PUSCH</td>
+<td>On</td>
+<td></td>
+<td>2026-12-13</td>
+<td>PHY 4</td>
+</tr>
+<tr>
+<td>Uplink closed-loop power control</td>
+<td>On</td>
+<td></td>
+<td>2026-12-11</td>
+<td>PHY roadmap</td>
+</tr>
+<tr>
+<td>Uplink open-loop power control, power ramping, PHR</td>
+<td>Off</td>
+<td></td>
+<td>2026-12-21</td>
+<td>PHY 31</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="channel-and-tracking">Channel and tracking</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Default</th>
+<th>Description and limits</th>
+<th>Accepted</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multipath fading (TDL-A to TDL-E)</td>
+<td>Off</td>
+<td>An option of the channel simulator; there are cases for all five; TDL-B 100 ns and TDL-C 300 ns were tested at 10 and 100 Hz, the others at 30 ns and 10 Hz</td>
+<td>2026-12-25</td>
+<td>PHY 36</td>
+</tr>
+<tr>
+<td>Tracking of timing and frequency offset</td>
+<td>Off</td>
+<td>Clock error verified up to 0.5 ppm</td>
+<td>2026-12-25</td>
+<td>PHY 35</td>
+</tr>
+<tr>
+<td>TRS</td>
+<td>Off</td>
+<td>One set every 40 slots</td>
+<td>2026-12-25</td>
+<td>PHY 37</td>
+</tr>
+<tr>
+<td>PDSCH interleaving</td>
+<td>Off</td>
+<td>Only for DCI 1_1; the OAI UE has no de-interleaving, so it can not be used with this</td>
+<td>2026-12-26</td>
+<td>PHY 38</td>
+</tr>
+<tr>
+<td>Aperiodic CSI, including part 2</td>
+<td>Off</td>
+<td>Wideband reports only</td>
+<td>2026-12-26</td>
+<td>PHY 39</td>
+</tr>
+<tr>
+<td>CSI-IM and zero-power CSI-RS</td>
+<td>Off</td>
+<td>The CQI is accurate under interference; the throughput did not increase</td>
+<td>2026-12-27</td>
+<td>PHY 40</td>
+</tr>
+<tr>
+<td>All of the above turned on together</td>
+<td>–</td>
+<td>A single UE, 20 and 40 MHz; several UEs and 100 MHz were not tested</td>
+<td>2026-12-27</td>
+<td>PHY 41</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="connection-and-mobility">Connection and mobility</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Default</th>
+<th>Description and limits</th>
+<th>Accepted</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registration, PDU session, deregistration</td>
+<td>–</td>
+<td>Cases S1, S2</td>
+<td>–</td>
+<td>Already in the RAN base</td>
+</tr>
+<tr>
+<td>Several UEs</td>
+<td>–</td>
+<td>At most 8; 8 tested with the simulated PHY, 4 with the real PHY (ACC-4UE-TDD)</td>
+<td>12-12, 12-15</td>
+<td>PHY 2, RAN H-3</td>
+</tr>
+<tr>
+<td>Paging, RRC_IDLE and RRC_INACTIVE</td>
+<td>On</td>
+<td>Ns not greater than 1</td>
+<td>Completed 2026-12-14</td>
+<td>RAN P-1 to P-3</td>
+</tr>
+<tr>
+<td>Automatic resume when there is uplink data while idle</td>
+<td>On</td>
+<td></td>
+<td>2026-12-15</td>
+<td>RAN H-7</td>
+</tr>
+<tr>
+<td>Handover: between DUs</td>
+<td>–</td>
+<td>FDD and TDD</td>
+<td>2026-12-13</td>
+<td>PHY 1</td>
+</tr>
+<tr>
+<td>Handover: between gNBs, over Xn or through the core</td>
+<td>–</td>
+<td>FDD and TDD</td>
+<td>Completed 2026-12-15</td>
+<td>RAN H-1</td>
+</tr>
+<tr>
+<td>RRC re-establishment</td>
+<td>On</td>
+<td>Keeps the connection only within the same gNB</td>
+<td>Completed 2026-12-15</td>
+<td>RAN H-2</td>
+</tr>
+<tr>
+<td>Interrupted data is sent again after re-establishment</td>
+<td>On</td>
+<td>Only for AM bearers</td>
+<td>2026-12-16</td>
+<td>PHY 13</td>
+</tr>
+<tr>
+<td>Connected-mode DRX</td>
+<td>On</td>
+<td>Long cycle 40 ms, short cycle 20 ms</td>
+<td>2026-12-17</td>
+<td>PHY 15</td>
+</tr>
+<tr>
+<td>Contention-free random access, PDCCH order</td>
+<td>Off</td>
+<td></td>
+<td>2026-12-17</td>
+<td>PHY 17</td>
+</tr>
+<tr>
+<td>Inter-frequency measurement and handover, measurement gaps</td>
+<td>Off</td>
+<td>Events A1, A2, A4</td>
+<td>2026-12-23</td>
+<td>PHY 34</td>
+</tr>
+</tbody>
+</table></div>
+<p>The handover tests use two independent physical layer chains. They can verify the procedure and the real access to the target cell. They can not verify interference between cells.</p>
+<h2 id="bearers-and-qos">Bearers and QoS</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Default</th>
+<th>Description and limits</th>
+<th>Accepted</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RLC AM bearers</td>
+<td>On</td>
+<td></td>
+<td>–</td>
+<td>Already in the RAN base</td>
+</tr>
+<tr>
+<td>RLC UM bearers</td>
+<td>Off</td>
+<td>6-bit sequence number</td>
+<td>2026-12-18</td>
+<td>PHY 20</td>
+</tr>
+<tr>
+<td>ROHC header compression</td>
+<td>Off</td>
+<td>IPv4 and UDP headers, unidirectional mode; never tested against another implementation</td>
+<td>2026-12-18</td>
+<td>PHY 19</td>
+</tr>
+<tr>
+<td>Several sessions and several QoS flows per UE</td>
+<td>1 and 1</td>
+<td>2 sessions and 3 flows tested with the real PHY (MS-3FLOW-FDD), 4 sessions with the simulated PHY (SES-4PDU)</td>
+<td>2026-12-22</td>
+<td>PHY 32</td>
+</tr>
+<tr>
+<td>Scheduling by priority and GBR</td>
+<td>Off</td>
+<td>Strict priority; under overload a low priority may get 0</td>
+<td>2026-12-23</td>
+<td>PHY 33</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="security">Security</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Default</th>
+<th>Description and limits</th>
+<th>Accepted</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5G-AKA authentication, NAS integrity protection</td>
+<td>On</td>
+<td>NIA1; NAS is not ciphered</td>
+<td>–</td>
+<td>5GC 4, 5</td>
+</tr>
+<tr>
+<td>Integrity protection of air interface signalling</td>
+<td>Off</td>
+<td>NIA1, NIA2</td>
+<td>12-19</td>
+<td>RAN H-24, PHY 25</td>
+</tr>
+<tr>
+<td>Air interface ciphering</td>
+<td>Off</td>
+<td>NEA1, NEA2, signalling and user data</td>
+<td>2026-12-19</td>
+<td>PHY 25</td>
+</tr>
+<tr>
+<td>Integrity protection of user data</td>
+<td>Off</td>
+<td>NIA1, NIA2</td>
+<td>2026-12-20</td>
+<td>PHY 26</td>
+</tr>
+<tr>
+<td>Handover, re-establishment and RRC_INACTIVE with security turned on</td>
+<td>As above</td>
+<td>Handover tested with the real PHY (MOB-XN-SEC, MOB-NG-SEC), the rest with the simulated PHY</td>
+<td>2026-12-20</td>
+<td>PHY 27</td>
+</tr>
+</tbody>
+</table></div>
+<p>All air interface security is off by default and the null algorithms NIA0 and NEA0 are used, so a default capture shows all content directly.</p>
+<h2 id="core">Core</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Description and limits</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NGAP</td>
+<td>Covers all 25 procedures that the Open5GS AMF handles, plus AMF Configuration Update</td>
+<td>5GC 3</td>
+</tr>
+<tr>
+<td>Registration update, Service Request, paging, deregistration</td>
+<td>Deregistration can be started by the UE or the network</td>
+<td>5GC 4</td>
+</tr>
+<tr>
+<td>PDU session</td>
+<td>IPv4 only</td>
+<td>5GC 4</td>
+</tr>
+<tr>
+<td>Xn and N2 handover</td>
+<td>N2 handover supports direct and indirect forwarding</td>
+<td>5GC 3</td>
+</tr>
+<tr>
+<td>C++ version</td>
+<td>Interworking tests with RAN and PHY accepted on 2026-12-18; this test system uses this version since 1.0.1</td>
+<td>PHY 23</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="not-supported">Not supported</h2>
+<p><strong>Physical layer and air interface:</strong> FR2 (millimetre wave), several BWPs, carrier aggregation, dual connectivity, PT-RS, DM-RS type 2 and double-symbol DM-RS, beam management, configured grant and SPS,
+slot aggregation, PUCCH format 4, subband CSI (evaluated, will not be done), coverage enhancement.</p>
+<p><strong>Mobility:</strong> RRC re-establishment across gNBs, conditional handover, DAPS handover, two-step random access, L1/L2 triggered mobility, small data transmission in INACTIVE, interworking with LTE.</p>
+<p><strong>Core:</strong> NRF, AUSF, PCF, NSSF, standard PFCP and SBI, NAS ciphering, SUCI encryption (Profile A, B), EAP-AKA', IPv6, several slices, IMS, SMS, emergency registration, several AMFs, IP fragmentation, fixed IP addresses, rate limiting in the UPF.</p>
+<p><strong>System:</strong> real radio, commercial phones, real-time operation, RedCap, NTN, positioning, sidelink, multicast and broadcast, unlicensed spectrum.</p>
+<p>Source: the section &quot;Not supported&quot; of NRForge-PHY <code>planning/ROADMAP.md</code>, and section 10 of NRForge-5GC <code>docs/interop-features.md</code>.</p>
+</main>
+<aside aria-label="On this page"><a href="#nrforge-5gc-core">NRForge-5GC: core</a><a href="#nrforge-ran-gnb">NRForge-RAN: gNB</a><a href="#nrforge-ue-ue">NRForge-UE: UE</a><a href="#nrforge-phy-physical-layer-of-gnb-and-ue">NRForge-PHY: physical layer of gNB and UE</a><a href="#channel-simulation">Channel simulation</a><a href="#cell-and-physical-layer">Cell and physical layer</a><a href="#channel-and-tracking">Channel and tracking</a><a href="#connection-and-mobility">Connection and mobility</a><a href="#bearers-and-qos">Bearers and QoS</a><a href="#security">Security</a><a href="#core">Core</a><a href="#not-supported">Not supported</a></aside>
+</div>
+<script src="../docs.js"></script>
+</body>
+</html>

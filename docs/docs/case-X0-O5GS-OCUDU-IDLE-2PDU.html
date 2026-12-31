@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X0-O5GS-OCUDU-IDLE-2PDU：Open5GS 接 OCUDU 基站和 OAI 终端：2 个会话时的寻呼（没有 NRForge 的程序） · NRForge-Lab</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab 文档</strong><a href="/nrforge-online/">首页</a><a id="language" lang="en" href="en/case-X0-O5GS-OCUDU-IDLE-2PDU.html">English</a></header>
+<div class="columns">
+<nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html">功能</a><a href="compare.html">功能对比</a><a href="tests.html" aria-current="page">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="x0-o5gs-ocudu-idle-2pdu-open5gs-接-ocudu-基站和-oai-终端-2-个会话时的寻呼-没有-nrforge-的程序">X0-O5GS-OCUDU-IDLE-2PDU：Open5GS 接 OCUDU 基站和 OAI 终端：2 个会话时的寻呼（没有 NRForge 的程序）</h1>
+<p>分类：与外部系统互通</p>
+<p>第 2 个会话的下行数据把终端叫醒。</p>
+<h2 id="步骤">步骤</h2>
+<ol>
+<li>启动核心网和基站，终端接入、注册、建立会话（2 个会话）</li>
+<li>基站请核心网释放终端，终端进入空闲</li>
+<li>第 2 个会话的下行数据触发寻呼</li>
+<li>2 个会话都能 ping，地址不变</li>
+<li>终端去注册</li>
+</ol>
+<h2 id="运行">运行</h2>
+<p>在测试页面选这个用例，点“开始测试”；或者用命令行：</p>
+<pre><code class="language-bash">./lab run X0-O5GS-OCUDU-IDLE-2PDU
+</code></pre>
+<p>约 2 分钟。用到 NRForge-RAN、NRForge-5GC、<a href="thirdparty-open5gs.html">Open5GS</a>、<a href="thirdparty-ocudu.html">OCUDU</a>、<a href="thirdparty-oai.html">OAI</a>。测试脚本：本仓库 <code>nrlab/radio_cases.py --case K12 --gnb ocudu</code>，由本仓库的 <code>nrlab/external.py</code> 启动。</p>
+<h2 id="换成别的核心网">换成别的核心网</h2>
+<p>步骤和检查相同，没有 NRForge 的程序，用来对照：</p>
+<ul>
+<li><code>X0-F5GC-OCUDU-IDLE-2PDU</code>：free5GC，要用 root</li>
+</ul>
+<p><a href="tests.html#%E6%80%8E%E6%A0%B7%E7%9C%8B%E7%BB%93%E6%9E%9C">怎样看结果</a> · <a href="pcap.html">怎样看 pcap</a></p>
+</main>
+<aside aria-label="本页内容"><a href="#步骤">步骤</a><a href="#运行">运行</a><a href="#换成别的核心网">换成别的核心网</a></aside>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

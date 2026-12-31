@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X6-MIMO-2L：NRForge-5GC 和 NRForge-UE 接 OCUDU 基站：下行 2 层（真实 PHY） · NRForge-Lab</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab 文档</strong><a href="/nrforge-online/">首页</a><a id="language" lang="en" href="en/case-X6-MIMO-2L.html">English</a></header>
+<div class="columns">
+<nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html">功能</a><a href="compare.html">功能对比</a><a href="tests.html" aria-current="page">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="x6-mimo-2l-nrforge-5gc-和-nrforge-ue-接-ocudu-基站-下行-2-层-真实-phy">X6-MIMO-2L：NRForge-5GC 和 NRForge-UE 接 OCUDU 基站：下行 2 层（真实 PHY）</h1>
+<p>分类：与外部系统互通</p>
+<p>基站 2 根发射天线，终端 2 根接收天线，上行 1 层。</p>
+<h2 id="步骤">步骤</h2>
+<ol>
+<li>接入、注册、建立会话</li>
+<li>ping 10 次</li>
+<li>下行 20、上行 2 Mbit/s（按空口时间）</li>
+<li>去注册</li>
+<li>终端收到 2 层的 PDSCH</li>
+</ol>
+<h2 id="运行">运行</h2>
+<p>在测试页面选这个用例，点“开始测试”；或者用命令行：</p>
+<pre><code class="language-bash">./lab run X6-MIMO-2L
+</code></pre>
+<p>约 7 分钟。用到 NRForge-RAN、NRForge-PHY、NRForge-5GC、<a href="thirdparty-ocudu.html">OCUDU</a>。测试脚本：本仓库 <code>nrlab/radio_interop.py --case A6 --cell MIMO-2L</code>，由本仓库的 <code>nrlab/external.py</code> 启动。</p>
+<p><a href="tests.html#%E6%80%8E%E6%A0%B7%E7%9C%8B%E7%BB%93%E6%9E%9C">怎样看结果</a> · <a href="pcap.html">怎样看 pcap</a></p>
+</main>
+<aside aria-label="本页内容"><a href="#步骤">步骤</a><a href="#运行">运行</a></aside>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

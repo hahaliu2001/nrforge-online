@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INACT-RESEL-FDD: Cell reselection in RRC_INACTIVE, then paged, FDD (real PHY) · NRForge-Lab</title>
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab documentation</strong><a href="/nrforge-online/">Home</a><a id="language" lang="zh-CN" href="../case-INACT-RESEL-FDD.html">中文</a></header>
+<div class="columns">
+<nav aria-label="Chapters"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="compare.html">Comparison</a><a href="tests.html" aria-current="page">Test cases</a><a href="pcap.html">Reading a pcap</a><a href="interop.html">Interworking</a><a href="failures.html">Failing cases</a><a href="thirdparty.html">Third-party software</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="inact-resel-fdd-cell-reselection-in-rrc_inactive-then-paged-fdd-real-phy">INACT-RESEL-FDD: Cell reselection in RRC_INACTIVE, then paged, FDD (real PHY)</h1>
+<p>Category: Idle, paging and INACTIVE</p>
+<p>The UE reselects to another cell while in RRC_INACTIVE and receives RAN paging there.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Connect, register, establish a session, ping 20 times</li>
+<li>goes to RRC_INACTIVE</li>
+<li>Reselect to the second cell</li>
+<li>RAN paging, the UE resumes</li>
+</ol>
+<h2 id="run">Run</h2>
+<p>Select this case on the test page and press &quot;Start the test&quot;, or use the command line:</p>
+<pre><code class="language-bash">./lab run INACT-RESEL-FDD
+</code></pre>
+<p>About 2 minutes. Uses NRForge-RAN, NRForge-PHY, NRForge-5GC. Test script: NRForge-PHY <code>c/integration/tools/verify_mobility.sh</code>, run with <code>fdd-inactive</code>.</p>
+<p><a href="tests.html#how-to-read-the-results">How to read the results</a> · <a href="pcap.html">Reading a pcap</a></p>
+</main>
+<aside aria-label="On this page"><a href="#steps">Steps</a><a href="#run">Run</a></aside>
+</div>
+<script src="../docs.js"></script>
+</body>
+</html>

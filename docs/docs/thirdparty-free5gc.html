@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>free5GC · NRForge-Lab</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab 文档</strong><a href="/nrforge-online/">首页</a><a id="language" lang="en" href="en/thirdparty-free5gc.html">English</a></header>
+<div class="columns">
+<nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html">功能</a><a href="compare.html">功能对比</a><a href="tests.html">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part" aria-current="page">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="free5gc">free5GC</h1>
+<p>第三方核心网，用来测我们的基站和终端。许可证 Apache 2.0，官方网站 <a href="https://free5gc.org">https://free5gc.org</a>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>版本</td>
+<td>free5GC v4.3.0，提交 <code>ab1280ed</code>；gtp5g v0.10.2，提交 <code>952fb419</code></td>
+</tr>
+<tr>
+<td>源码</td>
+<td><a href="https://github.com/free5gc/free5gc">https://github.com/free5gc/free5gc</a>、<a href="https://github.com/free5gc/gtp5g">https://github.com/free5gc/gtp5g</a></td>
+</tr>
+<tr>
+<td>需要 root</td>
+<td><strong>编译不要，加载内核模块和运行用例都要</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>先看这里：</strong> free5GC 的用户面是一个内核模块（gtp5g），只接受真正的 root。模块出错会影响整个系统，所以不要在重要的机器上用。只想要一个第三方核心网时，用 <a href="thirdparty-open5gs.html">Open5GS</a> 更简单。</p>
+</blockquote>
+<p>gtp5g 必须低于 v0.10.3，更新的版本 free5GC v4.3.0 不接受。</p>
+<p>第 1 到第 3 步可以用一条命令代替，只有加载模块要自己做：<code>./lab thirdparty free5gc</code>，见<a href="thirdparty.html#%E8%87%AA%E5%8A%A8%E5%AE%89%E8%A3%85">自动安装</a>。手工做时，先完成<a href="thirdparty.html#%E5%87%86%E5%A4%87">第三方软件的准备</a>。</p>
+<h2 id="1-安装依赖">1. 安装依赖</h2>
+<p>MongoDB 的安装和 Open5GS 相同，见 <a href="thirdparty-open5gs.html#1-%E5%AE%89%E8%A3%85%E4%BE%9D%E8%B5%96">Open5GS 第 1 步</a>里 MongoDB 的三条命令。编译内核模块还要：</p>
+<pre><code class="language-bash">sudo apt install -y flex bison bc libelf-dev libssl-dev dwarves kmod
+</code></pre>
+<p>Go 用官方的压缩包，放在 <code>deps/</code>，不影响系统：</p>
+<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty/deps &amp;&amp; curl -fLO https://go.dev/dl/go1.26.12.linux-amd64.tar.gz
+</code></pre>
+<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty/deps &amp;&amp; echo '625e6b3f7170876645a980a9c5813c1bba8b3182ba2d06f002b8dcbb599b9f1f  go1.26.12.linux-amd64.tar.gz' | sha256sum -c &amp;&amp; tar xzf go1.26.12.linux-amd64.tar.gz
+</code></pre>
+<h2 id="2-编译-free5gc">2. 编译 free5GC</h2>
+<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty &amp;&amp; git clone --depth 1 --branch v4.3.0 --recurse-submodules --shallow-submodules https://github.com/free5gc/free5gc.git free5gc-v4.3.0
+</code></pre>
+<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty/free5gc-v4.3.0 &amp;&amp; PATH=$HOME/nrforge-lab/thirdparty/deps/go/bin:$PATH make -j2
+</code></pre>
+<p>用户数据通过它的网页控制台写入，所以控制台的服务程序也要。网页本身不需要，不用装 Node.js：</p>
+<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty/free5gc-v4.3.0/webconsole &amp;&amp; PATH=$HOME/nrforge-lab/thirdparty/deps/go/bin:$PATH CGO_ENABLED=0 go build -o bin/webconsole ./server.go
+</code></pre>
+<h2 id="3-编译内核模块-gtp5g">3. 编译内核模块 gtp5g</h2>
+<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty &amp;&amp; git clone --depth 1 --branch v0.10.2 https://github.com/free5gc/gtp5g.git gtp5g-v0.10.2
+</code></pre>
+<h3 id="原生-linux">原生 Linux</h3>
+<p>没有验证过。安装内核头文件后，用 gtp5g 自己的方法编译：</p>
+<pre><code class="language-bash">sudo apt install -y linux-headers-$(uname -r)
+</code></pre>
+<pre><code class="language-bash">make -C ~/nrforge-lab/thirdparty/gtp5g-v0.10.2
+</code></pre>
+<h3 id="wsl2">WSL2</h3>
+<p>WSL 的内核没有头文件包，要先取得同一版本的内核源码，并编译出符号表。查看内核版本：</p>
+<pre><code class="language-bash">uname -r
+</code></pre>
+<p>下面以 <code>6.6.87.2-microsoft-standard-WSL2</code> 为例。版本不同时，把命令里的 <code>6.6.87.2</code> 换掉：</p>
+<pre><code class="language-bash">mkdir -p ~/nrforge-lab/thirdparty/wsl-kernel &amp;&amp; curl -fL https://github.com/microsoft/WSL2-Linux-Kernel/archive/refs/tags/linux-msft-wsl-6.6.87.2.tar.gz | tar xz -C ~/nrforge-lab/thirdparty/wsl-kernel --strip-components=1
+</code></pre>
+<p>使用正在运行的内核的配置：</p>
+<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty/wsl-kernel &amp;&amp; zcat /proc/config.gz &gt; .config &amp;&amp; make olddefconfig &amp;&amp; make kernelrelease
+</code></pre>
+<p>最后一行必须和 <code>uname -r</code> 完全一样，否则模块不能加载。然后编译内核的目标文件，得到符号表。这一步最久：</p>
+<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty/wsl-kernel &amp;&amp; make -j2 modpost
+</code></pre>
+<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty/wsl-kernel &amp;&amp; cp vmlinux.symvers Module.symvers &amp;&amp; make -j2 modules_prepare
+</code></pre>
+<p>最后编译模块：</p>
+<pre><code class="language-bash">make -C ~/nrforge-lab/thirdparty/gtp5g-v0.10.2 KDIR=$HOME/nrforge-lab/thirdparty/wsl-kernel
+</code></pre>
+<p>最后提示 <code>Skipping BTF generation</code> 是正常的。WSL 更新内核后要重新编译模块。</p>
+<h3 id="加载模块">加载模块</h3>
+<pre><code class="language-bash">sudo modprobe udp_tunnel &amp;&amp; sudo insmod ~/nrforge-lab/thirdparty/gtp5g-v0.10.2/gtp5g.ko
+</code></pre>
+<pre><code class="language-bash">lsmod | grep gtp5g
+</code></pre>
+<p>重启 WSL 后要再加载一次。不用时卸载：</p>
+<pre><code class="language-bash">sudo rmmod gtp5g
+</code></pre>
+<h2 id="4-确认编译成功">4. 确认编译成功</h2>
+<pre><code class="language-bash">ls ~/nrforge-lab/thirdparty/free5gc-v4.3.0/bin/amf ~/nrforge-lab/thirdparty/free5gc-v4.3.0/bin/upf ~/nrforge-lab/thirdparty/free5gc-v4.3.0/webconsole/bin/webconsole
+</code></pre>
+<p>应列出 3 个文件，没有报错。再看内核模块：</p>
+<pre><code class="language-bash">modinfo ~/nrforge-lab/thirdparty/gtp5g-v0.10.2/gtp5g.ko | grep -E '^version|vermagic'
+</code></pre>
+<p><code>version</code> 应是 0.10.2，<code>vermagic</code> 里的内核版本应和 <code>uname -r</code> 一样。加载模块后检查用例能不能跑，应显示“可以运行”：</p>
+<pre><code class="language-bash">./lab check X4-ATTACH
+</code></pre>
+<h2 id="5-跑一个用例">5. 跑一个用例</h2>
+<p>先加载模块（见上面）。内容和 Open5GS 的 <code>X3-ATTACH</code> 相同。它要用 root，所以只能在终端里运行，在 NRForge-Lab 的目录里：</p>
+<pre><code class="language-bash">./lab run X4-ATTACH
+</code></pre>
+<p>它会问 sudo 的密码。不要在前面自己加 <code>sudo</code>。只有测试脚本用 root 运行；结果属于你的用户，也显示在测试页面上。用 root 运行时，抓包里只有核心网和基站之间的接口。</p>
+<p>也可以在页面“定制系统”里选 free5GC 作核心网，见使用说明。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>用例</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-X4-2UE.html">X4-2UE</a></td>
+<td>2 个 UE 同时在线</td>
+</tr>
+<tr>
+<td><a href="case-X4-XN.html">X4-XN</a></td>
+<td>Xn 切换</td>
+</tr>
+<tr>
+<td><a href="case-X4-IDLE.html">X4-IDLE</a></td>
+<td>空闲和寻呼。因为 free5GC 的缺陷不能全部通过</td>
+</tr>
+<tr>
+<td><a href="case-X4-NG.html">X4-NG</a></td>
+<td>NG 切换。因为 free5GC 的缺陷总是失败</td>
+</tr>
+<tr>
+<td><a href="case-X4-DU-REEST.html">X4-DU-REEST</a></td>
+<td>加密时的 DU 间切换和重建（模拟 PHY）</td>
+</tr>
+<tr>
+<td><a href="case-X4-NEA2.html">X4-NEA2</a></td>
+<td>加密，NEA2 和 NIA2（模拟 PHY）</td>
+</tr>
+<tr>
+<td><a href="case-X4-XN-SEC.html">X4-XN-SEC</a></td>
+<td>加密时的 Xn 切换（模拟 PHY）</td>
+</tr>
+<tr>
+<td><code>IDLE-…-F5GC</code>、<code>SES-…-F5GC</code>、<code>REC-…-F5GC</code></td>
+<td>接我们的基站和 UE：空闲寻呼、会话和故障恢复，新加 22 个，例如 <code>IDLE-2GNB-F5GC</code>，步骤见 <a href="case-IDLE-2GNB.html">IDLE-2GNB</a>（模拟 PHY）。空闲的用例多数受上面 <code>X4-IDLE</code> 的同一个缺陷影响，会失败</td>
+</tr>
+<tr>
+<td><code>ACC-…-F5GC</code>、<code>SEC-…-F5GC</code>、<code>ERR-…-F5GC</code>、<code>DATA-…-F5GC</code>、<code>RACE-…-F5GC</code> 等</td>
+<td>接我们的基站和 UE：注册和安全、拒绝和上限、数据面、流程冲突，再加 29 个。例如 <code>RACE-TWICE-F5GC</code>，步骤见 <a href="case-RACE-TWICE.html">RACE-TWICE</a>（模拟 PHY）</td>
+</tr>
+<tr>
+<td><code>LOST-…-F5GC</code></td>
+<td>接我们的基站和 UE：NAS 消息丢失，核心网要重发，12 个，例如 <code>LOST-SMC-F5GC</code>，步骤见 <a href="case-LOST-SMC.html">LOST-SMC</a>（模拟 PHY）</td>
+</tr>
+<tr>
+<td><a href="case-X0-F5GC-UERANSIM.html">X0-F5GC-UERANSIM</a></td>
+<td>接 UERANSIM，没有我们的程序</td>
+</tr>
+<tr>
+<td><code>X0-F5GC-UERANSIM-…</code></td>
+<td>接 UERANSIM 的另外 100 个用例，见 <a href="thirdparty-ueransim.html#4-%E8%B7%91%E4%B8%80%E4%B8%AA%E7%94%A8%E4%BE%8B">UERANSIM</a></td>
+</tr>
+<tr>
+<td><a href="case-X0-F5GC-OCUDU.html">X0-F5GC-OCUDU</a></td>
+<td>接 OCUDU 基站和 OAI 终端，没有我们的程序</td>
+</tr>
+<tr>
+<td><a href="case-X0-F5GC-OAI.html">X0-F5GC-OAI</a></td>
+<td>接 OAI 基站和终端，没有我们的程序</td>
+</tr>
+<tr>
+<td><code>X0-F5GC-OAI-…</code></td>
+<td>接 OAI 基站和终端的另外 85 个用例：注册、安全、会话、空闲、重建、切换、信道模型、小区和各种信道配置、MIMO、故障恢复。例如 <code>X0-F5GC-OAI-IDLE</code>，步骤见 <a href="case-X0-O5GS-OAI-IDLE.html">X0-O5GS-OAI-IDLE</a></td>
+</tr>
+<tr>
+<td><code>X0-F5GC-OCUDU-…</code></td>
+<td>接 OCUDU 基站和 OAI 终端的另外 59 个用例，内容同上，没有切换和信道模型。例如 <code>X0-F5GC-OCUDU-IDLE</code>，步骤见 <a href="case-X0-O5GS-OCUDU-IDLE.html">X0-O5GS-OCUDU-IDLE</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="配置">配置</h2>
+<p>脚本从 <code>config/*.yaml</code> 生成配置，改了这些：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>改成</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完整性算法</td>
+<td>NIA1，缺省是 NIA2</td>
+<td>测试用的 UE 使用 NIA1</td>
+</tr>
+<tr>
+<td>PLMN</td>
+<td>001/01，缺省 208/93</td>
+<td>和基站、UE 一致</td>
+</tr>
+<tr>
+<td>切片</td>
+<td>SST 1，去掉 SD</td>
+<td>和基站、UE 一致</td>
+</tr>
+<tr>
+<td>N2、N3 地址，地址池，DNN</td>
+<td>和我们的 5GC 相同</td>
+<td>基站的配置不用改</td>
+</tr>
+<tr>
+<td>CHF 的话单上传</td>
+<td>关掉</td>
+<td>见下面的已知问题</td>
+</tr>
+</tbody>
+</table></div>
+<p>我们的 CU-CP 同时要打开 <code>m2.cp.ng_ue_on_stream0</code>，脚本会自动打开。</p>
+<h2 id="已知问题">已知问题</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>部分</th>
+<th>问题</th>
+<th>影响和处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UPF</td>
+<td>UE 空闲时缓存的下行包不会送出</td>
+<td><code>X4-IDLE</code> 不能全部通过：寻呼和恢复正常，但缓存的包丢失。没有办法避开</td>
+</tr>
+<tr>
+<td>AMF</td>
+<td>检查切片时用了还没有收到的位置信息</td>
+<td><code>X4-NG</code>（NG 切换）总是失败。Xn 切换正常</td>
+</tr>
+<tr>
+<td>AMF</td>
+<td>UE 的信令发在 SCTP 0 号流上，不符合 TS 38.412</td>
+<td>在我们的 CU-CP 打开 <code>m2.cp.ng_ue_on_stream0</code></td>
+</tr>
+<tr>
+<td>CHF</td>
+<td>两个会话同时建立时，话单上传会卡住约 1 分钟</td>
+<td>关掉话单上传</td>
+</tr>
+</tbody>
+</table></div>
+<p>free5GC 启动和退出时自己会写一些错误日志，例如 NRF 拒绝 NEF 的令牌，不影响测试。</p>
+<h2 id="寻呼的已知问题">寻呼的已知问题</h2>
+<p>free5GC v4.3.0 在终端空闲后被寻呼时：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空闲时到达的下行包丢失</td>
+<td>UPF 没有把缓存的包送给恢复后的终端</td>
+</tr>
+<tr>
+<td>OAI-UE 恢复后上下行都不通（OAI 和 OCUDU 基站）</td>
+<td>free5GC 先发 Service Accept，之后才建立会话的无线承载。OAI-UE 只在收到 Service Accept 时启动用户面，这时承载还没有，之后也不再启动</td>
+</tr>
+<tr>
+<td>OAI-UE 接 NRForge-RAN：恢复失败</td>
+<td>基站没有带可选的 UE Context Request 时，free5GC 不更新 K_gNB，把旧的密钥发给基站，终端检查 SecurityModeCommand 失败</td>
+</tr>
+<tr>
+<td>无线比真实时间慢很多时恢复失败</td>
+<td>第一条 Initial Context Setup 还没有回应，free5GC 又发一条，基站再次启动安全，终端拒绝</td>
+</tr>
+</tbody>
+</table></div>
+<p>让终端重新接入就能恢复。</p>
+</main>
+<aside aria-label="本页内容"><a href="#1-安装依赖">1. 安装依赖</a><a href="#2-编译-free5gc">2. 编译 free5GC</a><a href="#3-编译内核模块-gtp5g">3. 编译内核模块 gtp5g</a><a href="#4-确认编译成功">4. 确认编译成功</a><a href="#5-跑一个用例">5. 跑一个用例</a><a href="#配置">配置</a><a href="#已知问题">已知问题</a><a href="#寻呼的已知问题">寻呼的已知问题</a></aside>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

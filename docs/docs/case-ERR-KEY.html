@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERR-KEY：UE 的密钥不对，鉴权失败（模拟 PHY） · NRForge-Lab</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab 文档</strong><a href="/nrforge-online/">首页</a><a id="language" lang="en" href="en/case-ERR-KEY.html">English</a></header>
+<div class="columns">
+<nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html">功能</a><a href="compare.html">功能对比</a><a href="tests.html" aria-current="page">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="err-key-ue-的密钥不对-鉴权失败-模拟-phy">ERR-KEY：UE 的密钥不对，鉴权失败（模拟 PHY）</h1>
+<p>分类：异常情况</p>
+<p>UE1 的密钥和核心网里的不同。UE1 要发现网络的鉴权不对并终止注册，核心网也要结束这次注册；密钥正确的 UE2 不受影响。</p>
+<h2 id="步骤">步骤</h2>
+<ol>
+<li>两个 UE 发注册请求</li>
+<li>UE1 鉴权失败，没有注册成功</li>
+<li>核心网等不到回答，结束 UE1 的注册</li>
+<li>UE2 注册成功，ping 5 次</li>
+</ol>
+<h2 id="运行">运行</h2>
+<p>在测试页面选这个用例，点“开始测试”；或者用命令行：</p>
+<pre><code class="language-bash">./lab run ERR-KEY
+</code></pre>
+<p>约 1 分钟。用到 NRForge-RAN、NRForge-5GC。测试脚本：本仓库 <code>nrlab/scenario.py</code> 的 <code>wrong_key</code>，判定标准也在里面。</p>
+<p><a href="tests.html#%E6%80%8E%E6%A0%B7%E7%9C%8B%E7%BB%93%E6%9E%9C">怎样看结果</a> · <a href="pcap.html">怎样看 pcap</a></p>
+</main>
+<aside aria-label="本页内容"><a href="#步骤">步骤</a><a href="#运行">运行</a></aside>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

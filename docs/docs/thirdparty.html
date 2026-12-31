@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第三方软件 · NRForge-Lab</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab 文档</strong><a href="/nrforge-online/">首页</a><a id="language" lang="en" href="en/thirdparty.html">English</a></header>
+<div class="columns">
+<nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html">功能</a><a href="compare.html">功能对比</a><a href="tests.html">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html" aria-current="page">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="第三方软件">第三方软件</h1>
+<p>用来和我们的系统互通的第三方软件：从哪里下载、怎样编译、怎样和我们的系统连起来。</p>
+<blockquote>
+<p><strong>目前的状态：</strong> 2026-12-28 在干净的 Ubuntu 24.04（WSL2 的内核）里按这些文档装好依赖、下载并编译了全部软件，命令没有改动。2026-12-29：这样编译的 Open5GS、UERANSIM、OCUDU 和 OAI，以及 free5GC 和 gtp5g，互相连接的六种组合都通过（见下面的表）。2026-12-31：在新的干净系统里用 <code>./lab thirdparty all</code> 从零装好五个软件，包括下载 43 分钟，再各跑一个用例，都通过。第三方软件专用的用例现在有 439 个，多数是后来加的。结果见<a href="interop.html#%E5%85%A8%E9%83%A8%E4%BA%92%E9%80%9A%E7%94%A8%E4%BE%8B%E7%9A%84%E7%BB%93%E6%9E%9C-2026-12-31">互通</a>。X6 和 X7 的用例从 1.0.3 起可以运行。</p>
+</blockquote>
+<p><strong>不是必需的</strong>，只跑我们自己的用例时可以跳过。测过什么、结果如何见<a href="interop.html">互通</a>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>软件</th>
+<th>版本</th>
+<th>用作</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open5GS</td>
+<td>v2.8.0</td>
+<td>核心网</td>
+<td><a href="thirdparty-open5gs.html">安装 Open5GS</a></td>
+</tr>
+<tr>
+<td>free5GC</td>
+<td>v4.3.0，内核模块 gtp5g v0.10.2</td>
+<td>核心网</td>
+<td><a href="thirdparty-free5gc.html">安装 free5GC</a>，要 root</td>
+</tr>
+<tr>
+<td>UERANSIM</td>
+<td>v3.4.0</td>
+<td>基站和终端，没有真实空口</td>
+<td><a href="thirdparty-ueransim.html">安装 UERANSIM</a></td>
+</tr>
+<tr>
+<td>OCUDU</td>
+<td>release_26_10</td>
+<td>基站</td>
+<td><a href="thirdparty-ocudu.html">安装 OCUDU</a></td>
+</tr>
+<tr>
+<td>OpenAirInterface（OAI）</td>
+<td>2026.w50</td>
+<td>基站和终端</td>
+<td><a href="thirdparty-oai.html">安装 OAI</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>每个软件都固定版本，源码不改。换成别的版本可能不能用：测试脚本按目录名找它们，配置也是按这个版本写的。</p>
+<p>我们不提供这些软件的源码或程序，只从它们的官方地址下载。它们各有自己的许可证，例如 Open5GS 和 UERANSIM 是 AGPL-3.0，使用前请自己确认。</p>
+<h2 id="自动安装">自动安装</h2>
+<p>先完成安装，S1 能通过。在 NRForge-Lab 的目录里，列出五个软件装了没有：</p>
+<pre><code class="language-bash">./lab thirdparty
+</code></pre>
+<p>下载、编译并检查选中的软件，名称是 <code>ueransim</code>、<code>open5gs</code>、<code>free5gc</code>、<code>oai</code>、<code>ocudu</code>，可以写几个：</p>
+<pre><code class="language-bash">./lab thirdparty ueransim open5gs
+</code></pre>
+<p>全部安装，约 40 分钟，另加下载：</p>
+<pre><code class="language-bash">./lab thirdparty all
+</code></pre>
+<ul>
+<li>要用 <code>sudo</code> 安装系统软件包时，它先列出命令，问过才执行。只支持 Ubuntu 24.04。不要在前面自己加 <code>sudo</code>。</li>
+<li>Open5GS 和 free5GC 要 MongoDB，所以会添加 MongoDB 的软件源。</li>
+<li>一次只编译一个，用 2 个线程；这时不能跑用例。</li>
+<li>中断或失败后，再运行一次同样的命令会接着做；已经装好的会跳过。日志在 <code>~/nrforge-lab/thirdparty/log/</code>。</li>
+<li>free5GC 的内核模块也会编译，但<strong>加载要自己做</strong>，每次重启 WSL 后都要：它在最后显示命令，<code>./lab thirdparty</code> 也会显示。WSL 更新内核后，再运行一次 <code>./lab thirdparty free5gc</code>。</li>
+<li>最后它写出每个软件的第一个用例，跑通才算真正能用。</li>
+</ul>
+<p>下面和各软件的说明页是手工安装的步骤，内容相同。自动安装失败，或者想知道做了什么时再看。</p>
+<h2 id="从哪里开始">从哪里开始</h2>
+<ol>
+<li>手工安装时，先完成下面的<a href="#%E5%87%86%E5%A4%87">准备</a>。</li>
+<li>按想测的内容选软件，不用全装：</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>想测什么</th>
+<th>要装的软件</th>
+<th>第一个用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>我们的 5GC，最简单</td>
+<td>UERANSIM</td>
+<td><code>X1-2GNB</code></td>
+</tr>
+<tr>
+<td>我们的基站和终端</td>
+<td>Open5GS</td>
+<td><code>X3-ATTACH</code></td>
+</tr>
+<tr>
+<td>我们的基站和真实 PHY</td>
+<td>OAI</td>
+<td><code>X5-ATTACH</code></td>
+</tr>
+<tr>
+<td>我们的 5GC，接有物理层的基站</td>
+<td>OAI；接 OCUDU 基站时加 OCUDU</td>
+<td><code>X2-OAI-LOAD</code>、<code>X2-OCUDU-LOAD</code></td>
+</tr>
+<tr>
+<td>我们的基站和终端，接第二种核心网</td>
+<td>free5GC，要 root</td>
+<td><code>X4-ATTACH</code></td>
+</tr>
+</tbody>
+</table></div>
+<ol start="3">
+<li>用上面的命令安装，或者打开这个软件的说明页手工做：安装依赖、下载和编译、确认编译成功。然后跑第一个用例。</li>
+<li>第一个用例通过后，再跑同一组的其他用例，见<a href="#%E6%80%8E%E6%A0%B7%E8%BF%90%E8%A1%8C">怎样运行</a>。</li>
+<li>没有通过时，先看<a href="#%E7%BB%93%E6%9E%9C%E5%92%8C%E6%97%A5%E5%BF%97">结果和日志</a>，再看<a href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98">常见问题</a>。</li>
+</ol>
+<h2 id="准备">准备</h2>
+<p>先完成安装，S1 能通过。然后安装编译工具：</p>
+<pre><code class="language-bash">sudo apt install -y build-essential git cmake ninja-build pkg-config curl
+</code></pre>
+<p>所有第三方软件放在同一个目录：</p>
+<pre><code class="language-bash">mkdir -p ~/nrforge-lab/thirdparty/deps
+</code></pre>
+<p>目录名必须和下面一样，测试脚本才找得到：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>目录</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>~/nrforge-lab/thirdparty/open5gs-v2.8.0</code></td>
+<td>Open5GS，程序在 <code>install/</code></td>
+</tr>
+<tr>
+<td><code>~/nrforge-lab/thirdparty/free5gc-v4.3.0</code></td>
+<td>free5GC，程序在 <code>bin/</code> 和 <code>webconsole/bin/</code></td>
+</tr>
+<tr>
+<td><code>~/nrforge-lab/thirdparty/UERANSIM-v3.4.0</code></td>
+<td>UERANSIM，程序在 <code>build/</code></td>
+</tr>
+<tr>
+<td><code>~/nrforge-lab/thirdparty/ocudu-release_26_10</code></td>
+<td>OCUDU，程序在 <code>build/apps/gnb/</code></td>
+</tr>
+<tr>
+<td><code>~/nrforge-lab/thirdparty/openairinterface5g-2026.w50</code></td>
+<td>OAI，程序在 <code>build/</code></td>
+</tr>
+<tr>
+<td><code>~/nrforge-lab/thirdparty/deps</code></td>
+<td>编译时用的其他东西</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="编译和内存">编译和内存</h2>
+<p>C++ 编译很占内存：编译线程开得太多，会把 WSL 的内存用完，WSL 会整个重启。所以这里的命令都只用 2 个线程（<code>-j2</code>）。</p>
+<ul>
+<li>一次只编译一个软件，编译时不要跑用例。</li>
+<li>OCUDU 和 OAI 按本机的 CPU 优化，要在运行它的机器上编译，不能拷到另一台机器用。</li>
+</ul>
+<p>2026-12-28 在一台 24 核、15 GB 内存的 WSL2 上，用 2 个线程、最低优先级测得：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>软件</th>
+<th>时间</th>
+<th>内存峰值</th>
+<th>磁盘</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UERANSIM</td>
+<td>2 分钟</td>
+<td>0.6 GB</td>
+<td>0.2 GB</td>
+</tr>
+<tr>
+<td>Open5GS</td>
+<td>2 分钟</td>
+<td>0.3 GB</td>
+<td>0.6 GB</td>
+</tr>
+<tr>
+<td>free5GC</td>
+<td>1 分钟</td>
+<td>1.8 GB</td>
+<td>0.5 GB</td>
+</tr>
+<tr>
+<td>gtp5g，包括 WSL 内核的符号表</td>
+<td>9 分钟</td>
+<td>2.4 GB</td>
+<td>3.5 GB</td>
+</tr>
+<tr>
+<td>OCUDU</td>
+<td>17 分钟</td>
+<td>1.6 GB</td>
+<td>0.5 GB</td>
+</tr>
+<tr>
+<td>OAI，基站和终端</td>
+<td>6 分钟</td>
+<td>1.6 GB</td>
+<td>1.9 GB</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="怎样运行">怎样运行</h2>
+<p>先检查软件是否装好。能跑时显示“可以运行”，不能时写明原因，例如缺少哪个软件、在哪个目录里找：</p>
+<pre><code class="language-bash">./lab check X1-2GNB
+</code></pre>
+<p>再运行。在网页里打开“第三方互通”，或者用命令行，例如 <code>./lab run X1-2GNB</code>。编号按组合分组：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>我们的</th>
+<th>第三方的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X0</td>
+<td>没有</td>
+<td>核心网、基站和终端</td>
+</tr>
+<tr>
+<td>X1</td>
+<td>5GC</td>
+<td>UERANSIM</td>
+</tr>
+<tr>
+<td>X2</td>
+<td>5GC</td>
+<td>OCUDU 或 OAI 基站，OAI 终端</td>
+</tr>
+<tr>
+<td>X3</td>
+<td>基站和 UE</td>
+<td>Open5GS</td>
+</tr>
+<tr>
+<td>X4</td>
+<td>基站和 UE</td>
+<td>free5GC</td>
+</tr>
+<tr>
+<td>X5</td>
+<td>5GC 和基站</td>
+<td>OAI 终端</td>
+</tr>
+<tr>
+<td>X6</td>
+<td>5GC 和终端</td>
+<td>OCUDU 基站</td>
+</tr>
+<tr>
+<td>X7</td>
+<td>5GC 和终端</td>
+<td>OAI 基站</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>页面不能运行的用例会写明原因，例如没有装好哪个软件。批量运行时跳过它们。</li>
+<li><strong>free5GC 的用例要 root</strong>，只能在终端里运行，见<a href="thirdparty-free5gc.html">安装 free5GC</a>。结果仍显示在页面上。</li>
+<li>脚本在私有的网络空间里启动一切，跑完自动清理，不碰已经启动的核心网。</li>
+<li>第三方软件的配置在运行时生成，写在结果目录里，不用自己改。各页的“配置”一节说明改了什么。</li>
+<li>软件不在 <code>~/nrforge-lab/thirdparty</code> 时，在 <code>local.toml</code> 里写 <code>thirdparty = &quot;目录&quot;</code>。</li>
+</ul>
+<h2 id="结果和日志">结果和日志</h2>
+<p>通过时显示 <code>PASS：18/18 项检查通过</code>，失败时列出没有通过的检查。结果目录是 <code>~/nrforge-lab/runs/&lt;时间&gt;-&lt;用例&gt;/</code>，里面的 <code>all.pcap</code> 是抓包，见<a href="pcap.html">看 pcap</a>。第三方软件的日志在 <code>out/</code> 下的一个目录里，多数用例叫 <code>run</code>，有些叫 <code>N1</code> 这样的编号：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>command.log</code></td>
+<td>每项检查的结果，失败时先看这里</td>
+</tr>
+<tr>
+<td><code>core-log/*.log</code></td>
+<td>Open5GS 或 free5GC 各进程的日志（X0、X3、X4）</td>
+</tr>
+<tr>
+<td><code>core-conf/*.yaml</code></td>
+<td>本次给 Open5GS 或 free5GC 的配置（X0、X3、X4）</td>
+</tr>
+<tr>
+<td><code>gnb.log</code>、<code>gnb0.log</code>、<code>gnb1.log</code></td>
+<td>第三方基站的日志。OAI 的 F1 切换是 <code>cu.log</code>、<code>du1.log</code>、<code>du2.log</code></td>
+</tr>
+<tr>
+<td><code>ue.log</code>、<code>ue0.log</code>、<code>ue1.log</code></td>
+<td>第三方终端的日志</td>
+</tr>
+<tr>
+<td><code>radio/</code></td>
+<td>本次给第三方基站和终端的配置</td>
+</tr>
+</tbody>
+</table></div>
+<p>其他文件见结果在哪里。</p>
+<h2 id="常见问题">常见问题</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因和处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“没有装好 ……”</td>
+<td>目录名或版本不对，或者没有编译完。括号里是它要找的目录，后面是安装命令</td>
+</tr>
+<tr>
+<td><code>./lab thirdparty</code> 说“没有动它”</td>
+<td>这个目录里是别的版本，或者不是用 <code>git clone</code> 下载的。移走后再运行</td>
+</tr>
+<tr>
+<td>编译时 WSL 重启，或者编译器被杀掉</td>
+<td>内存不够。关掉别的程序，保持 <code>-j2</code>，重新执行同一条编译命令，会接着编译</td>
+</tr>
+<tr>
+<td>下载中断</td>
+<td>删掉没有下载完的目录，再执行一次 <code>git clone</code></td>
+</tr>
+<tr>
+<td><code>libparams_libconfig.so</code> 找不到</td>
+<td>OAI 编译后目录被搬走或改名。要重新编译</td>
+</tr>
+<tr>
+<td><code>mongod does not answer</code></td>
+<td>结果目录的路径太长。它加上 <code>/out/run/core-db/mongodb-27017.sock</code> 不能超过 107 个字符，把 <code>local.toml</code> 里的 <code>home</code> 改短</td>
+</tr>
+<tr>
+<td>“没有加载内核模块 gtp5g”</td>
+<td>重启 WSL 后要再加载一次，见<a href="thirdparty-free5gc.html#%E5%8A%A0%E8%BD%BD%E6%A8%A1%E5%9D%97">加载模块</a></td>
+</tr>
+<tr>
+<td>用例失败，但软件已装好</td>
+<td>先看用例页里“已知的结果”和<a href="interop.html#%E7%AC%AC%E4%B8%89%E6%96%B9%E8%BD%AF%E4%BB%B6%E7%9A%84%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98">已知问题</a>，再跑下面的 X0，判断是不是第三方软件自己的问题</td>
+</tr>
+</tbody>
+</table></div>
+<p>不再需要某个软件时，直接删掉它的目录。它没有装进系统；用 <code>apt</code> 装的依赖留着没有影响。</p>
+<h2 id="先确认第三方软件本身能用">先确认第三方软件本身能用</h2>
+<p>先跑 X0：核心网、基站和终端都是第三方的，不经过我们的任何程序。通过以后再和我们互通，失败时就不用怀疑第三方软件没装好。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>用例</th>
+<th>基站</th>
+<th>终端</th>
+<th>接 Open5GS</th>
+<th>接 free5GC</th>
+<th>CPU（Open5GS）</th>
+<th>内存峰值（Open5GS）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X0-…-UERANSIM</code></td>
+<td>2 个 UERANSIM</td>
+<td>2 个 UERANSIM</td>
+<td>通过，丢包 0</td>
+<td>通过，丢包 0</td>
+<td>0.2 核</td>
+<td>0.3 GB</td>
+</tr>
+<tr>
+<td><code>X0-…-OCUDU</code></td>
+<td>OCUDU</td>
+<td>OAI</td>
+<td>通过，丢包 0</td>
+<td>通过，丢包 0</td>
+<td>平均 3 核，最忙 4.5 核</td>
+<td>3.2 GB</td>
+</tr>
+<tr>
+<td><code>X0-…-OAI</code></td>
+<td>OAI</td>
+<td>OAI，注册两次</td>
+<td>通过，丢包 0</td>
+<td>通过，丢包 0</td>
+<td>平均 3 核，最忙 4.2 核</td>
+<td>1.2 GB</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="测试用户">测试用户</h2>
+<p>各软件用的是同一个公开的测试用户：PLMN 001/01，TAC 1，切片 SST 1，DNN <code>nrforge-lab</code>。密钥是公开的测试值，不能用于真实用户。</p>
+</main>
+<aside aria-label="本页内容"><a href="#自动安装">自动安装</a><a href="#从哪里开始">从哪里开始</a><a href="#准备">准备</a><a href="#编译和内存">编译和内存</a><a href="#怎样运行">怎样运行</a><a href="#结果和日志">结果和日志</a><a href="#常见问题">常见问题</a><a href="#先确认第三方软件本身能用">先确认第三方软件本身能用</a><a href="#测试用户">测试用户</a></aside>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

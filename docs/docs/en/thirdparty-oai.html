@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAirInterface (OAI) · NRForge-Lab</title>
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab documentation</strong><a href="/nrforge-online/">Home</a><a id="language" lang="zh-CN" href="../thirdparty-oai.html">中文</a></header>
+<div class="columns">
+<nav aria-label="Chapters"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="compare.html">Comparison</a><a href="tests.html">Test cases</a><a href="pcap.html">Reading a pcap</a><a href="interop.html">Interworking</a><a href="failures.html">Failing cases</a><a href="thirdparty.html">Third-party software</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part" aria-current="page">OAI</a></nav>
+<main>
+<h1 id="openairinterface-oai">OpenAirInterface (OAI)</h1>
+<p>Third-party gNB and UE, both with a complete physical layer. The UE is used to test our gNB, the gNB is used to test our UE, and the two together can test our 5GC.
+License CSSL v1.0, official website <a href="https://openairinterface.org">https://openairinterface.org</a>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Version</td>
+<td>2026.w50, commit <code>3d5e6488</code></td>
+</tr>
+<tr>
+<td>Source code</td>
+<td><a href="https://github.com/duranta-project/openairinterface5g">https://github.com/duranta-project/openairinterface5g</a></td>
+</tr>
+<tr>
+<td>Needs root</td>
+<td>Only to install the software packages</td>
+</tr>
+</tbody>
+</table></div>
+<p>The gNB (<code>nr-softmodem</code>) and the UE (<code>nr-uesoftmodem</code>) are in the same source code and are built together.</p>
+<p>One command can replace steps 1 to 3: <code>./lab thirdparty oai</code>, see <a href="thirdparty.html#automatic-installation">Automatic installation</a>. To do it by hand, first complete the <a href="thirdparty.html#preparation">preparation for third-party software</a>.</p>
+<h2 id="1-install-the-dependencies">1. Install the dependencies</h2>
+<pre><code class="language-bash">sudo apt install -y automake autoconf libtool patch flex bison xxd zlib1g-dev libconfig-dev libreadline-dev libsctp-dev libssl-dev libyaml-cpp-dev libzmq3-dev
+</code></pre>
+<p>The SIMDE header files are also needed, in the version that OAI specifies:</p>
+<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty/deps &amp;&amp; git clone https://github.com/simd-everywhere/simde-no-tests.git simde &amp;&amp; git -C simde checkout 1c68d9ad60bf63f3fb527c4ee3b2319d828ffcc6
+</code></pre>
+<p>These steps replace OAI's own <code>build_oai -I</code>, which would use root to install files into <code>/usr</code> and <code>/opt</code>.</p>
+<h2 id="2-download-and-build">2. Download and build</h2>
+<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty &amp;&amp; git clone --depth 1 --branch 2026.w50 https://github.com/duranta-project/openairinterface5g.git openairinterface5g-2026.w50
+</code></pre>
+<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty/openairinterface5g-2026.w50 &amp;&amp; CPATH=$HOME/nrforge-lab/thirdparty/deps cmake -S . -B build -G Ninja -DOAI_ZMQ=ON -DENABLE_TELNETSRV=ON -DAUTO_DOWNLOAD_ASN1C=ON
+</code></pre>
+<pre><code class="language-bash">CPATH=$HOME/nrforge-lab/thirdparty/deps ninja -C ~/nrforge-lab/thirdparty/openairinterface5g-2026.w50/build -j2 nr-softmodem nr-uesoftmodem rfsimulator oai_zmqdevif params_libconfig ldpc dfts telnetsrv
+</code></pre>
+<ul>
+<li><code>CPATH</code> lets the compiler find SIMDE; both commands need it.</li>
+<li><code>OAI_ZMQ</code> is for connecting to OCUDU; <code>ENABLE_TELNETSRV</code> is for making the gNB release an idle UE and start a handover.</li>
+</ul>
+<h2 id="3-confirm-that-the-build-succeeded">3. Confirm that the build succeeded</h2>
+<pre><code class="language-bash">ls ~/nrforge-lab/thirdparty/openairinterface5g-2026.w50/build/nr-softmodem ~/nrforge-lab/thirdparty/openairinterface5g-2026.w50/build/nr-uesoftmodem ~/nrforge-lab/thirdparty/openairinterface5g-2026.w50/build/librfsimulator.so ~/nrforge-lab/thirdparty/openairinterface5g-2026.w50/build/liboai_zmqdevif.so ~/nrforge-lab/thirdparty/openairinterface5g-2026.w50/build/libtelnetsrv_ci.so
+</code></pre>
+<p>It should list 5 files, with no error. The first two are the gNB and the UE; the others are the modules for rfsimulator, ZeroMQ and telnet. Then check whether the case can run; the command should print &quot;It can run&quot;:</p>
+<pre><code class="language-bash">./lab check X5-ATTACH
+</code></pre>
+<h2 id="4-run-a-case">4. Run a case</h2>
+<p>The OAI UE connects to our gNB and 5GC: registration, session, ping, deregistration.</p>
+<p>Run it in the NRForge-Lab directory, or click it under &quot;Third-party interworking&quot; on the web page:</p>
+<pre><code class="language-bash">./lab run X5-ATTACH
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Combination</th>
+<th>Attach</th>
+<th>2 Mbit/s in each direction</th>
+<th>Idle and paging</th>
+<th>Re-establishment after a broken link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OAI UE with our gNB</td>
+<td><a href="case-X5-ATTACH.html">X5-ATTACH</a></td>
+<td><a href="case-X5-LOAD.html">X5-LOAD</a></td>
+<td><a href="case-X5-IDLE.html">X5-IDLE</a></td>
+<td><a href="case-X5-REEST.html">X5-REEST</a></td>
+</tr>
+<tr>
+<td>OAI gNB with our UE</td>
+<td><a href="case-X7-ATTACH.html">X7-ATTACH</a></td>
+<td><a href="case-X7-LOAD.html">X7-LOAD</a></td>
+<td><a href="case-X7-IDLE.html">X7-IDLE</a></td>
+<td><a href="case-X7-REEST.html">X7-REEST</a></td>
+</tr>
+<tr>
+<td>OAI gNB and OAI UE</td>
+<td>Included in the cases to the right</td>
+<td><a href="case-X2-OAI-LOAD.html">X2-OAI-LOAD</a></td>
+<td><a href="case-X2-OAI-IDLE.html">X2-OAI-IDLE</a></td>
+<td>None</td>
+</tr>
+<tr>
+<td>OCUDU gNB and OAI UE</td>
+<td>Included in the cases to the right</td>
+<td><a href="case-X2-OCUDU-LOAD.html">X2-OCUDU-LOAD</a></td>
+<td><a href="case-X2-OCUDU-IDLE.html">X2-OCUDU-IDLE</a></td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<p>More functions:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-X5-NEA1.html">X5-NEA1</a></td>
+<td>Ciphering, NEA1 and NIA1 (real PHY)</td>
+</tr>
+<tr>
+<td><a href="case-X5-NEA2.html">X5-NEA2</a></td>
+<td>Ciphering, NEA2 and NIA2 (real PHY)</td>
+</tr>
+<tr>
+<td><a href="case-X5-UPI.html">X5-UPI</a></td>
+<td>User data integrity protection (real PHY)</td>
+</tr>
+<tr>
+<td><a href="case-X5-K3.html">X5-K3</a></td>
+<td>Minimum K1 and K2 of 3 (real PHY)</td>
+</tr>
+<tr>
+<td><a href="case-X5-TRS.html">X5-TRS</a></td>
+<td>Tracking reference signal (TRS) (real PHY)</td>
+</tr>
+<tr>
+<td><a href="case-X5-APCSI.html">X5-APCSI</a></td>
+<td>Aperiodic CSI (real PHY)</td>
+</tr>
+<tr>
+<td><a href="case-X5-CSIIM.html">X5-CSIIM</a></td>
+<td>CSI-IM interference measurement (real PHY)</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-NEA2.html">X2-OAI-NEA2</a></td>
+<td>Ciphering, NEA2 and NIA2</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-UPI.html">X2-OAI-UPI</a></td>
+<td>User data integrity protection</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-HO-F1.html">X2-OAI-HO-F1</a></td>
+<td>Handover between 2 DUs of the OAI gNB (F1)</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-HO-NG.html">X2-OAI-HO-NG</a></td>
+<td>Handover between 2 OAI gNBs, through the AMF (NG)</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-HO-XN.html">X2-OAI-HO-XN</a></td>
+<td>Handover between 2 OAI gNBs (Xn)</td>
+</tr>
+<tr>
+<td><code>X2-OAI-…</code></td>
+<td>With our 5GC, more procedures: several sessions and UEs, error handling, idle and paging, several handovers, restarts and broken connections, 42 in total, for example <a href="case-X2-OAI-4PDU.html">X2-OAI-4PDU</a></td>
+</tr>
+<tr>
+<td><a href="case-X5-2UE.html">X5-2UE</a></td>
+<td>2 UEs online at the same time (real PHY)</td>
+</tr>
+<tr>
+<td><a href="case-X5-DU-REEST.html">X5-DU-REEST</a></td>
+<td>After losing the cell, the connection is re-established in the cell of another DU (real PHY)</td>
+</tr>
+<tr>
+<td><a href="case-X5-CHANNEL.html">X5-CHANNEL</a></td>
+<td>With the NRForge channel simulator in between, without impairments; only confirms that the connection works (real PHY)</td>
+</tr>
+<tr>
+<td><code>X0-O5GS-OAI-…</code>, <code>X0-F5GC-OAI-…</code></td>
+<td>The core is replaced by Open5GS or free5GC, with the OAI UE and none of our programs: 85 each, for example <a href="case-X0-O5GS-OAI-IDLE.html">X0-O5GS-OAI-IDLE</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>OAI UE with our gNB: channel and cell</strong></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-X5-CH-NOISE.html">X5-CH-NOISE</a></td>
+<td>NRForge RF simulator, added noise</td>
+</tr>
+<tr>
+<td><a href="case-X5-CH-DELAY.html">X5-CH-DELAY</a></td>
+<td>NRForge RF simulator, delay of 3 km</td>
+</tr>
+<tr>
+<td><a href="case-X5-CH-CFO.html">X5-CH-CFO</a></td>
+<td>NRForge RF simulator, frequency offset</td>
+</tr>
+<tr>
+<td><a href="case-X5-CH-TDLA.html">X5-CH-TDLA</a></td>
+<td>NRForge RF simulator, TDL-A</td>
+</tr>
+<tr>
+<td><a href="case-X5-CH-TDLC.html">X5-CH-TDLC</a></td>
+<td>NRForge RF simulator, TDL-C</td>
+</tr>
+<tr>
+<td><a href="case-X5-CH-TDLC-10HZ.html">X5-CH-TDLC-10HZ</a></td>
+<td>NRForge RF simulator, TDL-C fading</td>
+</tr>
+<tr>
+<td><a href="case-X5-OAISIM-AWGN.html">X5-OAISIM-AWGN</a></td>
+<td>OAI rfsimulator, downlink AWGN</td>
+</tr>
+<tr>
+<td><a href="case-X5-OAISIM-TDLA.html">X5-OAISIM-TDLA</a></td>
+<td>OAI rfsimulator, downlink TDL-A</td>
+</tr>
+<tr>
+<td><a href="case-X5-OAISIM-TDLC.html">X5-OAISIM-TDLC</a></td>
+<td>OAI rfsimulator, downlink TDL-C</td>
+</tr>
+<tr>
+<td><a href="case-X5-CELL-FDD-20M.html">X5-CELL-FDD-20M</a></td>
+<td>FDD 20 MHz</td>
+</tr>
+<tr>
+<td><a href="case-X5-CELL-TDD-20M.html">X5-CELL-TDD-20M</a></td>
+<td>TDD 20 MHz</td>
+</tr>
+<tr>
+<td><a href="case-X5-CELL-TDD-100M.html">X5-CELL-TDD-100M</a></td>
+<td>TDD 100 MHz</td>
+</tr>
+<tr>
+<td><a href="case-X5-TDD-8D1U.html">X5-TDD-8D1U</a></td>
+<td>TDD, more downlink: 8 downlink, 1 uplink</td>
+</tr>
+<tr>
+<td><a href="case-X5-TDD-4D5U.html">X5-TDD-4D5U</a></td>
+<td>TDD, more uplink: 4 downlink, 5 uplink</td>
+</tr>
+<tr>
+<td><a href="case-X5-TDD-2PATTERNS.html">X5-TDD-2PATTERNS</a></td>
+<td>TDD with two patterns</td>
+</tr>
+<tr>
+<td><a href="case-X5-MIMO-2L.html">X5-MIMO-2L</a></td>
+<td>2 downlink layers</td>
+</tr>
+<tr>
+<td><a href="case-X5-MIMO-4L.html">X5-MIMO-4L</a></td>
+<td>4 downlink layers. <strong>Can not run</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>OAI gNB with our UE: ciphering, channel and cell</strong></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-X7-NEA1.html">X7-NEA1</a></td>
+<td>Ciphering NEA1</td>
+</tr>
+<tr>
+<td><a href="case-X7-NEA2.html">X7-NEA2</a></td>
+<td>Ciphering NEA2</td>
+</tr>
+<tr>
+<td><a href="case-X7-UPI.html">X7-UPI</a></td>
+<td>User plane integrity protection</td>
+</tr>
+<tr>
+<td><a href="case-X7-CH-IDEAL.html">X7-CH-IDEAL</a></td>
+<td>NRForge RF simulator, ideal channel</td>
+</tr>
+<tr>
+<td><a href="case-X7-CH-NOISE.html">X7-CH-NOISE</a></td>
+<td>NRForge RF simulator, added noise</td>
+</tr>
+<tr>
+<td><a href="case-X7-CH-DELAY.html">X7-CH-DELAY</a></td>
+<td>NRForge RF simulator, delay of 3 km</td>
+</tr>
+<tr>
+<td><a href="case-X7-CH-CFO.html">X7-CH-CFO</a></td>
+<td>NRForge RF simulator, frequency offset</td>
+</tr>
+<tr>
+<td><a href="case-X7-CH-TDLA.html">X7-CH-TDLA</a></td>
+<td>NRForge RF simulator, TDL-A</td>
+</tr>
+<tr>
+<td><a href="case-X7-CH-TDLC.html">X7-CH-TDLC</a></td>
+<td>NRForge RF simulator, TDL-C</td>
+</tr>
+<tr>
+<td><a href="case-X7-CH-TDLC-10HZ.html">X7-CH-TDLC-10HZ</a></td>
+<td>NRForge RF simulator, TDL-C fading</td>
+</tr>
+<tr>
+<td><a href="case-X7-OAISIM-AWGN.html">X7-OAISIM-AWGN</a></td>
+<td>OAI rfsimulator, uplink AWGN</td>
+</tr>
+<tr>
+<td><a href="case-X7-OAISIM-TDLA.html">X7-OAISIM-TDLA</a></td>
+<td>OAI rfsimulator, uplink TDL-A</td>
+</tr>
+<tr>
+<td><a href="case-X7-OAISIM-TDLC.html">X7-OAISIM-TDLC</a></td>
+<td>OAI rfsimulator, uplink TDL-C</td>
+</tr>
+<tr>
+<td><a href="case-X7-CELL-FDD-20M.html">X7-CELL-FDD-20M</a></td>
+<td>FDD 20 MHz</td>
+</tr>
+<tr>
+<td><a href="case-X7-CELL-TDD-20M.html">X7-CELL-TDD-20M</a></td>
+<td>TDD 20 MHz</td>
+</tr>
+<tr>
+<td><a href="case-X7-CELL-TDD-100M.html">X7-CELL-TDD-100M</a></td>
+<td>TDD 100 MHz</td>
+</tr>
+<tr>
+<td><a href="case-X7-TDD-8D1U.html">X7-TDD-8D1U</a></td>
+<td>TDD, more downlink: 8 downlink, 1 uplink</td>
+</tr>
+<tr>
+<td><a href="case-X7-TDD-4D5U.html">X7-TDD-4D5U</a></td>
+<td>TDD, more uplink: 4 downlink, 5 uplink</td>
+</tr>
+<tr>
+<td><a href="case-X7-TDD-2PATTERNS.html">X7-TDD-2PATTERNS</a></td>
+<td>TDD with two patterns</td>
+</tr>
+<tr>
+<td><a href="case-X7-MIMO-2L.html">X7-MIMO-2L</a></td>
+<td>2 downlink layers. <strong>Can not run</strong></td>
+</tr>
+<tr>
+<td><a href="case-X7-MIMO-4L.html">X7-MIMO-4L</a></td>
+<td>4 downlink layers. <strong>Can not run</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="radio-interface">Radio interface</h2>
+<p>There is no radio hardware; OAI's rfsimulator is used everywhere: samples are sent over TCP. A small program in between adjusts the timing, amplitude and pace; the scripts start it automatically.
+A channel can be added in two ways; most cases add none:</p>
+<ul>
+<li><strong>OAI's own channel model</strong> (option <code>chanmod</code>): computed by the OAI program that receives the signal. When OAI is only the UE (<code>X5-OAISIM-…</code>), only the downlink has a channel; when it is only the gNB (<code>X7-OAISIM-…</code>), only the uplink has one.</li>
+<li><strong>The channel simulator of NRForge-PHY</strong>, <code>nrforge_rfsim_channel</code> (<code>X5-CHANNEL</code>, <code>X5-CH-…</code>, <code>X7-CH-…</code>): placed in between; it can add noise, delay, multipath, Doppler and frequency offset in both uplink and downlink.</li>
+</ul>
+<p>ZeroMQ is used only when connecting to OCUDU.</p>
+<p>Our PHY is much slower than real time. So when our gNB or UE takes part, rates are calculated in air interface time, and the cases take longer.</p>
+<h2 id="configuration">Configuration</h2>
+<p><strong>OAI gNB</strong>: n78 TDD, 30 kHz, 40 MHz (106 PRB), based on the rfsimulator configuration that comes with OAI.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Integrity algorithm</td>
+<td>Only NIA1</td>
+<td>Both sides support it</td>
+</tr>
+<tr>
+<td><code>prach_ConfigurationIndex</code></td>
+<td>17 (format 0)</td>
+<td>The short preamble is used only in <code>X7-TDD-8D1U</code>, which passed</td>
+</tr>
+<tr>
+<td><code>do_CSIRS</code>, <code>do_SRS</code></td>
+<td>Off</td>
+<td>Our UE does not support those configurations of OAI</td>
+</tr>
+<tr>
+<td>PDCP and RLC sequence numbers</td>
+<td>12 bits</td>
+<td>Our UE supports only 12 bits</td>
+</tr>
+<tr>
+<td><code>min_rxtxtime</code></td>
+<td>3</td>
+<td>The OAI UE requires K2 to be at least 3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>When the OAI UE connects to our gNB</strong>, our gNB has:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Number of PUCCH symbols</td>
+<td>2</td>
+<td>Avoids PUCCH format 3 of the OAI UE, see below</td>
+</tr>
+<tr>
+<td>UCI compatibility (<code>--uci-compat</code>)</td>
+<td>On</td>
+<td>Adapts to the UCI of the OAI UE</td>
+</tr>
+<tr>
+<td>Link adaptation</td>
+<td>Off</td>
+<td>Start with the simplest configuration</td>
+</tr>
+</tbody>
+</table></div>
+<p>A normal user has no real-time priority when starting the programs, and can not lock much memory. The scripts handle this with <code>setpriv</code> and <code>prlimit</code>; root is not needed.</p>
+<h2 id="functions-the-ue-does-not-support">Functions the UE does not support</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PDSCH interleaving</td>
+<td>The gNB does not use interleaving for it, so this function has no third-party verification</td>
+</tr>
+<tr>
+<td>K1 and K2 below 3</td>
+<td>Not supported by default. The scripts change this to 2 with <code>--ue-capability-rx2tx 2</code></td>
+</tr>
+<tr>
+<td>PUCCH format 3</td>
+<td>Transmission is wrong, see below</td>
+</tr>
+<tr>
+<td>Handover when connected to our gNB</td>
+<td>The UE can not measure the neighbour cells and does not report event A3, see below</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="known-problems">Known problems</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Software</th>
+<th>Problem</th>
+<th>Effect and handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OAI UE</td>
+<td>The scrambling and some QPSK symbols of PUCCH format 3 do not conform to TS 38.211</td>
+<td>HARQ-ACK of 3 bits or more is not received. Let the gNB use a PUCCH of 2 symbols, then format 3 is not used</td>
+</tr>
+<tr>
+<td>OAI UE</td>
+<td>Two fields in the deregistration message do not conform to TS 24.501</td>
+<td>Our 5GC has relaxed its check</td>
+</tr>
+<tr>
+<td>OAI UE</td>
+<td>Declares support for RRC_INACTIVE, but exits by itself when it receives the command to enter that state</td>
+<td>Let the core not send the assistance information for RRC_INACTIVE; the UE then enters RRC_IDLE. <code>X5-IDLE</code> does this and passes</td>
+</tr>
+<tr>
+<td>OAI UE</td>
+<td>When the gNB does not list the PCIs of the neighbour cells, the UE searches by itself. From the synchronization signal of its own cell it wrongly detects 8 cells that do not exist. They fill all 8 places and are never cleared, so the real neighbour cell can not get in any more</td>
+<td>No handover when connected to our gNB. Our gNB does not list neighbour PCIs, which the specification allows. Re-establishment is used instead: <code>X5-DU-REEST</code></td>
+</tr>
+<tr>
+<td>OAI gNB</td>
+<td>Does not know AMF Configuration Update, nor the UE Context Modification Request after paging</td>
+<td>Answers each with an Error Indication; traffic is not affected. The scripts check the number and the cause; even one more counts as a failure</td>
+</tr>
+<tr>
+<td>OAI gNB</td>
+<td>Does not release the connection by itself when the UE is inactive</td>
+<td>The idle cases trigger it with the telnet command <code>rrc ctx_rel_req</code></td>
+</tr>
+</tbody>
+</table></div>
+</main>
+<aside aria-label="On this page"><a href="#1-install-the-dependencies">1. Install the dependencies</a><a href="#2-download-and-build">2. Download and build</a><a href="#3-confirm-that-the-build-succeeded">3. Confirm that the build succeeded</a><a href="#4-run-a-case">4. Run a case</a><a href="#radio-interface">Radio interface</a><a href="#configuration">Configuration</a><a href="#functions-the-ue-does-not-support">Functions the UE does not support</a><a href="#known-problems">Known problems</a></aside>
+</div>
+<script src="../docs.js"></script>
+</body>
+</html>

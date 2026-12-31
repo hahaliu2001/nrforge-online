@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X8-2GNB：NRForge-5GC 同时接 NRForge-RAN 和 UERANSIM 的基站（模拟 PHY） · NRForge-Lab</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab 文档</strong><a href="/nrforge-online/">首页</a><a id="language" lang="en" href="en/case-X8-2GNB.html">English</a></header>
+<div class="columns">
+<nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html">功能</a><a href="compare.html">功能对比</a><a href="tests.html" aria-current="page">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="x8-2gnb-nrforge-5gc-同时接-nrforge-ran-和-ueransim-的基站-模拟-phy">X8-2GNB：NRForge-5GC 同时接 NRForge-RAN 和 UERANSIM 的基站（模拟 PHY）</h1>
+<p>分类：与外部系统互通</p>
+<p>两家的基站同时连接一个核心网，各带自己的 1 个终端。两边都要能上网；一个基站停止时，另一个基站的终端不受影响。</p>
+<h2 id="步骤">步骤</h2>
+<ol>
+<li>NRForge-RAN 和它的 UE 接入：注册、建立会话</li>
+<li>UERANSIM 的基站（编号不同）NG Setup，它的终端注册、建立会话，两个地址不同</li>
+<li>两个终端同时 ping，全部要有回答</li>
+<li>停止 UERANSIM 的基站，期间我们的 UE ping 10 次，一个不丢，仍然注册</li>
+<li>UERANSIM 的基站重新启动，它的终端恢复数据</li>
+<li>停止 NRForge-RAN，UERANSIM 的终端 ping 不受影响</li>
+</ol>
+<h2 id="运行">运行</h2>
+<p>在测试页面选这个用例，点“开始测试”；或者用命令行：</p>
+<pre><code class="language-bash">./lab run X8-2GNB
+</code></pre>
+<p>约 2 分钟。用到 NRForge-RAN、NRForge-5GC、<a href="thirdparty-ueransim.html">UERANSIM</a>。测试脚本：本仓库 <code>nrlab/scenario.py</code> 的 <code>mixed_gnbs</code>，判定标准也在里面。</p>
+<p><a href="tests.html#%E6%80%8E%E6%A0%B7%E7%9C%8B%E7%BB%93%E6%9E%9C">怎样看结果</a> · <a href="pcap.html">怎样看 pcap</a></p>
+</main>
+<aside aria-label="本页内容"><a href="#步骤">步骤</a><a href="#运行">运行</a></aside>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+"""Write the site to docs/: the pages and the documentation of NRForge-Lab as they are, with web/online.js in place of its server.
+
+    python3 tools/build.py LAB      LAB: a checkout of NRForge-Lab
+
+What the site can not do is left out: the custom system needs a computer of one's own. The cases of open.txt can be run, the others only read.
+"""
+from __future__ import annotations
+
+import io
+import json
+import re
+import shutil
+import subprocess
+import sys
+import zipfile
+from dataclasses import asdict
+from pathlib import Path
+
+HERE = Path(__file__).parent.parent
+sys.path.insert(0, str(HERE / 'tools'))
+from request import OPEN, PER_USER  # noqa: E402
+
+REPO = 'hahaliu2001/nrforge-online'
+BASE = '/nrforge-online'  # where GitHub Pages shows this repository
+POLICY = "default-src 'self'; connect-src 'self' https://api.github.com"
+LEFT_OUT = ('install', 'usage')  # pages of the documentation about the Lab on a computer of one's own
+SCRIPTS = ('home.js', 'lab.js', 'lang.js')
+# The texts of the start page that are different here: Chinese of the Lab, Chinese here, English here.
+WORDS = [('在一台电脑上运行完整的 5G 系统', '在网上运行完整的 5G 系统', 'Run a complete 5G system online'),
+         ('核心网、基站和终端都在这台电脑上运行，空口由软件模拟，不需要无线电设备。每个用例启动一套自己的系统，结束后给出检查结果、抓包和日志。',
+          '核心网、基站和终端都在 GitHub 的一台电脑上运行，空口由软件模拟，不需要无线电设备。每次测试用一台新的电脑，互不影响，结束后给出检查结果和抓包。',
+          'The core network, the base station and the UE all run on one computer of GitHub; the radio is simulated in software. Each test gets a new computer, so tests do not affect each other, and ends with the results of its checks and a capture.'),
+         ('系统介绍、安装、使用方法、每个用例的说明，以及怎样用 Wireshark 看抓包。', '系统介绍、功能、每个用例的说明，以及怎样用 Wireshark 看抓包。',
+          'About the system, its features, a description of each case, and how to read the captures with Wireshark.')]
+CLOSED = '这个用例还没有在网上开放', 'This case can not be run online yet'
+
+
+# Sentences of the documentation that are different here.
+SENTENCES = {
+    'pcap.html': [('每次运行得到一个 <code>all.pcap</code>，', '在结果页面点“下载 pcap”，得到一个压缩包，里面的 <code>all.pcap</code> 是这次运行的抓包，'),
+                  ('在测试页面打开任一结果，点“Wireshark 配置”，下载 <code>nrforge-wireshark.zip</code>。', f'下载 <a href="{BASE}/files/nrforge-wireshark.zip">nrforge-wireshark.zip</a>。'),
+                  ('在结果页面点“下载解密后的 pcap”，用', '打开同一个压缩包里的 <code>all-clear.pcap</code>，它是解密后的，用'),
+                  ('按钮的语言和下载配置时测试页面的语言相同。要换语言，先切换页面，再下载一次配置，覆盖原来的。', '这里下载的配置，按钮是中文。要英文按钮，把页面换成英文，再下载一次，覆盖原来的。')],
+    'en/pcap.html': [('Open any result on the test page, click &quot;Wireshark profile&quot; and download <code>nrforge-wireshark.zip</code>.', f'Download <a href="{BASE}/files/en/nrforge-wireshark.zip">nrforge-wireshark.zip</a>.'),
+                     ('click <strong>&quot;Download deciphered pcap&quot;</strong> on the result page and open the file', 'open <code>all-clear.pcap</code> of the same archive, which is deciphered,'),
+                     ('The buttons are in the language that the test page had when you downloaded the profile. To change it, switch the page and download the profile again; the profile is replaced.',
+                      'The profile from this page has English buttons. For Chinese ones, switch the page to Chinese and download the profile again; the profile is replaced.')]}
+
+
+def once(text: str, old: str, new: str, times: int = 1) -> str:
+    """The Lab changes too: a text that is no longer there must not be missed in silence."""
+    if text.count(old) != times:
+        sys.exit(f'{old!r} is {text.count(old)} times in the Lab, not {times}')
+    return text.replace(old, new)
+
+
+def html(text: str) -> str:
+    text = once(text, '    <a href="/custom.html">定制系统</a>\n', '')
+    text = once(text, '<script src="/lang.js"></script>', f'<meta http-equiv="Content-Security-Policy" content="{POLICY}">\n<script src="/online.js"></script>\n<script src="/lang.js"></script>')
+    return re.sub(r'(href|src)="/', rf'\1="{BASE}/', text)
+
+
+def script(name: str, text: str) -> str:
+    if name == 'lang.js':
+        text = once(text, "localStorage.getItem(KEPT) === 'en'", "localStorage.getItem(KEPT) !== 'zh'")  # English, unless the visitor has chosen Chinese
+        text = once(text, 'link.slice(6)', f'link.slice({len(BASE) + 6})')
+        text = once(text, "'/english.json'", f"'{BASE}/english.json'")
+    if name == 'lab.js':
+        text = once(text, "'/tests.html'", f"'{BASE}/tests.html'")
+    return re.sub(r"(['`])/docs/", rf'\1{BASE}/docs/', text)
+
+
+def documents(files: dict[str, bytes]) -> dict[str, bytes]:
+    """Without the pages that are left out: not in the navigation, and a link to one of them is only its text."""
+    names = '|'.join(LEFT_OUT)
+    navigation = re.compile(r'(<nav .*?</nav>)', re.S)
+    link = re.compile(rf'<a href="(?:\.\./|en/)?(?:{names})\.html[^"]*"[^>]*>(.*?)</a>', re.S)
+    found = {}
+    for name, data in files.items():
+        if re.fullmatch(rf'(en/)?({names})\.html', name):
+            continue
+        if name.endswith('.html'):
+            parts = navigation.split(data.decode(), maxsplit=1)
+            data = ''.join(link.sub('' if part.startswith('<nav ') else r'\1', part) for part in parts).encode()
+        for old, new in SENTENCES.get(name, []):
+            data = once(data.decode(), old, new).encode()
+        found[name] = data
+    return found
+
+
+def again(archive) -> bytes:
+    """The same archive with fixed times: a new build is a new file only if the content is new."""
+    file = io.BytesIO()
+    with zipfile.ZipFile(archive) as old, zipfile.ZipFile(file, 'w', zipfile.ZIP_DEFLATED) as new:
+        for name in old.namelist():
+            info = zipfile.ZipInfo(name)
+            info.compress_type, info.external_attr = zipfile.ZIP_DEFLATED, 0o644 << 16
+            new.writestr(info, old.read(name))
+    return file.getvalue()
+
+
+def state(cases: dict, categories: dict, products: dict, combo: dict) -> dict:
+    """What /api/state of the Lab says, without its computer and its runs."""
+    def why(c) -> list[str]:
+        return [c.unable] if c.unable else [] if c.id in OPEN else [CLOSED[0]]
+    hidden = ('interop', 'chain', 'scenario', 'external', 'broken')
+    return {'cases': [({k: getattr(c, k) for k in ('id', 'base', 'core', 'title', 'thirdparty', 'unable', 'known')} if c.base else {k: v for k, v in asdict(c).items() if k not in hidden})
+                      | {'system': c.system, 'simulator': c.simulator, 'blocked': why(c)} for c in cases.values()],
+            'categories': categories, 'products': products, 'machine': None, 'combo': {k: combo[k] for k in ('name', 'ran', 'phy', 'fivegc')}}
+
+
+def build(lab: Path, site: Path) -> int:
+    sys.path.insert(0, str(lab))
+    from nrlab import docs, server
+    from nrlab.config import CATEGORIES, PRODUCTS, load_cases, load_local
+    from nrlab.language import english
+    cases, web = load_cases(), lab / 'nrlab/web'
+    if wrong := [c for c in OPEN if c not in cases or cases[c].unable]:
+        sys.exit(f"open.txt has cases that can not be opened: {', '.join(wrong)}")
+    files = {f'docs/{name}': data for name, data in documents(docs.build(cases, f'{BASE}/')).items()}
+    pages = {name: (web / name).read_text() for name in ('index.html', 'tests.html', 'interop.html')}
+    for old, new, _ in WORDS:
+        pages['index.html'] = once(pages['index.html'], old, new)
+    pages['index.html'], cards = re.subn(r'    <a class="card" href="/(custom|docs/thirdparty)\.html">.*</a>\n', '', pages['index.html'])
+    if cards != 2:
+        sys.exit('The cards of the start page have changed.')
+    files |= {name: html(text).encode() for name, text in pages.items()}
+    files |= {name: script(name, (web / name).read_text()).encode() for name in SCRIPTS}
+    files['lab.css'] = (web / 'lab.css').read_bytes()
+    online = (HERE / 'web/online.js').read_text()
+    for name, value in {'BASE': BASE, 'REPO': REPO, 'LIMIT': str(PER_USER)}.items():
+        online = online.replace(f'{{{{{name}}}}}', value)
+    files['online.js'] = online.encode()
+    more = [line.split('\t') for line in (HERE / 'web/english.tsv').read_text().splitlines()]
+    files['english.json'] = json.dumps(english() + more + [[new, text] for _, new, text in WORDS] + [list(CLOSED)], ensure_ascii=False).encode()
+    files['state.json'] = json.dumps(state(cases, CATEGORIES, {k: v[0] for k, v in PRODUCTS.items()}, load_local().combo), ensure_ascii=False).encode()
+    for name, in_english in ('files/nrforge-wireshark.zip', False), ('files/en/nrforge-wireshark.zip', True):
+        with server.wireshark(load_local(), in_english)[0] as archive:
+            files[name] = again(archive)
+    files['.nojekyll'] = b''
+    if site.exists():
+        shutil.rmtree(site)
+    for name, data in files.items():
+        (site / name).parent.mkdir(parents=True, exist_ok=True)
+        (site / name).write_bytes(data)
+    return len(files)
+
+
+def version(lab: Path) -> str:
+    """The commit of the Lab, for lab.txt: the runs at GitHub take the same one. Nothing if the checkout has changes."""
+    def git(*args: str) -> str:
+        return subprocess.run(['git', '-C', str(lab), *args], capture_output=True, text=True, check=True).stdout.strip()
+    return '' if git('status', '--porcelain') else git('rev-parse', 'HEAD')
+
+
+if __name__ == '__main__':
+    if commit := version(Path(sys.argv[1])):
+        (HERE / 'lab.txt').write_text(commit + '\n')
+    else:
+        print('The Lab has changes: lab.txt stays as it is. Only to look at, not to publish.')
+    print(build(Path(sys.argv[1]).resolve(), HERE / 'docs'), 'files')

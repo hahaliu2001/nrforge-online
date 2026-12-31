@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UERANSIM · NRForge-Lab</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab 文档</strong><a href="/nrforge-online/">首页</a><a id="language" lang="en" href="en/thirdparty-ueransim.html">English</a></header>
+<div class="columns">
+<nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html">功能</a><a href="compare.html">功能对比</a><a href="tests.html">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part" aria-current="page">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="ueransim">UERANSIM</h1>
+<p>第三方的基站和终端，用来测我们的 5GC。它没有真实的空口：基站和终端之间用 UDP 传消息，所以不能接我们的基站或终端。许可证 AGPL-3.0。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>版本</td>
+<td>v3.4.0，提交 <code>29cfa891</code></td>
+</tr>
+<tr>
+<td>源码</td>
+<td><a href="https://github.com/aligungr/UERANSIM">https://github.com/aligungr/UERANSIM</a></td>
+</tr>
+<tr>
+<td>需要 root</td>
+<td>只有安装软件包时</td>
+</tr>
+</tbody>
+</table></div>
+<p>第 1 到第 3 步可以用一条命令代替：<code>./lab thirdparty ueransim</code>，见<a href="thirdparty.html#%E8%87%AA%E5%8A%A8%E5%AE%89%E8%A3%85">自动安装</a>。手工做时，先完成<a href="thirdparty.html#%E5%87%86%E5%A4%87">第三方软件的准备</a>。</p>
+<h2 id="1-安装依赖">1. 安装依赖</h2>
+<pre><code class="language-bash">sudo apt install -y libsctp-dev
+</code></pre>
+<h2 id="2-下载和编译">2. 下载和编译</h2>
+<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty &amp;&amp; git clone --depth 1 --branch v3.4.0 https://github.com/aligungr/UERANSIM.git UERANSIM-v3.4.0
+</code></pre>
+<pre><code class="language-bash">make -C ~/nrforge-lab/thirdparty/UERANSIM-v3.4.0 build JOBS=2
+</code></pre>
+<p>不写 <code>JOBS=2</code> 时，它会用全部 CPU 编译。</p>
+<h2 id="3-确认编译成功">3. 确认编译成功</h2>
+<pre><code class="language-bash">~/nrforge-lab/thirdparty/UERANSIM-v3.4.0/build/nr-gnb --version
+</code></pre>
+<p>应显示 <code>v3.4.0</code>。再检查用例能不能跑，应显示“可以运行”：</p>
+<pre><code class="language-bash">./lab check X1-2GNB
+</code></pre>
+<h2 id="4-跑一个用例">4. 跑一个用例</h2>
+<p>我们的 5GC 接 2 个 UERANSIM 基站，每个带 1 个终端：注册、会话、ping、双向各 2 Mbit/s、去注册。</p>
+<p>在 NRForge-Lab 的目录里运行，或者在网页的“第三方互通”里点击：</p>
+<pre><code class="language-bash">./lab run X1-2GNB
+</code></pre>
+<p><a href="case-X8-2GNB.html">X8-2GNB</a> 让 NRForge-RAN 和 UERANSIM 的基站同时连接 NRForge-5GC，各带自己的 1 个终端；停止其中一个，另一个不受影响。</p>
+<p>更多功能，共 111 个。每个用例也可以把核心网换成 Open5GS 或 free5GC，这时没有 NRForge 的程序，步骤和检查相同，用来对照：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>用例</th>
+<th>内容</th>
+<th>Open5GS</th>
+<th>free5GC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-X1-RESYNC.html">X1-RESYNC</a></td>
+<td>鉴权重新同步</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-REREG.html">X1-REREG</a></td>
+<td>去注册后再注册</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-UE-RESTART.html">X1-UE-RESTART</a></td>
+<td>终端突然重启后再注册</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-UL.html">X1-IDLE-UL</a></td>
+<td>空闲时有上行数据</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-DL.html">X1-IDLE-DL</a></td>
+<td>空闲时有下行数据</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-PERIODIC.html">X1-PERIODIC</a></td>
+<td>周期性注册</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ALGORITHMS.html">X1-ALGORITHMS</a></td>
+<td>三种加密和完整性算法</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ALGORITHMS-MIXED.html">X1-ALGORITHMS-MIXED</a></td>
+<td>完整性和加密算法编号不同的 6 种组合</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ALGORITHM-ORDER.html">X1-ALGORITHM-ORDER</a></td>
+<td>按核心网的顺序选算法</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-EAP.html">X1-EAP</a></td>
+<td>EAP-AKA' 鉴权</td>
+<td>不能运行</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-SUCI.html">X1-SUCI</a></td>
+<td>SUCI 加密，方式 A 和 B</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-DEREG-5G-OFF.html">X1-DEREG-5G-OFF</a></td>
+<td>终端关闭 5G 时去注册</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-DEREG.html">X1-IDLE-DEREG</a></td>
+<td>空闲时去注册</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-OTHER-GNB.html">X1-IDLE-OTHER-GNB</a></td>
+<td>空闲时换到另一个基站</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-2TAC.html">X1-2TAC</a></td>
+<td>换到另一个跟踪区</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-REREG-10.html">X1-REREG-10</a></td>
+<td>去注册再注册 10 次</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ROUTING-ID.html">X1-ROUTING-ID</a></td>
+<td>SUCI 带其他路由标识</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-MNC-3.html">X1-MNC-3</a></td>
+<td>3 位的 MNC</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-SECURITY.html">X1-IDLE-SECURITY</a></td>
+<td>空闲恢复后沿用安全信息</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-IMEISV.html">X1-IMEISV</a></td>
+<td>终端报告 IMEISV</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-8UE.html">X1-IDLE-8UE</a></td>
+<td>8 个终端同时空闲再恢复</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-PDU.html">X1-IDLE-PDU</a></td>
+<td>空闲时请求新会话</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-PAGING-NO-ANSWER.html">X1-PAGING-NO-ANSWER</a></td>
+<td>寻呼没有回答</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-PAGING-SECOND.html">X1-PAGING-SECOND</a></td>
+<td>第一次寻呼没收到，重发后应答</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-PAGING-DATA.html">X1-PAGING-DATA</a></td>
+<td>寻呼时缓存的下行包不丢</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-PAGING-2GNB.html">X1-PAGING-2GNB</a></td>
+<td>两个基站同时寻呼</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-10.html">X1-IDLE-10</a></td>
+<td>空闲再恢复 10 次</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-GNB-RESTART.html">X1-IDLE-GNB-RESTART</a></td>
+<td>空闲时基站重启</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-UE-RESTART.html">X1-IDLE-UE-RESTART</a></td>
+<td>空闲时终端突然重启</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-2GNB.html">X1-2GNB</a></td>
+<td>2 个基站，各 1 个终端</td>
+<td><a href="case-X0-O5GS-UERANSIM.html">X0-O5GS-UERANSIM</a></td>
+<td><a href="case-X0-F5GC-UERANSIM.html">X0-F5GC-UERANSIM</a></td>
+</tr>
+<tr>
+<td><a href="case-X1-GNB-SAME-ID.html">X1-GNB-SAME-ID</a></td>
+<td>2 个基站用同一个编号</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-GNB-FAIL.html">X1-GNB-FAIL</a></td>
+<td>一个基站停止，另一个不受影响</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-GNB-RESTART.html">X1-GNB-RESTART</a></td>
+<td>收发数据时基站重启</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-8GNB.html">X1-8GNB</a></td>
+<td>8 个基站</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-8UE.html">X1-8UE</a></td>
+<td>8 个终端</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-COME-AND-GO.html">X1-COME-AND-GO</a></td>
+<td>一部分终端来，一部分走</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-16UE.html">X1-16UE</a></td>
+<td>16 个终端（Open5GS、free5GC 是 32 个）</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-2PDU.html">X1-2PDU</a></td>
+<td>1 个终端 2 个会话</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-PDU-AGAIN.html">X1-PDU-AGAIN</a></td>
+<td>会话释放后再建立</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-2PDU-SAME-DNN.html">X1-2PDU-SAME-DNN</a></td>
+<td>同一个数据网的 2 个会话</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-2PDU-IDLE.html">X1-2PDU-IDLE</a></td>
+<td>2 个会话时空闲和寻呼</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-PDU-RELEASE-ALL.html">X1-PDU-RELEASE-ALL</a></td>
+<td>一次释放全部会话</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-PDU-NO-DNN.html">X1-PDU-NO-DNN</a></td>
+<td>会话请求不带 DNN</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-PDU-NO-SLICE.html">X1-PDU-NO-SLICE</a></td>
+<td>会话请求不带切片</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-2PDU-RELEASE-DATA.html">X1-2PDU-RELEASE-DATA</a></td>
+<td>收发数据时释放另一个会话</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-2PDU-DATA.html">X1-2PDU-DATA</a></td>
+<td>2 个会话同时收发数据</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-15PDU.html">X1-15PDU</a></td>
+<td>15 个会话</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-2SLICE.html">X1-2SLICE</a></td>
+<td>2 个切片各 1 个会话</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-STATIC-IP.html">X1-STATIC-IP</a></td>
+<td>按签约分配固定地址</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-AMBR.html">X1-AMBR</a></td>
+<td>会话限速</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-SMALL-POOL.html">X1-SMALL-POOL</a></td>
+<td>地址用完</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ADDRESS-AGAIN.html">X1-ADDRESS-AGAIN</a></td>
+<td>地址能重复使用</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-2FLOW.html">X1-2FLOW</a></td>
+<td>1 个会话里 2 条 QoS 流</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-KEY.html">X1-ERR-KEY</a></td>
+<td>密钥不对</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-OPC.html">X1-ERR-OPC</a></td>
+<td>OPc 不对</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-NO-ALGORITHM.html">X1-ERR-NO-ALGORITHM</a></td>
+<td>没有共同的完整性算法</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-NO-CIPHERING.html">X1-ERR-NO-CIPHERING</a></td>
+<td>没有共同的加密算法</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-KEY-3.html">X1-ERR-KEY-3</a></td>
+<td>密钥不对的终端反复尝试</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-KEY-FIXED.html">X1-ERR-KEY-FIXED</a></td>
+<td>改正密钥后接入</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-EAP-KEY.html">X1-ERR-EAP-KEY</a></td>
+<td>EAP-AKA' 时密钥不对</td>
+<td>不能运行</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-SUCI-KEY-ID.html">X1-ERR-SUCI-KEY-ID</a></td>
+<td>SUCI 的公钥编号不存在</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-SUCI-KEY.html">X1-ERR-SUCI-KEY</a></td>
+<td>SUCI 的公钥不对</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-UNKNOWN.html">X1-ERR-UNKNOWN</a></td>
+<td>核心网里没有这个用户</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-DISABLED.html">X1-ERR-DISABLED</a></td>
+<td>用户已停用</td>
+<td>不能运行</td>
+<td>不能运行</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-DNN.html">X1-ERR-DNN</a></td>
+<td>DNN 写错</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-DNN-SUBSCRIPTION.html">X1-ERR-DNN-SUBSCRIPTION</a></td>
+<td>DNN 没有签约</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-DNN-SLICE.html">X1-ERR-DNN-SLICE</a></td>
+<td>DNN 不在所请求的切片里</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-PDU-LIMIT.html">X1-ERR-PDU-LIMIT</a></td>
+<td>超过会话数上限</td>
+<td>不能运行</td>
+<td>不能运行</td>
+</tr>
+<tr>
+<td><a href="case-X1-NEW-SUBSCRIPTION.html">X1-NEW-SUBSCRIPTION</a></td>
+<td>修改签约后重新注册</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-SLICE.html">X1-ERR-SLICE</a></td>
+<td>请求不存在的切片</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-ALL-SLICES.html">X1-ERR-ALL-SLICES</a></td>
+<td>请求的切片都没有</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-SLICE-PARTLY.html">X1-SLICE-PARTLY</a></td>
+<td>请求的切片只有一部分</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-PLMN.html">X1-ERR-PLMN</a></td>
+<td>基站的 PLMN 不对</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-TAC.html">X1-ERR-TAC</a></td>
+<td>基站的跟踪区不对</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-GNB-SLICE.html">X1-ERR-GNB-SLICE</a></td>
+<td>基站的切片不对</td>
+<td>能</td>
+<td>不能运行</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-GNB-LIMIT.html">X1-ERR-GNB-LIMIT</a></td>
+<td>基站数到上限</td>
+<td>能</td>
+<td>不能运行</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-UE-LIMIT.html">X1-ERR-UE-LIMIT</a></td>
+<td>终端数到上限</td>
+<td>能</td>
+<td>不能运行</td>
+</tr>
+<tr>
+<td><a href="case-X1-CORE-RESTART.html">X1-CORE-RESTART</a></td>
+<td>5GC 重启后恢复</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-RESTART-SQN.html">X1-RESTART-SQN</a></td>
+<td>核心网重启后鉴权序号不倒退</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-AMF-RESTART.html">X1-AMF-RESTART</a></td>
+<td>只重启 AMF</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-SMF-RESTART.html">X1-SMF-RESTART</a></td>
+<td>只重启 SMF</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-UPF-RESTART.html">X1-UPF-RESTART</a></td>
+<td>只重启 UPF</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-DATABASE-RESTART.html">X1-DATABASE-RESTART</a></td>
+<td>只重启用户数据库</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-AMF-NO-ANSWER.html">X1-AMF-NO-ANSWER</a></td>
+<td>注册时 AMF 不回答</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-SMF-NO-ANSWER.html">X1-SMF-NO-ANSWER</a></td>
+<td>建立会话时 SMF 不回答</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-SMF-DOWN-REG.html">X1-SMF-DOWN-REG</a></td>
+<td>SMF 停着时终端注册</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-UPF-DOWN-PDU.html">X1-UPF-DOWN-PDU</a></td>
+<td>UPF 停着时请求会话</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-DATABASE-DOWN.html">X1-DATABASE-DOWN</a></td>
+<td>用户数据库停着时注册</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-N2-CUT.html">X1-N2-CUT</a></td>
+<td>N2 连接中断</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-N3-CUT.html">X1-N3-CUT</a></td>
+<td>N3 中断几秒</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-NW-DEREG.html">X1-NW-DEREG</a></td>
+<td>网络发起去注册</td>
+<td>能</td>
+<td>不能运行</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-NW-DEREG.html">X1-IDLE-NW-DEREG</a></td>
+<td>空闲时网络去注册</td>
+<td>能</td>
+<td>不能运行</td>
+</tr>
+<tr>
+<td><a href="case-X1-2PDU-NW-DEREG.html">X1-2PDU-NW-DEREG</a></td>
+<td>有 2 个会话时网络去注册</td>
+<td>能</td>
+<td>不能运行</td>
+</tr>
+<tr>
+<td><a href="case-X1-IMPLICIT-DEREG.html">X1-IMPLICIT-DEREG</a></td>
+<td>长时间没有消息，隐式去注册</td>
+<td>能</td>
+<td>不能运行</td>
+</tr>
+<tr>
+<td><a href="case-X1-TCP.html">X1-TCP</a></td>
+<td>TCP 双向</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-WRONG-SOURCE.html">X1-WRONG-SOURCE</a></td>
+<td>用别人的源地址发包</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-20FLOWS.html">X1-20FLOWS</a></td>
+<td>20 个数据流同时</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-FRAGMENTS.html">X1-FRAGMENTS</a></td>
+<td>大包分片</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-MTU.html">X1-MTU</a></td>
+<td>刚好等于和大于 MTU 的包</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-UE-TO-UE.html">X1-UE-TO-UE</a></td>
+<td>2 个终端互相通信</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-GONE-UE-DATA.html">X1-GONE-UE-DATA</a></td>
+<td>终端消失后，它的下行数据不发给别人</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-PDU-DEREG.html">X1-RACE-PDU-DEREG</a></td>
+<td>建立会话时去注册</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-PDU-LEAVE.html">X1-RACE-PDU-LEAVE</a></td>
+<td>建立会话时基站释放终端</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-RELEASE-LEAVE.html">X1-RACE-RELEASE-LEAVE</a></td>
+<td>释放会话时基站释放终端</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-PAGING-UL.html">X1-RACE-PAGING-UL</a></td>
+<td>寻呼时终端正好有上行数据</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-PAGING-DEREG.html">X1-RACE-PAGING-DEREG</a></td>
+<td>寻呼时终端去注册</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-DEREG.html">X1-RACE-DEREG</a></td>
+<td>网络和终端同时去注册</td>
+<td>能</td>
+<td>不能运行</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-UE-GONE.html">X1-RACE-UE-GONE</a></td>
+<td>鉴权过程中终端消失</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-GNB-GONE.html">X1-RACE-GNB-GONE</a></td>
+<td>鉴权过程中基站掉线</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-TWICE.html">X1-RACE-TWICE</a></td>
+<td>注册没完成，同一用户又从另一个基站注册</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-RELEASE-PDU.html">X1-RACE-RELEASE-PDU</a></td>
+<td>一个会话在建立，另一个在释放</td>
+<td>能</td>
+<td>能</td>
+</tr>
+</tbody>
+</table></div>
+<p>换核心网时，编号里的 <code>X1-</code> 改成 <code>X0-O5GS-UERANSIM-</code> 或 <code>X0-F5GC-UERANSIM-</code>，例如：</p>
+<pre><code class="language-bash">./lab run X0-O5GS-UERANSIM-8UE
+</code></pre>
+<ul>
+<li>要先装好那个核心网：<a href="thirdparty-open5gs.html">Open5GS</a>、<a href="thirdparty-free5gc.html">free5GC</a>。free5GC 要用 root，网页会显示要在终端里运行的命令。</li>
+<li>有的核心网没有某个功能，那个用例就不能运行，页面上写明原因。用我们的 5GC 能运行 90 个，Open5GS 107 个，free5GC 101 个。</li>
+<li>有些情况规范没有规定唯一做法，例如故障时怎么处理。用例只判定终端最后能不能用，核心网的实际做法显示出来，不判定。</li>
+<li><code>X1-RACE-…</code> 让两个流程撞在一起，时机不能精确控制，所以每个做几轮，间隔不同。</li>
+<li><code>X1-IMPLICIT-DEREG</code> 要等核心网的定时器，约 12 分钟。</li>
+<li>结果从抓包和 UERANSIM 的日志判断。用我们的 5GC 时，再加上 AMF 日志的检查。</li>
+</ul>
+<p>2026-12-29 把原来的 <code>X1-STEPS</code> 拆成了 5 个用例（<code>X1-RESYNC</code>、<code>X1-REREG</code>、<code>X1-UE-RESTART</code>、<code>X1-IDLE-UL</code>、<code>X1-IDLE-DL</code>），又新加了 98 个，并让全部用例支持三家核心网。改后的结果见<a href="interop.html">互通结果</a>。</p>
+<h2 id="配置">配置</h2>
+<p>在 NRForge-Lab 的 <code>thirdparty/ueransim/</code> 里：<code>gnb.yaml</code> 是基站，<code>ue.yaml</code> 是终端。和 UERANSIM 自带的例子相比，要注意：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ignoreStreamIds</code></td>
+<td><code>true</code></td>
+<td>不检查 SCTP 流号</td>
+</tr>
+<tr>
+<td><code>protectionScheme</code></td>
+<td>0</td>
+<td>我们的 5GC 只支持不加密的 SUCI</td>
+</tr>
+<tr>
+<td><code>opType</code></td>
+<td><code>OPC</code></td>
+<td>测试用户给的是 OPc，不是 OP</td>
+</tr>
+<tr>
+<td><code>useNamespace</code></td>
+<td><code>true</code></td>
+<td>终端有自己的网络空间，否则发给数据网络的包会被本机直接收下</td>
+</tr>
+<tr>
+<td><code>sst</code></td>
+<td>1，没有 <code>sd</code></td>
+<td>我们的 5GC 的缺省切片</td>
+</tr>
+</tbody>
+</table></div>
+<p>脚本给第二个基站和终端换上另外的地址和用户。</p>
+<p>有的用例还要改核心网的配置。改动只在这次运行里有效，不写进安装目录，由 <code>nrlab/core_changes.py</code> 完成：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>用例</th>
+<th>改动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X1-PERIODIC</code></td>
+<td>T3512 改为 60 秒</td>
+</tr>
+<tr>
+<td><code>X1-ALGORITHMS</code></td>
+<td>核心网提供 1、2、3 号加密和完整性算法</td>
+</tr>
+<tr>
+<td><code>X1-RESYNC</code></td>
+<td>free5GC 的鉴权序号从 0 开始。另外两家的第一个序号本来就太旧</td>
+</tr>
+<tr>
+<td>2 个会话的用例</td>
+<td>增加第二个数据网 <code>nrforge-lab2</code></td>
+</tr>
+<tr>
+<td><code>X1-ERR-NO-CIPHERING</code></td>
+<td>核心网只提供 NEA2</td>
+</tr>
+<tr>
+<td><code>X1-EAP</code>、<code>X1-ERR-EAP-KEY</code></td>
+<td>签约改为 EAP-AKA'</td>
+</tr>
+<tr>
+<td><code>X1-MNC-3</code></td>
+<td>PLMN 改为 001/010</td>
+</tr>
+<tr>
+<td><code>X1-2TAC</code></td>
+<td>增加跟踪区 2</td>
+</tr>
+<tr>
+<td><code>X1-2SLICE</code>、<code>X1-ERR-DNN-SLICE</code></td>
+<td>增加切片 2，也写进签约</td>
+</tr>
+<tr>
+<td><code>X1-15PDU</code></td>
+<td>我们的 AMF 允许 15 个会话</td>
+</tr>
+<tr>
+<td><code>X1-STATIC-IP</code>、<code>X1-AMBR</code>、<code>X1-2FLOW</code></td>
+<td>签约的固定地址、速率上限 1 Mbit/s、第二条 QoS 流</td>
+</tr>
+<tr>
+<td><code>X1-SMALL-POOL</code>、<code>X1-ADDRESS-AGAIN</code></td>
+<td>地址池改为 /29</td>
+</tr>
+<tr>
+<td><code>X1-ERR-DISABLED</code>、<code>X1-ERR-DNN-SUBSCRIPTION</code>、<code>X1-NEW-SUBSCRIPTION</code></td>
+<td>第一个用户停用，或者没有第二个数据网的签约</td>
+</tr>
+<tr>
+<td><code>X1-ERR-GNB-LIMIT</code>、<code>X1-ERR-UE-LIMIT</code>、<code>X1-16UE</code></td>
+<td>基站数和终端数的上限，更多的签约用户（NRForge-5GC 16 个，其他 32 个）</td>
+</tr>
+<tr>
+<td><code>X1-N2-CUT</code></td>
+<td>SCTP 的定时器改短，十几秒内发现连接中断</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="已知问题">已知问题</h2>
+<ul>
+<li>基站回答不了 AMF Configuration Update。我们的 AMF 只记一条超时，不影响后面的流程。</li>
+<li>终端第一次注册时回答“同步失败”，AMF 重新同步后成功。抓包里多出的这一次鉴权是正常的。</li>
+<li>去注册后马上重新注册，第一次请求会丢失，约 10 秒后它自己再试。</li>
+<li>AMF 重启后，基站不会自己重新连接。<code>X1-CORE-RESTART</code> 重新启动基站。</li>
+<li>5GC 重启后，终端的业务请求被拒绝（原因值 9），它重新注册，但仍认为旧会话存在，不再请求新会话。用例用 <code>nr-cli</code> 的 <code>ps-establish</code> 新建会话。</li>
+<li>终端只接入自己的 PLMN，所以测不了“用户来自别的网络”。</li>
+<li>终端会自己重新请求配置文件里的会话，释放后也一样。<code>X1-PDU-AGAIN</code> 就等它自己请求。</li>
+</ul>
+</main>
+<aside aria-label="本页内容"><a href="#1-安装依赖">1. 安装依赖</a><a href="#2-下载和编译">2. 下载和编译</a><a href="#3-确认编译成功">3. 确认编译成功</a><a href="#4-跑一个用例">4. 跑一个用例</a><a href="#配置">配置</a><a href="#已知问题">已知问题</a></aside>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

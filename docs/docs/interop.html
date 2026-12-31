@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>互通 · NRForge-Lab</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab 文档</strong><a href="/nrforge-online/">首页</a><a id="language" lang="en" href="en/interop.html">English</a></header>
+<div class="columns">
+<nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html">功能</a><a href="compare.html">功能对比</a><a href="tests.html">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html" aria-current="page">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="互通">互通</h1>
+<p>我们的系统和第三方软件之间的互通测试，在网页的“第三方互通”里运行。安装和配置的方法见<a href="thirdparty.html">第三方软件</a>。</p>
+<h2 id="用过的第三方软件">用过的第三方软件</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>软件</th>
+<th>版本</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open5GS</td>
+<td>v2.8.0</td>
+<td>核心网</td>
+</tr>
+<tr>
+<td>free5GC</td>
+<td>v4.3.0</td>
+<td>核心网</td>
+</tr>
+<tr>
+<td>UERANSIM</td>
+<td>v3.4.0</td>
+<td>基站和终端，没有真实空口</td>
+</tr>
+<tr>
+<td>OCUDU</td>
+<td>release_26_10</td>
+<td>基站</td>
+</tr>
+<tr>
+<td>OpenAirInterface（OAI）</td>
+<td>2026.w50</td>
+<td>基站和终端</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="全部互通用例的结果-2026-12-31">全部互通用例的结果（2026-12-31）</h2>
+<p>互通用例共 1063 个，其中 91 个不能运行，原因写在每个用例里。能运行的 972 个用开发版的程序都运行过；修改用例、配置或产品后，先只重跑了失败的和相关的。有 NRForge 程序的 472 个，2026-12-31 用最终程序全部运行了一遍；只有第三方程序的 500 个（<code>X0</code>）没有再跑。新出现的失败各重跑 2 到 3 次，表里是最后一次的结果。</p>
+<p>时好时坏的用例：</p>
+<ul>
+<li><code>X1-RACE-TWICE</code>：同一用户在两个基站同时注册，我们的 AMF 保留后完成的那个。后来的终端先完成时会被释放，UERANSIM 之后不会恢复。4 次里失败 1 次。</li>
+<li><code>IDLE-DEREG-F5GC</code>：会话刚建好时，free5GC 有时不回第一个 ping。4 次里失败 1 次。</li>
+</ul>
+<p>测试中发现的 NRForge 的问题都已修好，1.0.3 包含这些修改。从 1.0.3 的安装包跑过 17 个互通用例，都通过。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>组合</th>
+<th>用例</th>
+<th>运行</th>
+<th>通过</th>
+<th>失败</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open5GS 接 OAI 基站和 OAI 终端</td>
+<td><code>X0-O5GS-OAI-…</code></td>
+<td>86</td>
+<td>75</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Open5GS 接 OCUDU 基站和 OAI 终端</td>
+<td><code>X0-O5GS-OCUDU-…</code></td>
+<td>60</td>
+<td>58</td>
+<td>2</td>
+</tr>
+<tr>
+<td>free5GC 接 OAI 基站和 OAI 终端</td>
+<td><code>X0-F5GC-OAI-…</code></td>
+<td>86</td>
+<td>65</td>
+<td>21</td>
+</tr>
+<tr>
+<td>free5GC 接 OCUDU 基站和 OAI 终端</td>
+<td><code>X0-F5GC-OCUDU-…</code></td>
+<td>60</td>
+<td>50</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Open5GS 接 UERANSIM</td>
+<td><code>X0-O5GS-UERANSIM-…</code></td>
+<td>107</td>
+<td>100</td>
+<td>7</td>
+</tr>
+<tr>
+<td>free5GC 接 UERANSIM</td>
+<td><code>X0-F5GC-UERANSIM-…</code></td>
+<td>101</td>
+<td>89</td>
+<td>12</td>
+</tr>
+<tr>
+<td>NRForge-5GC 接 UERANSIM</td>
+<td><code>X1</code></td>
+<td>90</td>
+<td>90</td>
+<td>0</td>
+</tr>
+<tr>
+<td>NRForge-5GC 接第三方基站和终端</td>
+<td><code>X2</code></td>
+<td>63</td>
+<td>58</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Open5GS 接 NRForge-RAN 和 NRForge-UE</td>
+<td><code>X3</code>、<code>…-O5GS</code></td>
+<td>138</td>
+<td>131</td>
+<td>7</td>
+</tr>
+<tr>
+<td>free5GC 接 NRForge-RAN 和 NRForge-UE</td>
+<td><code>X4</code>、<code>…-F5GC</code></td>
+<td>100</td>
+<td>80</td>
+<td>20</td>
+</tr>
+<tr>
+<td>NRForge-5GC 和 NRForge-RAN 接 OAI 终端</td>
+<td><code>X5</code></td>
+<td>30</td>
+<td>27</td>
+<td>3</td>
+</tr>
+<tr>
+<td>OCUDU 基站接 NRForge-5GC 和 NRForge-UE</td>
+<td><code>X6</code></td>
+<td>27</td>
+<td>26</td>
+<td>1</td>
+</tr>
+<tr>
+<td>OAI 基站接 NRForge-5GC 和 NRForge-UE</td>
+<td><code>X7</code></td>
+<td>23</td>
+<td>21</td>
+<td>2</td>
+</tr>
+<tr>
+<td>NRForge-RAN 和 UERANSIM 的基站同时接 NRForge-5GC</td>
+<td><code>X8</code></td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>合计</td>
+<td></td>
+<td>972</td>
+<td>871</td>
+<td>101</td>
+</tr>
+</tbody>
+</table></div>
+<p>失败的用例都写了原因，汇总在<a href="failures.html">失败的用例</a>。</p>
+<p><strong>没有的用例</strong>：OAI 终端在我们的小区间切换。试过，终端测不到邻区，不会上报，见下表。改为测失去小区后在另一个小区重建（<code>X5-DU-REEST</code>）。</p>
+<p>以前用 1.0.2 的结果不再列出：那时失败的 <code>X1-2PDU</code> 是我们 SMF 的缺陷，1.0.3 已修好；<code>X6</code>、<code>X7</code> 当时不能运行。</p>
+<h2 id="第三方软件的已知问题">第三方软件的已知问题</h2>
+<p>我们没有修改第三方的源码，也没有向上游报告。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>软件</th>
+<th>问题</th>
+<th>影响和处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>free5GC 4.3.0 的 UPF</td>
+<td>UE 空闲时缓存的下行包不会送出</td>
+<td>寻呼和恢复正常，但缓存的包丢失。没有办法避开</td>
+</tr>
+<tr>
+<td>free5GC 4.3.0 的 AMF</td>
+<td>N2 切换总是失败：检查切片时用了还没有收到的位置信息</td>
+<td>N2 切换不可用，Xn 切换正常</td>
+</tr>
+<tr>
+<td>free5GC 4.3.0 的 AMF</td>
+<td>目标基站拒绝一次切换后，AMF 用没有填过的 UE 编号核对它的 UE Context Release Complete，不解除源和目标的关联；同一个 UE 后面的 Handover Required 都被当成重复丢掉（<code>Handover Required Duplicated</code>）</td>
+<td><code>X4-NG</code> 先测切换失败，所以停在这里，还没有走到上一条的切片检查</td>
+</tr>
+<tr>
+<td>free5GC 4.3.0 的 AMF</td>
+<td>把 UE 的信令发在 SCTP 0 号流上，不符合 TS 38.412</td>
+<td>在我们的 CU-CP 打开 <code>m2.cp.ng_ue_on_stream0</code></td>
+</tr>
+<tr>
+<td>free5GC 4.3.0 的 CHF</td>
+<td>话单上传会卡住约 1 分钟</td>
+<td>关掉话单上传</td>
+</tr>
+<tr>
+<td>OAI 终端 2026.w50</td>
+<td>上行用 DFT-s-OFDM 时，参考信号的序列按 PRB 在载波里的位置取，应从序列的开头取；Msg3 的序列组号也没有按小区号计算</td>
+<td>只有从 PRB 0 开始的发送是对的。OAI 基站把 Msg3 放在 PRB 0，互通正常；OCUDU 基站放在 PRB 4，解不出，终端接入不了（<code>X0-…-OCUDU-DFTS</code>）。没有办法避开</td>
+</tr>
+<tr>
+<td>OAI 终端 2026.w50</td>
+<td>一个时隙里有两条同样长度的 DCI 时，只读第一条</td>
+<td>只用回退 DCI 时，1_0 和 0_0 一样长，同时有上下行调度就丢掉上行授权（<code>X0-…-OCUDU-FALLBACK-DCI</code>）。平时用 1_1 和 0_1，长度不同，没有影响</td>
+</tr>
+<tr>
+<td>OAI 终端 2026.w50</td>
+<td>去注册消息有两处字段不符合 TS 24.501</td>
+<td>我们的 5GC 放宽了检查</td>
+</tr>
+<tr>
+<td>OAI 终端 2026.w50</td>
+<td>声明支持 <code>inactiveState</code>，收到带 <code>suspendConfig</code> 的 RRCRelease 时却断言退出（<code>Inactive State not supported</code>）</td>
+<td>我们的基站在 UE 10 秒没有数据后让它进入 RRC_INACTIVE，OAI 终端就退出。<code>X5-IDLE</code> 让核心网不发辅助信息，终端进入 RRC_IDLE，避开这个缺陷</td>
+</tr>
+<tr>
+<td>OAI 终端 2026.w50</td>
+<td>不支持 PDSCH 交织</td>
+<td>所以基站发交织信号没有第三方验证</td>
+</tr>
+<tr>
+<td>OAI 终端 2026.w50</td>
+<td>自己搜索邻区时，从所在小区的同步信号误判出 8 个不存在的小区，占满全部位置而且不清除</td>
+<td>接我们的基站时不会切换。我们的基站不列邻区 PCI，规范允许</td>
+</tr>
+<tr>
+<td>free5GC 4.3.0 的 AMF</td>
+<td>SMF 拒绝会话后，不告诉终端；SMF 联系不上时也不回答</td>
+<td>终端等不到回答</td>
+</tr>
+<tr>
+<td>free5GC 4.3.0 的 AMF</td>
+<td>等不到终端的鉴权或安全模式回答，最后忘掉终端，但不让基站释放它</td>
+<td><code>LOST-AUTH-ALL</code>、<code>LOST-SMC-COMPLETE</code> 失败</td>
+</tr>
+<tr>
+<td>Open5GS 2.8.0</td>
+<td>终端离开后仍留着它的上下文；N2 断开再连上后，释放旧连接上的终端</td>
+<td><code>ERR-UE-LIMIT</code>、<code>REC-N2-CUT</code> 失败</td>
+</tr>
+<tr>
+<td>Open5GS 2.8.0 的 AMF</td>
+<td>Configuration Update Command 丢失后不重发：定时器 T3555 到期时，找不到这个终端</td>
+<td><code>LOST-CONFIG</code> 失败，数据不受影响</td>
+</tr>
+<tr>
+<td>Open5GS 2.8.0 的 SMF</td>
+<td>重启后重新使用会话编号；AMF 释放一个终端的旧会话时，删掉了另一个终端的新会话</td>
+<td><code>REC-SMF-RESTART</code> 失败，终端要再建一次会话</td>
+</tr>
+<tr>
+<td>Open5GS 2.8.0 的 AMF</td>
+<td>只为信令的业务请求之后，没有建立终端的安全上下文就要求基站建会话</td>
+<td>我们的基站按 TS 38.331 5.3.1.1 拒绝，终端被释放（<code>IDLE-SIG-FDD</code>）；终端自己发数据时正常</td>
+</tr>
+<tr>
+<td>Open5GS 2.8.0 的 AMF</td>
+<td>Configuration Update Complete 丢失后，不认识刚分配的临时标识</td>
+<td><code>LOST-CONFIG-COMPLETE</code> 失败</td>
+</tr>
+<tr>
+<td>OAI 2026.w50 的 rfsimulator</td>
+<td>信道模型 TDL-A 到 TDL-E 没有分配保存多普勒相位的内存，一用到就崩溃</td>
+<td>这些信道的用例都失败；要衰落信道时用我们的信道模拟器</td>
+</tr>
+<tr>
+<td>OAI 2026.w50 的基站</td>
+<td>同时建立多个会话时，NAS 消息次序颠倒，OAI 终端丢掉后到的一条</td>
+<td>4 个会话时少一个</td>
+</tr>
+<tr>
+<td>OAI 2026.w50 的基站</td>
+<td>先于核心网启动时，不会再次尝试 NG Setup</td>
+<td>先启动核心网</td>
+</tr>
+<tr>
+<td>OAI 终端 2026.w50</td>
+<td>密钥链的计数 NCC 从 7 回到 0 时没有正确处理</td>
+<td>连续多次 NG 或 Xn 切换后失败</td>
+</tr>
+<tr>
+<td>OAI 终端 2026.w50</td>
+<td>不处理核心网退还的会话请求（原因值 90，没有转发），也不重发没有回答的请求</td>
+<td>SMF 暂时不回答时，终端一直没有会话（<code>X2-…-SMF-LATE</code>）</td>
+</tr>
+<tr>
+<td>OAI 终端 2026.w50</td>
+<td>空闲后被寻呼，两个会话只恢复一个</td>
+<td>另一个会话的数据不通</td>
+</tr>
+<tr>
+<td>UERANSIM 3.4.0 的基站</td>
+<td>AMF 重启后不重新连接</td>
+<td><code>X1-CORE-RESTART</code> 重新启动基站</td>
+</tr>
+<tr>
+<td>UERANSIM 3.4.0 的终端</td>
+<td>业务请求被拒绝（原因值 9）并重新注册后，仍认为旧会话存在</td>
+<td><code>X1-CORE-RESTART</code> 用命令新建会话</td>
+</tr>
+</tbody>
+</table></div>
+<p>出处：NRForge-RAN <code>planning/components/</code> 的 <code>Third-party-interop-plan.md</code> 第 9 节、<code>SRB-integrity-plan.md</code> 第 9 节、<code>UE-OCUDU-study.md</code> 第 8 节、<code>OAI-gNB-interop.md</code> 第 6 节；NRForge-PHY <code>planning/PHASE4_SUMMARY.md</code> 第 3 节。</p>
+</main>
+<aside aria-label="本页内容"><a href="#用过的第三方软件">用过的第三方软件</a><a href="#全部互通用例的结果-2026-12-31">全部互通用例的结果（2026-12-31）</a><a href="#第三方软件的已知问题">第三方软件的已知问题</a></aside>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

@@ -1,26 +1,38 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NRForge online tests</title>
-<meta name="description" content="Start a test of a complete 5G standalone system on a machine of your own and read the result.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com">
-<link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NRForge-Lab</title>
+<link rel="stylesheet" href="/nrforge-online/lab.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com">
+<script src="/nrforge-online/online.js"></script>
+<script src="/nrforge-online/lang.js"></script>
 </head>
 <body>
-<header><h1>NRForge online tests</h1><p>A complete 5G standalone system in software: core network, base station and UE, down to the physical layer. No radio is used.</p></header>
-<main>
-<section>
-<h2>Start a test</h2>
-<ol class="how"><li>Press <b>Run</b>. GitHub opens a filled-in request; sign in if it asks.</li><li>Press <b>Create</b> there.</li><li>The result is posted under your request after about two minutes.</li></ol>
-<div id="cases"></div>
-<p class="quiet">Each test gets a new machine, so tests do not affect each other. One test at a time and 10 in 24 hours for each user. Requests and results are public.</p>
-</section>
-<section>
-<h2>Latest results</h2>
-<div id="runs"><p class="quiet">Loading …</p></div>
-</section>
-</main>
-<script src="page.js"></script>
+<header>
+  <h1>NRForge-Lab</h1>
+  <nav class="site" aria-label="页面">
+    <a href="/nrforge-online/" aria-current="page">首页</a>
+    <a href="/nrforge-online/tests.html">NRForge System 测试用例</a>
+    <a href="/nrforge-online/interop.html">第三方互通</a>
+    <a href="/nrforge-online/docs/index.html">文档</a>
+  </nav>
+  <p id="machine" class="quiet"></p>
+</header>
+<p id="message" role="alert" hidden></p>
+<div id="home">
+  <h2>在网上运行完整的 5G 系统</h2>
+  <p>核心网、基站和终端都在 GitHub 的一台电脑上运行，空口由软件模拟，不需要无线电设备。每次测试用一台新的电脑，互不影响，结束后给出检查结果和抓包。</p>
+  <p id="now" class="quiet"></p>
+  <div class="cards">
+    <a class="card" href="/nrforge-online/tests.html"><strong>NRForge System 测试用例</strong><span>核心网、基站和终端都用我们自己的：接入、切换、寻呼、QoS、安全、MIMO、衰落信道等。</span><span id="own" class="quiet"></span></a>
+    <a class="card" href="/nrforge-online/interop.html"><strong>第三方互通</strong><span>核心网、基站、终端分别选 NRForge 或第三方软件，看这种组合有哪些用例。</span><span id="external" class="quiet"></span></a>
+    <a class="card" href="/nrforge-online/docs/compare.html"><strong>功能和对比</strong><span>NRForge 的核心网、基站和终端支持哪些功能，和 Open5GS、free5GC、OCUDU、OAI、UERANSIM 有什么不同。</span></a>
+    <a class="card" href="/nrforge-online/docs/failures.html"><strong>失败的用例</strong><span>哪些用例会失败或不能运行，原因是什么，是哪个软件的问题。</span></a>
+    <a class="card" href="/nrforge-online/docs/index.html"><strong>文档</strong><span>系统介绍、功能、每个用例的说明，以及怎样用 Wireshark 看抓包。</span></a>
+  </div>
+</div>
+<script src="/nrforge-online/home.js"></script>
 </body>
 </html>

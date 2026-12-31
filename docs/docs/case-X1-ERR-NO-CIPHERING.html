@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X1-ERR-NO-CIPHERING：NRForge-5GC 接 UERANSIM：没有共同的加密算法 · NRForge-Lab</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab 文档</strong><a href="/nrforge-online/">首页</a><a id="language" lang="en" href="en/case-X1-ERR-NO-CIPHERING.html">English</a></header>
+<div class="columns">
+<nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html">功能</a><a href="compare.html">功能对比</a><a href="tests.html" aria-current="page">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="x1-err-no-ciphering-nrforge-5gc-接-ueransim-没有共同的加密算法">X1-ERR-NO-CIPHERING：NRForge-5GC 接 UERANSIM：没有共同的加密算法</h1>
+<p>分类：与外部系统互通</p>
+<p>核心网只提供 NEA2，终端只支持 NEA1 和 NEA3。核心网可以拒绝，也可以不加密（终端都支持），但不能选终端没有的算法。实际做法只显示，不判定。</p>
+<p><strong>不能运行：</strong> NRForge-5GC 的 NAS 信令固定用 128-NIA1，不加密，没有别的算法可选；请改用 Open5GS 或 free5GC 作核心网</p>
+<h2 id="步骤">步骤</h2>
+<ol>
+<li>核心网作出决定，没有选终端不支持的算法</li>
+<li>支持 NEA2 的 UE1 注册、建立会话，ping 10 次</li>
+</ol>
+<h2 id="运行">运行</h2>
+<p>在测试页面选这个用例，点“开始测试”；或者用命令行：</p>
+<pre><code class="language-bash">./lab run X1-ERR-NO-CIPHERING
+</code></pre>
+<p>约 1 分钟。用到 NRForge-5GC、<a href="thirdparty-ueransim.html">UERANSIM</a>。测试脚本：本仓库 <code>nrlab/ueransim_setup.py --case N13</code>，由本仓库的 <code>nrlab/external.py</code> 启动。</p>
+<h2 id="换成别的核心网">换成别的核心网</h2>
+<p>步骤和检查相同，没有 NRForge 的程序，用来对照：</p>
+<ul>
+<li><code>X0-O5GS-UERANSIM-ERR-NO-CIPHERING</code>：Open5GS</li>
+<li><code>X0-F5GC-UERANSIM-ERR-NO-CIPHERING</code>：free5GC，要用 root</li>
+</ul>
+<p><a href="tests.html#%E6%80%8E%E6%A0%B7%E7%9C%8B%E7%BB%93%E6%9E%9C">怎样看结果</a> · <a href="pcap.html">怎样看 pcap</a></p>
+</main>
+<aside aria-label="本页内容"><a href="#步骤">步骤</a><a href="#运行">运行</a><a href="#换成别的核心网">换成别的核心网</a></aside>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

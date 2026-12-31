@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系统介绍 · NRForge-Lab</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab 文档</strong><a href="/nrforge-online/">首页</a><a id="language" lang="en" href="en/index.html">English</a></header>
+<div class="columns">
+<nav aria-label="章节"><a href="index.html" aria-current="page">系统介绍</a><a href="features.html">功能</a><a href="compare.html">功能对比</a><a href="tests.html">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="系统介绍">系统介绍</h1>
+<p>NRForge 是一套在一台 PC 上运行的 5G 独立组网（SA）系统：核心网、基站、终端和两端的物理层都是自己的代码，进程之间走标准接口，信令和用户数据都能抓包。它用来学习、仿真、开发和互通测试，不是商用设备。</p>
+<h2 id="组成">组成</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>部分</th>
+<th>进程</th>
+<th>做什么</th>
+<th>语言</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NRForge-5GC</td>
+<td>AMF、SMF、UDM、UPF</td>
+<td>注册和鉴权、会话、签约数据、用户面转发</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>NRForge-5GC</td>
+<td>UE NAS</td>
+<td>终端的 NAS：注册、鉴权、会话</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>NRForge-RAN</td>
+<td>CU-CP、CU-UP</td>
+<td>基站的 RRC、PDCP、SDAP，接核心网</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>NRForge-RAN</td>
+<td>DU</td>
+<td>基站的 RLC、MAC 和调度</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>NRForge-RAN</td>
+<td>nrforge-ue</td>
+<td>终端的 RRC、SDAP、PDCP、RLC、MAC</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>NRForge-RAN</td>
+<td>nrforge-vchan</td>
+<td>模拟 PHY：直接转交传输块，没有波形</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>NRForge-PHY</td>
+<td>DU-PHY、O-RU</td>
+<td>基站的物理层，按 O-RAN 7.2x 分成两个进程</td>
+<td>C、C++</td>
+</tr>
+<tr>
+<td>NRForge-PHY</td>
+<td>UE RU、UE PHY</td>
+<td>终端的物理层</td>
+<td>C、C++</td>
+</tr>
+<tr>
+<td>NRForge-PHY</td>
+<td>信道模拟器</td>
+<td>噪声、时延、频偏、路损、多径衰落和干扰</td>
+<td>C++</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="接口">接口</h2>
+<p><img src="img/system.svg" alt="进程和接口图：上面是 5GC，中间是基站的 CU 和 DU，下面分成模拟 PHY 和真实 PHY 两条路径，最后到终端" /></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>接口</th>
+<th>两端</th>
+<th>协议</th>
+<th>抓包里有吗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N2（NG）</td>
+<td>CU-CP、AMF</td>
+<td>NGAP，SCTP 38412</td>
+<td>有</td>
+</tr>
+<tr>
+<td>N3</td>
+<td>CU-UP、UPF</td>
+<td>GTP-U，UDP 2152</td>
+<td>有</td>
+</tr>
+<tr>
+<td>N4、SBI</td>
+<td>5GC 内部</td>
+<td>私有的 HTTP/JSON，不是标准的 PFCP 和 SBI</td>
+<td>有</td>
+</tr>
+<tr>
+<td>F1-C、E1、Xn</td>
+<td>CU 和 DU、CU-CP 和 CU-UP、基站之间</td>
+<td>F1AP、E1AP、XnAP，SCTP</td>
+<td>有</td>
+</tr>
+<tr>
+<td>F1-U</td>
+<td>CU-UP、DU</td>
+<td>GTP-U，UDP</td>
+<td>有</td>
+</tr>
+<tr>
+<td>FAPI</td>
+<td>DU、DU-PHY（或模拟 PHY）</td>
+<td>SCF 222 的一个子集，UDP</td>
+<td>有</td>
+</tr>
+<tr>
+<td>前传</td>
+<td>DU-PHY、O-RU</td>
+<td>O-RAN 7.2x，承载在 UDP 上</td>
+<td>没有，数据量太大</td>
+</tr>
+<tr>
+<td>空口 Uu</td>
+<td>基站、终端</td>
+<td>MAC、RLC、PDCP、RRC、NAS</td>
+<td>有，由 FAPI 还原，见<a href="pcap.html">看 pcap</a></td>
+</tr>
+<tr>
+<td>U1</td>
+<td>UE PHY、nrforge-ue</td>
+<td>私有，UDP</td>
+<td>没有</td>
+</tr>
+<tr>
+<td>NAS-RRC</td>
+<td>UE NAS、nrforge-ue</td>
+<td>私有的 HTTP/JSON</td>
+<td>有</td>
+</tr>
+</tbody>
+</table></div>
+<p>测试时每个进程有自己的回环地址，在 Wireshark 里可以直接看出是谁发的：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>地址</th>
+<th>进程</th>
+<th>地址</th>
+<th>进程</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>127.0.0.10</td>
+<td>AMF</td>
+<td>127.0.0.60</td>
+<td>CU-CP</td>
+</tr>
+<tr>
+<td>127.0.0.20</td>
+<td>SMF</td>
+<td>127.0.0.61</td>
+<td>CU-UP</td>
+</tr>
+<tr>
+<td>127.0.0.30</td>
+<td>UDM</td>
+<td>127.0.0.62</td>
+<td>DU</td>
+</tr>
+<tr>
+<td>127.0.0.40</td>
+<td>UPF</td>
+<td>127.0.0.63</td>
+<td>DU-PHY 或模拟 PHY</td>
+</tr>
+<tr>
+<td>10.0.0.254</td>
+<td>数据网一侧的测试地址</td>
+<td>127.0.0.70、127.0.0.71</td>
+<td>UE NAS、nrforge-ue</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="两种-phy">两种 PHY</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>模拟 PHY</th>
+<th>真实 PHY</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空口</td>
+<td>直接转交传输块</td>
+<td>真实的编码、调制和波形，经过信道模拟器</td>
+</tr>
+<tr>
+<td>适合</td>
+<td>看信令、测协议</td>
+<td>测物理层和整条链路</td>
+</tr>
+<tr>
+<td>用例</td>
+<td><a href="case-S1.html">S1</a></td>
+<td><a href="case-S2-FDD.html">S2-FDD</a>、<a href="case-S2-TDD.html">S2-TDD</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>真实 PHY 是指物理层的代码是真实的。收发的仍是软件里的采样，不是无线电信号，运行也比真实时间慢。</p>
+<h2 id="一个-ue-从接入到上网">一个 UE 从接入到上网</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>发生了什么</th>
+<th>经过的接口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 准备</td>
+<td>基站接入核心网：NG Setup、E1 Setup、F1 Setup；DU 配置并启动小区</td>
+<td>NG、E1、F1、FAPI</td>
+</tr>
+<tr>
+<td>2. 找小区</td>
+<td>UE 搜到 SSB，读 MIB 和 SIB1，驻留</td>
+<td>Uu</td>
+</tr>
+<tr>
+<td>3. 随机接入</td>
+<td>前导、随机接入响应、RRC Setup Request、竞争解决</td>
+<td>Uu</td>
+</tr>
+<tr>
+<td>4. RRC 连接</td>
+<td>RRC Setup、RRC Setup Complete，里面带 NAS 注册请求</td>
+<td>Uu、F1</td>
+</tr>
+<tr>
+<td>5. 鉴权</td>
+<td>AMF 从 UDM 取鉴权数据，UE 和网络互相验证（5G-AKA）</td>
+<td>NG、SBI</td>
+</tr>
+<tr>
+<td>6. 安全</td>
+<td>先建立 NAS 安全，再建立空口安全</td>
+<td>NG、F1、Uu</td>
+</tr>
+<tr>
+<td>7. 注册完成</td>
+<td>AMF 接受注册并分配临时标识（5G-GUTI）</td>
+<td>NG、F1、Uu</td>
+</tr>
+<tr>
+<td>8. PDU 会话</td>
+<td>SMF 分配 IP，UPF 建立隧道，基站建立数据承载</td>
+<td>SBI、N4、NG、E1、F1、Uu</td>
+</tr>
+<tr>
+<td>9. 上网</td>
+<td>UE 的 IP 包经过空口、F1-U 和 N3 到达数据网</td>
+<td>Uu、F1-U、N3</td>
+</tr>
+<tr>
+<td>10. 离开</td>
+<td>释放会话，去注册，释放 RRC 连接</td>
+<td>全部</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="pcap.html#%E5%AF%B9%E7%85%A7%E4%B8%80%E6%AC%A1%E6%8E%A5%E5%85%A5">看 pcap</a>里有同一过程的逐条消息。</p>
+<h2 id="不能用它做什么">不能用它做什么</h2>
+<ul>
+<li><strong>没有真实射频：</strong> 不能接天线和商用手机。这是计划中的下一阶段。</li>
+<li><strong>不是实时的：</strong> 真实 PHY 的整链比真实时间慢，文档里的速率都按空口时间计算。</li>
+<li><strong>规模小：</strong> 5GC 默认最多 8 个基站、32 个在线 UE；每个 DU 最多 8 个 UE。</li>
+<li><strong>只做一部分标准：</strong> 以 3GPP Release 18 为规范依据，但只实现选定的功能，见<a href="features.html">功能</a>和<a href="compare.html">功能对比</a>。</li>
+</ul>
+<p>出处：NRForge-RAN <code>docs/architecture.md</code>、NRForge-PHY <code>planning/ROADMAP.md</code>、NRForge-5GC <code>docs/interop-features.md</code>。</p>
+</main>
+<aside aria-label="本页内容"><a href="#组成">组成</a><a href="#接口">接口</a><a href="#两种-phy">两种 PHY</a><a href="#一个-ue-从接入到上网">一个 UE 从接入到上网</a><a href="#不能用它做什么">不能用它做什么</a></aside>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

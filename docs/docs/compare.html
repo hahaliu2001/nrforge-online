@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>功能对比 · NRForge-Lab</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab 文档</strong><a href="/nrforge-online/">首页</a><a id="language" lang="en" href="en/compare.html">English</a></header>
+<div class="columns">
+<nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html">功能</a><a href="compare.html" aria-current="page">功能对比</a><a href="tests.html">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="功能对比">功能对比</h1>
+<p>NRForge 和几个常用的开源 5G 软件支持哪些功能。分三张表：核心网、基站、终端。NRForge 自己的功能和验收记录见<a href="features.html">功能</a>。</p>
+<p><strong>怎么看：</strong></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>标记</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>✓</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>部分</td>
+<td>支持一部分，后面写明范围</td>
+</tr>
+<tr>
+<td>✗</td>
+<td>不支持，或者在源码里没有找到</td>
+</tr>
+<tr>
+<td>?</td>
+<td>没有查清楚</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>比较的版本：Open5GS 2.8.0、free5GC 4.3.0（内核模块 gtp5g 0.10.2）、OCUDU release_26_10、OpenAirInterface（OAI）2026.w50、UERANSIM 3.4.0。以后的版本可能不同。</li>
+<li>第三方的内容来自阅读它们的源码和文档（2026-12-31）。“✓”表示有这段程序，不表示我们都测过。带“已测”的在本测试系统里用例通过；测过但失败的也写明，原因见<a href="failures.html">失败的用例</a>。</li>
+<li>功能多少不等于好坏。NRForge 用来学习和测试，Open5GS、free5GC、OCUDU、OAI 可以接真实的无线设备，规模也大得多。</li>
+</ul>
+<h2 id="核心网">核心网</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>NRForge-5GC</th>
+<th>Open5GS</th>
+<th>free5GC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>网元</td>
+<td>AMF、SMF、UDM、UPF（鉴权在 UDM 里）</td>
+<td>AMF、SMF、UPF、AUSF、UDM、UDR、PCF、NRF、NSSF、SCP、SEPP、BSF，另有完整的 4G 核心网</td>
+<td>AMF、SMF、UPF、AUSF、UDM、UDR、PCF、NRF、NSSF、SCP、BSF、CHF、NEF、N3IWF、TNGF</td>
+</tr>
+<tr>
+<td>标准的 SBI（HTTP/2）和 NRF</td>
+<td>✗ 私有 HTTP/JSON</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>标准的 N4（PFCP）</td>
+<td>✗ 私有 HTTP/JSON</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>5G-AKA</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+</tr>
+<tr>
+<td>EAP-AKA'</td>
+<td>✗</td>
+<td>✗</td>
+<td>✓ 已测</td>
+</tr>
+<tr>
+<td>隐藏用户标识（SUCI Profile A、B）</td>
+<td>✗ 只有明文</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+</tr>
+<tr>
+<td>NAS 加密</td>
+<td>✗ 只有 NEA0</td>
+<td>✓ NEA1、2、3</td>
+<td>✓ NEA1、2、3</td>
+</tr>
+<tr>
+<td>NAS 完整性保护</td>
+<td>部分：NIA1</td>
+<td>✓ NIA1、2、3</td>
+<td>✓ NIA1、2、3</td>
+</tr>
+<tr>
+<td>会话类型</td>
+<td>IPv4</td>
+<td>IPv4、IPv6、IPv4v6</td>
+<td>IPv4；代码接受 IPv6，但基站信令和内核模块只有 IPv4</td>
+</tr>
+<tr>
+<td>IP 分片</td>
+<td>✗ 丢弃</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+</tr>
+<tr>
+<td>多个会话</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+</tr>
+<tr>
+<td>多个切片</td>
+<td>✗ 一个</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+</tr>
+<tr>
+<td>多个跟踪区</td>
+<td>✗ 一个</td>
+<td>✓ 已测</td>
+<td>部分：空闲的终端换跟踪区后数据不通</td>
+</tr>
+<tr>
+<td>多条 QoS 流、GBR 流</td>
+<td>✓ 已测，写在配置里，没有 PCF</td>
+<td>✓ 由 PCF 决定</td>
+<td>✓ 由 PCF 决定；测试中下行都标成第一条流</td>
+</tr>
+<tr>
+<td>会话中修改 QoS，网络发起</td>
+<td>部分：只改总速率</td>
+<td>✓</td>
+<td>✗ 只改 UPF 的规则，不通知终端和基站</td>
+</tr>
+<tr>
+<td>终端发起的会话修改</td>
+<td>✗ 总是拒绝</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>UPF 按 AMBR、MBR 限速</td>
+<td>✗</td>
+<td>✗ 只保存数值</td>
+<td>部分：内核模块有，缺省关闭</td>
+</tr>
+<tr>
+<td>用户面安全策略</td>
+<td>✓ 已测</td>
+<td>✓ 已测，全网一个设置</td>
+<td>✓ 按用户设置</td>
+</tr>
+<tr>
+<td>Xn 切换</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+</tr>
+<tr>
+<td>N2 切换</td>
+<td>✓ 已测，直接和间接转发</td>
+<td>✓ 已测</td>
+<td>有，但测试中总是失败</td>
+</tr>
+<tr>
+<td>换 AMF，多个 AMF</td>
+<td>✗</td>
+<td>部分：注册时传递上下文，不能跨 AMF 切换</td>
+<td>部分：同左</td>
+</tr>
+<tr>
+<td>寻呼、重复寻呼</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+</tr>
+<tr>
+<td>寻呼时缓存下行数据</td>
+<td>✓ 已测，每个会话 16 个包</td>
+<td>✓ 已测，64 个包</td>
+<td>有，但测试中缓存的包没有送到</td>
+</tr>
+<tr>
+<td>网络发起去注册</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+<td>✗ 只删除自己的记录</td>
+</tr>
+<tr>
+<td>RRC_INACTIVE 的辅助信息</td>
+<td>✓ 已测</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>NG Reset</td>
+<td>部分：接收</td>
+<td>部分：接收</td>
+<td>部分：接收</td>
+</tr>
+<tr>
+<td>过载通知（Overload Start）</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>公共预警（PWS）</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>按用户固定 IP 地址</td>
+<td>✗</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+</tr>
+<tr>
+<td>计费</td>
+<td>✗</td>
+<td>部分：Diameter Gy，要外部系统；没有 CHF</td>
+<td>✓ CHF</td>
+</tr>
+<tr>
+<td>漫游</td>
+<td>✗</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>IMS、VoNR</td>
+<td>✗</td>
+<td>✓ IMS 在外部</td>
+<td>?</td>
+</tr>
+<tr>
+<td>5G 短信、紧急呼叫、定位</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>和 4G 互操作（N26）</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>非 3GPP 接入（Wi-Fi 等）</td>
+<td>✗</td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>多个 UPF</td>
+<td>✗</td>
+<td>部分：可以选择，没有上行分流</td>
+<td>✓ 有上行分流（UL CL）</td>
+</tr>
+<tr>
+<td>规模</td>
+<td>缺省 8 个基站、32 个在线终端</td>
+<td>缺省 1024 个终端，可配置</td>
+<td>没有找到上限</td>
+</tr>
+<tr>
+<td>签约数据和界面</td>
+<td>文件，网页管理</td>
+<td>MongoDB，网页管理</td>
+<td>MongoDB，网页管理</td>
+</tr>
+<tr>
+<td>在本测试系统里要 root 吗</td>
+<td>不要</td>
+<td>不要</td>
+<td>要，还要装内核模块</td>
+</tr>
+<tr>
+<td>语言，许可证</td>
+<td>C++，免费使用，不公开源码</td>
+<td>C，AGPL-3.0</td>
+<td>Go，Apache-2.0；内核模块 GPL-2.0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>NRForge-5GC 适合什么：</strong> 和 NRForge-RAN 一起演示完整的流程，包括 Open5GS 和 free5GC 都没有的 RRC_INACTIVE 辅助信息；所有接口都能抓包，一台电脑上不用 root 就能运行。<strong>不适合什么：</strong> 要标准的网元接口（SBI、PFCP）、NAS 加密、多切片、IPv6 或大规模用户时，请用 Open5GS 或 free5GC。</p>
+<h2 id="基站">基站</h2>
+<p>UERANSIM 的基站没有物理层、MAC、RLC 和 PDCP，只在 UDP 上转交 RRC 消息和用户数据，所以不放进这张表，见<a href="#ueransim-%E6%A8%A1%E6%8B%9F%E4%BA%86%E4%BB%80%E4%B9%88">下面</a>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>NRForge-RAN 和 NRForge-PHY</th>
+<th>OCUDU</th>
+<th>OAI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>独立组网（SA）</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+</tr>
+<tr>
+<td>非独立组网（NSA）</td>
+<td>✗</td>
+<td>✗</td>
+<td>部分：不稳定，只能一个终端</td>
+</tr>
+<tr>
+<td>CU 和 DU 分开（F1）</td>
+<td>✓ 已测</td>
+<td>✓</td>
+<td>✓ 已测</td>
+</tr>
+<tr>
+<td>CU-CP 和 CU-UP 分开（E1）</td>
+<td>✓ 已测</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Xn</td>
+<td>✓ 已测，含数据转发</td>
+<td>✓</td>
+<td>部分：可以切换（已测），没有数据转发</td>
+</tr>
+<tr>
+<td>前传 O-RAN 7.2x</td>
+<td>✓ 只接自己的 O-RU</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>FAPI</td>
+<td>✓ SCF 222 的一个子集</td>
+<td>部分：只在内部用</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>真实射频</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>实时运行</td>
+<td>✗ 比真实时间慢</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>射频模拟</td>
+<td>✓ 已测</td>
+<td>✓ ZeroMQ，已测</td>
+<td>✓ rfsimulator，已测</td>
+</tr>
+<tr>
+<td>模拟信道</td>
+<td>✓ 已测：噪声、时延、频偏、路损、TDL-A 到 E、干扰</td>
+<td>✗</td>
+<td>✓ 有噪声和 TDL；测试中 TDL 一用就崩溃</td>
+</tr>
+<tr>
+<td>FR1 带宽，FDD 15 kHz</td>
+<td>10 到 50 MHz</td>
+<td>5 到 50 MHz</td>
+<td>5 到 50 MHz</td>
+</tr>
+<tr>
+<td>FR1 带宽，TDD 30 kHz</td>
+<td>15 到 100 MHz</td>
+<td>10 到 100 MHz</td>
+<td>5 到 100 MHz</td>
+</tr>
+<tr>
+<td>毫米波（FR2）</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>TDD 双周期</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+</tr>
+<tr>
+<td>下行层数</td>
+<td>4，已测</td>
+<td>4，已测</td>
+<td>4</td>
+</tr>
+<tr>
+<td>上行层数</td>
+<td>2，已测</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>下行多用户 MIMO</td>
+<td>✓ 已测，2 个终端</td>
+<td>✗</td>
+<td>部分：物理层有，调度器没有</td>
+</tr>
+<tr>
+<td>256QAM，下行和上行</td>
+<td>✓ 已测</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>上行 DFT-s-OFDM，含 Msg3</td>
+<td>✓ 已测</td>
+<td>✓</td>
+<td>✓ 已测</td>
+</tr>
+<tr>
+<td>PUCCH 格式</td>
+<td>0、1、2、3</td>
+<td>0、1、2、3、4</td>
+<td>0、2</td>
+</tr>
+<tr>
+<td>PRACH 短格式</td>
+<td>A1、A2、A3、B4</td>
+<td>A1、A2、A3、B4、C0、C2</td>
+<td>有，具体哪些没有查清</td>
+</tr>
+<tr>
+<td>两步随机接入</td>
+<td>✗</td>
+<td>✓</td>
+<td>部分：只能配 OAI 终端</td>
+</tr>
+<tr>
+<td>无竞争随机接入</td>
+<td>✓ 已测</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>链路自适应</td>
+<td>✓ 已测，按 CQI 和 SRS</td>
+<td>✓ 按 CQI、SINR</td>
+<td>✓ 按误块率或 SINR</td>
+</tr>
+<tr>
+<td>上行功控，PHR</td>
+<td>✓ 已测，开环和闭环</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>TRS</td>
+<td>✓ 已测</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>非周期 CSI</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>CSI-IM，零功率 CSI-RS</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+<td>部分：有 CSI-IM</td>
+</tr>
+<tr>
+<td>PDSCH 交织</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>PT-RS</td>
+<td>✗</td>
+<td>部分：只有物理层</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>波束管理</td>
+<td>✗ 一个 SSB</td>
+<td>部分：基础功能</td>
+<td>部分：预先定义的波束</td>
+</tr>
+<tr>
+<td>载波聚合</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>多个 BWP</td>
+<td>✗</td>
+<td>✗</td>
+<td>✓ 用 RRC 切换</td>
+</tr>
+<tr>
+<td>RLC AM、UM</td>
+<td>✓ 已测</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>ROHC 头压缩</td>
+<td>✓ 已测，UDP/IP</td>
+<td>部分：要外部的库</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>多个承载和 QoS 流</td>
+<td>✓ 已测</td>
+<td>✓ 每个承载一条流</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>GBR 和优先级调度</td>
+<td>✓ 已测</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>按切片调度</td>
+<td>✗</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>空口安全算法</td>
+<td>NEA1、2，NIA1、2，已测</td>
+<td>NEA、NIA 1、2、3</td>
+<td>NEA1、2，NIA1、2</td>
+</tr>
+<tr>
+<td>用户数据完整性保护</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+</tr>
+<tr>
+<td>连接态 DRX</td>
+<td>✓ 已测</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>RRC_IDLE 和寻呼</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+</tr>
+<tr>
+<td>RRC_INACTIVE</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>RRC 重建，同一基站</td>
+<td>✓ 已测</td>
+<td>✓</td>
+<td>部分：换到同一 DU 的别的小区时重新建立连接</td>
+</tr>
+<tr>
+<td>RRC 重建，跨基站</td>
+<td>✗</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>切换：DU 之间、Xn、N2</td>
+<td>✓ 已测</td>
+<td>✓</td>
+<td>✓ 已测</td>
+</tr>
+<tr>
+<td>条件切换</td>
+<td>✗</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>异频测量和切换，测量间隔</td>
+<td>✓ 已测</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>非地面网络（NTN）</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>RedCap</td>
+<td>✗</td>
+<td>✗</td>
+<td>部分：初步支持</td>
+</tr>
+<tr>
+<td>定位</td>
+<td>✗</td>
+<td>部分</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>公共预警</td>
+<td>✗</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>E2 接口（RIC）</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>多个 PLMN</td>
+<td>✗</td>
+<td>✓</td>
+<td>部分：SIB1 只发一个</td>
+</tr>
+<tr>
+<td>规模</td>
+<td>每个 DU 最多 8 个终端</td>
+<td>示例配置 512 个终端</td>
+<td>缺省 16 个，改后重新编译可到 100 个</td>
+</tr>
+<tr>
+<td>语言，许可证</td>
+<td>C++（物理层有 C），免费使用，不公开源码</td>
+<td>C++，BSD 3-Clause Open MPI</td>
+<td>C，CSSL v1.0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>NRForge-RAN 适合什么：</strong> 看清基站内部的每一步。F1、E1、Xn、FAPI 和空口都有抓包；信道模拟器能加衰落、频偏和干扰，结果可以重复；信令流程比较全，例如 RRC_INACTIVE、DRX、GBR 调度。<strong>不适合什么：</strong> 接真实射频和手机、实时性能、毫米波、大量用户。</p>
+<h2 id="终端">终端</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>NRForge-UE</th>
+<th>OAI 终端</th>
+<th>UERANSIM 终端</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>真实的物理层、MAC、RLC、PDCP</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗ 见<a href="#ueransim-%E6%A8%A1%E6%8B%9F%E4%BA%86%E4%BB%80%E4%B9%88">下面</a></td>
+</tr>
+<tr>
+<td>真实射频</td>
+<td>✗</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>带宽</td>
+<td>FDD 10 到 50 MHz，TDD 15 到 100 MHz</td>
+<td>FR1 5 到 100 MHz，FR2</td>
+<td>–</td>
+</tr>
+<tr>
+<td>下行层数</td>
+<td>4，已测</td>
+<td>2</td>
+<td>–</td>
+</tr>
+<tr>
+<td>上行层数</td>
+<td>2，已测</td>
+<td>2</td>
+<td>–</td>
+</tr>
+<tr>
+<td>256QAM，下行和上行</td>
+<td>✓ 已测</td>
+<td>✓</td>
+<td>–</td>
+</tr>
+<tr>
+<td>上行 DFT-s-OFDM，含 Msg3</td>
+<td>✓ 已测</td>
+<td>有；测试中只有从 PRB 0 开始的发送是对的</td>
+<td>–</td>
+</tr>
+<tr>
+<td>PUCCH 格式</td>
+<td>0、1、2、3</td>
+<td>0、2；1、3、4 没有充分测试</td>
+<td>–</td>
+</tr>
+<tr>
+<td>TRS，CSI-IM，非周期 CSI</td>
+<td>✓ 已测</td>
+<td>✓</td>
+<td>–</td>
+</tr>
+<tr>
+<td>PDSCH 交织</td>
+<td>✓ 已测</td>
+<td>✗ 没有找到解交织</td>
+<td>–</td>
+</tr>
+<tr>
+<td>PT-RS</td>
+<td>✗</td>
+<td>✓</td>
+<td>–</td>
+</tr>
+<tr>
+<td>上行功控，PHR</td>
+<td>✓ 已测</td>
+<td>✓</td>
+<td>–</td>
+</tr>
+<tr>
+<td>连接态 DRX</td>
+<td>✓ 已测</td>
+<td>✗</td>
+<td>–</td>
+</tr>
+<tr>
+<td>载波聚合</td>
+<td>✗</td>
+<td>✗</td>
+<td>–</td>
+</tr>
+<tr>
+<td>多个 BWP</td>
+<td>✗</td>
+<td>部分：由 RRC 选择</td>
+<td>–</td>
+</tr>
+<tr>
+<td>RLC AM、UM</td>
+<td>✓ 已测</td>
+<td>✓</td>
+<td>–</td>
+</tr>
+<tr>
+<td>ROHC 头压缩</td>
+<td>✓ 已测</td>
+<td>✗</td>
+<td>–</td>
+</tr>
+<tr>
+<td>空口安全算法</td>
+<td>NEA1、2，NIA1、2，已测</td>
+<td>NEA1、2，NIA1、2</td>
+<td>✗ 空口没有安全</td>
+</tr>
+<tr>
+<td>用户数据完整性保护</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>5G-AKA</td>
+<td>✓ 已测，检查网络，不支持重新同步</td>
+<td>部分：没有找到对网络的检查和重新同步</td>
+<td>✓ 检查网络，支持重新同步</td>
+</tr>
+<tr>
+<td>EAP-AKA'</td>
+<td>✗</td>
+<td>✗</td>
+<td>✓ 已测</td>
+</tr>
+<tr>
+<td>SUCI</td>
+<td>明文</td>
+<td>明文、Profile A</td>
+<td>明文、Profile A、B，已测</td>
+</tr>
+<tr>
+<td>NAS 加密</td>
+<td>✗ 只有 NEA0</td>
+<td>NEA1、2</td>
+<td>NEA1、2、3，已测</td>
+</tr>
+<tr>
+<td>NAS 完整性保护</td>
+<td>NIA1</td>
+<td>NIA1、2</td>
+<td>NIA1、2、3，已测</td>
+</tr>
+<tr>
+<td>周期性注册</td>
+<td>✓ 已测</td>
+<td>✗</td>
+<td>✓ 已测</td>
+</tr>
+<tr>
+<td>网络发起的去注册</td>
+<td>✓ 已测</td>
+<td>✗</td>
+<td>✓ 已测</td>
+</tr>
+<tr>
+<td>业务请求，寻呼</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+</tr>
+<tr>
+<td>会话修改，网络发起</td>
+<td>✓ 已测</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>会话类型</td>
+<td>IPv4</td>
+<td>IPv4、IPv6、IPv4v6、以太网</td>
+<td>IPv4</td>
+</tr>
+<tr>
+<td>多个会话</td>
+<td>✓ 测过 4 个</td>
+<td>✓ 测过 4 个，同时建立时偶尔少一个</td>
+<td>✓ 测过 15 个</td>
+</tr>
+<tr>
+<td>紧急注册</td>
+<td>✗</td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>小区重选</td>
+<td>✓ 已测</td>
+<td>✗</td>
+<td>部分：重新选择，没有标准的判据</td>
+</tr>
+<tr>
+<td>RRC_INACTIVE</td>
+<td>✓ 已测</td>
+<td>✗ 收到后退出</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>RRC 重建</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>切换：DU 之间、Xn、N2</td>
+<td>✓ 已测</td>
+<td>✓ 已测</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>测量间隔，异频</td>
+<td>✓ 已测</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>条件切换</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>非地面网络（NTN）</td>
+<td>✗</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>侧链路</td>
+<td>✗</td>
+<td>部分：没有基站时</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>一个进程里多个终端</td>
+<td>✗ 每个终端一个进程，最多 8 个</td>
+<td>✓</td>
+<td>✓ 最多 512 个</td>
+</tr>
+<tr>
+<td>语言，许可证</td>
+<td>C++，免费使用，不公开源码</td>
+<td>C，CSSL v1.0</td>
+<td>C++，AGPL-3.0 或商业许可</td>
+</tr>
+</tbody>
+</table></div>
+<p>OCUDU 没有自己的终端，测试时用 OAI 终端或 NRForge-UE。</p>
+<h2 id="ueransim-模拟了什么">UERANSIM 模拟了什么</h2>
+<p>UERANSIM 有基站和终端，用来测核心网。它有完整的 NAS，以及 N2 和 N3 接口；基站和终端之间不是空口，而是在 UDP 上直接传 RRC 消息和用户数据。</p>
+<ul>
+<li><strong>没有的部分：</strong> 物理层、MAC、RLC、PDCP、SDAP、空口安全、测量、切换、F1、E1、Xn。</li>
+<li><strong>N2 上支持：</strong> NG Setup、寻呼、会话的建立和释放、终端上下文、AMF 配置更新、过载通知。</li>
+<li><strong>N2 上不支持：</strong> 切换、Path Switch、NG Reset、会话修改。</li>
+</ul>
+<p>我们的“模拟 PHY”和它不同：只跳过物理层，MAC、RLC、PDCP、RRC 和空口安全都是真实的，见<a href="index.html#%E4%B8%A4%E7%A7%8D-phy">两种 PHY</a>。</p>
+</main>
+<aside aria-label="本页内容"><a href="#核心网">核心网</a><a href="#基站">基站</a><a href="#终端">终端</a><a href="#ueransim-模拟了什么">UERANSIM 模拟了什么</a></aside>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

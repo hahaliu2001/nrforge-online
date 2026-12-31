@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Failing cases and their causes · NRForge-Lab</title>
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab documentation</strong><a href="/nrforge-online/">Home</a><a id="language" lang="zh-CN" href="../failures.html">中文</a></header>
+<div class="columns">
+<nav aria-label="Chapters"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="compare.html">Comparison</a><a href="tests.html">Test cases</a><a href="pcap.html">Reading a pcap</a><a href="interop.html">Interworking</a><a href="failures.html" aria-current="page">Failing cases</a><a href="thirdparty.html">Third-party software</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="failing-cases-and-their-causes">Failing cases and their causes</h1>
+<p>Some cases are already known to fail, and some combinations can not run at all. This page lists them by where the cause lies. The content comes from the case files and is the same as &quot;Known result&quot; on the page of each case.</p>
+<ul>
+<li><strong>Fails</strong>: the case can run, but at least one check does not pass. A failure is still shown as a failure; a known cause does not turn it into a pass.</li>
+<li><strong>Can not run</strong>: a function or configuration that the case needs is missing; it can not be selected on the test page.</li>
+</ul>
+<p>We have not modified the source code of the third-party software. For ways to avoid its problems, see <a href="interop.html#known-problems-of-the-third-party-software">Known problems of the third-party software</a>. For the functions that each system supports, see <a href="compare.html">comparison of functions</a>.</p>
+<h2 id="overview">Overview</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Cause</th>
+<th>Cases that fail</th>
+<th>Cases that can not run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NRForge</td>
+<td>0</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Open5GS</td>
+<td>13</td>
+<td>9</td>
+</tr>
+<tr>
+<td>free5GC</td>
+<td>52</td>
+<td>24</td>
+</tr>
+<tr>
+<td>UERANSIM</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>OCUDU</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>OAI</td>
+<td>34</td>
+<td>1</td>
+</tr>
+<tr>
+<td>the test method</td>
+<td>0</td>
+<td>28</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>101</td>
+<td>98</td>
+</tr>
+</tbody>
+</table></div>
+<p>There are 1468 cases in all.</p>
+<h2 id="fails-open5gs">Fails: Open5GS</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>After a restart the Open5GS 2.8.0 SMF uses session numbers again. When the AMF releases the old session of one UE, it deletes the new session of another</td>
+<td><a href="case-REC-SMF-RESTART.html">REC-SMF-RESTART-O5GS</a></td>
+</tr>
+<tr>
+<td>After N2 was cut and connected again, Open5GS 2.8.0 releases a UE of the old connection on the new one; the gNB does not know it and answers with an Error Indication</td>
+<td><a href="case-REC-N2-CUT.html">REC-N2-CUT-O5GS</a></td>
+</tr>
+<tr>
+<td>After the Open5GS 2.8.0 SMF was paused and continued, the UPF no longer handles its session requests</td>
+<td><a href="case-REC-SMF-NO-ANSWER.html">REC-SMF-NO-ANSWER-O5GS</a></td>
+</tr>
+<tr>
+<td>Open5GS 2.8.0 keeps the contexts of UEs that have left, which still count towards the limit; its AMF also crashes in this case</td>
+<td><a href="case-ERR-UE-LIMIT.html">ERR-UE-LIMIT-O5GS</a></td>
+</tr>
+<tr>
+<td>Open5GS 2.8.0 does not repeat a lost Configuration Update Command: when timer T3555 expires, its AMF does not find the UE</td>
+<td><a href="case-LOST-CONFIG.html">LOST-CONFIG-O5GS</a></td>
+</tr>
+<tr>
+<td>After a lost Configuration Update Complete, Open5GS 2.8.0 does not know the temporary identity it has just assigned and rejects the UE with cause 9</td>
+<td><a href="case-LOST-CONFIG-COMPLETE.html">LOST-CONFIG-COMPLETE-O5GS</a></td>
+</tr>
+<tr>
+<td>Open5GS 2.8.0 only accepts the Service Request and, without setting up the security context of the UE, asks the gNB for the session. The gNB rejects this as TS 38.331 5.3.1.1 requires, and Open5GS then releases the UE</td>
+<td><a href="case-IDLE-SIG-FDD.html">IDLE-SIG-FDD-O5GS</a></td>
+</tr>
+<tr>
+<td>After a UE deregisters, Open5GS 2.8.0 keeps its context, which still counts towards the limit, so a new UE can not connect</td>
+<td><a href="case-X1-ERR-UE-LIMIT.html">X0-O5GS-UERANSIM-ERR-UE-LIMIT</a></td>
+</tr>
+<tr>
+<td>After a restart of the Open5GS 2.8.0 SMF, requests for a new session fail at first and none is established in time</td>
+<td><a href="case-X1-SMF-RESTART.html">X0-O5GS-UERANSIM-SMF-RESTART</a></td>
+</tr>
+<tr>
+<td>After the Open5GS 2.8.0 SMF was paused and continued, the UPF no longer handles its session requests (log: cannot handle PFCP message type[50])</td>
+<td><a href="case-X1-SMF-NO-ANSWER.html">X0-O5GS-UERANSIM-SMF-NO-ANSWER</a></td>
+</tr>
+<tr>
+<td>After telling the gNB to release the UE, the core sends another message for that UE, and the gNB answers with an Error Indication</td>
+<td><a href="case-X1-RACE-RELEASE-LEAVE.html">X0-O5GS-UERANSIM-RACE-RELEASE-LEAVE</a></td>
+</tr>
+<tr>
+<td>Open5GS 2.8.0 tells the gNB twice to release the same UE; the gNB answers the second one with an Error Indication. Also, UERANSIM sometimes sends uplink NAS before it has the ID from the AMF; the message lacks that ID, and Open5GS answers with an Error Indication</td>
+<td><a href="case-X1-RACE-DEREG.html">X0-O5GS-UERANSIM-RACE-DEREG</a></td>
+</tr>
+<tr>
+<td>When the same subscriber registers at two gNBs, Open5GS 2.8.0 sends two authentication requests in a row and rejects the UE after the second &quot;synch failure&quot; (cause 111)</td>
+<td><a href="case-X1-RACE-TWICE.html">X0-O5GS-UERANSIM-RACE-TWICE</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fails-free5gc">Fails: free5GC</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>After paging the UE, free5GC 4.3.0 does not deliver the buffered downlink data; in some cases later data does not pass either</td>
+<td><a href="case-S6.html">S6-F5GC</a>, <a href="case-IDLE-SEC.html">IDLE-SEC-F5GC</a>, <a href="case-IDLE-RESEL-FDD.html">IDLE-RESEL-FDD-F5GC</a>, <a href="case-IDLE-LATE-FDD.html">IDLE-LATE-FDD-F5GC</a>, <a href="case-IDLE-SIG-FDD.html">IDLE-SIG-FDD-F5GC</a>, <a href="case-IDLE-4UE.html">IDLE-4UE-F5GC</a>, <a href="case-IDLE-SECOND.html">IDLE-SECOND-F5GC</a>, <a href="case-IDLE-2GNB.html">IDLE-2GNB-F5GC</a>, <a href="case-IDLE-DATA.html">IDLE-DATA-F5GC</a>, <a href="case-X0-O5GS-OCUDU-IDLE.html">X0-F5GC-OCUDU-IDLE</a>, <a href="case-X0-O5GS-OCUDU-IDLE-3X.html">X0-F5GC-OCUDU-IDLE-3X</a>, <a href="case-X0-O5GS-OCUDU-IDLE-2PDU.html">X0-F5GC-OCUDU-IDLE-2PDU</a>, <a href="case-X0-O5GS-OCUDU-IDLE-BUFFER.html">X0-F5GC-OCUDU-IDLE-BUFFER</a>, <a href="case-X0-O5GS-OCUDU-IDLE-NEA2.html">X0-F5GC-OCUDU-IDLE-NEA2</a>, <a href="case-X0-O5GS-OCUDU-IDLE-FDD.html">X0-F5GC-OCUDU-IDLE-FDD</a>, <a href="case-X0-O5GS-OAI-IDLE.html">X0-F5GC-OAI-IDLE</a>, <a href="case-X0-O5GS-OAI-IDLE-3X.html">X0-F5GC-OAI-IDLE-3X</a>, <a href="case-X0-O5GS-OAI-IDLE-2PDU.html">X0-F5GC-OAI-IDLE-2PDU</a>, <a href="case-X0-O5GS-OAI-IDLE-BUFFER.html">X0-F5GC-OAI-IDLE-BUFFER</a>, <a href="case-X0-O5GS-OAI-IDLE-2UE.html">X0-F5GC-OAI-IDLE-2UE</a>, <a href="case-X0-O5GS-OAI-IDLE-NEA2.html">X0-F5GC-OAI-IDLE-NEA2</a>, <a href="case-X0-O5GS-OAI-IDLE-FDD.html">X0-F5GC-OAI-IDLE-FDD</a></td>
+</tr>
+<tr>
+<td>NG handover fails with free5GC 4.3.0</td>
+<td><a href="case-MOB-NG.html">MOB-NG-F5GC</a>, <a href="case-MOB-NG-PHY.html">MOB-NG-PHY-F5GC</a>, <a href="case-MOB-NG-4UE.html">MOB-NG-4UE-F5GC</a>, <a href="case-X0-O5GS-OAI-HO-NG.html">X0-F5GC-OAI-HO-NG</a>, <a href="case-X0-O5GS-OAI-HO-NG-NEA2.html">X0-F5GC-OAI-HO-NG-NEA2</a>, <a href="case-X0-O5GS-OAI-HO-NG-2PDU.html">X0-F5GC-OAI-HO-NG-2PDU</a>, <a href="case-X0-O5GS-OAI-HO-NG-5X.html">X0-F5GC-OAI-HO-NG-5X</a></td>
+</tr>
+<tr>
+<td>The free5GC 4.3.0 SMF rejected the session, but the AMF does not tell the UE, which can only send its request again</td>
+<td><a href="case-X1-SMALL-POOL.html">X0-F5GC-UERANSIM-SMALL-POOL</a>, <a href="case-X1-ERR-DNN-SUBSCRIPTION.html">X0-F5GC-UERANSIM-ERR-DNN-SUBSCRIPTION</a>, <a href="case-X1-ERR-DNN-SLICE.html">X0-F5GC-UERANSIM-ERR-DNN-SLICE</a>, <a href="case-X1-NEW-SUBSCRIPTION.html">X0-F5GC-UERANSIM-NEW-SUBSCRIPTION</a>, <a href="case-X1-UPF-DOWN-PDU.html">X0-F5GC-UERANSIM-UPF-DOWN-PDU</a></td>
+</tr>
+<tr>
+<td>The free5GC 4.3.0 SMF rejected the session, but the AMF does not tell the UE</td>
+<td><a href="case-ERR-DNN-SUB.html">ERR-DNN-SUB-F5GC</a>, <a href="case-SES-NEW-SUB.html">SES-NEW-SUB-F5GC</a></td>
+</tr>
+<tr>
+<td>free5GC 4.3.0 gets no answer from the UE and forgets it without telling the gNB to release it; later messages of the gNB get an Error Indication</td>
+<td><a href="case-LOST-AUTH-ALL.html">LOST-AUTH-ALL-F5GC</a>, <a href="case-LOST-SMC-COMPLETE.html">LOST-SMC-COMPLETE-F5GC</a></td>
+</tr>
+<tr>
+<td>When the free5GC 4.3.0 AMF can not reach the SMF, it does not answer the session request of the UE, and the OAI UE does not repeat it</td>
+<td><a href="case-X0-O5GS-OCUDU-SMF-LATE.html">X0-F5GC-OCUDU-SMF-LATE</a>, <a href="case-X0-O5GS-OAI-SMF-LATE.html">X0-F5GC-OAI-SMF-LATE</a></td>
+</tr>
+<tr>
+<td>When the UE requests a slice that is not supported, free5GC 4.3.0 tries to pass it to another AMF: Wireshark reports its Reroute NAS Request as malformed, the gNB does not understand it, and the UE gets no rejection</td>
+<td><a href="case-X1-ERR-ALL-SLICES.html">X0-F5GC-UERANSIM-ERR-ALL-SLICES</a>, <a href="case-X1-SLICE-PARTLY.html">X0-F5GC-UERANSIM-SLICE-PARTLY</a></td>
+</tr>
+<tr>
+<td>The UPF of free5GC does not send out the downlink packets buffered while the UE was idle, so these packets are still missing although paging succeeds</td>
+<td><a href="case-X4-IDLE.html">X4-IDLE</a></td>
+</tr>
+<tr>
+<td>The AMF of free5GC has two defects: after one handover failure it discards later handover requests as duplicates; and it checks the slice using location information that it has not received yet, so the handover always fails</td>
+<td><a href="case-X4-NG.html">X4-NG</a></td>
+</tr>
+<tr>
+<td>When a UE that is still connected sends a Service Request at another gNB, free5GC 4.3.0 rejects it with cause 9</td>
+<td><a href="case-REC-SRV-REQ.html">REC-SRV-REQ-F5GC</a></td>
+</tr>
+<tr>
+<td>When another UE registers with the same subscriber, free5GC 4.3.0 sends the gNB the UE capabilities it had stored; the gNB does not ask again and keeps sending 1 layer</td>
+<td><a href="case-DL-2L-FDD.html">DL-2L-FDD-F5GC</a></td>
+</tr>
+<tr>
+<td>After a restart of the SMF, the free5GC 4.3.0 AMF still remembers the old session; the UE gets no answer when it requests a new session with the same number</td>
+<td><a href="case-X0-O5GS-OCUDU-SMF-RESTART.html">X0-F5GC-OCUDU-SMF-RESTART</a></td>
+</tr>
+<tr>
+<td>After an idle UE registers in another tracking area, free5GC 4.3.0 does not restore the user plane of the session, so no data passes</td>
+<td><a href="case-X1-2TAC.html">X0-F5GC-UERANSIM-2TAC</a></td>
+</tr>
+<tr>
+<td>When free5GC 4.3.0 pages, the first downlink packet does not reach the UE</td>
+<td><a href="case-X1-PAGING-DATA.html">X0-F5GC-UERANSIM-PAGING-DATA</a></td>
+</tr>
+<tr>
+<td>In the PDR of the second flow the free5GC 4.3.0 SMF puts the QER of the default flow first; the kernel module gtp5g 0.10.2 takes only the QFI of the first QER, so all downlink data is marked as the first flow</td>
+<td><a href="case-X1-2FLOW.html">X0-F5GC-UERANSIM-2FLOW</a></td>
+</tr>
+<tr>
+<td>free5GC 4.3.0 rejects an unknown subscriber with causes 22 and 12, not 3</td>
+<td><a href="case-X1-ERR-UNKNOWN.html">X0-F5GC-UERANSIM-ERR-UNKNOWN</a></td>
+</tr>
+<tr>
+<td>After telling the gNB to release the UE, the core sends another message for that UE, and the gNB answers with an Error Indication</td>
+<td><a href="case-X1-RACE-RELEASE-LEAVE.html">X0-F5GC-UERANSIM-RACE-RELEASE-LEAVE</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fails-ueransim">Fails: UERANSIM</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open5GS 2.8.0 first establishes the session and then adds the second flow with a session modification; UERANSIM 3.4.0 does not answer the modification</td>
+<td><a href="case-X1-2FLOW.html">X0-O5GS-UERANSIM-2FLOW</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fails-ocudu">Fails: OCUDU</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OCUDU sends PUCCH format 3 only from symbol 0 and does not support the position that this case requires</td>
+<td><a href="case-X6-PUCCH-F3.html">X6-PUCCH-F3</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fails-oai">Fails: OAI</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OAI 2026.w50 defect: the channel models TDL-A to TDL-E do not allocate the memory that holds the Doppler phase, and the program crashes as soon as it uses them</td>
+<td><a href="case-X0-O5GS-OAI-TDL-A.html">X0-O5GS-OAI-TDL-A</a>, <a href="case-X0-O5GS-OAI-TDL-B.html">X0-O5GS-OAI-TDL-B</a>, <a href="case-X0-O5GS-OAI-TDL-C.html">X0-O5GS-OAI-TDL-C</a>, <a href="case-X0-O5GS-OAI-TDL-D.html">X0-O5GS-OAI-TDL-D</a>, <a href="case-X0-O5GS-OAI-TDL-E.html">X0-O5GS-OAI-TDL-E</a>, <a href="case-X0-O5GS-OAI-MIMO-2X2-TDL-A.html">X0-O5GS-OAI-MIMO-2X2-TDL-A</a>, <a href="case-X5-OAISIM-TDLA.html">X5-OAISIM-TDLA</a>, <a href="case-X5-OAISIM-TDLC.html">X5-OAISIM-TDLC</a>, <a href="case-X7-OAISIM-TDLA.html">X7-OAISIM-TDLA</a>, <a href="case-X7-OAISIM-TDLC.html">X7-OAISIM-TDLC</a>, <a href="case-X0-O5GS-OAI-TDL-A.html">X0-F5GC-OAI-TDL-A</a>, <a href="case-X0-O5GS-OAI-TDL-B.html">X0-F5GC-OAI-TDL-B</a>, <a href="case-X0-O5GS-OAI-TDL-C.html">X0-F5GC-OAI-TDL-C</a>, <a href="case-X0-O5GS-OAI-TDL-D.html">X0-F5GC-OAI-TDL-D</a>, <a href="case-X0-O5GS-OAI-TDL-E.html">X0-F5GC-OAI-TDL-E</a>, <a href="case-X0-O5GS-OAI-MIMO-2X2-TDL-A.html">X0-F5GC-OAI-MIMO-2X2-TDL-A</a></td>
+</tr>
+<tr>
+<td>OAI UE defect: the key chaining counter NCC has only 3 bits, and the UE does not handle the wrap from 7 back to 0 correctly, so later handovers fail</td>
+<td><a href="case-X0-O5GS-OAI-HO-NG-5X.html">X0-O5GS-OAI-HO-NG-5X</a>, <a href="case-X0-O5GS-OAI-HO-XN-5X.html">X0-O5GS-OAI-HO-XN-5X</a>, <a href="case-X2-OAI-HO-NG-5X.html">X2-OAI-HO-NG-5X</a>, <a href="case-X2-OAI-HO-XN-5X.html">X2-OAI-HO-XN-5X</a>, <a href="case-X0-O5GS-OAI-HO-XN-5X.html">X0-F5GC-OAI-HO-XN-5X</a></td>
+</tr>
+<tr>
+<td>When the OAI 2026.w50 gNB starts before the core, it does not try NG Setup again</td>
+<td><a href="case-X0-O5GS-OAI-RAN-FIRST.html">X0-O5GS-OAI-RAN-FIRST</a>, <a href="case-X2-OAI-RAN-FIRST.html">X2-OAI-RAN-FIRST</a>, <a href="case-X0-O5GS-OAI-RAN-FIRST.html">X0-F5GC-OAI-RAN-FIRST</a></td>
+</tr>
+<tr>
+<td>OAI UE problem: with DFT-s-OFDM it takes the reference signal according to the position of the PRBs in the carrier instead of from the start of the sequence, so only transmissions starting at PRB 0 are correct; its Msg3 also does not derive the sequence group number from the cell ID. The OCUDU gNB places Msg3 at PRB 4 and cannot decode it</td>
+<td><a href="case-X0-O5GS-OCUDU-DFTS.html">X0-O5GS-OCUDU-DFTS</a>, <a href="case-X0-O5GS-OCUDU-DFTS.html">X0-F5GC-OCUDU-DFTS</a></td>
+</tr>
+<tr>
+<td>DCI 1_0 and 0_0 have the same length. After the OAI UE finds one of them in a slot, it no longer looks for the other one of the same length, so it loses the uplink grant when downlink and uplink are scheduled at the same time. This is a problem of the OAI UE</td>
+<td><a href="case-X0-O5GS-OCUDU-FALLBACK-DCI.html">X0-O5GS-OCUDU-FALLBACK-DCI</a>, <a href="case-X0-O5GS-OCUDU-FALLBACK-DCI.html">X0-F5GC-OCUDU-FALLBACK-DCI</a></td>
+</tr>
+<tr>
+<td>The OAI gNB sends the UE two NAS messages in the wrong order; the OAI UE drops the later one as an integrity error, and session 1 is not established</td>
+<td><a href="case-X2-OAI-ERR-DNN.html">X2-OAI-ERR-DNN</a>, <a href="case-X0-O5GS-OAI-ERR-DNN.html">X0-F5GC-OAI-ERR-DNN</a></td>
+</tr>
+<tr>
+<td>When the OAI gNB establishes several sessions almost at the same time, the NAS messages to the UE are sent out of order, and the OAI UE discards the one that arrives later as an integrity error, so one session is missing. It does not happen every time</td>
+<td><a href="case-X0-O5GS-OAI-4PDU.html">X0-O5GS-OAI-4PDU</a></td>
+</tr>
+<tr>
+<td>When the UE is paged after going idle, the OAI UE recovers only session 2, and the downlink data of session 1 has nowhere to go</td>
+<td><a href="case-X0-O5GS-OAI-IDLE-2PDU.html">X0-O5GS-OAI-IDLE-2PDU</a></td>
+</tr>
+<tr>
+<td>When the SMF does not answer for 5 seconds, the AMF of NRForge-5GC returns the session request to the UE (cause 90, not forwarded), and the UE stays registered. The OAI UE does not handle this returned message and does not send the request again, so there is never a session</td>
+<td><a href="case-X2-OAI-SMF-LATE.html">X2-OAI-SMF-LATE</a></td>
+</tr>
+<tr>
+<td>OAI UE limitation: when PUCCH format 2 occupies only 2 PRBs and the feedback is long, it exits on an assertion (Aggregation level 2 for PUCCH 2 encoding). Reporting two layers and ping both work</td>
+<td><a href="case-X5-MIMO-2L.html">X5-MIMO-2L</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cases-that-sometimes-fail">Cases that sometimes fail</h2>
+<p>These cases sometimes pass and sometimes fail, mostly depending on the order in which the programs send and receive messages; they are not counted in the totals above:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X1-RACE-TWICE</code></td>
+<td>The same subscriber registers at two gNBs at the same time, and NRForge-5GC keeps the one that completes later. If the UE that came later completes first, it is released, and UERANSIM does not recover afterwards. Failed 1 time out of 4</td>
+</tr>
+<tr>
+<td><code>IDLE-DEREG-F5GC</code></td>
+<td>Just after the session is established, free5GC sometimes does not answer the first ping. Failed 1 time out of 4; the cause is inferred, not confirmed</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-SMF-LATE.html">X2-OCUDU-SMF-LATE</a></td>
+<td>When the SMF does not answer for 5 seconds, the AMF of NRForge-5GC returns the session request to the UE (cause 90, not forwarded), and the UE stays registered. The OAI UE does not handle this returned message and does not send the request again, so there is never a session.</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-4PDU.html">X2-OAI-4PDU</a></td>
+<td>When the OAI gNB establishes several sessions almost at the same time, the NAS messages to the UE are sent out of order, and the OAI UE discards the one that arrives later as an integrity error, so one session is missing. It does not happen every time.</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-4PDU.html">X0-F5GC-OAI-4PDU</a></td>
+<td>When the OAI gNB establishes several sessions almost at the same time, the NAS messages to the UE are sent out of order, and the OAI UE discards the one that arrives later as an integrity error, so one session is missing. It does not happen every time.</td>
+</tr>
+<tr>
+<td><a href="case-X3-DU-REEST.html">X3-DU-REEST</a></td>
+<td>There is no data for about 10 seconds after the handover back. This core does not support RRC_INACTIVE, so the gNB releases the UE to idle; the first ping that the test script sends at that moment may be lost. It is not a handover failure</td>
+</tr>
+<tr>
+<td><a href="case-X4-DU-REEST.html">X4-DU-REEST</a></td>
+<td>There is no data for about 10 seconds after the handover back. This core does not support RRC_INACTIVE, so the gNB releases the UE to idle; the first ping that the test script sends at that moment may be lost. It is not a handover failure</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="can-not-run-nrforge">Can not run: NRForge</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The AMF, SMF and UPF of NRForge-5GC must be restarted together; use Open5GS or free5GC as the core instead</td>
+<td><a href="case-REC-AMF-RESTART.html">REC-AMF-RESTART</a>, <a href="case-REC-SMF-RESTART.html">REC-SMF-RESTART</a>, <a href="case-REC-UPF-RESTART.html">REC-UPF-RESTART</a>, <a href="case-X1-AMF-RESTART.html">X1-AMF-RESTART</a>, <a href="case-X1-SMF-RESTART.html">X1-SMF-RESTART</a>, <a href="case-X1-UPF-RESTART.html">X1-UPF-RESTART</a></td>
+</tr>
+<tr>
+<td>The AMF, SMF and UPF of NRForge-5GC must be restarted together; see the case that restarts the whole core, or use Open5GS or free5GC as the core</td>
+<td><a href="case-X2-OCUDU-AMF-RESTART.html">X2-OCUDU-AMF-RESTART</a>, <a href="case-X2-OCUDU-SMF-RESTART.html">X2-OCUDU-SMF-RESTART</a>, <a href="case-X2-OCUDU-UPF-RESTART.html">X2-OCUDU-UPF-RESTART</a>, <a href="case-X2-OAI-AMF-RESTART.html">X2-OAI-AMF-RESTART</a>, <a href="case-X2-OAI-SMF-RESTART.html">X2-OAI-SMF-RESTART</a>, <a href="case-X2-OAI-UPF-RESTART.html">X2-OAI-UPF-RESTART</a></td>
+</tr>
+<tr>
+<td>The NAS signalling of NRForge-5GC always uses 128-NIA1 without ciphering, and no other algorithm can be selected; use Open5GS or free5GC as the core instead</td>
+<td><a href="case-SEC-NAS-NO-CIPHER.html">SEC-NAS-NO-CIPHER</a>, <a href="case-X1-ALGORITHMS.html">X1-ALGORITHMS</a>, <a href="case-X1-ALGORITHMS-MIXED.html">X1-ALGORITHMS-MIXED</a>, <a href="case-X1-ALGORITHM-ORDER.html">X1-ALGORITHM-ORDER</a>, <a href="case-X1-ERR-NO-CIPHERING.html">X1-ERR-NO-CIPHERING</a></td>
+</tr>
+<tr>
+<td>NRForge-5GC supports only an unencrypted SUCI; use Open5GS or free5GC as the core instead</td>
+<td><a href="case-X1-SUCI.html">X1-SUCI</a>, <a href="case-X1-ERR-SUCI-KEY-ID.html">X1-ERR-SUCI-KEY-ID</a>, <a href="case-X1-ERR-SUCI-KEY.html">X1-ERR-SUCI-KEY</a></td>
+</tr>
+<tr>
+<td>No implicit deregistration timer was found for NRForge-5GC; use Open5GS as the core instead</td>
+<td><a href="case-IDLE-IMPLICIT.html">IDLE-IMPLICIT</a>, <a href="case-X1-IMPLICIT-DEREG.html">X1-IMPLICIT-DEREG</a></td>
+</tr>
+<tr>
+<td>NRForge-5GC cannot assign addresses from the subscription; use Open5GS or free5GC as the core instead</td>
+<td><a href="case-SES-STATIC-IP.html">SES-STATIC-IP</a>, <a href="case-X1-STATIC-IP.html">X1-STATIC-IP</a></td>
+</tr>
+<tr>
+<td>The UPF of NRForge-5GC drops IP fragments; use Open5GS or free5GC as the core instead</td>
+<td><a href="case-DATA-FRAGMENTS.html">DATA-FRAGMENTS</a>, <a href="case-X1-FRAGMENTS.html">X1-FRAGMENTS</a></td>
+</tr>
+<tr>
+<td>NRForge-5GC supports only 5G-AKA; use free5GC as the core instead</td>
+<td><a href="case-X1-EAP.html">X1-EAP</a>, <a href="case-X1-ERR-EAP-KEY.html">X1-ERR-EAP-KEY</a></td>
+</tr>
+<tr>
+<td>NRForge-5GC has only one slice; use Open5GS or free5GC as the core instead</td>
+<td><a href="case-X1-2SLICE.html">X1-2SLICE</a>, <a href="case-X1-ERR-DNN-SLICE.html">X1-ERR-DNN-SLICE</a></td>
+</tr>
+<tr>
+<td>NRForge-5GC does not check the slice at registration; use Open5GS or free5GC as the core instead</td>
+<td><a href="case-X1-ERR-ALL-SLICES.html">X1-ERR-ALL-SLICES</a>, <a href="case-X1-SLICE-PARTLY.html">X1-SLICE-PARTLY</a></td>
+</tr>
+<tr>
+<td>The OAI gNB configures two CSI reports for the UE, and NRForge-UE sends only the last one (SSB-RSRP), so the gNB does not receive the rank indicator (RI) and keeps using only 1 layer</td>
+<td><a href="case-X7-MIMO-2L.html">X7-MIMO-2L</a>, <a href="case-X7-MIMO-4L.html">X7-MIMO-4L</a></td>
+</tr>
+<tr>
+<td>NRForge-5GC has only one tracking area; use Open5GS or free5GC as the core instead</td>
+<td><a href="case-X1-2TAC.html">X1-2TAC</a></td>
+</tr>
+<tr>
+<td>NRForge-5GC does not check the slice at NG Setup; use Open5GS as the core instead</td>
+<td><a href="case-X1-ERR-GNB-SLICE.html">X1-ERR-GNB-SLICE</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="can-not-run-open5gs">Can not run: Open5GS</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This core does not send the gNB the assistance information for RRC_INACTIVE, so the UE never enters RRC_INACTIVE</td>
+<td><a href="case-MOB-XN.html">MOB-XN-O5GS</a>, <a href="case-IDLE-PAGING-FDD.html">IDLE-PAGING-FDD-O5GS</a></td>
+</tr>
+<tr>
+<td>This core can not disable a 5G subscriber</td>
+<td><a href="case-ERR-DISABLED.html">ERR-DISABLED-O5GS</a>, <a href="case-X1-ERR-DISABLED.html">X0-O5GS-UERANSIM-ERR-DISABLED</a></td>
+</tr>
+<tr>
+<td>No limit of sessions per UE was found in this core</td>
+<td><a href="case-SES-LIMIT.html">SES-LIMIT-O5GS</a>, <a href="case-X1-ERR-PDU-LIMIT.html">X0-O5GS-UERANSIM-ERR-PDU-LIMIT</a></td>
+</tr>
+<tr>
+<td>Open5GS does not support EAP-AKA' and treats it as 5G-AKA</td>
+<td><a href="case-X1-EAP.html">X0-O5GS-UERANSIM-EAP</a>, <a href="case-X1-ERR-EAP-KEY.html">X0-O5GS-UERANSIM-ERR-EAP-KEY</a></td>
+</tr>
+<tr>
+<td>Open5GS gives up after paging 3 times; when the UE answers late it does not resume the session until the UE itself has data</td>
+<td><a href="case-IDLE-LATE-FDD.html">IDLE-LATE-FDD-O5GS</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="can-not-run-free5gc">Can not run: free5GC</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The free5GC AMF only deletes its own record and does not tell the UE, so there is no deregistration by the network</td>
+<td><a href="case-ACC-NW-DEREG.html">ACC-NW-DEREG-F5GC</a>, <a href="case-RACE-DEREG.html">RACE-DEREG-F5GC</a>, <a href="case-LOST-DEREG-REQ.html">LOST-DEREG-REQ-F5GC</a>, <a href="case-LOST-DEREG-ACCEPT.html">LOST-DEREG-ACCEPT-F5GC</a>, <a href="case-IDLE-NW-DEREG.html">IDLE-NW-DEREG-F5GC</a>, <a href="case-SES-2PDU-NW-DEREG.html">SES-2PDU-NW-DEREG-F5GC</a>, <a href="case-X1-NW-DEREG.html">X0-F5GC-UERANSIM-NW-DEREG</a>, <a href="case-X1-IDLE-NW-DEREG.html">X0-F5GC-UERANSIM-IDLE-NW-DEREG</a>, <a href="case-X1-2PDU-NW-DEREG.html">X0-F5GC-UERANSIM-2PDU-NW-DEREG</a>, <a href="case-X1-RACE-DEREG.html">X0-F5GC-UERANSIM-RACE-DEREG</a></td>
+</tr>
+<tr>
+<td>free5GC has no limit for the number of gNBs or UEs</td>
+<td><a href="case-ERR-UE-LIMIT.html">ERR-UE-LIMIT-F5GC</a>, <a href="case-X1-ERR-GNB-LIMIT.html">X0-F5GC-UERANSIM-ERR-GNB-LIMIT</a>, <a href="case-X1-ERR-UE-LIMIT.html">X0-F5GC-UERANSIM-ERR-UE-LIMIT</a></td>
+</tr>
+<tr>
+<td>This core does not send the gNB the assistance information for RRC_INACTIVE, so the UE never enters RRC_INACTIVE</td>
+<td><a href="case-MOB-XN.html">MOB-XN-F5GC</a>, <a href="case-IDLE-PAGING-FDD.html">IDLE-PAGING-FDD-F5GC</a></td>
+</tr>
+<tr>
+<td>This core can not disable a 5G subscriber</td>
+<td><a href="case-ERR-DISABLED.html">ERR-DISABLED-F5GC</a>, <a href="case-X1-ERR-DISABLED.html">X0-F5GC-UERANSIM-ERR-DISABLED</a></td>
+</tr>
+<tr>
+<td>free5GC does not give the UE a new temporary identity after paging</td>
+<td><a href="case-LOST-CONFIG.html">LOST-CONFIG-F5GC</a>, <a href="case-LOST-CONFIG-COMPLETE.html">LOST-CONFIG-COMPLETE-F5GC</a></td>
+</tr>
+<tr>
+<td>No implicit deregistration timer was found in free5GC</td>
+<td><a href="case-IDLE-IMPLICIT.html">IDLE-IMPLICIT-F5GC</a>, <a href="case-X1-IMPLICIT-DEREG.html">X0-F5GC-UERANSIM-IMPLICIT-DEREG</a></td>
+</tr>
+<tr>
+<td>No limit of sessions per UE was found in this core</td>
+<td><a href="case-SES-LIMIT.html">SES-LIMIT-F5GC</a>, <a href="case-X1-ERR-PDU-LIMIT.html">X0-F5GC-UERANSIM-ERR-PDU-LIMIT</a></td>
+</tr>
+<tr>
+<td>free5GC does not check the slices in NG Setup</td>
+<td><a href="case-X1-ERR-GNB-SLICE.html">X0-F5GC-UERANSIM-ERR-GNB-SLICE</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="can-not-run-oai">Can not run: OAI</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The OAI UE receives at most 2 layers, and the CSI report for 4 antennas needs PUCCH format 3; the format 3 that the OAI UE sends does not conform to the standard, so the gNB cannot receive it</td>
+<td><a href="case-X5-MIMO-4L.html">X5-MIMO-4L</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="can-not-run-the-test-method">Can not run: the test method</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The test script can not yet configure the user plane security policy in free5GC</td>
+<td><a href="case-MOB-XN-SEC.html">MOB-XN-SEC-F5GC</a>, <a href="case-MOB-NG-SEC.html">MOB-NG-SEC-F5GC</a>, <a href="case-MOB-NG-SEC-SIM.html">MOB-NG-SEC-SIM-F5GC</a>, <a href="case-MOB-10X.html">MOB-10X-F5GC</a>, <a href="case-ERR-POLICY.html">ERR-POLICY-F5GC</a>, <a href="case-IDLE-UPI.html">IDLE-UPI-F5GC</a>, <a href="case-UPI-REQ.html">UPI-REQ-F5GC</a>, <a href="case-UPI-PREF.html">UPI-PREF-F5GC</a>, <a href="case-UPI-OFF.html">UPI-OFF-F5GC</a>, <a href="case-UPI-ONLY.html">UPI-ONLY-F5GC</a></td>
+</tr>
+<tr>
+<td>The test script can not yet configure several sessions in free5GC</td>
+<td><a href="case-SES-2PDU.html">SES-2PDU-F5GC</a>, <a href="case-SES-2FLOW.html">SES-2FLOW-F5GC</a>, <a href="case-SES-2UE.html">SES-2UE-F5GC</a>, <a href="case-SES-IDLE.html">SES-IDLE-F5GC</a>, <a href="case-SES-HO-XN.html">SES-HO-XN-F5GC</a>, <a href="case-SES-HO-NG.html">SES-HO-NG-F5GC</a></td>
+</tr>
+<tr>
+<td>This case is started through the control interface of NRForge-5GC itself</td>
+<td><a href="case-ACC-NAS.html">ACC-NAS-O5GS</a>, <a href="case-SES-MODIFY.html">SES-MODIFY-O5GS</a>, <a href="case-ACC-NAS.html">ACC-NAS-F5GC</a>, <a href="case-SES-MODIFY.html">SES-MODIFY-F5GC</a></td>
+</tr>
+<tr>
+<td>The test script can not yet configure QoS flows with guaranteed bit rate and priority in this core</td>
+<td><a href="case-QOS-GBR-DL.html">QOS-GBR-DL-O5GS</a>, <a href="case-QOS-PRIORITY.html">QOS-PRIORITY-O5GS</a>, <a href="case-QOS-GBR-DL.html">QOS-GBR-DL-F5GC</a>, <a href="case-QOS-PRIORITY.html">QOS-PRIORITY-F5GC</a></td>
+</tr>
+<tr>
+<td>The test script does not know the log or the cause of free5GC in this step yet</td>
+<td><a href="case-ERR-KEY.html">ERR-KEY-F5GC</a>, <a href="case-ERR-UNKNOWN-UE.html">ERR-UNKNOWN-UE-F5GC</a>, <a href="case-ERR-DNN.html">ERR-DNN-F5GC</a>, <a href="case-ERR-CORE-RESTART.html">ERR-CORE-RESTART-F5GC</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="if-you-see-a-failure-that-is-not-listed-here">If you see a failure that is not listed here</h2>
+<ol>
+<li>First look at the failed checks at the top of the result page, then at the logs and the capture of the same run, see <a href="tests.html#how-to-read-the-results">How to read the results</a> and <a href="pcap.html">reading the pcap</a>.</li>
+<li>Run it again. When the computer is very busy or short of memory, the programs become slow and a case may fail because a wait times out; the result page states the CPU and memory during the run.</li>
+<li>If it fails both times and is not on this page, it is a problem that has not been analysed yet.</li>
+</ol>
+</main>
+<aside aria-label="On this page"><a href="#overview">Overview</a><a href="#fails-open5gs">Fails: Open5GS</a><a href="#fails-free5gc">Fails: free5GC</a><a href="#fails-ueransim">Fails: UERANSIM</a><a href="#fails-ocudu">Fails: OCUDU</a><a href="#fails-oai">Fails: OAI</a><a href="#cases-that-sometimes-fail">Cases that sometimes fail</a><a href="#can-not-run-nrforge">Can not run: NRForge</a><a href="#can-not-run-open5gs">Can not run: Open5GS</a><a href="#can-not-run-free5gc">Can not run: free5GC</a><a href="#can-not-run-oai">Can not run: OAI</a><a href="#can-not-run-the-test-method">Can not run: the test method</a><a href="#if-you-see-a-failure-that-is-not-listed-here">If you see a failure that is not listed here</a></aside>
+</div>
+<script src="../docs.js"></script>
+</body>
+</html>

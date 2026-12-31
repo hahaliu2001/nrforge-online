@@ -1,0 +1,4598 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test cases · NRForge-Lab</title>
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<header><strong>NRForge-Lab documentation</strong><a href="/nrforge-online/">Home</a><a id="language" lang="zh-CN" href="../tests.html">中文</a></header>
+<div class="columns">
+<nav aria-label="Chapters"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="compare.html">Comparison</a><a href="tests.html" aria-current="page">Test cases</a><a href="pcap.html">Reading a pcap</a><a href="interop.html">Interworking</a><a href="failures.html">Failing cases</a><a href="thirdparty.html">Third-party software</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
+<main>
+<h1 id="test-cases">Test cases</h1>
+<p>Each case starts all the processes it needs by itself. At the end it gives the verdict, every check and one complete pcap.
+The cases are sorted by function. The name states whether the simulated PHY or the real PHY is used: the simulated PHY is fast and looks only at the protocol procedures; the real PHY really codes, modulates and demodulates.</p>
+<p>Most cases use the test scripts of the products; steps that the product scripts do not have are written in this repository.</p>
+<h2 id="access-and-several-ues">Access and several UEs</h2>
+<p>26 cases.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Case</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-S1.html">S1</a></td>
+<td>UE access (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-S2-FDD.html">S2-FDD</a></td>
+<td>UE access (real PHY, FDD 20 MHz)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-S2-TDD.html">S2-TDD</a></td>
+<td>UE access (real PHY, TDD 40 MHz)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-S7.html">S7</a></td>
+<td>Two UEs (real PHY, TDD)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-ACC-8UE.html">ACC-8UE</a></td>
+<td>8 UEs connecting at the same time (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-ACC-8UE-LOAD.html">ACC-8UE-LOAD</a></td>
+<td>Traffic from 8 UEs at the same time (simulated PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ACC-NAS.html">ACC-NAS</a></td>
+<td>Registration update and network-initiated deregistration (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-ACC-K3-FDD.html">ACC-K3-FDD</a></td>
+<td>Minimum K1 and K2 of 3 (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-ACC-K4-FDD.html">ACC-K4-FDD</a></td>
+<td>Minimum K1 and K2 of 4, FDD (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-ACC-K4-TDD.html">ACC-K4-TDD</a></td>
+<td>Minimum K1 and K2 of 4, TDD (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-ACC-K3-PHY.html">ACC-K3-PHY</a></td>
+<td>Minimum K1 and K2 of 3, TDD (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-ACC-2UE-FDD.html">ACC-2UE-FDD</a></td>
+<td>Two UEs, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ACC-3UE-TDD.html">ACC-3UE-TDD</a></td>
+<td>3 UEs, TDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ACC-4UE-TDD.html">ACC-4UE-TDD</a></td>
+<td>4 UEs, TDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ACC-100M.html">ACC-100M</a></td>
+<td>UE access, TDD 100 MHz (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-ACC-20X.html">ACC-20X</a></td>
+<td>20 rounds of access in a row, FDD (real PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ACC-REREG.html">ACC-REREG</a></td>
+<td>Deregister and register again, 10 times (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ACC-UE-RESTART.html">ACC-UE-RESTART</a></td>
+<td>Registration again after a sudden UE restart (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-ACC-COME-AND-GO.html">ACC-COME-AND-GO</a></td>
+<td>Some UEs arrive while others leave (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ACC-NW-DEREG.html">ACC-NW-DEREG</a></td>
+<td>Network-initiated deregistration (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ACC-MNC-3.html">ACC-MNC-3</a></td>
+<td>3-digit MNC (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-RAN-REJECT-NG.html">RAN-REJECT-NG</a></td>
+<td>gNB refuses access when there is no AMF (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-REJECT-FULL.html">RAN-REJECT-FULL</a></td>
+<td>gNB runs out of UE contexts (simulated PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-LOSS-ACCESS.html">RAN-LOSS-ACCESS</a></td>
+<td>5 accesses with 10% packet loss on the air interface (simulated PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-CELL-BARRED.html">CELL-BARRED</a></td>
+<td>Cell barred (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-START-RAN-FIRST.html">START-RAN-FIRST</a></td>
+<td>gNB started first, core afterwards (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="handover-and-mobility">Handover and mobility</h2>
+<p>47 cases.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Case</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-S4.html">S4</a></td>
+<td>Inter-gNB handover, Xn (real PHY, FDD)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MOB-DU.html">MOB-DU</a></td>
+<td>Handover between two DUs of one gNB (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MOB-NG.html">MOB-NG</a></td>
+<td>Inter-gNB NG handover (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MOB-XN.html">MOB-XN</a></td>
+<td>Inter-gNB Xn handover and inter-gNB resume (simulated PHY)</td>
+<td>about 6 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MOB-NG-PHY.html">MOB-NG-PHY</a></td>
+<td>Inter-gNB NG handover, TDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MOB-XN-SEC.html">MOB-XN-SEC</a></td>
+<td>Xn handover with ciphering, FDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MOB-NG-SEC.html">MOB-NG-SEC</a></td>
+<td>NG handover with ciphering, TDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MOB-DU-SEC.html">MOB-DU-SEC</a></td>
+<td>Inter-DU handover and re-establishment with ciphering (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MOB-XN-SEC-SIM.html">MOB-XN-SEC-SIM</a></td>
+<td>Xn handover and inter-gNB resume with ciphering (simulated PHY)</td>
+<td>about 6 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MOB-NG-SEC-SIM.html">MOB-NG-SEC-SIM</a></td>
+<td>NG handover with ciphering, including failure and cancellation (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MOB-10X.html">MOB-10X</a></td>
+<td>10 Xn handovers in a row (simulated PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MEAS-GAP.html">MEAS-GAP</a></td>
+<td>Inter-frequency measurement gap (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MEAS-GAP-LOAD.html">MEAS-GAP-LOAD</a></td>
+<td>Throughput with measurement gaps (simulated PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IF-DU.html">IF-DU</a></td>
+<td>Inter-frequency handover and re-establishment (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IF-XN.html">IF-XN</a></td>
+<td>Handover among three frequencies, Xn (simulated PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IF-NG.html">IF-NG</a></td>
+<td>Handover among three frequencies, NG (simulated PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-HO-DU-FDD.html">HO-DU-FDD</a></td>
+<td>Handover between two cells of one gNB, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-HO-DU-TDD.html">HO-DU-TDD</a></td>
+<td>Handover between two cells of one gNB, TDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MOB-NG-FDD.html">MOB-NG-FDD</a></td>
+<td>Inter-gNB NG handover, FDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MOB-XN-TDD.html">MOB-XN-TDD</a></td>
+<td>Inter-gNB Xn handover, TDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-GAP-FDD.html">GAP-FDD</a></td>
+<td>Inter-frequency measurement gap switched on and off, FDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IF-DU-FDD.html">IF-DU-FDD</a></td>
+<td>Inter-frequency handover there and back, FDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IF-XN-FDD.html">IF-XN-FDD</a></td>
+<td>Inter-frequency Xn handover, ciphering, FDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IF-NG-FDD.html">IF-NG-FDD</a></td>
+<td>Inter-frequency NG handover, ciphering, FDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IF-XN-TDD.html">IF-XN-TDD</a></td>
+<td>Inter-frequency Xn handover, ciphering, TDD (real PHY)</td>
+<td>about 6 minutes</td>
+</tr>
+<tr>
+<td><a href="case-A3-RSRP-FDD.html">A3-RSRP-FDD</a></td>
+<td>Handover on measured signal strength, intra-frequency, FDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MOB-DU-4UE.html">MOB-DU-4UE</a></td>
+<td>Inter-DU handover of 4 UEs at the same time (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-MOB-XN-4UE.html">MOB-XN-4UE</a></td>
+<td>Xn handover of 4 UEs at the same time (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-MOB-NG-4UE.html">MOB-NG-4UE</a></td>
+<td>NG handover of 4 UEs at the same time (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-TCP-HO.html">TCP-HO</a></td>
+<td>Handover during a TCP file transfer (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-RAN-DU2-SILENT.html">RAN-DU2-SILENT</a></td>
+<td>Target DU does not answer (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-CUUP-HO.html">RAN-CUUP-HO</a></td>
+<td>CU-UP does not answer during handover (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-HO-PATH-SWITCH.html">RAN-HO-PATH-SWITCH</a></td>
+<td>No answer to path switch after Xn handover (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-HO-PREP.html">RAN-HO-PREP</a></td>
+<td>AMF does not answer during NG handover (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-HO-XN-DOWN.html">RAN-HO-XN-DOWN</a></td>
+<td>Moving to another gNB while Xn is down (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-HO-FADE.html">RAN-HO-FADE</a></td>
+<td>Handover command lost, then radio signal lost (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-HO-RELEASE.html">RAN-HO-RELEASE</a></td>
+<td>Session released during a handover (simulated PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-HO-PINGPONG.html">RAN-HO-PINGPONG</a></td>
+<td>Back and forth between two gNBs without pause (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MOB-2PDU-XN.html">MOB-2PDU-XN</a></td>
+<td>Xn handover of a UE with two sessions (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MOB-2PDU-NG.html">MOB-2PDU-NG</a></td>
+<td>NG handover of a UE with two sessions (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-TCP-HO-XN.html">TCP-HO-XN</a></td>
+<td>Xn handover during a TCP file transfer (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-TCP-HO-NG.html">TCP-HO-NG</a></td>
+<td>NG handover during a TCP file transfer (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MOB-CROSS.html">MOB-CROSS</a></td>
+<td>UEs of two gNBs swap to each other's gNB at the same time (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MOB-THEN.html">MOB-THEN</a></td>
+<td>Other procedures after a handover (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-DU2-LATE.html">DU2-LATE</a></td>
+<td>Second DU started while there is traffic (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-CFRA-HO-SIM.html">CFRA-HO-SIM</a></td>
+<td>Handover with a dedicated preamble (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-HO-NO-SN.html">RAN-HO-NO-SN</a></td>
+<td>Xn handover without PDCP SN Status (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="re-establishment-and-recovery">Re-establishment and recovery</h2>
+<p>41 cases.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Case</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-S5.html">S5</a></td>
+<td>RRC re-establishment (real PHY, TDD)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-KILL.html">REC-KILL</a></td>
+<td>Recovery after a process is killed (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-KILL-SEC.html">REC-KILL-SEC</a></td>
+<td>Recovery after a process is killed, with ciphering (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-SRV-REQ.html">REC-SRV-REQ</a></td>
+<td>Serving cell disappears, recovery at another gNB, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-HO-FAIL-FDD.html">REC-HO-FAIL-FDD</a></td>
+<td>Recovery after a handover failure, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-OTHER-CELL-FDD.html">REC-OTHER-CELL-FDD</a></td>
+<td>Serving cell disappears, recovery by changing cell, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-HO-FAIL-TDD.html">REC-HO-FAIL-TDD</a></td>
+<td>Recovery after a handover failure, TDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-OTHER-CELL-TDD.html">REC-OTHER-CELL-TDD</a></td>
+<td>Serving cell disappears, recovery by changing cell, TDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-SRV-REQ-TDD.html">REC-SRV-REQ-TDD</a></td>
+<td>Serving cell disappears, recovery at another gNB, TDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-FADE.html">REC-FADE</a></td>
+<td>Short outage, recovery by random access, TDD (real PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-REEST-FDD.html">REC-REEST-FDD</a></td>
+<td>RRC re-establishment with no data loss, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-NO-PDCP.html">REC-NO-PDCP</a></td>
+<td>PDCP data recovery switched off, for comparison (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-CFRA-HO.html">CFRA-HO</a></td>
+<td>Handover with a dedicated preamble (real PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-PDCCH-ORDER.html">PDCCH-ORDER</a></td>
+<td>Uplink synchronisation restored by PDCCH order (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-4UE.html">REC-4UE</a></td>
+<td>Re-establishment of 4 UEs at the same time (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-REC-SMF-DOWN.html">REC-SMF-DOWN</a></td>
+<td>UE registration while the SMF is stopped (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-UPF-DOWN.html">REC-UPF-DOWN</a></td>
+<td>Session request while the UPF is stopped (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-DB-DOWN.html">REC-DB-DOWN</a></td>
+<td>Registration while the subscriber database is stopped (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-DB-RESTART.html">REC-DB-RESTART</a></td>
+<td>Restart of the subscriber database only (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-AMF-RESTART.html">REC-AMF-RESTART</a></td>
+<td>Restart of the AMF only (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-SMF-RESTART.html">REC-SMF-RESTART</a></td>
+<td>Restart of the SMF only (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-UPF-RESTART.html">REC-UPF-RESTART</a></td>
+<td>Restart of the UPF only (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-N2-CUT.html">REC-N2-CUT</a></td>
+<td>N2 connection lost (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-N3-CUT.html">REC-N3-CUT</a></td>
+<td>N3 down for a few seconds (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-REC-AMF-NO-ANSWER.html">REC-AMF-NO-ANSWER</a></td>
+<td>AMF does not answer during registration (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-SMF-NO-ANSWER.html">REC-SMF-NO-ANSWER</a></td>
+<td>SMF does not answer during session establishment (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-F1-CUT.html">RAN-F1-CUT</a></td>
+<td>F1 connection lost (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-F1-CUT-OTHER.html">RAN-F1-CUT-OTHER</a></td>
+<td>F1 lost on a DU with no UEs (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-E1-CUT.html">RAN-E1-CUT</a></td>
+<td>E1 connection lost (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-XN-CUT.html">RAN-XN-CUT</a></td>
+<td>Xn connection lost (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-F1U-CUT.html">RAN-F1U-CUT</a></td>
+<td>F1-U down for a few seconds (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-RAN-CUUP-SILENT.html">RAN-CUUP-SILENT</a></td>
+<td>CU-UP does not answer during session establishment (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-REEST-OTHER.html">RAN-REEST-OTHER</a></td>
+<td>Handover failure, re-establishment on another DU (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-REEST-TWICE.html">RAN-REEST-TWICE</a></td>
+<td>3 re-establishments in a row (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-TCP-REEST.html">TCP-REEST</a></td>
+<td>Signal lost during a TCP file transfer (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REEST-2PDU.html">REEST-2PDU</a></td>
+<td>Re-establishment of a UE with two sessions (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-PDCCH-ORDER-SIM.html">PDCCH-ORDER-SIM</a></td>
+<td>Uplink synchronisation restored by PDCCH order (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-FADE-SIM.html">REC-FADE-SIM</a></td>
+<td>All scheduling requests lost, recovery by random access, TDD (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-OTHER-CELL-SIM.html">REC-OTHER-CELL-SIM</a></td>
+<td>Serving cell cannot hear the UE, recovery on another DU (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-SRV-REQ-SIM.html">REC-SRV-REQ-SIM</a></td>
+<td>Serving cell cannot hear the UE, recovery on another gNB (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-RESET.html">RAN-RESET</a></td>
+<td>Reset on F1, E1 and Xn (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="abnormal-cases">Abnormal cases</h2>
+<p>40 cases.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Case</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-ERR-KEY.html">ERR-KEY</a></td>
+<td>Wrong UE key, authentication fails (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-ERR-UNKNOWN-UE.html">ERR-UNKNOWN-UE</a></td>
+<td>Subscriber not in the core (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-ERR-DNN.html">ERR-DNN</a></td>
+<td>Wrong DNN, session rejected (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-ERR-POLICY.html">ERR-POLICY</a></td>
+<td>Session rejected when its security requirement cannot be met (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-ERR-CORE-RESTART.html">ERR-CORE-RESTART</a></td>
+<td>Recovery after a 5GC restart (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-ERR-OPC.html">ERR-OPC</a></td>
+<td>Wrong UE OPc, authentication fails (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ERR-KEY-3.html">ERR-KEY-3</a></td>
+<td>Repeated attempts by a UE with the wrong key (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ERR-KEY-FIXED.html">ERR-KEY-FIXED</a></td>
+<td>Access after the key is corrected (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ERR-DISABLED.html">ERR-DISABLED</a></td>
+<td>Subscriber disabled (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-ERR-SLICE.html">ERR-SLICE</a></td>
+<td>Request for a slice that does not exist (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-ERR-DNN-SUB.html">ERR-DNN-SUB</a></td>
+<td>DNN not subscribed (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ERR-UE-LIMIT.html">ERR-UE-LIMIT</a></td>
+<td>Number of UEs reaches the limit (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RACE-PDU-DEREG.html">RACE-PDU-DEREG</a></td>
+<td>Deregistration during session establishment (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RACE-PDU-RADIO.html">RACE-PDU-RADIO</a></td>
+<td>Radio signal lost during session establishment (simulated PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RACE-RELEASE-RADIO.html">RACE-RELEASE-RADIO</a></td>
+<td>Radio signal lost during session release (simulated PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RACE-RELEASE-PDU.html">RACE-RELEASE-PDU</a></td>
+<td>One session being established while another is released (simulated PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RACE-PAGING-UL.html">RACE-PAGING-UL</a></td>
+<td>UE has uplink data just as it is paged (simulated PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RACE-PAGING-DEREG.html">RACE-PAGING-DEREG</a></td>
+<td>UE deregisters while being paged (simulated PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RACE-DEREG.html">RACE-DEREG</a></td>
+<td>Network and UE deregister at the same time (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RACE-UE-GONE.html">RACE-UE-GONE</a></td>
+<td>UE disappears during authentication (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RACE-GNB-GONE.html">RACE-GNB-GONE</a></td>
+<td>gNB goes down during authentication (simulated PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RACE-TWICE.html">RACE-TWICE</a></td>
+<td>Same subscriber registers from another gNB before registration completes (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-LOST-AUTH-REQ.html">LOST-AUTH-REQ</a></td>
+<td>Authentication request lost 2 times (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-LOST-AUTH-RESP.html">LOST-AUTH-RESP</a></td>
+<td>Authentication response lost (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-LOST-AUTH-ALL.html">LOST-AUTH-ALL</a></td>
+<td>All authentication requests lost (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-LOST-SMC.html">LOST-SMC</a></td>
+<td>Security Mode Command lost (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-LOST-SMC-COMPLETE.html">LOST-SMC-COMPLETE</a></td>
+<td>Security Mode Complete lost (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-LOST-REG-ACCEPT.html">LOST-REG-ACCEPT</a></td>
+<td>Registration Accept lost (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-LOST-REG-COMPLETE.html">LOST-REG-COMPLETE</a></td>
+<td>Registration Complete lost (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-LOST-DEREG-REQ.html">LOST-DEREG-REQ</a></td>
+<td>Deregistration request from the network lost (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-LOST-DEREG-ACCEPT.html">LOST-DEREG-ACCEPT</a></td>
+<td>Deregistration Accept lost (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-LOST-SWITCH-OFF.html">LOST-SWITCH-OFF</a></td>
+<td>UE switch-off message lost (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-LOST-SERVICE-ACCEPT.html">LOST-SERVICE-ACCEPT</a></td>
+<td>Service Accept lost (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-LOST-CONFIG.html">LOST-CONFIG</a></td>
+<td>Configuration Update Command lost (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-LOST-CONFIG-COMPLETE.html">LOST-CONFIG-COMPLETE</a></td>
+<td>Configuration Update Complete lost (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-LOST-PDU-ACCEPT.html">LOST-PDU-ACCEPT</a></td>
+<td>Session accept lost (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-LOST-REL-CMD.html">LOST-REL-CMD</a></td>
+<td>Session release command lost (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-LOST-REL-COMPLETE.html">LOST-REL-COMPLETE</a></td>
+<td>Session release complete lost (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-SETUP-LOST.html">RAN-SETUP-LOST</a></td>
+<td>RRCSetupComplete lost (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-RAN-MSG-LOST.html">RAN-MSG-LOST</a></td>
+<td>One RRC, F1 or E1 message dropped (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="idle-paging-and-inactive">Idle, paging and INACTIVE</h2>
+<p>41 cases.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Case</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-S6.html">S6</a></td>
+<td>Idle, paging, recovery (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-PAGING-FDD.html">IDLE-PAGING-FDD</a></td>
+<td>RRC_INACTIVE and RAN paging, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-RESEL-TDD.html">IDLE-RESEL-TDD</a></td>
+<td>Cell reselection in idle, then paged, TDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-UL-FDD.html">IDLE-UL-FDD</a></td>
+<td>Uplink data in idle, FDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-SEC.html">IDLE-SEC</a></td>
+<td>Idle and paging with ciphering (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-UPI.html">IDLE-UPI</a></td>
+<td>Idle and paging with user data integrity protection (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-INACT-RESEL-FDD.html">INACT-RESEL-FDD</a></td>
+<td>Cell reselection in RRC_INACTIVE, then paged, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-RESEL-FDD.html">IDLE-RESEL-FDD</a></td>
+<td>Cell reselection in idle, then paged, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-LATE-FDD.html">IDLE-LATE-FDD</a></td>
+<td>Response only after the AMF has given up paging, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-SIG-FDD.html">IDLE-SIG-FDD</a></td>
+<td>Service Request for signalling first, then the session, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-INACT-RESEL-TDD.html">INACT-RESEL-TDD</a></td>
+<td>Cell reselection in RRC_INACTIVE, then paged, TDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-UL-TDD.html">IDLE-UL-TDD</a></td>
+<td>Uplink data in idle, TDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-LATE-TDD.html">IDLE-LATE-TDD</a></td>
+<td>Response only after the AMF has given up paging, TDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-SIG-TDD.html">IDLE-SIG-TDD</a></td>
+<td>Service Request for signalling first, then the session, TDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-INACT-PAGING-TDD.html">INACT-PAGING-TDD</a></td>
+<td>RRC_INACTIVE and RAN paging, TDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-4UE.html">IDLE-4UE</a></td>
+<td>4 UEs paged by the core at the same time (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-5X.html">IDLE-5X</a></td>
+<td>5 rounds of idle and recovery in a row (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-8UE.html">IDLE-8UE</a></td>
+<td>8 UEs going idle and recovering at the same time (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-PDU.html">IDLE-PDU</a></td>
+<td>New session requested after idle (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-NO-ANSWER.html">IDLE-NO-ANSWER</a></td>
+<td>No answer to paging (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-SECOND.html">IDLE-SECOND</a></td>
+<td>First paging missed, answered after it is sent again (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-2GNB.html">IDLE-2GNB</a></td>
+<td>Two gNBs paging at the same time (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-DATA.html">IDLE-DATA</a></td>
+<td>Downlink packets buffered during paging are not lost (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-OTHER-GNB.html">IDLE-OTHER-GNB</a></td>
+<td>Moving to another gNB while idle (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-GNB-RESTART.html">IDLE-GNB-RESTART</a></td>
+<td>gNB restart while idle (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-UE-RESTART.html">IDLE-UE-RESTART</a></td>
+<td>Sudden UE restart while idle (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-INACT-4UE.html">INACT-4UE</a></td>
+<td>4 UEs paged by the gNB at the same time (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-DEREG.html">IDLE-DEREG</a></td>
+<td>Deregistration while idle (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-PERIODIC.html">IDLE-PERIODIC</a></td>
+<td>Periodic registration in idle keeps the session (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-NW-DEREG.html">IDLE-NW-DEREG</a></td>
+<td>Network deregistration while idle (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-IMPLICIT.html">IDLE-IMPLICIT</a></td>
+<td>Implicit deregistration after a long silence (simulated PHY)</td>
+<td>about 13 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-INACT-NO-XN.html">RAN-INACT-NO-XN</a></td>
+<td>Changing gNB in INACTIVE with Xn down (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-INACT-5X.html">INACT-5X</a></td>
+<td>5 rounds of INACTIVE and resume in a row (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-INACT-DATA.html">INACT-DATA</a></td>
+<td>Downlink packets are not lost in INACTIVE (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-INACT-2PDU.html">INACT-2PDU</a></td>
+<td>INACTIVE and resume with two sessions (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-INACT-PDU.html">INACT-PDU</a></td>
+<td>New session requested in INACTIVE (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-INACT-DEREG.html">INACT-DEREG</a></td>
+<td>Switch-off in INACTIVE (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-INACT-BESIDE.html">INACT-BESIDE</a></td>
+<td>Another UE going INACTIVE repeatedly does not affect a UE with data (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-CELL-BARRED-RESEL.html">CELL-BARRED-RESEL</a></td>
+<td>No reselection to a barred cell while idle (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-SIG-SIM.html">IDLE-SIG-SIM</a></td>
+<td>Service Request for signalling first, then the session (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-RESEL-SIM.html">IDLE-RESEL-SIM</a></td>
+<td>Cell reselection in idle, then paged (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sessions-and-qos">Sessions and QoS</h2>
+<p>45 cases.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Case</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-SES-MODIFY.html">SES-MODIFY</a></td>
+<td>Session modification (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SES-2PDU.html">SES-2PDU</a></td>
+<td>One UE with two sessions (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SES-2FLOW.html">SES-2FLOW</a></td>
+<td>One session with two QoS flows (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SES-2UE.html">SES-2UE</a></td>
+<td>Two UEs, each with two sessions and three flows (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SES-IDLE.html">SES-IDLE</a></td>
+<td>Idle and recovery with two sessions (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SES-HO-DU.html">SES-HO-DU</a></td>
+<td>Inter-DU handover with two QoS flows (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-SES-HO-XN.html">SES-HO-XN</a></td>
+<td>Xn handover with two QoS flows (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-SES-HO-NG.html">SES-HO-NG</a></td>
+<td>NG handover with two QoS flows (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-SES-INACTIVE-XN.html">SES-INACTIVE-XN</a></td>
+<td>Inter-gNB resume with two QoS flows (simulated PHY)</td>
+<td>about 6 minutes</td>
+</tr>
+<tr>
+<td><a href="case-SES-4PDU.html">SES-4PDU</a></td>
+<td>One UE with 4 sessions (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-SES-AGAIN.html">SES-AGAIN</a></td>
+<td>Session released and established again, 10 times (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-SES-RELEASE-DATA.html">SES-RELEASE-DATA</a></td>
+<td>Releasing one session while another carries data (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-SES-SMALL-POOL.html">SES-SMALL-POOL</a></td>
+<td>Addresses used up (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-SES-LIMIT.html">SES-LIMIT</a></td>
+<td>Session limit exceeded (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SES-STATIC-IP.html">SES-STATIC-IP</a></td>
+<td>Fixed address assigned from the subscription (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-QOS-GBR-DL.html">QOS-GBR-DL</a></td>
+<td>GBR, downlink overload (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-QOS-GBR-UL.html">QOS-GBR-UL</a></td>
+<td>GBR, uplink overload (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-QOS-PRIORITY.html">QOS-PRIORITY</a></td>
+<td>Scheduling by priority (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MS-2PDU-FDD.html">MS-2PDU-FDD</a></td>
+<td>One UE with two sessions, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MS-3FLOW-FDD.html">MS-3FLOW-FDD</a></td>
+<td>Two sessions with three QoS flows, FDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MS-3FLOW-TDD.html">MS-3FLOW-TDD</a></td>
+<td>Two sessions with three QoS flows, TDD (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MS-RESUME-FDD.html">MS-RESUME-FDD</a></td>
+<td>Release and recovery of two sessions, FDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-GBR-FDD.html">GBR-FDD</a></td>
+<td>GBR, uplink and downlink overload, FDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-GBR-TDD.html">GBR-TDD</a></td>
+<td>GBR, uplink and downlink overload, TDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-GBR-2UE-TDD.html">GBR-2UE-TDD</a></td>
+<td>Two UEs, one of them with GBR, TDD (real PHY)</td>
+<td>about 6 minutes</td>
+</tr>
+<tr>
+<td><a href="case-PRIORITY-FDD.html">PRIORITY-FDD</a></td>
+<td>Scheduling by priority, FDD (real PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MS-SEC-FDD.html">MS-SEC-FDD</a></td>
+<td>Two sessions with three QoS flows, ciphering, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-GBR-SEC-FDD.html">GBR-SEC-FDD</a></td>
+<td>GBR with ciphering, downlink overload, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-VOICE-LOAD.html">VOICE-LOAD</a></td>
+<td>Voice bearer, overload (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-VOICE-HO.html">VOICE-HO</a></td>
+<td>Voice packets, handover (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-VOICE-HO-XN.html">VOICE-HO-XN</a></td>
+<td>Voice packets, Xn handover (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-GBR-2UE-SIM.html">GBR-2UE-SIM</a></td>
+<td>Two UEs, one of them with GBR (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-VOICE-FDD.html">VOICE-FDD</a></td>
+<td>Voice bearer, overload, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-VOICE-TDD.html">VOICE-TDD</a></td>
+<td>Voice bearer, overload, TDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-SES-NEW-SUB.html">SES-NEW-SUB</a></td>
+<td>Registration again after a subscription change (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-SES-2PDU-NW-DEREG.html">SES-2PDU-NW-DEREG</a></td>
+<td>Network deregistration with 2 sessions (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-SES-2PDU-DATA.html">SES-2PDU-DATA</a></td>
+<td>2 sessions carrying data at the same time (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SES-RELEASE-ALL.html">SES-RELEASE-ALL</a></td>
+<td>Release of all sessions at once (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-SES-AMBR.html">SES-AMBR</a></td>
+<td>Session rate limit delivered to UE and gNB (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-DATA-FRAGMENTS.html">DATA-FRAGMENTS</a></td>
+<td>Fragmentation of large packets (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-DATA-SIZES.html">DATA-SIZES</a></td>
+<td>Packets from the smallest size to the MTU (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-DATA-UE-TO-UE.html">DATA-UE-TO-UE</a></td>
+<td>2 UEs communicating with each other (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-DATA-GONE-UE.html">DATA-GONE-UE</a></td>
+<td>Downlink data of a vanished UE is not sent to others (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-DATA-WRONG-SOURCE.html">DATA-WRONG-SOURCE</a></td>
+<td>Sending with another UE's source address (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-DATA-20FLOWS.html">DATA-20FLOWS</a></td>
+<td>20 data flows at the same time (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="security">Security</h2>
+<p>34 cases.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Case</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-S8.html">S8</a></td>
+<td>Air interface ciphering and integrity protection (real PHY, TDD)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SEC-NIA1.html">SEC-NIA1</a></td>
+<td>Signalling integrity protection, NIA1 (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SEC-NIA1-LOAD.html">SEC-NIA1-LOAD</a></td>
+<td>Traffic with signalling integrity protection (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-SEC-NIA1-MOB.html">SEC-NIA1-MOB</a></td>
+<td>Handover and re-establishment with signalling integrity protection (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-SEC-NIA1-PHY.html">SEC-NIA1-PHY</a></td>
+<td>Signalling integrity protection, NIA1, TDD (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SEC-NEA2.html">SEC-NEA2</a></td>
+<td>Ciphering, NEA2 and NIA2 (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SEC-NEA2-LOAD.html">SEC-NEA2-LOAD</a></td>
+<td>Traffic with ciphering, NEA2 (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-SEC-NEA1.html">SEC-NEA1</a></td>
+<td>Ciphering, NEA1 and NIA1 (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SEC-NEA1-LOAD.html">SEC-NEA1-LOAD</a></td>
+<td>Traffic with ciphering, NEA1 (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-SEC-MOB.html">SEC-MOB</a></td>
+<td>Handover and re-establishment with ciphering (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-UPI-REQ.html">UPI-REQ</a></td>
+<td>User data integrity protection, policy &quot;required&quot; (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-UPI-REQ-LOAD.html">UPI-REQ-LOAD</a></td>
+<td>Traffic with user data integrity protection (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-UPI-GNB.html">UPI-GNB</a></td>
+<td>User data integrity protection, as configured in the gNB (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-UPI-GNB-LOAD.html">UPI-GNB-LOAD</a></td>
+<td>Traffic with user data protection as configured in the gNB (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-UPI-PREF.html">UPI-PREF</a></td>
+<td>User data security, policy &quot;preferred&quot; (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-UPI-OFF.html">UPI-OFF</a></td>
+<td>No protection when the policy is &quot;not needed&quot; (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-UPI-ONLY.html">UPI-ONLY</a></td>
+<td>Integrity protection without ciphering, decided by policy (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-UPI-PHY.html">UPI-PHY</a></td>
+<td>User data integrity protection, TDD (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SEC-UDP-FDD.html">SEC-UDP-FDD</a></td>
+<td>Traffic with ciphering above air interface capacity, FDD (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SEC-UDP-TDD.html">SEC-UDP-TDD</a></td>
+<td>Traffic with ciphering above air interface capacity, TDD (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-UPI-UDP-TDD.html">UPI-UDP-TDD</a></td>
+<td>Traffic with ciphering and integrity protection, TDD (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SEC-DL-4L.html">SEC-DL-4L</a></td>
+<td>Four downlink layers with ciphering, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-SEC-NEA2-FDD.html">SEC-NEA2-FDD</a></td>
+<td>Ciphered access, NEA2 and NIA2, FDD (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SEC-NEA1-TDD.html">SEC-NEA1-TDD</a></td>
+<td>Ciphered access, NEA1 and NIA1, TDD (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SEC-NEGOTIATE.html">SEC-NEGOTIATE</a></td>
+<td>Security algorithm negotiation, two UEs with different capabilities (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SEC-PREFER.html">SEC-PREFER</a></td>
+<td>Security algorithm chosen by the gNB's order (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SEC-NO-COMMON.html">SEC-NO-COMMON</a></td>
+<td>Rejection when there is no common security algorithm (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SEC-BIDDING.html">SEC-BIDDING</a></td>
+<td>Protection against downgrading of security capabilities (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SEC-IMEISV.html">SEC-IMEISV</a></td>
+<td>UE reports the IMEISV (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SEC-NAS-NO-CIPHER.html">SEC-NAS-NO-CIPHER</a></td>
+<td>No common NAS ciphering algorithm (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-RAN-SMC-SILENT.html">RAN-SMC-SILENT</a></td>
+<td>No answer to SecurityModeCommand (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-RAN-SMC-FAILURE.html">RAN-SMC-FAILURE</a></td>
+<td>gNB receives SecurityModeFailure (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-RAN-MAC-WRONG.html">RAN-MAC-WRONG</a></td>
+<td>Integrity check failure on an RRC message (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-RAN-MSG-LOST-SEC.html">RAN-MSG-LOST-SEC</a></td>
+<td>One RRC, F1 or E1 message dropped, with ciphering and integrity protection on (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="throughput-modulation-and-link-adaptation">Throughput, modulation and link adaptation</h2>
+<p>21 cases.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Case</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-S3.html">S3</a></td>
+<td>Uplink and downlink UDP load (real PHY, TDD)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-WB-DL-FDD.html">WB-DL-FDD</a></td>
+<td>Downlink wideband scheduling, FDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-WB-UL-FDD.html">WB-UL-FDD</a></td>
+<td>Uplink wideband scheduling, FDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-LA-FDD.html">LA-FDD</a></td>
+<td>Link adaptation and uplink power control, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-QAM256-DL-FDD.html">QAM256-DL-FDD</a></td>
+<td>Downlink 256QAM, FDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-QAM256-UL-FDD.html">QAM256-UL-FDD</a></td>
+<td>Uplink 256QAM, FDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-WB-DL-TDD.html">WB-DL-TDD</a></td>
+<td>Downlink wideband scheduling, TDD (real PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-WB-UL-TDD.html">WB-UL-TDD</a></td>
+<td>Uplink wideband scheduling, TDD (real PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-LA-TDD.html">LA-TDD</a></td>
+<td>Link adaptation and uplink power control, TDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-QAM256-DL-TDD.html">QAM256-DL-TDD</a></td>
+<td>Downlink 256QAM, TDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-QAM256-UL-TDD.html">QAM256-UL-TDD</a></td>
+<td>Uplink 256QAM, TDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-UL-SNR-TARGET.html">UL-SNR-TARGET</a></td>
+<td>Uplink target SNR 15 and 25 dB (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-QAM256-UL-2UE.html">QAM256-UL-2UE</a></td>
+<td>Uplink 256QAM with two UEs, TDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-QAM256-UL-LIMIT.html">QAM256-UL-LIMIT</a></td>
+<td>Power-limited uplink 256QAM, FDD (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-UL-WIDE-FDD.html">UL-WIDE-FDD</a></td>
+<td>Uplink above 48 PRB, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-UL-WIDE-TDD.html">UL-WIDE-TDD</a></td>
+<td>Uplink above 48 PRB, TDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-UL-WIDE-100M.html">UL-WIDE-100M</a></td>
+<td>Uplink of a 100 MHz cell, TDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-UL-WIDE-LIMIT.html">UL-WIDE-LIMIT</a></td>
+<td>Power-limited wideband uplink, FDD (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-QAM256-UL-2UE-LIMIT.html">QAM256-UL-2UE-LIMIT</a></td>
+<td>Uplink 256QAM with two UEs under higher noise, TDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-TCP.html">TCP</a></td>
+<td>TCP file transfer, uplink and downlink (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-TCP-BIDIR.html">TCP-BIDIR</a></td>
+<td>TCP uplink and downlink at the same time (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="mimo-and-antennas">MIMO and antennas</h2>
+<p>14 cases.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Case</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-ANT-FDD.html">ANT-FDD</a></td>
+<td>9 antenna combinations, FDD (real PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ANT-TDD.html">ANT-TDD</a></td>
+<td>9 antenna combinations, TDD (real PHY)</td>
+<td>about 6 minutes</td>
+</tr>
+<tr>
+<td><a href="case-LA-2X2.html">LA-2X2</a></td>
+<td>Link adaptation with 2×2 antennas, FDD (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-DL-2L-FDD.html">DL-2L-FDD</a></td>
+<td>Two downlink layers, FDD (real PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-DL-2L-TDD.html">DL-2L-TDD</a></td>
+<td>Two downlink layers, TDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-DL-4L-FDD.html">DL-4L-FDD</a></td>
+<td>Four downlink layers, FDD (real PHY)</td>
+<td>about 8 minutes</td>
+</tr>
+<tr>
+<td><a href="case-DL-4L-TDD.html">DL-4L-TDD</a></td>
+<td>Four downlink layers, TDD (real PHY)</td>
+<td>about 8 minutes</td>
+</tr>
+<tr>
+<td><a href="case-DL-4L-100M.html">DL-4L-100M</a></td>
+<td>100 MHz, four downlink layers (real PHY)</td>
+<td>about 9 minutes</td>
+</tr>
+<tr>
+<td><a href="case-DL-100M-2L.html">DL-100M-2L</a></td>
+<td>100 MHz, two downlink layers (real PHY)</td>
+<td>about 6 minutes</td>
+</tr>
+<tr>
+<td><a href="case-UL-2L-FDD.html">UL-2L-FDD</a></td>
+<td>Two uplink layers, FDD (real PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-UL-2L-TDD.html">UL-2L-TDD</a></td>
+<td>Two uplink layers, TDD (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-UL-2L-WIDE.html">UL-2L-WIDE</a></td>
+<td>Two uplink layers, above 48 PRB (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MU-MIMO-FDD.html">MU-MIMO-FDD</a></td>
+<td>Downlink MU-MIMO, FDD (real PHY)</td>
+<td>about 6 minutes</td>
+</tr>
+<tr>
+<td><a href="case-MU-MIMO-TDD.html">MU-MIMO-TDD</a></td>
+<td>Downlink MU-MIMO, TDD (real PHY)</td>
+<td>about 6 minutes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="physical-channels-and-waveforms">Physical channels and waveforms</h2>
+<p>26 cases.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Case</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-PRACH-A2-FDD.html">PRACH-A2-FDD</a></td>
+<td>Short PRACH format A2, FDD (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-PRACH-B4-TDD.html">PRACH-B4-TDD</a></td>
+<td>Short PRACH format B4, TDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-PRACH-A2-2UE.html">PRACH-A2-2UE</a></td>
+<td>Short PRACH format A2, two UEs, TDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-PUCCH-SHORT.html">PUCCH-SHORT</a></td>
+<td>Short PUCCH (formats 0 and 2) (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-PUCCH-SHORT-SIM.html">PUCCH-SHORT-SIM</a></td>
+<td>Short PUCCH (formats 0 and 2) (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-PUCCH-LONG-4.html">PUCCH-LONG-4</a></td>
+<td>4-symbol long PUCCH (real PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-PUCCH-LONG-10.html">PUCCH-LONG-10</a></td>
+<td>10-symbol long PUCCH, two UEs, TDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-UCI-PUSCH.html">UCI-PUSCH</a></td>
+<td>HARQ-ACK and CSI on PUSCH (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-TDD-PATTERNS.html">TDD-PATTERNS</a></td>
+<td>TDD frame structure with two patterns (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-TDD-4D5U.html">TDD-4D5U</a></td>
+<td>TDD cell with more uplink than downlink slots (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-TDD-10MS.html">TDD-10MS</a></td>
+<td>TDD cell with a 10 ms period (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-TDD-PATTERNS-SIM.html">TDD-PATTERNS-SIM</a></td>
+<td>TDD frame structure with two patterns (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-DFTS-FDD.html">DFTS-FDD</a></td>
+<td>Uplink DFT-s-OFDM, FDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-DFTS-TDD.html">DFTS-TDD</a></td>
+<td>Uplink DFT-s-OFDM, TDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-DFTS-2UE.html">DFTS-2UE</a></td>
+<td>Uplink DFT-s-OFDM, two UEs, TDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-DFTS-MSG3.html">DFTS-MSG3</a></td>
+<td>Msg3 with DFT-s-OFDM (real PHY)</td>
+<td>about 8 minutes</td>
+</tr>
+<tr>
+<td><a href="case-DFTS-WIDE.html">DFTS-WIDE</a></td>
+<td>Uplink DFT-s-OFDM, 81 PRB, FDD (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-INTERLEAVING.html">INTERLEAVING</a></td>
+<td>PDSCH interleaved mapping (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-INTERLEAVING-4L.html">INTERLEAVING-4L</a></td>
+<td>PDSCH interleaving, four layers, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-CELL-FDD-10M.html">CELL-FDD-10M</a></td>
+<td>FDD 10 MHz cell (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-CELL-FDD-50M.html">CELL-FDD-50M</a></td>
+<td>FDD 50 MHz cell (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-CELL-TDD-20M.html">CELL-TDD-20M</a></td>
+<td>TDD 20 MHz cell (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-CELL-TDD-80M.html">CELL-TDD-80M</a></td>
+<td>TDD 80 MHz cell (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-SSB-POS-1.html">SSB-POS-1</a></td>
+<td>TDD cell with the SSB in the second position (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-SSB-5MS.html">SSB-5MS</a></td>
+<td>FDD cell with a 5 ms SSB period (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-SSB-10MS.html">SSB-10MS</a></td>
+<td>TDD cell with a 10 ms SSB period (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="csi-trs-and-time-tracking">CSI, TRS and time tracking</h2>
+<p>20 cases.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Case</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-TT-FDD.html">TT-FDD</a></td>
+<td>Uplink timing tracking, FDD (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-TT-TDD.html">TT-TDD</a></td>
+<td>Uplink timing tracking, TDD (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-TRS-FDD.html">TRS-FDD</a></td>
+<td>Tracking reference signal (TRS), FDD (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-TRS-TDD.html">TRS-TDD</a></td>
+<td>Tracking reference signal (TRS), TDD (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-TT-MOB.html">TT-MOB</a></td>
+<td>Handover and re-establishment with timing tracking (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-TRS-MOB.html">TRS-MOB</a></td>
+<td>Handover and re-establishment with TRS (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-APCSI-FDD.html">APCSI-FDD</a></td>
+<td>Aperiodic CSI, FDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-APCSI-4L-TDD.html">APCSI-4L-TDD</a></td>
+<td>Aperiodic CSI, four layers, TDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-APCSI-MOB.html">APCSI-MOB</a></td>
+<td>Handover and re-establishment with aperiodic CSI (real PHY)</td>
+<td>about 8 minutes</td>
+</tr>
+<tr>
+<td><a href="case-CSIIM-4L-FDD.html">CSIIM-4L-FDD</a></td>
+<td>CSI-IM interference measurement, four layers, FDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-CSIIM-4L-TDD.html">CSIIM-4L-TDD</a></td>
+<td>CSI-IM interference measurement, four layers, TDD (real PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-CSIIM-INTERF.html">CSIIM-INTERF</a></td>
+<td>Whether CQI is accurate under interference, FDD (real PHY)</td>
+<td>about 6 minutes</td>
+</tr>
+<tr>
+<td><a href="case-CSIIM-MOB.html">CSIIM-MOB</a></td>
+<td>Handover and re-establishment with CSI-IM (real PHY)</td>
+<td>about 6 minutes</td>
+</tr>
+<tr>
+<td><a href="case-TT-DELAY-FDD.html">TT-DELAY-FDD</a></td>
+<td>Tracking with delay and clock drift, FDD (real PHY)</td>
+<td>about 18 minutes</td>
+</tr>
+<tr>
+<td><a href="case-TT-DELAY-TDD.html">TT-DELAY-TDD</a></td>
+<td>Tracking with delay and clock drift, TDD (real PHY)</td>
+<td>about 10 minutes</td>
+</tr>
+<tr>
+<td><a href="case-TT-OFF.html">TT-OFF</a></td>
+<td>Link drops without tracking (real PHY)</td>
+<td>about 17 minutes</td>
+</tr>
+<tr>
+<td><a href="case-TT-4L.html">TT-4L</a></td>
+<td>Timing tracking with four-layer MIMO, FDD (real PHY)</td>
+<td>about 18 minutes</td>
+</tr>
+<tr>
+<td><a href="case-TRS-DRIFT.html">TRS-DRIFT</a></td>
+<td>Effect of TRS on timing tracking (real PHY)</td>
+<td>about 31 minutes</td>
+</tr>
+<tr>
+<td><a href="case-TRS-FADING.html">TRS-FADING</a></td>
+<td>TRS on a fading channel, FDD (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-TRS-4L.html">TRS-4L</a></td>
+<td>TRS with four-layer MIMO, FDD (real PHY)</td>
+<td>about 18 minutes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="multipath-fading">Multipath fading</h2>
+<p>12 cases.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Case</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-FAD-TDLB-FDD.html">FAD-TDLB-FDD</a></td>
+<td>TDL-B, 100 ns, 10 Hz, FDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-FAD-TDLC-FDD.html">FAD-TDLC-FDD</a></td>
+<td>TDL-C, 300 ns, 10 Hz, FDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-FAD-FAST-FDD.html">FAD-FAST-FDD</a></td>
+<td>TDL-C, 300 ns, 100 Hz, FDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-FAD-TDLC-TDD.html">FAD-TDLC-TDD</a></td>
+<td>TDL-C, 300 ns, 10 Hz, TDD (real PHY)</td>
+<td>about 6 minutes</td>
+</tr>
+<tr>
+<td><a href="case-FAD-2L.html">FAD-2L</a></td>
+<td>Two-layer MIMO on a fading channel, FDD (real PHY)</td>
+<td>about 6 minutes</td>
+</tr>
+<tr>
+<td><a href="case-FAD-4L.html">FAD-4L</a></td>
+<td>Four-layer MIMO on a fading channel, FDD (real PHY)</td>
+<td>about 18 minutes</td>
+</tr>
+<tr>
+<td><a href="case-FAD-TT.html">FAD-TT</a></td>
+<td>Timing tracking on a fading channel, FDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-FAD-IL.html">FAD-IL</a></td>
+<td>Interleaving on a fading channel, FDD (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-FAD-APCSI.html">FAD-APCSI</a></td>
+<td>Aperiodic CSI on a fading channel, FDD (real PHY)</td>
+<td>about 6 minutes</td>
+</tr>
+<tr>
+<td><a href="case-FAD-TDLA-FDD.html">FAD-TDLA-FDD</a></td>
+<td>TDL-A, 30 ns, 10 Hz, FDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-FAD-TDLD-FDD.html">FAD-TDLD-FDD</a></td>
+<td>TDL-D, 30 ns, 10 Hz, FDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-FAD-TDLE-FDD.html">FAD-TDLE-FDD</a></td>
+<td>TDL-E, 30 ns, 10 Hz, FDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rlc-um-and-rohc">RLC UM and ROHC</h2>
+<p>18 cases.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Case</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-ROHC-SEC.html">ROHC-SEC</a></td>
+<td>Header compression (ROHC), ciphering, traffic (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-UM-SEC.html">UM-SEC</a></td>
+<td>RLC UM, ciphering, traffic (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ROHC-MOB.html">ROHC-MOB</a></td>
+<td>Handover and recovery with header compression (ROHC) (simulated PHY)</td>
+<td>about 6 minutes</td>
+</tr>
+<tr>
+<td><a href="case-UM-MOB.html">UM-MOB</a></td>
+<td>Handover and recovery with RLC UM (simulated PHY)</td>
+<td>about 6 minutes</td>
+</tr>
+<tr>
+<td><a href="case-UM-FDD.html">UM-FDD</a></td>
+<td>RLC UM and AM compared, FDD (real PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-UM-REEST-FDD.html">UM-REEST-FDD</a></td>
+<td>RRC re-establishment with RLC UM, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ROHC-FDD.html">ROHC-FDD</a></td>
+<td>Header compression (ROHC), FDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ROHC-REEST-FDD.html">ROHC-REEST-FDD</a></td>
+<td>RRC re-establishment with header compression (ROHC), FDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ROHC-HO-FDD.html">ROHC-HO-FDD</a></td>
+<td>Xn handover with header compression (ROHC), FDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-UM-TDD.html">UM-TDD</a></td>
+<td>RLC UM and AM compared, TDD (real PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-UM-REEST-TDD.html">UM-REEST-TDD</a></td>
+<td>RRC re-establishment with RLC UM, TDD (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ROHC-TDD.html">ROHC-TDD</a></td>
+<td>Header compression (ROHC), TDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ROHC-REEST-TDD.html">ROHC-REEST-TDD</a></td>
+<td>RRC re-establishment with header compression (ROHC), TDD (real PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ROHC-HO-TDD.html">ROHC-HO-TDD</a></td>
+<td>Xn handover with header compression (ROHC), TDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ROHC-SEC-FDD.html">ROHC-SEC-FDD</a></td>
+<td>Header compression (ROHC) with ciphering, FDD (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-UM-SEC-FDD.html">UM-SEC-FDD</a></td>
+<td>RLC UM with ciphering, FDD (real PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-LOSS-AM.html">RAN-LOSS-AM</a></td>
+<td>20% packet loss on the air interface, RLC AM (simulated PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-RAN-LOSS-UM.html">RAN-LOSS-UM</a></td>
+<td>20% packet loss on the air interface, RLC UM (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="power-control-and-drx">Power control and DRX</h2>
+<p>9 cases.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Case</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-OL-FDD.html">OL-FDD</a></td>
+<td>Open-loop power control, FDD (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-OL-TDD.html">OL-TDD</a></td>
+<td>Open-loop power control, TDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-OL-RAMPING.html">OL-RAMPING</a></td>
+<td>Random access power ramping, FDD (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-OL-LIMIT.html">OL-LIMIT</a></td>
+<td>UE at maximum power, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-DRX-LONG.html">DRX-LONG</a></td>
+<td>Long DRX cycle (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-DRX-LONG-SIM.html">DRX-LONG-SIM</a></td>
+<td>Long DRX cycle (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-DRX-SHORT.html">DRX-SHORT</a></td>
+<td>Long and short DRX cycles (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-DRX-2UE.html">DRX-2UE</a></td>
+<td>DRX, two UEs, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-UE-SILENT.html">UE-SILENT</a></td>
+<td>UE stops transmitting after going idle, FDD (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="combined-regression">Combined regression</h2>
+<p>11 cases.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Case</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-CMB-FDD-4L.html">CMB-FDD-4L</a></td>
+<td>Two UEs, four layers, wideband uplink, FDD (real PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-CMB-TDD-4L.html">CMB-TDD-4L</a></td>
+<td>Two UEs, four layers, wideband uplink, TDD (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-CMB-FDD-3UE.html">CMB-FDD-3UE</a></td>
+<td>Three UEs, two layers, FDD (real PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-CMB-100M.html">CMB-100M</a></td>
+<td>100 MHz, two UEs, two layers (real PHY)</td>
+<td>about 8 minutes</td>
+</tr>
+<tr>
+<td><a href="case-CMB-HO.html">CMB-HO</a></td>
+<td>Handover with MIMO on (real PHY)</td>
+<td>about 10 minutes</td>
+</tr>
+<tr>
+<td><a href="case-P4-4L-FDD.html">P4-4L-FDD</a></td>
+<td>Five new features plus four-layer MIMO, FDD (real PHY)</td>
+<td>about 18 minutes</td>
+</tr>
+<tr>
+<td><a href="case-P4-4L-TDD.html">P4-4L-TDD</a></td>
+<td>Five new features plus four-layer MIMO, TDD (real PHY)</td>
+<td>about 8 minutes</td>
+</tr>
+<tr>
+<td><a href="case-P4-FADING-FDD.html">P4-FADING-FDD</a></td>
+<td>Five new features, fading channel, FDD (real PHY)</td>
+<td>about 8 minutes</td>
+</tr>
+<tr>
+<td><a href="case-P4-FADING-TDD.html">P4-FADING-TDD</a></td>
+<td>Five new features, fading channel, TDD (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-P4-MOB.html">P4-MOB</a></td>
+<td>Handover and re-establishment with five new features (real PHY)</td>
+<td>about 6 minutes</td>
+</tr>
+<tr>
+<td><a href="case-P4-INTERF.html">P4-INTERF</a></td>
+<td>Five new features, with interference, FDD (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="interworking-with-other-systems">Interworking with other systems</h2>
+<p>439 cases.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Case</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="case-X0-O5GS-UERANSIM.html">X0-O5GS-UERANSIM</a></td>
+<td>Open5GS with UERANSIM (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU.html">X0-O5GS-OCUDU</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-NEA1.html">X0-O5GS-OCUDU-NEA1</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Air interface ciphering NEA1 (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-NEA2.html">X0-O5GS-OCUDU-NEA2</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Air interface ciphering NEA2 (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-UPI.html">X0-O5GS-OCUDU-UPI</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: User data integrity protection (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-ERR-KEY.html">X0-O5GS-OCUDU-ERR-KEY</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Wrong UE key (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-ERR-OPC.html">X0-O5GS-OCUDU-ERR-OPC</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Wrong UE OPc (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-ERR-UNKNOWN.html">X0-O5GS-OCUDU-ERR-UNKNOWN</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Subscriber not in the core (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-2PDU.html">X0-O5GS-OCUDU-2PDU</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: 2 sessions (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-2PDU-SAME-DNN.html">X0-O5GS-OCUDU-2PDU-SAME-DNN</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: 2 sessions on the same data network (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-2PDU-LOAD.html">X0-O5GS-OCUDU-2PDU-LOAD</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: 2 sessions with data at the same time (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-4PDU.html">X0-O5GS-OCUDU-4PDU</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: 4 sessions (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-ERR-DNN.html">X0-O5GS-OCUDU-ERR-DNN</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Wrong DNN (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-IDLE.html">X0-O5GS-OCUDU-IDLE</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Idle and paging (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-IDLE-UL.html">X0-O5GS-OCUDU-IDLE-UL</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Recovery on uplink data after idle (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-IDLE-3X.html">X0-O5GS-OCUDU-IDLE-3X</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Idle and recovery 3 times (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-IDLE-2PDU.html">X0-O5GS-OCUDU-IDLE-2PDU</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Paging with 2 sessions (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-IDLE-BUFFER.html">X0-O5GS-OCUDU-IDLE-BUFFER</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: No downlink packet loss during paging (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-IDLE-NEA2.html">X0-O5GS-OCUDU-IDLE-NEA2</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Idle and paging with ciphering (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-IDLE-FDD.html">X0-O5GS-OCUDU-IDLE-FDD</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Idle and paging, FDD (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-REEST.html">X0-O5GS-OCUDU-REEST</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: RRC re-establishment (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-REEST-3X.html">X0-O5GS-OCUDU-REEST-3X</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: 3 RRC re-establishments in a row (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-REEST-2PDU.html">X0-O5GS-OCUDU-REEST-2PDU</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: RRC re-establishment with 2 sessions (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-REEST-NEA2.html">X0-O5GS-OCUDU-REEST-NEA2</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: RRC re-establishment with ciphering (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-REEST-FDD.html">X0-O5GS-OCUDU-REEST-FDD</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: RRC re-establishment, FDD (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-FDD-5M.html">X0-O5GS-OCUDU-FDD-5M</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: FDD, 5 MHz, 15 kHz cell (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-FDD-20M.html">X0-O5GS-OCUDU-FDD-20M</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: FDD, 20 MHz, 15 kHz cell (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-TDD-40M.html">X0-O5GS-OCUDU-TDD-40M</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: TDD, 40 MHz, 30 kHz cell (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-TDD-7D2U.html">X0-O5GS-OCUDU-TDD-7D2U</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: TDD: 5 ms period, 7 downlink slots, 2 uplink slots (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-TDD-2D2U.html">X0-O5GS-OCUDU-TDD-2D2U</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: TDD: period 2.5 ms, 2 downlink and 2 uplink slots (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-TDD-2PATTERNS.html">X0-O5GS-OCUDU-TDD-2PATTERNS</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: TDD: two-pattern TDD period (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-PRACH-0.html">X0-O5GS-OCUDU-PRACH-0</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: PRACH format 0 (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-PRACH-1.html">X0-O5GS-OCUDU-PRACH-1</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: PRACH format 1 (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-PRACH-B4.html">X0-O5GS-OCUDU-PRACH-B4</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: PRACH format B4 (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-PUCCH-F1.html">X0-O5GS-OCUDU-PUCCH-F1</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: PUCCH formats 1 and 2 (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-SSB-5MS.html">X0-O5GS-OCUDU-SSB-5MS</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: SSB period 5 ms (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-SSB-20MS.html">X0-O5GS-OCUDU-SSB-20MS</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: SSB period 20 ms (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-CORESET-1SYM.html">X0-O5GS-OCUDU-CORESET-1SYM</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: 1-symbol CORESET (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-INTERLEAVING.html">X0-O5GS-OCUDU-INTERLEAVING</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: PDSCH interleaving (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-DFTS.html">X0-O5GS-OCUDU-DFTS</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Uplink DFT-s-OFDM (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-QAM64.html">X0-O5GS-OCUDU-QAM64</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: 256QAM off (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-RLC-UM.html">X0-O5GS-OCUDU-RLC-UM</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: RLC UM (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-CSI-RS.html">X0-O5GS-OCUDU-CSI-RS</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: CSI-RS on (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-SRS.html">X0-O5GS-OCUDU-SRS</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Periodic SRS (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-CORESET0.html">X0-O5GS-OCUDU-CORESET0</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: CORESET 0 of 48 PRBs (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-FALLBACK-DCI.html">X0-O5GS-OCUDU-FALLBACK-DCI</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Fallback DCI only (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-DMRS-ADD.html">X0-O5GS-OCUDU-DMRS-ADD</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Number of additional DMRS (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-PUCCH-HOP.html">X0-O5GS-OCUDU-PUCCH-HOP</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: PUCCH intra-slot frequency hopping (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-K3.html">X0-O5GS-OCUDU-K3</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Minimum K1 and K2 of 3 (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-MIMO-2X2.html">X0-O5GS-OCUDU-MIMO-2X2</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: 2×2 antennas (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-MIMO-4X4.html">X0-O5GS-OCUDU-MIMO-4X4</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Downlink 4×4 antennas (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-GNB-RESTART.html">X0-O5GS-OCUDU-GNB-RESTART</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: gNB restart (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-CORE-RESTART.html">X0-O5GS-OCUDU-CORE-RESTART</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Core restart (no NRForge program)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-AMF-RESTART.html">X0-O5GS-OCUDU-AMF-RESTART</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Restart of the AMF only (no NRForge program)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-SMF-RESTART.html">X0-O5GS-OCUDU-SMF-RESTART</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Restart of the SMF only (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-UPF-RESTART.html">X0-O5GS-OCUDU-UPF-RESTART</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Restart of the UPF only (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-AMF-LATE.html">X0-O5GS-OCUDU-AMF-LATE</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: AMF answers 5 seconds late (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-SMF-LATE.html">X0-O5GS-OCUDU-SMF-LATE</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: SMF answers 5 seconds late (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-N2-CUT.html">X0-O5GS-OCUDU-N2-CUT</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: N2 down for 5 seconds (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-N3-CUT.html">X0-O5GS-OCUDU-N3-CUT</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: N3 down for a few seconds (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OCUDU-DATA.html">X0-O5GS-OCUDU-DATA</a></td>
+<td>Open5GS with OCUDU gNB and OAI UE: Packets of various sizes and TCP (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI.html">X0-O5GS-OAI</a></td>
+<td>Open5GS with OAI gNB and OAI UE (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-REREG.html">X0-O5GS-OAI-REREG</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Register and deregister 3 times (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-UE-RESTART.html">X0-O5GS-OAI-UE-RESTART</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Sudden UE restart (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-2UE.html">X0-O5GS-OAI-2UE</a></td>
+<td>Open5GS with OAI gNB and OAI UE: 2 UEs (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-4UE.html">X0-O5GS-OAI-4UE</a></td>
+<td>Open5GS with OAI gNB and OAI UE: 4 UEs (no NRForge program)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-NEA1.html">X0-O5GS-OAI-NEA1</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Air interface ciphering NEA1 (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-NEA2.html">X0-O5GS-OAI-NEA2</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Air interface ciphering NEA2 (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-UPI.html">X0-O5GS-OAI-UPI</a></td>
+<td>Open5GS with OAI gNB and OAI UE: User data integrity protection (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-ERR-KEY.html">X0-O5GS-OAI-ERR-KEY</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Wrong UE key (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-ERR-OPC.html">X0-O5GS-OAI-ERR-OPC</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Wrong UE OPc (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-ERR-UNKNOWN.html">X0-O5GS-OAI-ERR-UNKNOWN</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Subscriber not in the core (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-2PDU.html">X0-O5GS-OAI-2PDU</a></td>
+<td>Open5GS with OAI gNB and OAI UE: 2 sessions (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-2PDU-SAME-DNN.html">X0-O5GS-OAI-2PDU-SAME-DNN</a></td>
+<td>Open5GS with OAI gNB and OAI UE: 2 sessions on the same data network (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-2PDU-LOAD.html">X0-O5GS-OAI-2PDU-LOAD</a></td>
+<td>Open5GS with OAI gNB and OAI UE: 2 sessions with data at the same time (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-4PDU.html">X0-O5GS-OAI-4PDU</a></td>
+<td>Open5GS with OAI gNB and OAI UE: 4 sessions (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-ERR-DNN.html">X0-O5GS-OAI-ERR-DNN</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Wrong DNN (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-IDLE.html">X0-O5GS-OAI-IDLE</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Idle and paging (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-IDLE-UL.html">X0-O5GS-OAI-IDLE-UL</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Recovery on uplink data after idle (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-IDLE-3X.html">X0-O5GS-OAI-IDLE-3X</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Idle and recovery 3 times (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-IDLE-2PDU.html">X0-O5GS-OAI-IDLE-2PDU</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Paging with 2 sessions (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-IDLE-BUFFER.html">X0-O5GS-OAI-IDLE-BUFFER</a></td>
+<td>Open5GS with OAI gNB and OAI UE: No downlink packet loss during paging (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-IDLE-2UE.html">X0-O5GS-OAI-IDLE-2UE</a></td>
+<td>Open5GS with OAI gNB and OAI UE: 2 UEs paged at the same time (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-IDLE-NEA2.html">X0-O5GS-OAI-IDLE-NEA2</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Idle and paging with ciphering (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-IDLE-FDD.html">X0-O5GS-OAI-IDLE-FDD</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Idle and paging, FDD (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-REEST.html">X0-O5GS-OAI-REEST</a></td>
+<td>Open5GS with OAI gNB and OAI UE: RRC re-establishment (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-REEST-3X.html">X0-O5GS-OAI-REEST-3X</a></td>
+<td>Open5GS with OAI gNB and OAI UE: 3 RRC re-establishments in a row (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-REEST-2PDU.html">X0-O5GS-OAI-REEST-2PDU</a></td>
+<td>Open5GS with OAI gNB and OAI UE: RRC re-establishment with 2 sessions (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-REEST-NEA2.html">X0-O5GS-OAI-REEST-NEA2</a></td>
+<td>Open5GS with OAI gNB and OAI UE: RRC re-establishment with ciphering (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-REEST-FDD.html">X0-O5GS-OAI-REEST-FDD</a></td>
+<td>Open5GS with OAI gNB and OAI UE: RRC re-establishment, FDD (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-HO-F1.html">X0-O5GS-OAI-HO-F1</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Handover between 2 DUs of the same CU (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-HO-F1-NEA2.html">X0-O5GS-OAI-HO-F1-NEA2</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Handover between 2 DUs of the same CU, ciphering (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-HO-F1-2PDU.html">X0-O5GS-OAI-HO-F1-2PDU</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Handover between 2 DUs of the same CU, 2 sessions (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-HO-F1-5X.html">X0-O5GS-OAI-HO-F1-5X</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Handover between 2 DUs of the same CU, 5 round trips (no NRForge program)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-HO-NG.html">X0-O5GS-OAI-HO-NG</a></td>
+<td>Open5GS with OAI gNB and OAI UE: NG handover (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-HO-NG-NEA2.html">X0-O5GS-OAI-HO-NG-NEA2</a></td>
+<td>Open5GS with OAI gNB and OAI UE: NG handover, ciphering (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-HO-NG-2PDU.html">X0-O5GS-OAI-HO-NG-2PDU</a></td>
+<td>Open5GS with OAI gNB and OAI UE: NG handover, 2 sessions (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-HO-NG-5X.html">X0-O5GS-OAI-HO-NG-5X</a></td>
+<td>Open5GS with OAI gNB and OAI UE: NG handover, 5 round trips (no NRForge program)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-HO-XN.html">X0-O5GS-OAI-HO-XN</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Xn handover (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-HO-XN-NEA2.html">X0-O5GS-OAI-HO-XN-NEA2</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Xn handover, ciphering (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-HO-XN-2PDU.html">X0-O5GS-OAI-HO-XN-2PDU</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Xn handover, 2 sessions (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-HO-XN-5X.html">X0-O5GS-OAI-HO-XN-5X</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Xn handover, 5 round trips (no NRForge program)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-AWGN.html">X0-O5GS-OAI-AWGN</a></td>
+<td>Open5GS with OAI gNB and OAI UE: AWGN channel (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-TDL-A.html">X0-O5GS-OAI-TDL-A</a></td>
+<td>Open5GS with OAI gNB and OAI UE: TDL-A channel (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-TDL-B.html">X0-O5GS-OAI-TDL-B</a></td>
+<td>Open5GS with OAI gNB and OAI UE: TDL-B channel (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-TDL-C.html">X0-O5GS-OAI-TDL-C</a></td>
+<td>Open5GS with OAI gNB and OAI UE: TDL-C channel (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-TDL-D.html">X0-O5GS-OAI-TDL-D</a></td>
+<td>Open5GS with OAI gNB and OAI UE: TDL-D channel (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-TDL-E.html">X0-O5GS-OAI-TDL-E</a></td>
+<td>Open5GS with OAI gNB and OAI UE: TDL-E channel (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-DELAY.html">X0-O5GS-OAI-DELAY</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Propagation delay 10 µs (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-FDD-5M.html">X0-O5GS-OAI-FDD-5M</a></td>
+<td>Open5GS with OAI gNB and OAI UE: FDD, 5 MHz, 15 kHz cell (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-FDD-20M.html">X0-O5GS-OAI-FDD-20M</a></td>
+<td>Open5GS with OAI gNB and OAI UE: FDD, 20 MHz, 15 kHz cell (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-TDD-100M.html">X0-O5GS-OAI-TDD-100M</a></td>
+<td>Open5GS with OAI gNB and OAI UE: TDD, 100 MHz, 30 kHz cell (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-TDD-3D1U.html">X0-O5GS-OAI-TDD-3D1U</a></td>
+<td>Open5GS with OAI gNB and OAI UE: TDD: 2.5 ms period, 3 downlink slots, 1 uplink slot (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-TDD-1D3U.html">X0-O5GS-OAI-TDD-1D3U</a></td>
+<td>Open5GS with OAI gNB and OAI UE: TDD: 2.5 ms period, 1 downlink slot, 3 uplink slots (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-TDD-2PATTERNS.html">X0-O5GS-OAI-TDD-2PATTERNS</a></td>
+<td>Open5GS with OAI gNB and OAI UE: TDD: two-pattern TDD period (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-PRACH-0.html">X0-O5GS-OAI-PRACH-0</a></td>
+<td>Open5GS with OAI gNB and OAI UE: PRACH format 0 (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-PRACH-1.html">X0-O5GS-OAI-PRACH-1</a></td>
+<td>Open5GS with OAI gNB and OAI UE: PRACH format 1 (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-PRACH-B4.html">X0-O5GS-OAI-PRACH-B4</a></td>
+<td>Open5GS with OAI gNB and OAI UE: PRACH format B4 (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-SSB-5MS.html">X0-O5GS-OAI-SSB-5MS</a></td>
+<td>Open5GS with OAI gNB and OAI UE: SSB period 5 ms (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-SSB-10MS.html">X0-O5GS-OAI-SSB-10MS</a></td>
+<td>Open5GS with OAI gNB and OAI UE: SSB period 10 ms (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-SSB-POS-1.html">X0-O5GS-OAI-SSB-POS-1</a></td>
+<td>Open5GS with OAI gNB and OAI UE: SSB in the second position (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-DFTS.html">X0-O5GS-OAI-DFTS</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Uplink DFT-s-OFDM (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-QAM64.html">X0-O5GS-OAI-QAM64</a></td>
+<td>Open5GS with OAI gNB and OAI UE: 256QAM off (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-RLC-UM.html">X0-O5GS-OAI-RLC-UM</a></td>
+<td>Open5GS with OAI gNB and OAI UE: RLC UM (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-SN18.html">X0-O5GS-OAI-SN18</a></td>
+<td>Open5GS with OAI gNB and OAI UE: 18-bit sequence number (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-CSI-RS.html">X0-O5GS-OAI-CSI-RS</a></td>
+<td>Open5GS with OAI gNB and OAI UE: CSI-RS on (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-SRS.html">X0-O5GS-OAI-SRS</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Periodic SRS (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-CORESET0.html">X0-O5GS-OAI-CORESET0</a></td>
+<td>Open5GS with OAI gNB and OAI UE: CORESET 0 of 2 symbols (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-BWP.html">X0-O5GS-OAI-BWP</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Dedicated BWP (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-DMRS-POS3.html">X0-O5GS-OAI-DMRS-POS3</a></td>
+<td>Open5GS with OAI gNB and OAI UE: First DMRS in symbol 3 (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-HARQ-8.html">X0-O5GS-OAI-HARQ-8</a></td>
+<td>Open5GS with OAI gNB and OAI UE: 8 downlink HARQ processes (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-K5.html">X0-O5GS-OAI-K5</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Minimum K1 and K2 of 5 (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-MIMO-2X2.html">X0-O5GS-OAI-MIMO-2X2</a></td>
+<td>Open5GS with OAI gNB and OAI UE: 2×2 antennas (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-MIMO-4X2.html">X0-O5GS-OAI-MIMO-4X2</a></td>
+<td>Open5GS with OAI gNB and OAI UE: 4 antennas at the gNB, 2 at the UE (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-MIMO-4X4.html">X0-O5GS-OAI-MIMO-4X4</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Downlink 4×4 antennas (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-MIMO-2X2-TDL-A.html">X0-O5GS-OAI-MIMO-2X2-TDL-A</a></td>
+<td>Open5GS with OAI gNB and OAI UE: 2×2 antennas, TDL-A channel (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-GNB-RESTART.html">X0-O5GS-OAI-GNB-RESTART</a></td>
+<td>Open5GS with OAI gNB and OAI UE: gNB restart (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-CORE-RESTART.html">X0-O5GS-OAI-CORE-RESTART</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Core restart (no NRForge program)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-AMF-RESTART.html">X0-O5GS-OAI-AMF-RESTART</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Restart of the AMF only (no NRForge program)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-SMF-RESTART.html">X0-O5GS-OAI-SMF-RESTART</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Restart of the SMF only (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-UPF-RESTART.html">X0-O5GS-OAI-UPF-RESTART</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Restart of the UPF only (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-AMF-LATE.html">X0-O5GS-OAI-AMF-LATE</a></td>
+<td>Open5GS with OAI gNB and OAI UE: AMF answers 5 seconds late (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-SMF-LATE.html">X0-O5GS-OAI-SMF-LATE</a></td>
+<td>Open5GS with OAI gNB and OAI UE: SMF answers 5 seconds late (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-N2-CUT.html">X0-O5GS-OAI-N2-CUT</a></td>
+<td>Open5GS with OAI gNB and OAI UE: N2 down for 5 seconds (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-N3-CUT.html">X0-O5GS-OAI-N3-CUT</a></td>
+<td>Open5GS with OAI gNB and OAI UE: N3 down for a few seconds (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-RAN-FIRST.html">X0-O5GS-OAI-RAN-FIRST</a></td>
+<td>Open5GS with OAI gNB and OAI UE: gNB started first, core afterwards (no NRForge program)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-DATA.html">X0-O5GS-OAI-DATA</a></td>
+<td>Open5GS with OAI gNB and OAI UE: Packets of various sizes and TCP (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-F5GC-UERANSIM.html">X0-F5GC-UERANSIM</a></td>
+<td>free5GC with UERANSIM (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-F5GC-OCUDU.html">X0-F5GC-OCUDU</a></td>
+<td>free5GC with OCUDU gNB and OAI UE (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X0-F5GC-OAI.html">X0-F5GC-OAI</a></td>
+<td>free5GC with OAI gNB and OAI UE (no NRForge program)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-RESYNC.html">X1-RESYNC</a></td>
+<td>NRForge-5GC with UERANSIM: Authentication resynchronisation</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-REREG.html">X1-REREG</a></td>
+<td>NRForge-5GC with UERANSIM: Register again after deregistration</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-UE-RESTART.html">X1-UE-RESTART</a></td>
+<td>NRForge-5GC with UERANSIM: Registration again after a sudden UE restart</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-UL.html">X1-IDLE-UL</a></td>
+<td>NRForge-5GC with UERANSIM: Uplink data in idle</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-DL.html">X1-IDLE-DL</a></td>
+<td>NRForge-5GC with UERANSIM: Downlink data in idle</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-PERIODIC.html">X1-PERIODIC</a></td>
+<td>NRForge-5GC with UERANSIM: Periodic registration</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ALGORITHMS.html">X1-ALGORITHMS</a></td>
+<td>NRForge-5GC with UERANSIM: Three ciphering and integrity algorithms</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ALGORITHMS-MIXED.html">X1-ALGORITHMS-MIXED</a></td>
+<td>NRForge-5GC with UERANSIM: 6 combinations with different integrity and ciphering algorithm numbers</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ALGORITHM-ORDER.html">X1-ALGORITHM-ORDER</a></td>
+<td>NRForge-5GC with UERANSIM: Algorithm selection by the core's order</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-EAP.html">X1-EAP</a></td>
+<td>NRForge-5GC with UERANSIM: EAP-AKA' authentication</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-SUCI.html">X1-SUCI</a></td>
+<td>NRForge-5GC with UERANSIM: SUCI encryption, profiles A and B</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-DEREG-5G-OFF.html">X1-DEREG-5G-OFF</a></td>
+<td>NRForge-5GC with UERANSIM: Deregistration when the UE switches off 5G</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-DEREG.html">X1-IDLE-DEREG</a></td>
+<td>NRForge-5GC with UERANSIM: Deregistration while idle</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-OTHER-GNB.html">X1-IDLE-OTHER-GNB</a></td>
+<td>NRForge-5GC with UERANSIM: Moving to another gNB while idle</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-2TAC.html">X1-2TAC</a></td>
+<td>NRForge-5GC with UERANSIM: Moving to another tracking area</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-REREG-10.html">X1-REREG-10</a></td>
+<td>NRForge-5GC with UERANSIM: Deregister and register again 10 times</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ROUTING-ID.html">X1-ROUTING-ID</a></td>
+<td>NRForge-5GC with UERANSIM: SUCI with another routing indicator</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-MNC-3.html">X1-MNC-3</a></td>
+<td>NRForge-5GC with UERANSIM: 3-digit MNC</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-SECURITY.html">X1-IDLE-SECURITY</a></td>
+<td>NRForge-5GC with UERANSIM: Security context reused after recovery from idle</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-IMEISV.html">X1-IMEISV</a></td>
+<td>NRForge-5GC with UERANSIM: UE reports the IMEISV</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-8UE.html">X1-IDLE-8UE</a></td>
+<td>NRForge-5GC with UERANSIM: 8 UEs going idle and recovering at the same time</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-PDU.html">X1-IDLE-PDU</a></td>
+<td>NRForge-5GC with UERANSIM: New session requested while idle</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-PAGING-NO-ANSWER.html">X1-PAGING-NO-ANSWER</a></td>
+<td>NRForge-5GC with UERANSIM: No answer to paging</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-PAGING-SECOND.html">X1-PAGING-SECOND</a></td>
+<td>NRForge-5GC with UERANSIM: First paging missed, answered after it is sent again</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-PAGING-DATA.html">X1-PAGING-DATA</a></td>
+<td>NRForge-5GC with UERANSIM: Downlink packets buffered during paging are not lost</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-PAGING-2GNB.html">X1-PAGING-2GNB</a></td>
+<td>NRForge-5GC with UERANSIM: Two gNBs paging at the same time</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-10.html">X1-IDLE-10</a></td>
+<td>NRForge-5GC with UERANSIM: Idle and recovery 10 times</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-GNB-RESTART.html">X1-IDLE-GNB-RESTART</a></td>
+<td>NRForge-5GC with UERANSIM: gNB restart while idle</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-UE-RESTART.html">X1-IDLE-UE-RESTART</a></td>
+<td>NRForge-5GC with UERANSIM: Sudden UE restart while idle</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-2GNB.html">X1-2GNB</a></td>
+<td>NRForge-5GC with 2 UERANSIM gNBs</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-GNB-SAME-ID.html">X1-GNB-SAME-ID</a></td>
+<td>NRForge-5GC with UERANSIM: 2 gNBs using the same ID</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-GNB-FAIL.html">X1-GNB-FAIL</a></td>
+<td>NRForge-5GC with UERANSIM: One gNB stops, the other is not affected</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-GNB-RESTART.html">X1-GNB-RESTART</a></td>
+<td>NRForge-5GC with UERANSIM: gNB restart while carrying data</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-8GNB.html">X1-8GNB</a></td>
+<td>NRForge-5GC with UERANSIM: 8 gNBs</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-8UE.html">X1-8UE</a></td>
+<td>NRForge-5GC with UERANSIM: 8 UEs</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-COME-AND-GO.html">X1-COME-AND-GO</a></td>
+<td>NRForge-5GC with UERANSIM: Some UEs arrive while others leave</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-16UE.html">X1-16UE</a></td>
+<td>NRForge-5GC with UERANSIM: 16 UEs</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-2PDU.html">X1-2PDU</a></td>
+<td>NRForge-5GC with UERANSIM: 1 UE with 2 sessions</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-PDU-AGAIN.html">X1-PDU-AGAIN</a></td>
+<td>NRForge-5GC with UERANSIM: Session released and established again</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-2PDU-SAME-DNN.html">X1-2PDU-SAME-DNN</a></td>
+<td>NRForge-5GC with UERANSIM: 2 sessions on the same data network</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-2PDU-IDLE.html">X1-2PDU-IDLE</a></td>
+<td>NRForge-5GC with UERANSIM: Idle and paging with 2 sessions</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-PDU-RELEASE-ALL.html">X1-PDU-RELEASE-ALL</a></td>
+<td>NRForge-5GC with UERANSIM: Release of all sessions at once</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-PDU-NO-DNN.html">X1-PDU-NO-DNN</a></td>
+<td>NRForge-5GC with UERANSIM: Session request without a DNN</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-PDU-NO-SLICE.html">X1-PDU-NO-SLICE</a></td>
+<td>NRForge-5GC with UERANSIM: Session request without a slice</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-2PDU-RELEASE-DATA.html">X1-2PDU-RELEASE-DATA</a></td>
+<td>NRForge-5GC with UERANSIM: Releasing one session while another carries data</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-2PDU-DATA.html">X1-2PDU-DATA</a></td>
+<td>NRForge-5GC with UERANSIM: 2 sessions carrying data at the same time</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-15PDU.html">X1-15PDU</a></td>
+<td>NRForge-5GC with UERANSIM: 15 sessions</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-2SLICE.html">X1-2SLICE</a></td>
+<td>NRForge-5GC with UERANSIM: 1 session on each of 2 slices</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-STATIC-IP.html">X1-STATIC-IP</a></td>
+<td>NRForge-5GC with UERANSIM: Fixed address assigned from the subscription</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-AMBR.html">X1-AMBR</a></td>
+<td>NRForge-5GC with UERANSIM: Session rate limit</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-SMALL-POOL.html">X1-SMALL-POOL</a></td>
+<td>NRForge-5GC with UERANSIM: Addresses used up</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-ADDRESS-AGAIN.html">X1-ADDRESS-AGAIN</a></td>
+<td>NRForge-5GC with UERANSIM: Addresses can be reused</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-2FLOW.html">X1-2FLOW</a></td>
+<td>NRForge-5GC with UERANSIM: 2 QoS flows in 1 session</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-KEY.html">X1-ERR-KEY</a></td>
+<td>NRForge-5GC with UERANSIM: Wrong key</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-OPC.html">X1-ERR-OPC</a></td>
+<td>NRForge-5GC with UERANSIM: Wrong OPc</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-NO-ALGORITHM.html">X1-ERR-NO-ALGORITHM</a></td>
+<td>NRForge-5GC with UERANSIM: No common integrity algorithm</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-NO-CIPHERING.html">X1-ERR-NO-CIPHERING</a></td>
+<td>NRForge-5GC with UERANSIM: No common ciphering algorithm</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-KEY-3.html">X1-ERR-KEY-3</a></td>
+<td>NRForge-5GC with UERANSIM: Repeated attempts by a UE with the wrong key</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-KEY-FIXED.html">X1-ERR-KEY-FIXED</a></td>
+<td>NRForge-5GC with UERANSIM: Access after the key is corrected</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-EAP-KEY.html">X1-ERR-EAP-KEY</a></td>
+<td>NRForge-5GC with UERANSIM: Wrong key with EAP-AKA'</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-SUCI-KEY-ID.html">X1-ERR-SUCI-KEY-ID</a></td>
+<td>NRForge-5GC with UERANSIM: SUCI public key ID does not exist</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-SUCI-KEY.html">X1-ERR-SUCI-KEY</a></td>
+<td>NRForge-5GC with UERANSIM: Wrong SUCI public key</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-UNKNOWN.html">X1-ERR-UNKNOWN</a></td>
+<td>NRForge-5GC with UERANSIM: Subscriber not in the core</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-DISABLED.html">X1-ERR-DISABLED</a></td>
+<td>NRForge-5GC with UERANSIM: Subscriber disabled</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-DNN.html">X1-ERR-DNN</a></td>
+<td>NRForge-5GC with UERANSIM: Wrong DNN</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-DNN-SUBSCRIPTION.html">X1-ERR-DNN-SUBSCRIPTION</a></td>
+<td>NRForge-5GC with UERANSIM: DNN not subscribed</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-DNN-SLICE.html">X1-ERR-DNN-SLICE</a></td>
+<td>NRForge-5GC with UERANSIM: DNN not in the requested slice</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-PDU-LIMIT.html">X1-ERR-PDU-LIMIT</a></td>
+<td>NRForge-5GC with UERANSIM: Session limit exceeded</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-NEW-SUBSCRIPTION.html">X1-NEW-SUBSCRIPTION</a></td>
+<td>NRForge-5GC with UERANSIM: Registration again after a subscription change</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-SLICE.html">X1-ERR-SLICE</a></td>
+<td>NRForge-5GC with UERANSIM: Request for a slice that does not exist</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-ALL-SLICES.html">X1-ERR-ALL-SLICES</a></td>
+<td>NRForge-5GC with UERANSIM: None of the requested slices available</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-SLICE-PARTLY.html">X1-SLICE-PARTLY</a></td>
+<td>NRForge-5GC with UERANSIM: Only some of the requested slices available</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-PLMN.html">X1-ERR-PLMN</a></td>
+<td>NRForge-5GC with UERANSIM: Wrong gNB PLMN</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-TAC.html">X1-ERR-TAC</a></td>
+<td>NRForge-5GC with UERANSIM: Wrong gNB tracking area</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-GNB-SLICE.html">X1-ERR-GNB-SLICE</a></td>
+<td>NRForge-5GC with UERANSIM: Wrong gNB slice</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-GNB-LIMIT.html">X1-ERR-GNB-LIMIT</a></td>
+<td>NRForge-5GC with UERANSIM: Number of gNBs reaches the limit</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-ERR-UE-LIMIT.html">X1-ERR-UE-LIMIT</a></td>
+<td>NRForge-5GC with UERANSIM: Number of UEs reaches the limit</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-CORE-RESTART.html">X1-CORE-RESTART</a></td>
+<td>NRForge-5GC with UERANSIM: Recovery after a 5GC restart</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-RESTART-SQN.html">X1-RESTART-SQN</a></td>
+<td>NRForge-5GC with UERANSIM: Authentication sequence number does not go back after a core restart</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-AMF-RESTART.html">X1-AMF-RESTART</a></td>
+<td>NRForge-5GC with UERANSIM: Restart of the AMF only</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-SMF-RESTART.html">X1-SMF-RESTART</a></td>
+<td>NRForge-5GC with UERANSIM: Restart of the SMF only</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-UPF-RESTART.html">X1-UPF-RESTART</a></td>
+<td>NRForge-5GC with UERANSIM: Restart of the UPF only</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-DATABASE-RESTART.html">X1-DATABASE-RESTART</a></td>
+<td>NRForge-5GC with UERANSIM: Restart of the subscriber database only</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-AMF-NO-ANSWER.html">X1-AMF-NO-ANSWER</a></td>
+<td>NRForge-5GC with UERANSIM: AMF does not answer during registration</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-SMF-NO-ANSWER.html">X1-SMF-NO-ANSWER</a></td>
+<td>NRForge-5GC with UERANSIM: SMF does not answer during session establishment</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-SMF-DOWN-REG.html">X1-SMF-DOWN-REG</a></td>
+<td>NRForge-5GC with UERANSIM: UE registration while the SMF is stopped</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-UPF-DOWN-PDU.html">X1-UPF-DOWN-PDU</a></td>
+<td>NRForge-5GC with UERANSIM: Session request while the UPF is stopped</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-DATABASE-DOWN.html">X1-DATABASE-DOWN</a></td>
+<td>NRForge-5GC with UERANSIM: Registration while the subscriber database is stopped</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-N2-CUT.html">X1-N2-CUT</a></td>
+<td>NRForge-5GC with UERANSIM: N2 connection lost</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-N3-CUT.html">X1-N3-CUT</a></td>
+<td>NRForge-5GC with UERANSIM: N3 down for a few seconds</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-NW-DEREG.html">X1-NW-DEREG</a></td>
+<td>NRForge-5GC with UERANSIM: Network-initiated deregistration</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-IDLE-NW-DEREG.html">X1-IDLE-NW-DEREG</a></td>
+<td>NRForge-5GC with UERANSIM: Network deregistration while idle</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-2PDU-NW-DEREG.html">X1-2PDU-NW-DEREG</a></td>
+<td>NRForge-5GC with UERANSIM: Network deregistration with 2 sessions</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-IMPLICIT-DEREG.html">X1-IMPLICIT-DEREG</a></td>
+<td>NRForge-5GC with UERANSIM: Implicit deregistration after a long silence</td>
+<td>about 12 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-TCP.html">X1-TCP</a></td>
+<td>NRForge-5GC with UERANSIM: TCP in both directions</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-WRONG-SOURCE.html">X1-WRONG-SOURCE</a></td>
+<td>NRForge-5GC with UERANSIM: Sending with another UE's source address</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-20FLOWS.html">X1-20FLOWS</a></td>
+<td>NRForge-5GC with UERANSIM: 20 data flows at the same time</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-FRAGMENTS.html">X1-FRAGMENTS</a></td>
+<td>NRForge-5GC with UERANSIM: Fragmentation of large packets</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-MTU.html">X1-MTU</a></td>
+<td>NRForge-5GC with UERANSIM: Packets exactly at and above the MTU</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-UE-TO-UE.html">X1-UE-TO-UE</a></td>
+<td>NRForge-5GC with UERANSIM: 2 UEs communicating with each other</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-GONE-UE-DATA.html">X1-GONE-UE-DATA</a></td>
+<td>NRForge-5GC with UERANSIM: Downlink data of a vanished UE is not sent to others</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-PDU-DEREG.html">X1-RACE-PDU-DEREG</a></td>
+<td>NRForge-5GC with UERANSIM: Deregistration during session establishment</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-PDU-LEAVE.html">X1-RACE-PDU-LEAVE</a></td>
+<td>NRForge-5GC with UERANSIM: gNB releases the UE during session establishment</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-RELEASE-LEAVE.html">X1-RACE-RELEASE-LEAVE</a></td>
+<td>NRForge-5GC with UERANSIM: gNB releases the UE during session release</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-PAGING-UL.html">X1-RACE-PAGING-UL</a></td>
+<td>NRForge-5GC with UERANSIM: UE has uplink data just as it is paged</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-PAGING-DEREG.html">X1-RACE-PAGING-DEREG</a></td>
+<td>NRForge-5GC with UERANSIM: UE deregisters while being paged</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-DEREG.html">X1-RACE-DEREG</a></td>
+<td>NRForge-5GC with UERANSIM: Network and UE deregister at the same time</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-UE-GONE.html">X1-RACE-UE-GONE</a></td>
+<td>NRForge-5GC with UERANSIM: UE disappears during authentication</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-GNB-GONE.html">X1-RACE-GNB-GONE</a></td>
+<td>NRForge-5GC with UERANSIM: gNB goes down during authentication</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-TWICE.html">X1-RACE-TWICE</a></td>
+<td>NRForge-5GC with UERANSIM: Same subscriber registers from another gNB before registration completes</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X1-RACE-RELEASE-PDU.html">X1-RACE-RELEASE-PDU</a></td>
+<td>NRForge-5GC with UERANSIM: One session being established while another is released</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-LOAD.html">X2-OCUDU-LOAD</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: Data transfer</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-IDLE.html">X2-OCUDU-IDLE</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: Idle and paging</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-LOAD.html">X2-OAI-LOAD</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Data transfer</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-IDLE.html">X2-OAI-IDLE</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Idle and paging</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-NEA2.html">X2-OCUDU-NEA2</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: Ciphering, NEA2 and NIA2</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-UPI.html">X2-OCUDU-UPI</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: User data integrity protection</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-NEA1.html">X2-OCUDU-NEA1</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: Air interface ciphering NEA1</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-ERR-KEY.html">X2-OCUDU-ERR-KEY</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: Wrong UE key</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-ERR-OPC.html">X2-OCUDU-ERR-OPC</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: Wrong UE OPc</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-ERR-UNKNOWN.html">X2-OCUDU-ERR-UNKNOWN</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: Subscriber not in the core</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-2PDU.html">X2-OCUDU-2PDU</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: 2 sessions</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-2PDU-SAME-DNN.html">X2-OCUDU-2PDU-SAME-DNN</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: 2 sessions on the same data network</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-2PDU-LOAD.html">X2-OCUDU-2PDU-LOAD</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: 2 sessions with data at the same time</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-4PDU.html">X2-OCUDU-4PDU</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: 4 sessions</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-ERR-DNN.html">X2-OCUDU-ERR-DNN</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: Wrong DNN</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-IDLE-UL.html">X2-OCUDU-IDLE-UL</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: Recovery on uplink data after idle</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-IDLE-3X.html">X2-OCUDU-IDLE-3X</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: Idle and recovery 3 times</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-IDLE-2PDU.html">X2-OCUDU-IDLE-2PDU</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: Paging with 2 sessions</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-IDLE-BUFFER.html">X2-OCUDU-IDLE-BUFFER</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: No downlink packet loss during paging</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-IDLE-NEA2.html">X2-OCUDU-IDLE-NEA2</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: Idle and paging with ciphering</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-GNB-RESTART.html">X2-OCUDU-GNB-RESTART</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: gNB restart</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-CORE-RESTART.html">X2-OCUDU-CORE-RESTART</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: Core restart</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-AMF-RESTART.html">X2-OCUDU-AMF-RESTART</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: Restart of the AMF only</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-SMF-RESTART.html">X2-OCUDU-SMF-RESTART</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: Restart of the SMF only</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-UPF-RESTART.html">X2-OCUDU-UPF-RESTART</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: Restart of the UPF only</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-AMF-LATE.html">X2-OCUDU-AMF-LATE</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: AMF answers 5 seconds late</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-SMF-LATE.html">X2-OCUDU-SMF-LATE</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: SMF answers 5 seconds late</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-N2-CUT.html">X2-OCUDU-N2-CUT</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: N2 down for 5 seconds</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OCUDU-N3-CUT.html">X2-OCUDU-N3-CUT</a></td>
+<td>NRForge-5GC with OCUDU gNB and OAI UE: N3 down for a few seconds</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-NEA2.html">X2-OAI-NEA2</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Ciphering, NEA2 and NIA2</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-UPI.html">X2-OAI-UPI</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: User data integrity protection</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-HO-F1.html">X2-OAI-HO-F1</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: F1 handover</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-HO-NG.html">X2-OAI-HO-NG</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: NG handover</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-HO-XN.html">X2-OAI-HO-XN</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Xn handover</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-REREG.html">X2-OAI-REREG</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Register and deregister 3 times</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-UE-RESTART.html">X2-OAI-UE-RESTART</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Sudden UE restart</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-2UE.html">X2-OAI-2UE</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: 2 UEs</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-4UE.html">X2-OAI-4UE</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: 4 UEs</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-NEA1.html">X2-OAI-NEA1</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Air interface ciphering NEA1</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-ERR-KEY.html">X2-OAI-ERR-KEY</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Wrong UE key</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-ERR-OPC.html">X2-OAI-ERR-OPC</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Wrong UE OPc</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-ERR-UNKNOWN.html">X2-OAI-ERR-UNKNOWN</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Subscriber not in the core</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-2PDU.html">X2-OAI-2PDU</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: 2 sessions</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-2PDU-SAME-DNN.html">X2-OAI-2PDU-SAME-DNN</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: 2 sessions on the same data network</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-2PDU-LOAD.html">X2-OAI-2PDU-LOAD</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: 2 sessions with data at the same time</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-4PDU.html">X2-OAI-4PDU</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: 4 sessions</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-ERR-DNN.html">X2-OAI-ERR-DNN</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Wrong DNN</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-IDLE-UL.html">X2-OAI-IDLE-UL</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Recovery on uplink data after idle</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-IDLE-3X.html">X2-OAI-IDLE-3X</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Idle and recovery 3 times</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-IDLE-2PDU.html">X2-OAI-IDLE-2PDU</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Paging with 2 sessions</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-IDLE-2UE.html">X2-OAI-IDLE-2UE</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: 2 UEs paged at the same time</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-IDLE-BUFFER.html">X2-OAI-IDLE-BUFFER</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: No downlink packet loss during paging</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-IDLE-NEA2.html">X2-OAI-IDLE-NEA2</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Idle and paging with ciphering</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-HO-NG-NEA2.html">X2-OAI-HO-NG-NEA2</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: NG handover, ciphering</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-HO-NG-2PDU.html">X2-OAI-HO-NG-2PDU</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: NG handover, 2 sessions</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-HO-NG-5X.html">X2-OAI-HO-NG-5X</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: NG handover, 5 round trips</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-HO-XN-NEA2.html">X2-OAI-HO-XN-NEA2</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Xn handover, ciphering</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-HO-XN-2PDU.html">X2-OAI-HO-XN-2PDU</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Xn handover, 2 sessions</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-HO-XN-5X.html">X2-OAI-HO-XN-5X</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Xn handover, 5 round trips</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-GNB-RESTART.html">X2-OAI-GNB-RESTART</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: gNB restart</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-CORE-RESTART.html">X2-OAI-CORE-RESTART</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Core restart</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-AMF-RESTART.html">X2-OAI-AMF-RESTART</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Restart of the AMF only</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-SMF-RESTART.html">X2-OAI-SMF-RESTART</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Restart of the SMF only</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-UPF-RESTART.html">X2-OAI-UPF-RESTART</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: Restart of the UPF only</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-AMF-LATE.html">X2-OAI-AMF-LATE</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: AMF answers 5 seconds late</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-SMF-LATE.html">X2-OAI-SMF-LATE</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: SMF answers 5 seconds late</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-N2-CUT.html">X2-OAI-N2-CUT</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: N2 down for 5 seconds</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-N3-CUT.html">X2-OAI-N3-CUT</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: N3 down for a few seconds</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X2-OAI-RAN-FIRST.html">X2-OAI-RAN-FIRST</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: gNB started first, core afterwards</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X3-ATTACH.html">X3-ATTACH</a></td>
+<td>NRForge-RAN and NRForge-UE with Open5GS: Connect (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X3-2UE.html">X3-2UE</a></td>
+<td>NRForge-RAN and NRForge-UE with Open5GS: 2 UEs (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X3-IDLE.html">X3-IDLE</a></td>
+<td>NRForge-RAN and NRForge-UE with Open5GS: Idle and paging (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X3-XN.html">X3-XN</a></td>
+<td>NRForge-RAN and NRForge-UE with Open5GS: Xn handover (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X3-NG.html">X3-NG</a></td>
+<td>NRForge-RAN and NRForge-UE with Open5GS: NG handover (simulated PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X3-PHY.html">X3-PHY</a></td>
+<td>NRForge-RAN and NRForge-UE with Open5GS: Connect (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X3-K4.html">X3-K4</a></td>
+<td>NRForge-RAN and NRForge-UE with Open5GS: Minimum K1 and K2 of 4, TDD (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X3-DU-REEST.html">X3-DU-REEST</a></td>
+<td>NRForge-RAN and NRForge-UE with Open5GS: Inter-DU handover and re-establishment with ciphering (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X3-IF-XN.html">X3-IF-XN</a></td>
+<td>NRForge-RAN and NRForge-UE with Open5GS: Inter-frequency Xn handover (simulated PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X3-IF-NG.html">X3-IF-NG</a></td>
+<td>NRForge-RAN and NRForge-UE with Open5GS: Inter-frequency NG handover (simulated PHY)</td>
+<td>about 5 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X3-XN-SEC.html">X3-XN-SEC</a></td>
+<td>NRForge-RAN and NRForge-UE with Open5GS: Xn handover with ciphering (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X3-NG-SEC.html">X3-NG-SEC</a></td>
+<td>NRForge-RAN and NRForge-UE with Open5GS: NG handover with ciphering (simulated PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X3-NIA1.html">X3-NIA1</a></td>
+<td>NRForge-RAN and NRForge-UE with Open5GS: Signalling integrity protection, NIA1 (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X3-NEA1.html">X3-NEA1</a></td>
+<td>NRForge-RAN and NRForge-UE with Open5GS: Ciphering, NEA1 and NIA1 (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X3-NEA2.html">X3-NEA2</a></td>
+<td>NRForge-RAN and NRForge-UE with Open5GS: Ciphering, NEA2 and NIA2 (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X3-ROHC.html">X3-ROHC</a></td>
+<td>NRForge-RAN and NRForge-UE with Open5GS: Header compression (ROHC), ciphering (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X3-UM.html">X3-UM</a></td>
+<td>NRForge-RAN and NRForge-UE with Open5GS: RLC UM, ciphering (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X4-ATTACH.html">X4-ATTACH</a></td>
+<td>NRForge-RAN and NRForge-UE with free5GC: Connect (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X4-2UE.html">X4-2UE</a></td>
+<td>NRForge-RAN and NRForge-UE with free5GC: 2 UEs (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X4-IDLE.html">X4-IDLE</a></td>
+<td>NRForge-RAN and NRForge-UE with free5GC: Idle and paging (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X4-XN.html">X4-XN</a></td>
+<td>NRForge-RAN and NRForge-UE with free5GC: Xn handover (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X4-NG.html">X4-NG</a></td>
+<td>NRForge-RAN and NRForge-UE with free5GC: NG handover (simulated PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X4-DU-REEST.html">X4-DU-REEST</a></td>
+<td>NRForge-RAN and NRForge-UE with free5GC: Inter-DU handover and re-establishment with ciphering (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X4-NEA2.html">X4-NEA2</a></td>
+<td>NRForge-RAN and NRForge-UE with free5GC: Ciphering, NEA2 and NIA2 (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X4-XN-SEC.html">X4-XN-SEC</a></td>
+<td>NRForge-RAN and NRForge-UE with free5GC: Xn handover with ciphering (simulated PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-ATTACH.html">X5-ATTACH</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: Connect (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X5-LOAD.html">X5-LOAD</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: Data transfer (real PHY)</td>
+<td>about 6 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-IDLE.html">X5-IDLE</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: Idle and paging (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-REEST.html">X5-REEST</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: Re-establishment after a broken link (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-NEA1.html">X5-NEA1</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: Ciphering, NEA1 and NIA1 (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X5-NEA2.html">X5-NEA2</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: Ciphering, NEA2 and NIA2 (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X5-UPI.html">X5-UPI</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: User data integrity protection (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X5-K3.html">X5-K3</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: Minimum K1 and K2 of 3 (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X5-TRS.html">X5-TRS</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: Tracking reference signal (TRS) (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X5-APCSI.html">X5-APCSI</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: Aperiodic CSI (real PHY)</td>
+<td>about 4 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-CSIIM.html">X5-CSIIM</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: CSI-IM interference measurement (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X5-2UE.html">X5-2UE</a></td>
+<td>OAI UE with NRForge-RAN and NRForge-5GC: 2 UEs (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-DU-REEST.html">X5-DU-REEST</a></td>
+<td>OAI UE with NRForge-RAN and NRForge-5GC: Connection re-established on another cell (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-CHANNEL.html">X5-CHANNEL</a></td>
+<td>OAI UE with NRForge-RAN and NRForge-5GC: Through the NRForge channel simulator (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X5-CH-NOISE.html">X5-CH-NOISE</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: NRForge RF simulator, added noise (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-CH-DELAY.html">X5-CH-DELAY</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: NRForge RF simulator, delay of 3 km (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-CH-CFO.html">X5-CH-CFO</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: NRForge RF simulator, frequency offset (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-CH-TDLA.html">X5-CH-TDLA</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: NRForge RF simulator, TDL-A (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-CH-TDLC.html">X5-CH-TDLC</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: NRForge RF simulator, TDL-C (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-CH-TDLC-10HZ.html">X5-CH-TDLC-10HZ</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: NRForge RF simulator, TDL-C fading (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-OAISIM-AWGN.html">X5-OAISIM-AWGN</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: OAI rfsimulator, downlink AWGN (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-OAISIM-TDLA.html">X5-OAISIM-TDLA</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: OAI rfsimulator, downlink TDL-A (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-OAISIM-TDLC.html">X5-OAISIM-TDLC</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: OAI rfsimulator, downlink TDL-C (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-CELL-FDD-20M.html">X5-CELL-FDD-20M</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: FDD 20 MHz (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-CELL-TDD-20M.html">X5-CELL-TDD-20M</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: TDD 20 MHz (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-CELL-TDD-100M.html">X5-CELL-TDD-100M</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: TDD 100 MHz (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-TDD-8D1U.html">X5-TDD-8D1U</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: TDD, more downlink: 8 downlink, 1 uplink (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-TDD-4D5U.html">X5-TDD-4D5U</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: TDD, more uplink: 4 downlink, 5 uplink (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-TDD-2PATTERNS.html">X5-TDD-2PATTERNS</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: TDD with two patterns (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-MIMO-2L.html">X5-MIMO-2L</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: 2 downlink layers (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-MIMO-4L.html">X5-MIMO-4L</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: 4 downlink layers (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-ATTACH.html">X6-ATTACH</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: Connect (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X6-LOAD.html">X6-LOAD</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: Data transfer (real PHY)</td>
+<td>about 6 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-IDLE.html">X6-IDLE</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: Idle and paging (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-NEA1.html">X6-NEA1</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: Ciphering NEA1 (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X6-NEA2.html">X6-NEA2</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: Ciphering NEA2 (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X6-UPI.html">X6-UPI</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: User plane integrity protection (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X6-CSIRS.html">X6-CSIRS</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: CSI-RS and TRS (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X6-CSIIM.html">X6-CSIIM</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: CSI-IM interference measurement (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-APCSI.html">X6-APCSI</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: Aperiodic CSI reporting (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-INTERLEAVING.html">X6-INTERLEAVING</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: PDSCH interleaving (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X6-PUCCH-F3.html">X6-PUCCH-F3</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: PUCCH format 3 (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-CH-IDEAL.html">X6-CH-IDEAL</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: NRForge RF simulator, ideal channel (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-INACTIVE.html">X6-INACTIVE</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: RRC_INACTIVE and resume (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-CH-NOISE.html">X6-CH-NOISE</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: NRForge RF simulator, added noise (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-CH-DELAY.html">X6-CH-DELAY</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: NRForge RF simulator, delay of 3 km (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-CH-CFO.html">X6-CH-CFO</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: NRForge RF simulator, frequency offset (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-CH-TDLA.html">X6-CH-TDLA</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: NRForge RF simulator, TDL-A (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-CH-TDLC.html">X6-CH-TDLC</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: NRForge RF simulator, TDL-C (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-CH-TDLC-10HZ.html">X6-CH-TDLC-10HZ</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: NRForge RF simulator, TDL-C fading (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-CELL-FDD-20M.html">X6-CELL-FDD-20M</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: FDD 20 MHz (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-CELL-TDD-20M.html">X6-CELL-TDD-20M</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: TDD 20 MHz (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-CELL-TDD-100M.html">X6-CELL-TDD-100M</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: TDD 100 MHz (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-TDD-8D1U.html">X6-TDD-8D1U</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: TDD, more downlink: 8 downlink, 1 uplink (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-TDD-4D5U.html">X6-TDD-4D5U</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: TDD, more uplink: 4 downlink, 5 uplink (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-TDD-2PATTERNS.html">X6-TDD-2PATTERNS</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: TDD with two patterns (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-MIMO-2L.html">X6-MIMO-2L</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: 2 downlink layers (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-MIMO-4L.html">X6-MIMO-4L</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: 4 downlink layers (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-NEA1.html">X7-NEA1</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: Ciphering NEA1 (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X7-NEA2.html">X7-NEA2</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: Ciphering NEA2 (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X7-UPI.html">X7-UPI</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: User plane integrity protection (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X7-CH-IDEAL.html">X7-CH-IDEAL</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: NRForge RF simulator, ideal channel (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-CH-NOISE.html">X7-CH-NOISE</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: NRForge RF simulator, added noise (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-CH-DELAY.html">X7-CH-DELAY</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: NRForge RF simulator, delay of 3 km (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-CH-CFO.html">X7-CH-CFO</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: NRForge RF simulator, frequency offset (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-CH-TDLA.html">X7-CH-TDLA</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: NRForge RF simulator, TDL-A (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-CH-TDLC.html">X7-CH-TDLC</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: NRForge RF simulator, TDL-C (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-CH-TDLC-10HZ.html">X7-CH-TDLC-10HZ</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: NRForge RF simulator, TDL-C fading (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-OAISIM-AWGN.html">X7-OAISIM-AWGN</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: OAI rfsimulator, uplink AWGN (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-OAISIM-TDLA.html">X7-OAISIM-TDLA</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: OAI rfsimulator, uplink TDL-A (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-OAISIM-TDLC.html">X7-OAISIM-TDLC</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: OAI rfsimulator, uplink TDL-C (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-CELL-FDD-20M.html">X7-CELL-FDD-20M</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: FDD 20 MHz (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-CELL-TDD-20M.html">X7-CELL-TDD-20M</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: TDD 20 MHz (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-CELL-TDD-100M.html">X7-CELL-TDD-100M</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: TDD 100 MHz (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-TDD-8D1U.html">X7-TDD-8D1U</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: TDD, more downlink: 8 downlink, 1 uplink (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-TDD-4D5U.html">X7-TDD-4D5U</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: TDD, more uplink: 4 downlink, 5 uplink (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-TDD-2PATTERNS.html">X7-TDD-2PATTERNS</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: TDD with two patterns (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-MIMO-2L.html">X7-MIMO-2L</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: 2 downlink layers (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-MIMO-4L.html">X7-MIMO-4L</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: 4 downlink layers (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-ATTACH.html">X7-ATTACH</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: Connect (real PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-X7-LOAD.html">X7-LOAD</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: Data transfer (real PHY)</td>
+<td>about 6 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-IDLE.html">X7-IDLE</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: Idle and paging (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-REEST.html">X7-REEST</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: Re-establishment after a broken link (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X8-2GNB.html">X8-2GNB</a></td>
+<td>NRForge-5GC with NRForge-RAN and a UERANSIM gNB at the same time (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-to-read-the-results">How to read the results</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Passed</td>
+<td>Every check of the test script passed, and in addition the 5GC exited normally, there are no error logs, and the capture has no malformed NGAP or GTP-U messages</td>
+</tr>
+<tr>
+<td>Failed</td>
+<td>At least one item did not pass. The page lists the failed checks and the causes first</td>
+</tr>
+<tr>
+<td>Stopped</td>
+<td>Stopped by hand, no verdict</td>
+</tr>
+<tr>
+<td>Cut off</td>
+<td>The processes disappeared in the middle of the run, for example because WSL restarted</td>
+</tr>
+</tbody>
+</table></div>
+<p>The verdict is decided by the test script: one of NRForge-RAN or NRForge-PHY, or one in <code>nrlab/</code> of this repository. When a product script is used, its criteria are not changed.</p>
+<p>If the capture is incomplete, the result contains a note about it, but the verdict is not affected.</p>
+<p>Items marked &quot;Info&quot; are figures such as throughput. They change with the speed of the computer, so they are listed only for reference and do not affect the verdict. What a case verifies is whether the function is correct, for example the modulation, the number of layers, the PRBs and the packet loss.</p>
+<h2 id="what-is-checked">What is checked</h2>
+<p><strong>The case with the simulated PHY (S1)</strong> has 15 checks, 5 in each round: registration, session establishment, ping, session release, release of the UE context.</p>
+<p><strong>The cases with the real PHY (S2)</strong> have more than 50 checks, in these groups:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cell</td>
+<td>The SSB position is correct; the MIB and SIB1 received by the UE are the same as those sent by the gNB</td>
+</tr>
+<tr>
+<td>Random access</td>
+<td>Preamble, random access response, Msg3 and Msg4 succeed in order, with the same content at both ends</td>
+</tr>
+<tr>
+<td>One-by-one comparison</td>
+<td>Every DCI, every uplink and downlink transport block, every HARQ-ACK and SR is the same at the UE and the gNB</td>
+</tr>
+<tr>
+<td>Signalling</td>
+<td>NG Setup, RRC setup, NAS security, air interface security, bearers</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>Registration, session, IP address, ping, release and deregistration in each round</td>
+</tr>
+<tr>
+<td>Operation</td>
+<td>No process exits early during the whole run</td>
+</tr>
+</tbody>
+</table></div>
+<p>The names of the checks keep the original English text of the scripts, so that they are easy to compare with the logs.</p>
+<h2 id="results-with-1-0-3">Results with 1.0.3</h2>
+<p>2026-12-31 on WSL2, run from the installation packages:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Cases</th>
+<th>Run</th>
+<th>Passed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NRForge cases, simulated PHY</td>
+<td>216</td>
+<td>216</td>
+</tr>
+<tr>
+<td>NRForge cases, real PHY, at least one for each test script</td>
+<td>48</td>
+<td>48</td>
+</tr>
+<tr>
+<td>With third-party software, one to three for each combination</td>
+<td>17</td>
+<td>17</td>
+</tr>
+</tbody>
+</table></div>
+<p>6 of them failed the first time and passed when run again: 5 did not start because the path of the test directory was too long; while <code>UPI-REQ-LOAD</code> was running, about 80 GB of files were being deleted on the same disk and uplink data was lost; after that it passed 10 times in a row.
+Do not read or write large amounts of data on the disk while cases are running.</p>
+<p>The other 134 cases with the real PHY and the other interworking cases were not run again from the installation packages; they were run on the same day with programs built from the same commits. All NRForge cases passed; for the results of the interworking cases see <a href="interop.html#results-of-all-interworking-cases-2026-12-31">interworking</a>.</p>
+<h2 id="add-a-case">Add a case</h2>
+<p>Add a TOML file in <code>cases/</code>. The test page and this document show it automatically, without a change to the code:</p>
+<pre><code class="language-toml">id = &quot;S1&quot;                    # same as the file name
+category = &quot;access&quot;          # category; the names are in CATEGORIES of nrlab/config.py
+order = 10                   # order within the category
+title = &quot;UE access (simulated PHY)&quot;
+what = &quot;What is tested, in one or two sentences&quot;
+steps = [&quot;First step&quot;, &quot;Second step&quot;]
+uses = [&quot;ran&quot;, &quot;fivegc&quot;]     # which programs are needed: ran, phy, fivegc
+interop = [&quot;A1&quot;]             # case ID in tools/interop/run_interop.py of NRForge-RAN
+seconds = 60                 # expected time; after a passed run the page uses the actual time
+</code></pre>
+<p>To use a whole-chain script of NRForge-PHY, replace <code>interop</code> by a <code>[chain]</code> table:</p>
+<pre><code class="language-toml">[chain]
+script = &quot;verify_drx.sh&quot;     # a script in c/integration/tools of NRForge-PHY
+args = [&quot;d1&quot;]                # the run name in the script
+
+[chain.ran]                  # the gNB directories the script needs, and the options of make_run.py of NRForge-RAN
+&quot;f1drxl&quot; = &quot;--preset fdd-15khz-20mhz --max-dl-prbs 100 --max-ul-prbs 48 --no-drx-short-cycle&quot;
+</code></pre>
+<p>If the script is <code>verify_ue_m5.sh</code>, write its options in <code>args</code>, for example <code>[&quot;--cycles&quot;, &quot;20&quot;]</code>. For a ciphered case write <code>ciphered = true</code>; then it is also checked that there is no plain text on F1.
+For the other keys (<code>first</code>, <code>ue</code>, <code>ue_file</code>, <code>ue_files</code>, <code>core</code>, <code>environment</code>, <code>fading</code>) see <code>nrlab/chain.py</code>.
+For a cell that has no preset in <code>make_run.py</code>, write a <code>[chain.cell]</code> table: <code>preset</code> is the closest preset, and the other keys are the values to change; write <code>--preset lab-cell</code> in the gNB options and <code>cell.conf</code> for <code>ue_file</code>. <code>nrlab/cells.py</code> generates the configurations of both the gNB and the UE; for an example see <code>cases/CELL-FDD-10M.toml</code>.</p>
+<p>Steps that the product scripts do not have are written in <code>nrlab/scenario.py</code> of this repository and selected with a <code>[scenario]</code> table, with the simulated PHY only:</p>
+<pre><code class="language-toml">[scenario]
+steps = &quot;handover&quot;           # a name in STEPS of nrlab/scenario.py
+ues = 4                      # number of UEs, default 1
+ran = { second_du = true, second_gnb = false }   # NMS configuration of the gNB
+core = [&quot;--no-inactive-assistance&quot;]   # optional: other arguments of core_env.py
+core_changes = [&quot;small_pool&quot;]         # optional: temporary changes to the core configuration; names in nrlab/core_changes.py
+restarts_core = { cpp = [&quot;udm&quot;], open5gs = [&quot;udr&quot;] }   # optional: programs that the case restarts; true means all
+</code></pre>
+<p>With <code>late = true</code> the steps request the session themselves; with <code>waits = true</code> the steps start the registration themselves.</p>
+<p>The steps for idle and paging, sessions and failure recovery are in <code>nrlab/core_steps.py</code>; those for registration and security, rejections and limits, the data plane and colliding procedures are in <code>nrlab/core_more.py</code>; those for lost NAS messages are in <code>nrlab/core_lost.py</code>. The three cores share them. The steps that test only the RAN (interface loss, no answer from the other side, failure in the middle of a handover, access refused, re-establishment, packet loss on the air interface) are in <code>nrlab/ran_steps.py</code> and use only NRForge-5GC; <code>move_s</code> is how many seconds the UE takes to move from one cell to another, 6 seconds if not given; <code>air_loss</code> is the percentage of packets lost on the air interface and needs <code>tc</code> and the kernel module <code>sch_netem</code>. Combinations of normal procedures (handover with two sessions or while carrying data, various operations in INACTIVE, barred cells, programs started late) are in <code>nrlab/ran_normal.py</code>; <code>no_service = true</code> means that the UE finds no usable cell at first, <code>late_du2 = true</code> means that DU2 may start late.
+The procedures ported from the real PHY (dedicated preamble, PDCCH order, lost SR, recovery in another cell, DRX, two-part TDD, short PUCCH, guaranteed rate) are in <code>nrlab/ran_ported.py</code>; their IDs end with <code>-SIM</code>. <code>fade_s</code> is the number of seconds in which the UE receives no signal; the simulated air interface runs at one tenth of the actual speed, so 1.5 seconds are 150 milliseconds of air interface time. <code>cells</code> is several cell configurations, and the gNB is started with each of them in turn: <code>name</code> is the name in the report, <code>preset</code> is the radio preset of the network management, and the other keys are the values to change.
+The steps that drop, corrupt or insert an F1, E1 or Xn message are in <code>nrlab/ran_messages.py</code>; <code>relays = [&quot;f1&quot;]</code> states on which interfaces a relay program is placed (<code>nrlab/ran_relay.py</code>; <code>f1</code>, <code>e1</code> and <code>xn</code> are possible). For the relay, only the addresses in the gNB configuration of this run are changed, not the product. All RRC messages pass over F1, so an RRC message can also be dropped or corrupted.
+A case with lost messages has <code>lossy = [0]</code> (which UE), <code>message</code> (a name in <code>MESSAGES</code> of <code>core_lost.py</code>) and <code>times</code> (how many times it is lost; 99 means until the core gives up). When the case ID is written into <code>WITH_CORE</code> of <code>nrlab/config.py</code>, the two cases with Open5GS and free5GC exist automatically.</p>
+<p>A case with third-party software names the software it uses and the case ID of the interworking script:</p>
+<pre><code class="language-toml">core = &quot;open5gs&quot;             # core: our 5GC if not given, or open5gs, free5gc (needs root)
+thirdparty = [&quot;open5gs&quot;, &quot;ocudu&quot;, &quot;oai&quot;]   # names in PRODUCTS of nrlab/config.py, versions in combo.toml
+known = &quot;...&quot;                # optional: the known reason why this case fails or sometimes fails
+[external]
+script_case = &quot;O1&quot;           # nrlab/external.py selects the script by the first letter: one of NRForge-RAN, or one in nrlab/ of this repository
+options = [&quot;--nea&quot;, &quot;nea2&quot;]  # optional: other arguments of this script
+core = [&quot;--multi-session&quot;]   # optional: other arguments of core_env.py
+restarts_core = true         # optional: the case restarts the 5GC, so its exit during the run is not an error
+</code></pre>
+<p>If <code>[scenario]</code> has <code>ue_e2e = [...]</code> instead of <code>steps</code>, the <code>ue_e2e.py</code> of the product is run with these options, and only the gNB configuration comes from this repository.</p>
+</main>
+<aside aria-label="On this page"><a href="#access-and-several-ues">Access and several UEs</a><a href="#handover-and-mobility">Handover and mobility</a><a href="#re-establishment-and-recovery">Re-establishment and recovery</a><a href="#abnormal-cases">Abnormal cases</a><a href="#idle-paging-and-inactive">Idle, paging and INACTIVE</a><a href="#sessions-and-qos">Sessions and QoS</a><a href="#security">Security</a><a href="#throughput-modulation-and-link-adaptation">Throughput, modulation and link adaptation</a><a href="#mimo-and-antennas">MIMO and antennas</a><a href="#physical-channels-and-waveforms">Physical channels and waveforms</a><a href="#csi-trs-and-time-tracking">CSI, TRS and time tracking</a><a href="#multipath-fading">Multipath fading</a><a href="#rlc-um-and-rohc">RLC UM and ROHC</a><a href="#power-control-and-drx">Power control and DRX</a><a href="#combined-regression">Combined regression</a><a href="#interworking-with-other-systems">Interworking with other systems</a><a href="#how-to-read-the-results">How to read the results</a><a href="#what-is-checked">What is checked</a><a href="#results-with-1-0-3">Results with 1.0.3</a><a href="#add-a-case">Add a case</a></aside>
+</div>
+<script src="../docs.js"></script>
+</body>
+</html>

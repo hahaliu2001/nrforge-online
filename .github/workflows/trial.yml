@@ -1,0 +1,35 @@
+# By hand, by the owner: which cases pass on a computer of GitHub, before they go into open.txt. Only the name, the verdict and the time are printed.
+name: Trial
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: Cases with spaces between, `simulated` (ours with the simulated PHY), or all with some software, e.g. `open5gs+ueransim`
+        default: simulated
+permissions: {}
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v7
+      - id: cases
+        env:
+          CASES: ${{ inputs.cases }}
+          PART: ${{ matrix.part }}
+        run: python3 tools/trial.py choose
+      - uses: ./.github/actions/lab
+        if: steps.cases.outputs.cases != ''
+        with:
+          token: ${{ secrets.RELEASES_TOKEN }}
+          products: ${{ steps.cases.outputs.products }}
+      - if: steps.cases.outputs.cases != ''
+        env:
+          CASES: ${{ steps.cases.outputs.cases }}
+        run: python3 tools/trial.py run
