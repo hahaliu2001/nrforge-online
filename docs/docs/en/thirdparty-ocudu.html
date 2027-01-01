@@ -35,7 +35,7 @@
 </tr>
 <tr>
 <td>CPU</td>
-<td>At least 5 cores. It uses at most the number of cores minus 3 as worker threads; with only 4 cores it waits for samples for ever and the UE finds no cell</td>
+<td>One core is enough, only slower. It uses at most the number of cores minus 3 as worker threads; with fewer than 5 cores it hangs and the UE finds no cell. In that case <code>./lab</code> loads a small library before it, which tells it of 8 cores. OCUDU itself is not changed</td>
 </tr>
 </tbody>
 </table></div>

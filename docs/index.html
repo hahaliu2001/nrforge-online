@@ -29,9 +29,10 @@
     <dt>NRForge-RAN</dt><dd>基站：CU-CP、CU-UP 和 DU，从 RRC 到 MAC 和调度</dd>
     <dt>NRForge-PHY</dt><dd>基站和终端的物理层，基站侧按 O-RAN 7.2x 拆分</dd>
     <dt>射频模拟器</dt><dd>代替无线电设备，模拟噪声、时延、频偏、多径衰落和干扰</dd>
-    <dt>NRForge-UE</dt><dd>终端：从 NAS、RRC 到 MAC 的协议栈</dd>
+    <dt>NRForge-UE</dt><dd>终端：从 NAS、RRC 到 MAC 的协议栈，有两种运行方式
+      <ul><li><strong>不带物理层：</strong> 传输块经模拟 PHY 直接和 DU 交换，没有波形。启动快、占用资源少，特别适合测试 5GC、CU 和 DU 的 MAC 层。</li><li><strong>带物理层：</strong> 加上终端自己的物理层，经射频模拟器收发真实的波形，用来测试包括 PHY 在内的整条链路，例如 MIMO 和衰落信道。</li></ul></dd>
   </dl>
-  <p>整个系统做过端到端测试，包括接入、数据传输、切换、寻呼和异常处理；也和第三方软件实现了互通：核心网 Open5GS、free5GC，基站 OCUDU，基站和终端 OpenAirInterface（OAI）、UERANSIM。它用于学习、仿真、开发和互通测试，不是商用设备。</p>
+  <p>整个系统做过端到端测试，包括接入、数据传输、切换、寻呼和异常处理；也和第三方软件实现了互通。核心网：Open5GS 和 free5GC；基站：OCUDU、OpenAirInterface（OAI）和 UERANSIM（模拟基站，没有物理层）；终端：OpenAirInterface（OAI）-UE 和 UERANSIM。它用于学习、仿真、开发和互通测试，不是商用设备。</p>
   <h2 class="next">在网上运行完整的 5G 系统</h2>
   <p>核心网、基站和终端都在 GitHub 的一台电脑上运行，空口由软件模拟，不需要无线电设备。每次测试用一台新的电脑，互不影响，结束后给出检查结果和抓包。</p>
   <p id="now" class="quiet"></p>
