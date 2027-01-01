@@ -36,7 +36,9 @@ def install(names: list[str]) -> None:
 if __name__ == '__main__':
     action, *products = sys.argv[1:]
     if action == 'key':
+        sys.path.insert(0, str(LAB))
+        from nrlab.thirdparty import CATALOG, SIMDE
         with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
-            out.write(f"key={key(products, (LAB / 'nrlab/thirdparty.py').read_bytes(), flags())}\n")
+            out.write(f"key={key(products, repr((CATALOG['oai'], SIMDE)).encode(), flags())}\n")
     else:
         install(products)
