@@ -36,6 +36,7 @@ A request is an issue with the title `Run <case>`. GitHub Actions runs the case 
 | `open.txt` | The cases that everyone can run |
 | `slow.txt`, `times.txt` | The cases that are too slow for the computers of GitHub, and the seconds that the others need there |
 | `results/` | A result of each case that is there already; its capture is in the releases (`tools/captures.py`) |
+| `tools/publish.py` | After `./lab regression` at home: uploads the new captures, takes the results and builds the site |
 | `lab.txt` | The commit of the test system that the runs use |
 | `docs/` | The site, written by `python3 tools/build.py LAB`; do not edit it |
 | `tools/thirdparty.py` | Installs the third-party software of a case |
