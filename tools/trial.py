@@ -48,9 +48,12 @@ def run() -> None:
         with (Path.home() / 'run.txt').open('a') as log:
             subprocess.run(['/usr/bin/python3', './lab', 'run', case], cwd=Path.home() / 'lab', stdout=log, stderr=log)
         found = sorted(Path.home().glob(f'nrforge-lab/runs/*-{case}/run.json'))
-        state = json.loads(found[-1].read_text())['state'] if found else 'NOT RUN'
-        lines.append(f'{state:8} {case} {time.time() - start:.0f} s')
-        print(lines[-1], flush=True)
+        data = json.loads(found[-1].read_text()) if found else {'state': 'NOT RUN'}
+        found = [f"{data['state']:8} {case} {time.time() - start:.0f} s"]
+        if data['state'] != 'PASS':  # what the page shows of a result, too
+            found += [f"    - {c['text']}" for c in data.get('checks', []) if c['status'] == 'FAIL'] + [f'    - {p}' for p in data.get('problems', [])]
+        print('\n'.join(found), flush=True)
+        lines += found
     with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
         out.write('```\n' + '\n'.join(lines) + '\n```\n')
 
