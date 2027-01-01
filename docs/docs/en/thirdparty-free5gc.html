@@ -12,7 +12,7 @@
 <nav aria-label="Chapters"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="compare.html">Comparison</a><a href="tests.html">Test cases</a><a href="pcap.html">Reading a pcap</a><a href="interop.html">Interworking</a><a href="failures.html">Failing cases</a><a href="thirdparty.html">Third-party software</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part" aria-current="page">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
 <main>
 <h1 id="free5gc">free5GC</h1>
-<p>Third-party core, used to test our gNB and UE. License Apache 2.0, official website <a href="https://free5gc.org">https://free5gc.org</a>.</p>
+<p>Third-party core, used to test the NRForge gNB and UE. License Apache 2.0, official website <a href="https://free5gc.org">https://free5gc.org</a>.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -148,19 +148,19 @@ When running as root, the capture contains only the interfaces between the core 
 </tr>
 <tr>
 <td><code>IDLE-…-F5GC</code>, <code>SES-…-F5GC</code>, <code>REC-…-F5GC</code></td>
-<td>With our gNB and UE: idle and paging, sessions and failure recovery, 22 newly added, for example <code>IDLE-2GNB-F5GC</code>, for the steps see <a href="case-IDLE-2GNB.html">IDLE-2GNB</a> (simulated PHY). Most of the idle cases are affected by the same defect as <code>X4-IDLE</code> above and fail</td>
+<td>With the NRForge gNB and UE: idle and paging, sessions and failure recovery, 22 newly added, for example <code>IDLE-2GNB-F5GC</code>, for the steps see <a href="case-IDLE-2GNB.html">IDLE-2GNB</a> (simulated PHY). Most of the idle cases are affected by the same defect as <code>X4-IDLE</code> above and fail</td>
 </tr>
 <tr>
 <td><code>ACC-…-F5GC</code>, <code>SEC-…-F5GC</code>, <code>ERR-…-F5GC</code>, <code>DATA-…-F5GC</code>, <code>RACE-…-F5GC</code> and others</td>
-<td>With our gNB and UE: registration and security, rejections and limits, data plane, colliding procedures, 29 more. For example <code>RACE-TWICE-F5GC</code>, for the steps see <a href="case-RACE-TWICE.html">RACE-TWICE</a> (simulated PHY)</td>
+<td>With the NRForge gNB and UE: registration and security, rejections and limits, data plane, colliding procedures, 29 more. For example <code>RACE-TWICE-F5GC</code>, for the steps see <a href="case-RACE-TWICE.html">RACE-TWICE</a> (simulated PHY)</td>
 </tr>
 <tr>
 <td><code>LOST-…-F5GC</code></td>
-<td>With our gNB and UE: NAS messages are lost and the core must retransmit them, 12 cases, for example <code>LOST-SMC-F5GC</code>, for the steps see <a href="case-LOST-SMC.html">LOST-SMC</a> (simulated PHY)</td>
+<td>With the NRForge gNB and UE: NAS messages are lost and the core must retransmit them, 12 cases, for example <code>LOST-SMC-F5GC</code>, for the steps see <a href="case-LOST-SMC.html">LOST-SMC</a> (simulated PHY)</td>
 </tr>
 <tr>
 <td><a href="case-X0-F5GC-UERANSIM.html">X0-F5GC-UERANSIM</a></td>
-<td>With UERANSIM, none of our programs</td>
+<td>With UERANSIM, no NRForge programs</td>
 </tr>
 <tr>
 <td><code>X0-F5GC-UERANSIM-…</code></td>
@@ -168,11 +168,11 @@ When running as root, the capture contains only the interfaces between the core 
 </tr>
 <tr>
 <td><a href="case-X0-F5GC-OCUDU.html">X0-F5GC-OCUDU</a></td>
-<td>With the OCUDU gNB and the OAI UE, none of our programs</td>
+<td>With the OCUDU gNB and the OAI UE, no NRForge programs</td>
 </tr>
 <tr>
 <td><a href="case-X0-F5GC-OAI.html">X0-F5GC-OAI</a></td>
-<td>With the OAI gNB and UE, none of our programs</td>
+<td>With the OAI gNB and UE, no NRForge programs</td>
 </tr>
 <tr>
 <td><code>X0-F5GC-OAI-…</code></td>
@@ -212,7 +212,7 @@ When running as root, the capture contains only the interfaces between the core 
 </tr>
 <tr>
 <td>N2 and N3 addresses, address pool, DNN</td>
-<td>Same as our 5GC</td>
+<td>Same as NRForge-5GC</td>
 <td>The gNB configuration does not have to change</td>
 </tr>
 <tr>
@@ -222,7 +222,7 @@ When running as root, the capture contains only the interfaces between the core 
 </tr>
 </tbody>
 </table></div>
-<p>In our CU-CP, <code>m2.cp.ng_ue_on_stream0</code> must be on at the same time; the scripts turn it on automatically.</p>
+<p>In the NRForge CU-CP, <code>m2.cp.ng_ue_on_stream0</code> must be on at the same time; the scripts turn it on automatically.</p>
 <h2 id="known-problems">Known problems</h2>
 <div class="table"><table>
 <thead>
@@ -246,7 +246,7 @@ When running as root, the capture contains only the interfaces between the core 
 <tr>
 <td>AMF</td>
 <td>UE signalling is sent on SCTP stream 0, which does not conform to TS 38.412</td>
-<td>Turn on <code>m2.cp.ng_ue_on_stream0</code> in our CU-CP</td>
+<td>Turn on <code>m2.cp.ng_ue_on_stream0</code> in the NRForge CU-CP</td>
 </tr>
 <tr>
 <td>CHF</td>

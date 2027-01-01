@@ -12,7 +12,7 @@
 <nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html">功能</a><a href="compare.html">功能对比</a><a href="tests.html">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html" aria-current="page">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
 <main>
 <h1 id="互通">互通</h1>
-<p>我们的系统和第三方软件之间的互通测试，在网页的“第三方互通”里运行。安装和配置的方法见<a href="thirdparty.html">第三方软件</a>。</p>
+<p>NRForge 和第三方软件之间的互通测试，在网页的“第三方互通”里运行。安装和配置的方法见<a href="thirdparty.html">第三方软件</a>。</p>
 <h2 id="用过的第三方软件">用过的第三方软件</h2>
 <div class="table"><table>
 <thead>
@@ -54,7 +54,7 @@
 <p>互通用例共 1063 个，其中 91 个不能运行，原因写在每个用例里。能运行的 972 个用开发版的程序都运行过；修改用例、配置或产品后，先只重跑了失败的和相关的。有 NRForge 程序的 472 个，2026-12-31 用最终程序全部运行了一遍；只有第三方程序的 500 个（<code>X0</code>）没有再跑。新出现的失败各重跑 2 到 3 次，表里是最后一次的结果。</p>
 <p>时好时坏的用例：</p>
 <ul>
-<li><code>X1-RACE-TWICE</code>：同一用户在两个基站同时注册，我们的 AMF 保留后完成的那个。后来的终端先完成时会被释放，UERANSIM 之后不会恢复。4 次里失败 1 次。</li>
+<li><code>X1-RACE-TWICE</code>：同一用户在两个基站同时注册，NRForge 的 AMF 保留后完成的那个。后来的终端先完成时会被释放，UERANSIM 之后不会恢复。4 次里失败 1 次。</li>
 <li><code>IDLE-DEREG-F5GC</code>：会话刚建好时，free5GC 有时不回第一个 ping。4 次里失败 1 次。</li>
 </ul>
 <p>测试中发现的 NRForge 的问题都已修好，1.0.3 包含这些修改。从 1.0.3 的安装包跑过 17 个互通用例，都通过。</p>
@@ -177,10 +177,10 @@
 </tbody>
 </table></div>
 <p>失败的用例都写了原因，汇总在<a href="failures.html">失败的用例</a>。</p>
-<p><strong>没有的用例</strong>：OAI 终端在我们的小区间切换。试过，终端测不到邻区，不会上报，见下表。改为测失去小区后在另一个小区重建（<code>X5-DU-REEST</code>）。</p>
-<p>以前用 1.0.2 的结果不再列出：那时失败的 <code>X1-2PDU</code> 是我们 SMF 的缺陷，1.0.3 已修好；<code>X6</code>、<code>X7</code> 当时不能运行。</p>
+<p><strong>没有的用例</strong>：OAI 终端在 NRForge 的小区间切换。试过，终端测不到邻区，不会上报，见下表。改为测失去小区后在另一个小区重建（<code>X5-DU-REEST</code>）。</p>
+<p>以前用 1.0.2 的结果不再列出：那时失败的 <code>X1-2PDU</code> 是 NRForge-5GC 的 SMF 的缺陷，1.0.3 已修好；<code>X6</code>、<code>X7</code> 当时不能运行。</p>
 <h2 id="第三方软件的已知问题">第三方软件的已知问题</h2>
-<p>我们没有修改第三方的源码，也没有向上游报告。</p>
+<p>没有修改第三方的源码，也没有向上游报告。</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -208,7 +208,7 @@
 <tr>
 <td>free5GC 4.3.0 的 AMF</td>
 <td>把 UE 的信令发在 SCTP 0 号流上，不符合 TS 38.412</td>
-<td>在我们的 CU-CP 打开 <code>m2.cp.ng_ue_on_stream0</code></td>
+<td>在 NRForge 的 CU-CP 打开 <code>m2.cp.ng_ue_on_stream0</code></td>
 </tr>
 <tr>
 <td>free5GC 4.3.0 的 CHF</td>
@@ -228,12 +228,12 @@
 <tr>
 <td>OAI 终端 2026.w50</td>
 <td>去注册消息有两处字段不符合 TS 24.501</td>
-<td>我们的 5GC 放宽了检查</td>
+<td>NRForge-5GC 放宽了检查</td>
 </tr>
 <tr>
 <td>OAI 终端 2026.w50</td>
 <td>声明支持 <code>inactiveState</code>，收到带 <code>suspendConfig</code> 的 RRCRelease 时却断言退出（<code>Inactive State not supported</code>）</td>
-<td>我们的基站在 UE 10 秒没有数据后让它进入 RRC_INACTIVE，OAI 终端就退出。<code>X5-IDLE</code> 让核心网不发辅助信息，终端进入 RRC_IDLE，避开这个缺陷</td>
+<td>NRForge 的基站在 UE 10 秒没有数据后让它进入 RRC_INACTIVE，OAI 终端就退出。<code>X5-IDLE</code> 让核心网不发辅助信息，终端进入 RRC_IDLE，避开这个缺陷</td>
 </tr>
 <tr>
 <td>OAI 终端 2026.w50</td>
@@ -243,7 +243,7 @@
 <tr>
 <td>OAI 终端 2026.w50</td>
 <td>自己搜索邻区时，从所在小区的同步信号误判出 8 个不存在的小区，占满全部位置而且不清除</td>
-<td>接我们的基站时不会切换。我们的基站不列邻区 PCI，规范允许</td>
+<td>接 NRForge 的基站时不会切换。NRForge 的基站不列邻区 PCI，规范允许</td>
 </tr>
 <tr>
 <td>free5GC 4.3.0 的 AMF</td>
@@ -273,7 +273,7 @@
 <tr>
 <td>Open5GS 2.8.0 的 AMF</td>
 <td>只为信令的业务请求之后，没有建立终端的安全上下文就要求基站建会话</td>
-<td>我们的基站按 TS 38.331 5.3.1.1 拒绝，终端被释放（<code>IDLE-SIG-FDD</code>）；终端自己发数据时正常</td>
+<td>NRForge 的基站按 TS 38.331 5.3.1.1 拒绝，终端被释放（<code>IDLE-SIG-FDD</code>）；终端自己发数据时正常</td>
 </tr>
 <tr>
 <td>Open5GS 2.8.0 的 AMF</td>
@@ -283,7 +283,7 @@
 <tr>
 <td>OAI 2026.w50 的 rfsimulator</td>
 <td>信道模型 TDL-A 到 TDL-E 没有分配保存多普勒相位的内存，一用到就崩溃</td>
-<td>这些信道的用例都失败；要衰落信道时用我们的信道模拟器</td>
+<td>这些信道的用例都失败；要衰落信道时用 NRForge 的信道模拟器</td>
 </tr>
 <tr>
 <td>OAI 2026.w50 的基站</td>

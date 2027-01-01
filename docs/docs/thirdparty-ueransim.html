@@ -12,7 +12,7 @@
 <nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html">功能</a><a href="compare.html">功能对比</a><a href="tests.html">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part" aria-current="page">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
 <main>
 <h1 id="ueransim">UERANSIM</h1>
-<p>第三方的基站和终端，用来测我们的 5GC。它没有真实的空口：基站和终端之间用 UDP 传消息，所以不能接我们的基站或终端。许可证 AGPL-3.0。</p>
+<p>第三方的基站和终端，用来测 NRForge-5GC。它没有真实的空口：基站和终端之间用 UDP 传消息，所以不能接 NRForge 的基站或终端。许可证 AGPL-3.0。</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -52,7 +52,7 @@
 <pre><code class="language-bash">./lab check X1-2GNB
 </code></pre>
 <h2 id="4-跑一个用例">4. 跑一个用例</h2>
-<p>我们的 5GC 接 2 个 UERANSIM 基站，每个带 1 个终端：注册、会话、ping、双向各 2 Mbit/s、去注册。</p>
+<p>NRForge-5GC 接 2 个 UERANSIM 基站，每个带 1 个终端：注册、会话、ping、双向各 2 Mbit/s、去注册。</p>
 <p>在 NRForge-Lab 的目录里运行，或者在网页的“第三方互通”里点击：</p>
 <pre><code class="language-bash">./lab run X1-2GNB
 </code></pre>
@@ -741,11 +741,11 @@
 </code></pre>
 <ul>
 <li>要先装好那个核心网：<a href="thirdparty-open5gs.html">Open5GS</a>、<a href="thirdparty-free5gc.html">free5GC</a>。free5GC 要用 root，网页会显示要在终端里运行的命令。</li>
-<li>有的核心网没有某个功能，那个用例就不能运行，页面上写明原因。用我们的 5GC 能运行 90 个，Open5GS 107 个，free5GC 101 个。</li>
+<li>有的核心网没有某个功能，那个用例就不能运行，页面上写明原因。用 NRForge-5GC 能运行 90 个，Open5GS 107 个，free5GC 101 个。</li>
 <li>有些情况规范没有规定唯一做法，例如故障时怎么处理。用例只判定终端最后能不能用，核心网的实际做法显示出来，不判定。</li>
 <li><code>X1-RACE-…</code> 让两个流程撞在一起，时机不能精确控制，所以每个做几轮，间隔不同。</li>
 <li><code>X1-IMPLICIT-DEREG</code> 要等核心网的定时器，约 12 分钟。</li>
-<li>结果从抓包和 UERANSIM 的日志判断。用我们的 5GC 时，再加上 AMF 日志的检查。</li>
+<li>结果从抓包和 UERANSIM 的日志判断。用 NRForge-5GC 时，再加上 AMF 日志的检查。</li>
 </ul>
 <p>2026-12-29 把原来的 <code>X1-STEPS</code> 拆成了 5 个用例（<code>X1-RESYNC</code>、<code>X1-REREG</code>、<code>X1-UE-RESTART</code>、<code>X1-IDLE-UL</code>、<code>X1-IDLE-DL</code>），又新加了 98 个，并让全部用例支持三家核心网。改后的结果见<a href="interop.html">互通结果</a>。</p>
 <h2 id="配置">配置</h2>
@@ -767,7 +767,7 @@
 <tr>
 <td><code>protectionScheme</code></td>
 <td>0</td>
-<td>我们的 5GC 只支持不加密的 SUCI</td>
+<td>NRForge-5GC 只支持不加密的 SUCI</td>
 </tr>
 <tr>
 <td><code>opType</code></td>
@@ -782,7 +782,7 @@
 <tr>
 <td><code>sst</code></td>
 <td>1，没有 <code>sd</code></td>
-<td>我们的 5GC 的缺省切片</td>
+<td>NRForge-5GC 的缺省切片</td>
 </tr>
 </tbody>
 </table></div>
@@ -834,7 +834,7 @@
 </tr>
 <tr>
 <td><code>X1-15PDU</code></td>
-<td>我们的 AMF 允许 15 个会话</td>
+<td>NRForge 的 AMF 允许 15 个会话</td>
 </tr>
 <tr>
 <td><code>X1-STATIC-IP</code>、<code>X1-AMBR</code>、<code>X1-2FLOW</code></td>
@@ -860,7 +860,7 @@
 </table></div>
 <h2 id="已知问题">已知问题</h2>
 <ul>
-<li>基站回答不了 AMF Configuration Update。我们的 AMF 只记一条超时，不影响后面的流程。</li>
+<li>基站回答不了 AMF Configuration Update。NRForge 的 AMF 只记一条超时，不影响后面的流程。</li>
 <li>终端第一次注册时回答“同步失败”，AMF 重新同步后成功。抓包里多出的这一次鉴权是正常的。</li>
 <li>去注册后马上重新注册，第一次请求会丢失，约 10 秒后它自己再试。</li>
 <li>AMF 重启后，基站不会自己重新连接。<code>X1-CORE-RESTART</code> 重新启动基站。</li>

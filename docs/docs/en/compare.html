@@ -42,7 +42,7 @@
 </table></div>
 <ul>
 <li>Versions compared: Open5GS 2.8.0, free5GC 4.3.0 (kernel module gtp5g 0.10.2), OCUDU release_26_10, OpenAirInterface (OAI) 2026.w50, UERANSIM 3.4.0. Later versions may differ.</li>
-<li>The third-party information comes from reading their source code and documents (2026-12-31). &quot;✓&quot; means that the code exists, not that we tested all of it. &quot;tested&quot; means that cases passed in this test system; what was tested but failed is also stated, for the reasons see <a href="failures.html">Failing cases</a>.</li>
+<li>The third-party information comes from reading their source code and documents (2026-12-31). &quot;✓&quot; means that the code exists, not that all of it was tested. &quot;tested&quot; means that cases passed in this test system; what was tested but failed is also stated, for the reasons see <a href="failures.html">Failing cases</a>.</li>
 <li>More features does not mean better. NRForge is for learning and testing; Open5GS, free5GC, OCUDU and OAI can connect to real radio equipment, and their scale is also much larger.</li>
 </ul>
 <h2 id="core">Core</h2>
@@ -344,7 +344,7 @@
 </tr>
 <tr>
 <td>Fronthaul O-RAN 7.2x</td>
-<td>✓ Only with our own O-RU</td>
+<td>✓ Only with the NRForge O-RU</td>
 <td>✓</td>
 <td>✓</td>
 </tr>
@@ -925,7 +925,7 @@
 <li><strong>Supported on N2:</strong> NG Setup, paging, establishment and release of sessions, UE context, AMF configuration update, overload indication.</li>
 <li><strong>Not supported on N2:</strong> handover, Path Switch, NG Reset, session modification.</li>
 </ul>
-<p>Our &quot;simulated PHY&quot; is different: it skips only the physical layer; MAC, RLC, PDCP, RRC and air interface security are all real, see <a href="index.html#two-kinds-of-phy">Two kinds of PHY</a>.</p>
+<p>The NRForge &quot;simulated PHY&quot; is different: it skips only the physical layer; MAC, RLC, PDCP, RRC and air interface security are all real, see <a href="index.html#two-kinds-of-phy">Two kinds of PHY</a>.</p>
 </main>
 <aside aria-label="On this page"><a href="#core">Core</a><a href="#gnb">gNB</a><a href="#ue">UE</a><a href="#what-ueransim-simulates">What UERANSIM simulates</a></aside>
 </div>

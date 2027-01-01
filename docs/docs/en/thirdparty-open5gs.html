@@ -12,7 +12,7 @@
 <nav aria-label="Chapters"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="compare.html">Comparison</a><a href="tests.html">Test cases</a><a href="pcap.html">Reading a pcap</a><a href="interop.html">Interworking</a><a href="failures.html">Failing cases</a><a href="thirdparty.html">Third-party software</a><a href="thirdparty-open5gs.html" class="part" aria-current="page">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
 <main>
 <h1 id="open5gs">Open5GS</h1>
-<p>A third-party core, used to test our gNB and UE. Licence AGPL-3.0, official website <a href="https://open5gs.org">https://open5gs.org</a>.</p>
+<p>A third-party core, used to test the NRForge gNB and UE. Licence AGPL-3.0, official website <a href="https://open5gs.org">https://open5gs.org</a>.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -65,7 +65,7 @@
 <pre><code class="language-bash">./lab check X3-ATTACH
 </code></pre>
 <h2 id="4-run-a-case">4. Run a case</h2>
-<p>Our RAN and UE with Open5GS: registration, session, ping, release, 3 rounds in total. With the simulated PHY.</p>
+<p>NRForge-RAN and NRForge-UE with Open5GS: registration, session, ping, release, 3 rounds in total. With the simulated PHY.</p>
 <p>Run it in the NRForge-Lab directory, or click it under &quot;Third-party interworking&quot; on the web page:</p>
 <pre><code class="language-bash">./lab run X3-ATTACH
 </code></pre>
@@ -144,19 +144,19 @@
 </tr>
 <tr>
 <td><code>IDLE-…-O5GS</code>, <code>SES-…-O5GS</code>, <code>REC-…-O5GS</code></td>
-<td>With our gNB and UE: idle and paging, sessions and failure recovery, 22 newly added cases, for example <code>IDLE-2GNB-O5GS</code>; for the steps see <a href="case-IDLE-2GNB.html">IDLE-2GNB</a> (simulated PHY)</td>
+<td>With the NRForge gNB and UE: idle and paging, sessions and failure recovery, 22 newly added cases, for example <code>IDLE-2GNB-O5GS</code>; for the steps see <a href="case-IDLE-2GNB.html">IDLE-2GNB</a> (simulated PHY)</td>
 </tr>
 <tr>
 <td><code>ACC-…-O5GS</code>, <code>SEC-…-O5GS</code>, <code>ERR-…-O5GS</code>, <code>DATA-…-O5GS</code>, <code>RACE-…-O5GS</code> and others</td>
-<td>With our gNB and UE: registration and security, rejections and limits, data plane, colliding procedures, another 35 cases. For example <code>RACE-TWICE-O5GS</code>; for the steps see <a href="case-RACE-TWICE.html">RACE-TWICE</a> (simulated PHY)</td>
+<td>With the NRForge gNB and UE: registration and security, rejections and limits, data plane, colliding procedures, another 35 cases. For example <code>RACE-TWICE-O5GS</code>; for the steps see <a href="case-RACE-TWICE.html">RACE-TWICE</a> (simulated PHY)</td>
 </tr>
 <tr>
 <td><code>LOST-…-O5GS</code></td>
-<td>With our gNB and UE: NAS messages are lost and the core must send them again, 16 cases, for example <code>LOST-SMC-O5GS</code>; for the steps see <a href="case-LOST-SMC.html">LOST-SMC</a> (simulated PHY)</td>
+<td>With the NRForge gNB and UE: NAS messages are lost and the core must send them again, 16 cases, for example <code>LOST-SMC-O5GS</code>; for the steps see <a href="case-LOST-SMC.html">LOST-SMC</a> (simulated PHY)</td>
 </tr>
 <tr>
 <td><a href="case-X0-O5GS-UERANSIM.html">X0-O5GS-UERANSIM</a></td>
-<td>With UERANSIM, none of our programs</td>
+<td>With UERANSIM, no NRForge programs</td>
 </tr>
 <tr>
 <td><code>X0-O5GS-UERANSIM-…</code></td>
@@ -164,11 +164,11 @@
 </tr>
 <tr>
 <td><a href="case-X0-O5GS-OCUDU.html">X0-O5GS-OCUDU</a></td>
-<td>With the OCUDU gNB and the OAI UE, none of our programs</td>
+<td>With the OCUDU gNB and the OAI UE, no NRForge programs</td>
 </tr>
 <tr>
 <td><a href="case-X0-O5GS-OAI.html">X0-O5GS-OAI</a></td>
-<td>With the OAI gNB and UE, none of our programs</td>
+<td>With the OAI gNB and UE, no NRForge programs</td>
 </tr>
 <tr>
 <td><code>X0-O5GS-OAI-…</code></td>
@@ -208,13 +208,13 @@
 </tr>
 <tr>
 <td>N2 and N3 addresses</td>
-<td>Same as our 5GC</td>
+<td>Same as NRForge-5GC</td>
 <td>The gNB configuration does not need to change</td>
 </tr>
 <tr>
 <td>Address pool and DNN</td>
-<td>Same as our 5GC, IPv6 removed</td>
-<td>We support only IPv4</td>
+<td>Same as NRForge-5GC, IPv6 removed</td>
+<td>NRForge supports only IPv4</td>
 </tr>
 <tr>
 <td>Diameter (SMF)</td>
@@ -224,8 +224,8 @@
 </tbody>
 </table></div>
 <h2 id="known-problems">Known problems</h2>
-<p>There are no known defects that affect these cases. Open5GS sends Initial Context Setup only when a session is established, while our AMF sends it already at registration. So the order in the two captures is different; this is normal.</p>
-<p>The answers in abnormal situations also differ from our 5GC, and the cases check for the answers of Open5GS:</p>
+<p>There are no known defects that affect these cases. Open5GS sends Initial Context Setup only when a session is established, while the NRForge AMF sends it already at registration. So the order in the two captures is different; this is normal.</p>
+<p>The answers in abnormal situations also differ from NRForge-5GC, and the cases check for the answers of Open5GS:</p>
 <ul>
 <li>The core does not have this subscriber: Registration reject, cause 7.</li>
 <li>Wrong DNN: it answers with 5GMM STATUS, cause 91, not with a DL NAS TRANSPORT that carries the original session request.</li>

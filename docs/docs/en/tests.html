@@ -4580,7 +4580,7 @@ The procedures ported from the real PHY (dedicated preamble, PDCCH order, lost S
 The steps that drop, corrupt or insert an F1, E1 or Xn message are in <code>nrlab/ran_messages.py</code>; <code>relays = [&quot;f1&quot;]</code> states on which interfaces a relay program is placed (<code>nrlab/ran_relay.py</code>; <code>f1</code>, <code>e1</code> and <code>xn</code> are possible). For the relay, only the addresses in the gNB configuration of this run are changed, not the product. All RRC messages pass over F1, so an RRC message can also be dropped or corrupted.
 A case with lost messages has <code>lossy = [0]</code> (which UE), <code>message</code> (a name in <code>MESSAGES</code> of <code>core_lost.py</code>) and <code>times</code> (how many times it is lost; 99 means until the core gives up). When the case ID is written into <code>WITH_CORE</code> of <code>nrlab/config.py</code>, the two cases with Open5GS and free5GC exist automatically.</p>
 <p>A case with third-party software names the software it uses and the case ID of the interworking script:</p>
-<pre><code class="language-toml">core = &quot;open5gs&quot;             # core: our 5GC if not given, or open5gs, free5gc (needs root)
+<pre><code class="language-toml">core = &quot;open5gs&quot;             # core: NRForge-5GC if not given, or open5gs, free5gc (needs root)
 thirdparty = [&quot;open5gs&quot;, &quot;ocudu&quot;, &quot;oai&quot;]   # names in PRODUCTS of nrlab/config.py, versions in combo.toml
 known = &quot;...&quot;                # optional: the known reason why this case fails or sometimes fails
 [external]

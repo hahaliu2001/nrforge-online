@@ -12,7 +12,7 @@
 <nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html">功能</a><a href="compare.html">功能对比</a><a href="tests.html">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part" aria-current="page">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
 <main>
 <h1 id="ocudu">OCUDU</h1>
-<p>第三方基站，有完整的物理层。用来测我们的 5GC 和终端。许可证 BSD-3-Clause-Open-MPI，官方文档 <a href="https://docs.ocudu.org">https://docs.ocudu.org</a>。</p>
+<p>第三方基站，有完整的物理层。用来测 NRForge-5GC 和 NRForge-UE。许可证 BSD-3-Clause-Open-MPI，官方文档 <a href="https://docs.ocudu.org">https://docs.ocudu.org</a>。</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -60,7 +60,7 @@
 <pre><code class="language-bash">./lab check X2-OCUDU-LOAD
 </code></pre>
 <h2 id="4-跑一个用例">4. 跑一个用例</h2>
-<p>我们的 5GC 接 OCUDU 基站和 <a href="thirdparty-oai.html">OAI</a> 终端：注册、会话、ping、双向各 2 Mbit/s、去注册。</p>
+<p>NRForge-5GC 接 OCUDU 基站和 <a href="thirdparty-oai.html">OAI</a> 终端：注册、会话、ping、双向各 2 Mbit/s、去注册。</p>
 <p>在 NRForge-Lab 的目录里运行，或者在网页的“第三方互通”里点击：</p>
 <pre><code class="language-bash">./lab run X2-OCUDU-LOAD
 </code></pre>
@@ -87,31 +87,31 @@
 </tr>
 <tr>
 <td><code>X2-OCUDU-…</code></td>
-<td>接我们的 5GC，更多流程：多个会话、错误处理、空闲和寻呼、重启和断线，共 27 个，例如 <a href="case-X2-OCUDU-4PDU.html">X2-OCUDU-4PDU</a></td>
+<td>接 NRForge-5GC，更多流程：多个会话、错误处理、空闲和寻呼、重启和断线，共 27 个，例如 <a href="case-X2-OCUDU-4PDU.html">X2-OCUDU-4PDU</a></td>
 </tr>
 <tr>
 <td><code>X0-O5GS-OCUDU-…</code>、<code>X0-F5GC-OCUDU-…</code></td>
-<td>核心网换成 Open5GS 或 free5GC，接 OAI 终端，没有我们的程序：各 59 个，例如 <a href="case-X0-O5GS-OCUDU-IDLE.html">X0-O5GS-OCUDU-IDLE</a></td>
+<td>核心网换成 Open5GS 或 free5GC，接 OAI 终端，没有 NRForge 的程序：各 59 个，例如 <a href="case-X0-O5GS-OCUDU-IDLE.html">X0-O5GS-OCUDU-IDLE</a></td>
 </tr>
 <tr>
 <td><a href="case-X6-ATTACH.html">X6-ATTACH</a></td>
-<td>接我们的终端：接入</td>
+<td>接 NRForge-UE：接入</td>
 </tr>
 <tr>
 <td><a href="case-X6-LOAD.html">X6-LOAD</a></td>
-<td>接我们的终端：双向各 2 Mbit/s，再注册一次</td>
+<td>接 NRForge-UE：双向各 2 Mbit/s，再注册一次</td>
 </tr>
 <tr>
 <td><a href="case-X6-IDLE.html">X6-IDLE</a></td>
-<td>接我们的终端：空闲、寻呼、恢复</td>
+<td>接 NRForge-UE：空闲、寻呼、恢复</td>
 </tr>
 <tr>
 <td><a href="case-X6-INACTIVE.html">X6-INACTIVE</a></td>
-<td>接我们的终端：RRC_INACTIVE 和恢复</td>
+<td>接 NRForge-UE：RRC_INACTIVE 和恢复</td>
 </tr>
 </tbody>
 </table></div>
-<p>接我们的终端，后来加的：</p>
+<p>接 NRForge-UE，后来加的：</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -215,13 +215,13 @@
 </tbody>
 </table></div>
 <h2 id="射频接口的转换">射频接口的转换</h2>
-<p>OCUDU 和我们的终端都按采样前进，但格式不同，所以中间有一个转接程序 <code>ocudu_bridge</code>。脚本每次运行时编译它，不用自己做。</p>
+<p>OCUDU 和 NRForge-UE 都按采样前进，但格式不同，所以中间有一个转接程序 <code>ocudu_bridge</code>。脚本每次运行时编译它，不用自己做。</p>
 <div class="table"><table>
 <thead>
 <tr>
 <th></th>
 <th>OCUDU</th>
-<th>我们终端的射频接口</th>
+<th>NRForge-UE 的射频接口</th>
 </tr>
 </thead>
 <tbody>
@@ -286,12 +286,12 @@
 <tr>
 <td>PDCP 和 RLC 的 <code>sn</code></td>
 <td>12</td>
-<td>我们的终端只支持 12 位序号</td>
+<td>NRForge-UE 只支持 12 位序号</td>
 </tr>
 <tr>
 <td><code>pg_search_space_id</code></td>
 <td>0</td>
-<td>我们的终端在搜索空间 0 收寻呼</td>
+<td>NRForge-UE 在搜索空间 0 收寻呼</td>
 </tr>
 <tr>
 <td><code>nof_pf_per_paging_cycle</code></td>
@@ -312,8 +312,8 @@
 </table></div>
 <h2 id="已知问题">已知问题</h2>
 <ul>
-<li>不支持 AMF Configuration Update，只记一条错误。我们的 AMF 会超时一次，不影响后面的流程。</li>
-<li>UE 的信令固定发在 SCTP 0 号流上，不符合 TS 38.412。我们的 5GC 接受。</li>
+<li>不支持 AMF Configuration Update，只记一条错误。NRForge 的 AMF 会超时一次，不影响后面的流程。</li>
+<li>UE 的信令固定发在 SCTP 0 号流上，不符合 TS 38.412。NRForge-5GC 接受。</li>
 <li><code>tx_gain</code> 不能大于 0，否则 ZeroMQ 的配置会被拒绝。</li>
 </ul>
 </main>

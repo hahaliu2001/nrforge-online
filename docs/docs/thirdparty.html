@@ -12,11 +12,11 @@
 <nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html">功能</a><a href="compare.html">功能对比</a><a href="tests.html">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html" aria-current="page">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
 <main>
 <h1 id="第三方软件">第三方软件</h1>
-<p>用来和我们的系统互通的第三方软件：从哪里下载、怎样编译、怎样和我们的系统连起来。</p>
+<p>用来和 NRForge 互通的第三方软件：从哪里下载、怎样编译、怎样和 NRForge 连起来。</p>
 <blockquote>
 <p><strong>目前的状态：</strong> 2026-12-28 在干净的 Ubuntu 24.04（WSL2 的内核）里按这些文档装好依赖、下载并编译了全部软件，命令没有改动。2026-12-29：这样编译的 Open5GS、UERANSIM、OCUDU 和 OAI，以及 free5GC 和 gtp5g，互相连接的六种组合都通过（见下面的表）。2026-12-31：在新的干净系统里用 <code>./lab thirdparty all</code> 从零装好五个软件，包括下载 43 分钟，再各跑一个用例，都通过。第三方软件专用的用例现在有 439 个，多数是后来加的。结果见<a href="interop.html#%E5%85%A8%E9%83%A8%E4%BA%92%E9%80%9A%E7%94%A8%E4%BE%8B%E7%9A%84%E7%BB%93%E6%9E%9C-2026-12-31">互通</a>。X6 和 X7 的用例从 1.0.3 起可以运行。</p>
 </blockquote>
-<p><strong>不是必需的</strong>，只跑我们自己的用例时可以跳过。测过什么、结果如何见<a href="interop.html">互通</a>。</p>
+<p><strong>不是必需的</strong>，只跑 NRForge System 测试用例时可以跳过。测过什么、结果如何见<a href="interop.html">互通</a>。</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -60,7 +60,7 @@
 </tbody>
 </table></div>
 <p>每个软件都固定版本，源码不改。换成别的版本可能不能用：测试脚本按目录名找它们，配置也是按这个版本写的。</p>
-<p>我们不对外提供这些软件的源码或程序，请从它们的官方地址下载。私有的发布仓库里存了编译好的程序，只供有权限的人测试用，源码没有改动。它们各有自己的许可证，例如 Open5GS 和 UERANSIM 是 AGPL-3.0，使用前请自己确认。</p>
+<p>这里不对外提供这些软件的源码或程序，请从它们的官方地址下载。私有的发布仓库里存了编译好的程序，只供有权限的人测试用，源码没有改动。它们各有自己的许可证，例如 Open5GS 和 UERANSIM 是 AGPL-3.0，使用前请自己确认。</p>
 <h2 id="自动安装">自动安装</h2>
 <p>先完成安装，S1 能通过。在 NRForge-Lab 的目录里，列出五个软件装了没有：</p>
 <pre><code class="language-bash">./lab thirdparty
@@ -97,27 +97,27 @@
 </thead>
 <tbody>
 <tr>
-<td>我们的 5GC，最简单</td>
+<td>NRForge-5GC，最简单</td>
 <td>UERANSIM</td>
 <td><code>X1-2GNB</code></td>
 </tr>
 <tr>
-<td>我们的基站和终端</td>
+<td>NRForge 的基站和终端</td>
 <td>Open5GS</td>
 <td><code>X3-ATTACH</code></td>
 </tr>
 <tr>
-<td>我们的基站和真实 PHY</td>
+<td>NRForge 的基站和真实 PHY</td>
 <td>OAI</td>
 <td><code>X5-ATTACH</code></td>
 </tr>
 <tr>
-<td>我们的 5GC，接有物理层的基站</td>
+<td>NRForge-5GC，接有物理层的基站</td>
 <td>OAI；接 OCUDU 基站时加 OCUDU</td>
 <td><code>X2-OAI-LOAD</code>、<code>X2-OCUDU-LOAD</code></td>
 </tr>
 <tr>
-<td>我们的基站和终端，接第二种核心网</td>
+<td>NRForge 的基站和终端，接第二种核心网</td>
 <td>free5GC，要 root</td>
 <td><code>X4-ATTACH</code></td>
 </tr>
@@ -234,8 +234,8 @@
 <thead>
 <tr>
 <th>编号</th>
-<th>我们的</th>
-<th>第三方的</th>
+<th>NRForge</th>
+<th>第三方</th>
 </tr>
 </thead>
 <tbody>
@@ -370,7 +370,7 @@
 </table></div>
 <p>不再需要某个软件时，直接删掉它的目录。它没有装进系统；用 <code>apt</code> 装的依赖留着没有影响。</p>
 <h2 id="先确认第三方软件本身能用">先确认第三方软件本身能用</h2>
-<p>先跑 X0：核心网、基站和终端都是第三方的，不经过我们的任何程序。通过以后再和我们互通，失败时就不用怀疑第三方软件没装好。</p>
+<p>先跑 X0：核心网、基站和终端都是第三方的，不经过 NRForge 的任何程序。通过以后再和 NRForge 互通，失败时就不用怀疑第三方软件没装好。</p>
 <div class="table"><table>
 <thead>
 <tr>

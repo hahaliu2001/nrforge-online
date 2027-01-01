@@ -12,7 +12,7 @@
 <nav aria-label="Chapters"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="compare.html">Comparison</a><a href="tests.html">Test cases</a><a href="pcap.html">Reading a pcap</a><a href="interop.html" aria-current="page">Interworking</a><a href="failures.html">Failing cases</a><a href="thirdparty.html">Third-party software</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
 <main>
 <h1 id="interworking">Interworking</h1>
-<p>Interworking tests between our system and third-party software run in &quot;Third-party interworking&quot; on the web page. For installation and configuration see <a href="thirdparty.html">Third-party software</a>.</p>
+<p>Interworking tests between NRForge and third-party software run in &quot;Third-party interworking&quot; on the web page. For installation and configuration see <a href="thirdparty.html">Third-party software</a>.</p>
 <h2 id="third-party-software-used">Third-party software used</h2>
 <div class="table"><table>
 <thead>
@@ -54,7 +54,7 @@
 <p>There are 1063 interworking cases. 91 of them can not run; the reason is given in each case. The 972 that can run have all been run with programs of the development version; after changes to cases, configuration or product, at first only the failed and related ones were run again. The 472 with NRForge programs were all run once with the final programs on 2026-12-31; the 500 with third-party programs only (<code>X0</code>) were not run again. Each new failure was run again 2 to 3 times; the table shows the last result.</p>
 <p>Cases that sometimes pass and sometimes fail:</p>
 <ul>
-<li><code>X1-RACE-TWICE</code>: the same user registers at two gNBs at the same time, and our AMF keeps the one that completes last. If the later UE completes first, it is released, and UERANSIM does not recover afterwards. Failed 1 time in 4.</li>
+<li><code>X1-RACE-TWICE</code>: the same user registers at two gNBs at the same time, and the NRForge AMF keeps the one that completes last. If the later UE completes first, it is released, and UERANSIM does not recover afterwards. Failed 1 time in 4.</li>
 <li><code>IDLE-DEREG-F5GC</code>: just after the session is established, free5GC sometimes does not answer the first ping. Failed 1 time in 4.</li>
 </ul>
 <p>All NRForge problems found in the tests are fixed, and 1.0.3 contains these changes. 17 interworking cases were run from the 1.0.3 installation package, and all passed.</p>
@@ -177,10 +177,10 @@
 </tbody>
 </table></div>
 <p>The reason is given for every failed case; they are summarised in <a href="failures.html">Failing cases</a>.</p>
-<p><strong>Case that does not exist</strong>: handover of the OAI UE between our cells. It was tried: the UE can not measure the neighbour cell and does not report it, see the table below. Instead, the test is re-establishment in another cell after the cell is lost (<code>X5-DU-REEST</code>).</p>
-<p>The earlier results with 1.0.2 are no longer listed: <code>X1-2PDU</code>, which failed then, was a defect of our SMF and is fixed in 1.0.3; <code>X6</code> and <code>X7</code> could not run at that time.</p>
+<p><strong>Case that does not exist</strong>: handover of the OAI UE between NRForge cells. It was tried: the UE can not measure the neighbour cell and does not report it, see the table below. Instead, the test is re-establishment in another cell after the cell is lost (<code>X5-DU-REEST</code>).</p>
+<p>The earlier results with 1.0.2 are no longer listed: <code>X1-2PDU</code>, which failed then, was a defect of the NRForge SMF and is fixed in 1.0.3; <code>X6</code> and <code>X7</code> could not run at that time.</p>
 <h2 id="known-problems-of-the-third-party-software">Known problems of the third-party software</h2>
-<p>We did not change the third-party source code and did not report the problems upstream.</p>
+<p>The third-party source code was not changed, and the problems were not reported upstream.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -208,7 +208,7 @@
 <tr>
 <td>AMF of free5GC 4.3.0</td>
 <td>Sends the signalling of the UE on SCTP stream 0, which does not comply with TS 38.412</td>
-<td>Switch on <code>m2.cp.ng_ue_on_stream0</code> in our CU-CP</td>
+<td>Switch on <code>m2.cp.ng_ue_on_stream0</code> in the NRForge CU-CP</td>
 </tr>
 <tr>
 <td>CHF of free5GC 4.3.0</td>
@@ -228,12 +228,12 @@
 <tr>
 <td>OAI UE 2026.w50</td>
 <td>Two fields of the deregistration message do not comply with TS 24.501</td>
-<td>Our 5GC relaxed the check</td>
+<td>NRForge-5GC relaxed the check</td>
 </tr>
 <tr>
 <td>OAI UE 2026.w50</td>
 <td>Declares support of <code>inactiveState</code>, but exits with an assertion when it receives an RRCRelease with <code>suspendConfig</code> (<code>Inactive State not supported</code>)</td>
-<td>Our gNB moves the UE to RRC_INACTIVE after 10 seconds without data, and the OAI UE exits. In <code>X5-IDLE</code> the core does not send the assistance information, so the UE goes to RRC_IDLE and avoids this defect</td>
+<td>The NRForge gNB moves the UE to RRC_INACTIVE after 10 seconds without data, and the OAI UE exits. In <code>X5-IDLE</code> the core does not send the assistance information, so the UE goes to RRC_IDLE and avoids this defect</td>
 </tr>
 <tr>
 <td>OAI UE 2026.w50</td>
@@ -243,7 +243,7 @@
 <tr>
 <td>OAI UE 2026.w50</td>
 <td>When it searches for neighbour cells itself, it wrongly detects 8 cells that do not exist from the synchronisation signal of its own cell; they fill all places and are not cleared</td>
-<td>It does not hand over when connected to our gNB. Our gNB does not list the PCI of neighbour cells, which the specification allows</td>
+<td>It does not hand over when connected to the NRForge gNB. The NRForge gNB does not list the PCI of neighbour cells, which the specification allows</td>
 </tr>
 <tr>
 <td>AMF of free5GC 4.3.0</td>
@@ -273,7 +273,7 @@
 <tr>
 <td>AMF of Open5GS 2.8.0</td>
 <td>After a service request for signalling only, it asks the gNB to establish a session without having set up the security context of the UE</td>
-<td>Our gNB rejects this according to TS 38.331 5.3.1.1, and the UE is released (<code>IDLE-SIG-FDD</code>); it works when the UE itself sends data</td>
+<td>The NRForge gNB rejects this according to TS 38.331 5.3.1.1, and the UE is released (<code>IDLE-SIG-FDD</code>); it works when the UE itself sends data</td>
 </tr>
 <tr>
 <td>AMF of Open5GS 2.8.0</td>
@@ -283,7 +283,7 @@
 <tr>
 <td>rfsimulator of OAI 2026.w50</td>
 <td>The channel models TDL-A to TDL-E do not allocate the memory for the Doppler phase and crash as soon as they are used</td>
-<td>All cases with these channels fail; use our channel simulator when a fading channel is needed</td>
+<td>All cases with these channels fail; use the NRForge channel simulator when a fading channel is needed</td>
 </tr>
 <tr>
 <td>gNB of OAI 2026.w50</td>

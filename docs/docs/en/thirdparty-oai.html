@@ -12,7 +12,7 @@
 <nav aria-label="Chapters"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="compare.html">Comparison</a><a href="tests.html">Test cases</a><a href="pcap.html">Reading a pcap</a><a href="interop.html">Interworking</a><a href="failures.html">Failing cases</a><a href="thirdparty.html">Third-party software</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part" aria-current="page">OAI</a></nav>
 <main>
 <h1 id="openairinterface-oai">OpenAirInterface (OAI)</h1>
-<p>Third-party gNB and UE, both with a complete physical layer. The UE is used to test our gNB, the gNB is used to test our UE, and the two together can test our 5GC.
+<p>Third-party gNB and UE, both with a complete physical layer. The UE is used to test the NRForge gNB, the gNB is used to test NRForge-UE, and the two together can test NRForge-5GC.
 License CSSL v1.0, official website <a href="https://openairinterface.org">https://openairinterface.org</a>.</p>
 <div class="table"><table>
 <thead>
@@ -63,7 +63,7 @@ License CSSL v1.0, official website <a href="https://openairinterface.org">https
 <pre><code class="language-bash">./lab check X5-ATTACH
 </code></pre>
 <h2 id="4-run-a-case">4. Run a case</h2>
-<p>The OAI UE connects to our gNB and 5GC: registration, session, ping, deregistration.</p>
+<p>The OAI UE connects to the NRForge gNB and NRForge-5GC: registration, session, ping, deregistration.</p>
 <p>Run it in the NRForge-Lab directory, or click it under &quot;Third-party interworking&quot; on the web page:</p>
 <pre><code class="language-bash">./lab run X5-ATTACH
 </code></pre>
@@ -79,14 +79,14 @@ License CSSL v1.0, official website <a href="https://openairinterface.org">https
 </thead>
 <tbody>
 <tr>
-<td>OAI UE with our gNB</td>
+<td>OAI UE with the NRForge gNB</td>
 <td><a href="case-X5-ATTACH.html">X5-ATTACH</a></td>
 <td><a href="case-X5-LOAD.html">X5-LOAD</a></td>
 <td><a href="case-X5-IDLE.html">X5-IDLE</a></td>
 <td><a href="case-X5-REEST.html">X5-REEST</a></td>
 </tr>
 <tr>
-<td>OAI gNB with our UE</td>
+<td>OAI gNB with NRForge-UE</td>
 <td><a href="case-X7-ATTACH.html">X7-ATTACH</a></td>
 <td><a href="case-X7-LOAD.html">X7-LOAD</a></td>
 <td><a href="case-X7-IDLE.html">X7-IDLE</a></td>
@@ -167,7 +167,7 @@ License CSSL v1.0, official website <a href="https://openairinterface.org">https
 </tr>
 <tr>
 <td><code>X2-OAI-…</code></td>
-<td>With our 5GC, more procedures: several sessions and UEs, error handling, idle and paging, several handovers, restarts and broken connections, 42 in total, for example <a href="case-X2-OAI-4PDU.html">X2-OAI-4PDU</a></td>
+<td>With NRForge-5GC, more procedures: several sessions and UEs, error handling, idle and paging, several handovers, restarts and broken connections, 42 in total, for example <a href="case-X2-OAI-4PDU.html">X2-OAI-4PDU</a></td>
 </tr>
 <tr>
 <td><a href="case-X5-2UE.html">X5-2UE</a></td>
@@ -183,11 +183,11 @@ License CSSL v1.0, official website <a href="https://openairinterface.org">https
 </tr>
 <tr>
 <td><code>X0-O5GS-OAI-…</code>, <code>X0-F5GC-OAI-…</code></td>
-<td>The core is replaced by Open5GS or free5GC, with the OAI UE and none of our programs: 85 each, for example <a href="case-X0-O5GS-OAI-IDLE.html">X0-O5GS-OAI-IDLE</a></td>
+<td>The core is replaced by Open5GS or free5GC, with the OAI UE and no NRForge programs: 85 each, for example <a href="case-X0-O5GS-OAI-IDLE.html">X0-O5GS-OAI-IDLE</a></td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>OAI UE with our gNB: channel and cell</strong></p>
+<p><strong>OAI UE with the NRForge gNB: channel and cell</strong></p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -266,7 +266,7 @@ License CSSL v1.0, official website <a href="https://openairinterface.org">https
 </tr>
 </tbody>
 </table></div>
-<p><strong>OAI gNB with our UE: ciphering, channel and cell</strong></p>
+<p><strong>OAI gNB with NRForge-UE: ciphering, channel and cell</strong></p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -369,7 +369,7 @@ A channel can be added in two ways; most cases add none:</p>
 <li><strong>The channel simulator of NRForge-PHY</strong>, <code>nrforge_rfsim_channel</code> (<code>X5-CHANNEL</code>, <code>X5-CH-…</code>, <code>X7-CH-…</code>): placed in between; it can add noise, delay, multipath, Doppler and frequency offset in both uplink and downlink.</li>
 </ul>
 <p>ZeroMQ is used only when connecting to OCUDU.</p>
-<p>Our PHY is much slower than real time. So when our gNB or UE takes part, rates are calculated in air interface time, and the cases take longer.</p>
+<p>NRForge-PHY is much slower than real time. So when the NRForge gNB or UE takes part, rates are calculated in air interface time, and the cases take longer.</p>
 <h2 id="configuration">Configuration</h2>
 <p><strong>OAI gNB</strong>: n78 TDD, 30 kHz, 40 MHz (106 PRB), based on the rfsimulator configuration that comes with OAI.</p>
 <div class="table"><table>
@@ -394,12 +394,12 @@ A channel can be added in two ways; most cases add none:</p>
 <tr>
 <td><code>do_CSIRS</code>, <code>do_SRS</code></td>
 <td>Off</td>
-<td>Our UE does not support those configurations of OAI</td>
+<td>NRForge-UE does not support those configurations of OAI</td>
 </tr>
 <tr>
 <td>PDCP and RLC sequence numbers</td>
 <td>12 bits</td>
-<td>Our UE supports only 12 bits</td>
+<td>NRForge-UE supports only 12 bits</td>
 </tr>
 <tr>
 <td><code>min_rxtxtime</code></td>
@@ -408,7 +408,7 @@ A channel can be added in two ways; most cases add none:</p>
 </tr>
 </tbody>
 </table></div>
-<p><strong>When the OAI UE connects to our gNB</strong>, our gNB has:</p>
+<p><strong>When the OAI UE connects to the NRForge gNB</strong>, the NRForge gNB has:</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -458,7 +458,7 @@ A channel can be added in two ways; most cases add none:</p>
 <td>Transmission is wrong, see below</td>
 </tr>
 <tr>
-<td>Handover when connected to our gNB</td>
+<td>Handover when connected to the NRForge gNB</td>
 <td>The UE can not measure the neighbour cells and does not report event A3, see below</td>
 </tr>
 </tbody>
@@ -481,7 +481,7 @@ A channel can be added in two ways; most cases add none:</p>
 <tr>
 <td>OAI UE</td>
 <td>Two fields in the deregistration message do not conform to TS 24.501</td>
-<td>Our 5GC has relaxed its check</td>
+<td>NRForge-5GC has relaxed its check</td>
 </tr>
 <tr>
 <td>OAI UE</td>
@@ -491,7 +491,7 @@ A channel can be added in two ways; most cases add none:</p>
 <tr>
 <td>OAI UE</td>
 <td>When the gNB does not list the PCIs of the neighbour cells, the UE searches by itself. From the synchronization signal of its own cell it wrongly detects 8 cells that do not exist. They fill all 8 places and are never cleared, so the real neighbour cell can not get in any more</td>
-<td>No handover when connected to our gNB. Our gNB does not list neighbour PCIs, which the specification allows. Re-establishment is used instead: <code>X5-DU-REEST</code></td>
+<td>No handover when connected to the NRForge gNB. The NRForge gNB does not list neighbour PCIs, which the specification allows. Re-establishment is used instead: <code>X5-DU-REEST</code></td>
 </tr>
 <tr>
 <td>OAI gNB</td>

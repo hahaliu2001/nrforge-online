@@ -12,7 +12,7 @@
 <nav aria-label="Chapters"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="compare.html">Comparison</a><a href="tests.html">Test cases</a><a href="pcap.html">Reading a pcap</a><a href="interop.html">Interworking</a><a href="failures.html">Failing cases</a><a href="thirdparty.html">Third-party software</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part" aria-current="page">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
 <main>
 <h1 id="ocudu">OCUDU</h1>
-<p>Third-party gNB with a complete physical layer. Used to test our 5GC and UE. License BSD-3-Clause-Open-MPI, official documentation <a href="https://docs.ocudu.org">https://docs.ocudu.org</a>.</p>
+<p>Third-party gNB with a complete physical layer. Used to test NRForge-5GC and NRForge-UE. License BSD-3-Clause-Open-MPI, official documentation <a href="https://docs.ocudu.org">https://docs.ocudu.org</a>.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -60,7 +60,7 @@
 <pre><code class="language-bash">./lab check X2-OCUDU-LOAD
 </code></pre>
 <h2 id="4-run-a-case">4. Run a case</h2>
-<p>Our 5GC with the OCUDU gNB and the <a href="thirdparty-oai.html">OAI</a> UE: registration, session, ping, 2 Mbit/s in each direction, deregistration.</p>
+<p>NRForge-5GC with the OCUDU gNB and the <a href="thirdparty-oai.html">OAI</a> UE: registration, session, ping, 2 Mbit/s in each direction, deregistration.</p>
 <p>Run it in the NRForge-Lab directory, or click it under &quot;Third-party interworking&quot; on the web page:</p>
 <pre><code class="language-bash">./lab run X2-OCUDU-LOAD
 </code></pre>
@@ -87,31 +87,31 @@
 </tr>
 <tr>
 <td><code>X2-OCUDU-…</code></td>
-<td>With our 5GC, more procedures: several sessions, error handling, idle and paging, restarts and broken connections, 27 in total, for example <a href="case-X2-OCUDU-4PDU.html">X2-OCUDU-4PDU</a></td>
+<td>With NRForge-5GC, more procedures: several sessions, error handling, idle and paging, restarts and broken connections, 27 in total, for example <a href="case-X2-OCUDU-4PDU.html">X2-OCUDU-4PDU</a></td>
 </tr>
 <tr>
 <td><code>X0-O5GS-OCUDU-…</code>, <code>X0-F5GC-OCUDU-…</code></td>
-<td>The core is replaced by Open5GS or free5GC, with the OAI UE and none of our programs: 59 each, for example <a href="case-X0-O5GS-OCUDU-IDLE.html">X0-O5GS-OCUDU-IDLE</a></td>
+<td>The core is replaced by Open5GS or free5GC, with the OAI UE and no NRForge programs: 59 each, for example <a href="case-X0-O5GS-OCUDU-IDLE.html">X0-O5GS-OCUDU-IDLE</a></td>
 </tr>
 <tr>
 <td><a href="case-X6-ATTACH.html">X6-ATTACH</a></td>
-<td>With our UE: attach</td>
+<td>With NRForge-UE: attach</td>
 </tr>
 <tr>
 <td><a href="case-X6-LOAD.html">X6-LOAD</a></td>
-<td>With our UE: 2 Mbit/s in each direction, then one more registration</td>
+<td>With NRForge-UE: 2 Mbit/s in each direction, then one more registration</td>
 </tr>
 <tr>
 <td><a href="case-X6-IDLE.html">X6-IDLE</a></td>
-<td>With our UE: idle, paging, resumption</td>
+<td>With NRForge-UE: idle, paging, resumption</td>
 </tr>
 <tr>
 <td><a href="case-X6-INACTIVE.html">X6-INACTIVE</a></td>
-<td>With our UE: RRC_INACTIVE and resume</td>
+<td>With NRForge-UE: RRC_INACTIVE and resume</td>
 </tr>
 </tbody>
 </table></div>
-<p>With our UE, added later:</p>
+<p>With NRForge-UE, added later:</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -215,13 +215,13 @@
 </tbody>
 </table></div>
 <h2 id="conversion-of-the-radio-interface">Conversion of the radio interface</h2>
-<p>OCUDU and our UE both advance by samples, but in different formats, so there is an adapter program <code>ocudu_bridge</code> in between. The scripts build it at every run; you do not have to do it yourself.</p>
+<p>OCUDU and NRForge-UE both advance by samples, but in different formats, so there is an adapter program <code>ocudu_bridge</code> in between. The scripts build it at every run; you do not have to do it yourself.</p>
 <div class="table"><table>
 <thead>
 <tr>
 <th></th>
 <th>OCUDU</th>
-<th>Radio interface of our UE</th>
+<th>Radio interface of NRForge-UE</th>
 </tr>
 </thead>
 <tbody>
@@ -286,12 +286,12 @@
 <tr>
 <td><code>sn</code> of PDCP and RLC</td>
 <td>12</td>
-<td>Our UE supports only 12-bit sequence numbers</td>
+<td>NRForge-UE supports only 12-bit sequence numbers</td>
 </tr>
 <tr>
 <td><code>pg_search_space_id</code></td>
 <td>0</td>
-<td>Our UE receives paging in search space 0</td>
+<td>NRForge-UE receives paging in search space 0</td>
 </tr>
 <tr>
 <td><code>nof_pf_per_paging_cycle</code></td>
@@ -312,8 +312,8 @@
 </table></div>
 <h2 id="known-problems">Known problems</h2>
 <ul>
-<li>AMF Configuration Update is not supported; the gNB only logs an error. Our AMF times out once, which does not affect the later procedures.</li>
-<li>UE signalling is always sent on SCTP stream 0, which does not conform to TS 38.412. Our 5GC accepts this.</li>
+<li>AMF Configuration Update is not supported; the gNB only logs an error. The NRForge AMF times out once, which does not affect the later procedures.</li>
+<li>UE signalling is always sent on SCTP stream 0, which does not conform to TS 38.412. NRForge-5GC accepts this.</li>
 <li><code>tx_gain</code> must not be greater than 0, otherwise the ZeroMQ configuration is rejected.</li>
 </ul>
 </main>

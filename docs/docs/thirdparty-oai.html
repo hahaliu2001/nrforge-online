@@ -12,7 +12,7 @@
 <nav aria-label="章节"><a href="index.html">系统介绍</a><a href="features.html">功能</a><a href="compare.html">功能对比</a><a href="tests.html">测试用例</a><a href="pcap.html">看 pcap</a><a href="interop.html">互通</a><a href="failures.html">失败的用例</a><a href="thirdparty.html">第三方软件</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part" aria-current="page">OAI</a></nav>
 <main>
 <h1 id="openairinterface-oai">OpenAirInterface（OAI）</h1>
-<p>第三方的基站和终端，都有完整的物理层。终端用来测我们的基站，基站用来测我们的终端，两个一起可以测我们的 5GC。许可证 CSSL v1.0，官方网站 <a href="https://openairinterface.org">https://openairinterface.org</a>。</p>
+<p>第三方的基站和终端，都有完整的物理层。终端用来测 NRForge 的基站，基站用来测 NRForge-UE，两个一起可以测 NRForge-5GC。许可证 CSSL v1.0，官方网站 <a href="https://openairinterface.org">https://openairinterface.org</a>。</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -62,7 +62,7 @@
 <pre><code class="language-bash">./lab check X5-ATTACH
 </code></pre>
 <h2 id="4-跑一个用例">4. 跑一个用例</h2>
-<p>OAI 终端接我们的基站和 5GC：注册、会话、ping、去注册。</p>
+<p>OAI 终端接 NRForge 的基站和 5GC：注册、会话、ping、去注册。</p>
 <p>在 NRForge-Lab 的目录里运行，或者在网页的“第三方互通”里点击：</p>
 <pre><code class="language-bash">./lab run X5-ATTACH
 </code></pre>
@@ -78,14 +78,14 @@
 </thead>
 <tbody>
 <tr>
-<td>OAI 终端接我们的基站</td>
+<td>OAI 终端接 NRForge 的基站</td>
 <td><a href="case-X5-ATTACH.html">X5-ATTACH</a></td>
 <td><a href="case-X5-LOAD.html">X5-LOAD</a></td>
 <td><a href="case-X5-IDLE.html">X5-IDLE</a></td>
 <td><a href="case-X5-REEST.html">X5-REEST</a></td>
 </tr>
 <tr>
-<td>OAI 基站接我们的终端</td>
+<td>OAI 基站接 NRForge-UE</td>
 <td><a href="case-X7-ATTACH.html">X7-ATTACH</a></td>
 <td><a href="case-X7-LOAD.html">X7-LOAD</a></td>
 <td><a href="case-X7-IDLE.html">X7-IDLE</a></td>
@@ -166,7 +166,7 @@
 </tr>
 <tr>
 <td><code>X2-OAI-…</code></td>
-<td>接我们的 5GC，更多流程：多个会话和终端、错误处理、空闲和寻呼、多次切换、重启和断线，共 42 个，例如 <a href="case-X2-OAI-4PDU.html">X2-OAI-4PDU</a></td>
+<td>接 NRForge-5GC，更多流程：多个会话和终端、错误处理、空闲和寻呼、多次切换、重启和断线，共 42 个，例如 <a href="case-X2-OAI-4PDU.html">X2-OAI-4PDU</a></td>
 </tr>
 <tr>
 <td><a href="case-X5-2UE.html">X5-2UE</a></td>
@@ -182,11 +182,11 @@
 </tr>
 <tr>
 <td><code>X0-O5GS-OAI-…</code>、<code>X0-F5GC-OAI-…</code></td>
-<td>核心网换成 Open5GS 或 free5GC，接 OAI 终端，没有我们的程序：各 85 个，例如 <a href="case-X0-O5GS-OAI-IDLE.html">X0-O5GS-OAI-IDLE</a></td>
+<td>核心网换成 Open5GS 或 free5GC，接 OAI 终端，没有 NRForge 的程序：各 85 个，例如 <a href="case-X0-O5GS-OAI-IDLE.html">X0-O5GS-OAI-IDLE</a></td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>OAI 终端接我们的基站：信道和小区</strong></p>
+<p><strong>OAI 终端接 NRForge 的基站：信道和小区</strong></p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -265,7 +265,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>OAI 基站接我们的终端：加密、信道和小区</strong></p>
+<p><strong>OAI 基站接 NRForge-UE：加密、信道和小区</strong></p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -367,7 +367,7 @@
 <li><strong>NRForge-PHY 的信道模拟器</strong> <code>nrforge_rfsim_channel</code>（<code>X5-CHANNEL</code>、<code>X5-CH-…</code>、<code>X7-CH-…</code>）：放在中间，上下行都能加噪声、时延、多径、多普勒和频偏。</li>
 </ul>
 <p>只有接 OCUDU 时用 ZeroMQ。</p>
-<p>我们的 PHY 比实时慢得多，所以有我们的基站或终端时，速率按空口的时间算，用例也久一些。</p>
+<p>NRForge-PHY 比实时慢得多，所以有 NRForge 的基站或终端时，速率按空口的时间算，用例也久一些。</p>
 <h2 id="配置">配置</h2>
 <p><strong>OAI 基站</strong>：n78 TDD，30 kHz，40 MHz（106 PRB），以 OAI 自带的 rfsimulator 配置为底。</p>
 <div class="table"><table>
@@ -392,12 +392,12 @@
 <tr>
 <td><code>do_CSIRS</code>、<code>do_SRS</code></td>
 <td>关掉</td>
-<td>我们的终端不支持 OAI 的那几种配置</td>
+<td>NRForge-UE 不支持 OAI 的那几种配置</td>
 </tr>
 <tr>
 <td>PDCP 和 RLC 序号</td>
 <td>12 位</td>
-<td>我们的终端只支持 12 位</td>
+<td>NRForge-UE 只支持 12 位</td>
 </tr>
 <tr>
 <td><code>min_rxtxtime</code></td>
@@ -406,7 +406,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>OAI 终端接我们的基站时</strong>，我们的基站：</p>
+<p><strong>OAI 终端接 NRForge 的基站时</strong>，NRForge 的基站：</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -456,7 +456,7 @@
 <td>发送有错，见下面</td>
 </tr>
 <tr>
-<td>接我们的基站时切换</td>
+<td>接 NRForge 的基站时切换</td>
 <td>终端测不到邻区，不上报事件 A3，见下面</td>
 </tr>
 </tbody>
@@ -479,7 +479,7 @@
 <tr>
 <td>OAI 终端</td>
 <td>去注册消息有两处字段不符合 TS 24.501</td>
-<td>我们的 5GC 放宽了检查</td>
+<td>NRForge-5GC 放宽了检查</td>
 </tr>
 <tr>
 <td>OAI 终端</td>
@@ -489,7 +489,7 @@
 <tr>
 <td>OAI 终端</td>
 <td>基站没有列出邻区 PCI 时，终端自己搜索。它从所在小区的同步信号误判出 8 个不存在的小区，占满全部 8 个位置，而且不清除，真正的邻区再也进不来</td>
-<td>接我们的基站时不会切换。我们的基站不列邻区 PCI，规范允许。用重建代替：<code>X5-DU-REEST</code></td>
+<td>接 NRForge 的基站时不会切换。NRForge 的基站不列邻区 PCI，规范允许。用重建代替：<code>X5-DU-REEST</code></td>
 </tr>
 <tr>
 <td>OAI 基站</td>

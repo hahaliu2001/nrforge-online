@@ -12,7 +12,7 @@
 <nav aria-label="Chapters"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="compare.html">Comparison</a><a href="tests.html">Test cases</a><a href="pcap.html">Reading a pcap</a><a href="interop.html">Interworking</a><a href="failures.html">Failing cases</a><a href="thirdparty.html">Third-party software</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part" aria-current="page">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
 <main>
 <h1 id="ueransim">UERANSIM</h1>
-<p>A third-party gNB and UE, used to test our 5GC. It has no real air interface: the gNB and the UE pass messages over UDP, so it can not connect to our gNB or UE.
+<p>A third-party gNB and UE, used to test NRForge-5GC. It has no real air interface: the gNB and the UE pass messages over UDP, so it can not connect to the NRForge gNB or UE.
 Licence AGPL-3.0.</p>
 <div class="table"><table>
 <thead>
@@ -53,7 +53,7 @@ Licence AGPL-3.0.</p>
 <pre><code class="language-bash">./lab check X1-2GNB
 </code></pre>
 <h2 id="4-run-a-case">4. Run a case</h2>
-<p>Our 5GC with 2 UERANSIM gNBs, each with 1 UE: registration, session, ping, 2 Mbit/s in each direction, deregistration.</p>
+<p>NRForge-5GC with 2 UERANSIM gNBs, each with 1 UE: registration, session, ping, 2 Mbit/s in each direction, deregistration.</p>
 <p>Run it in the directory of NRForge-Lab, or click it on the web page &quot;Third-party interworking&quot;:</p>
 <pre><code class="language-bash">./lab run X1-2GNB
 </code></pre>
@@ -742,11 +742,11 @@ Licence AGPL-3.0.</p>
 </code></pre>
 <ul>
 <li>Install that core first: <a href="thirdparty-open5gs.html">Open5GS</a>, <a href="thirdparty-free5gc.html">free5GC</a>. free5GC needs root; the web page shows the command to run in a terminal.</li>
-<li>Some cores lack a function; then that case can not run, and the page states the reason. 90 cases can run with our 5GC, 107 with Open5GS and 101 with free5GC.</li>
+<li>Some cores lack a function; then that case can not run, and the page states the reason. 90 cases can run with NRForge-5GC, 107 with Open5GS and 101 with free5GC.</li>
 <li>For some situations the specifications do not define a single behaviour, for example how to handle a failure. The case only decides whether the UE works in the end; what the core actually does is shown, but not used for the verdict.</li>
 <li><code>X1-RACE-…</code> makes two procedures collide. The timing can not be controlled exactly, so each case does several rounds with different intervals.</li>
 <li><code>X1-IMPLICIT-DEREG</code> has to wait for a timer of the core, about 12 minutes.</li>
-<li>The result is decided from the capture and the logs of UERANSIM. With our 5GC, checks of the AMF log are added.</li>
+<li>The result is decided from the capture and the logs of UERANSIM. With NRForge-5GC, checks of the AMF log are added.</li>
 </ul>
 <p>On 2026-12-29 the former <code>X1-STEPS</code> was split into 5 cases (<code>X1-RESYNC</code>, <code>X1-REREG</code>, <code>X1-UE-RESTART</code>, <code>X1-IDLE-UL</code>, <code>X1-IDLE-DL</code>), 98 more were added, and all cases were made to support the three cores. For the results after this change see <a href="interop.html">interworking results</a>.</p>
 <h2 id="configuration">Configuration</h2>
@@ -768,7 +768,7 @@ Licence AGPL-3.0.</p>
 <tr>
 <td><code>protectionScheme</code></td>
 <td>0</td>
-<td>Our 5GC supports only SUCI without encryption</td>
+<td>NRForge-5GC supports only SUCI without encryption</td>
 </tr>
 <tr>
 <td><code>opType</code></td>
@@ -783,7 +783,7 @@ Licence AGPL-3.0.</p>
 <tr>
 <td><code>sst</code></td>
 <td>1, no <code>sd</code></td>
-<td>The default slice of our 5GC</td>
+<td>The default slice of NRForge-5GC</td>
 </tr>
 </tbody>
 </table></div>
@@ -835,7 +835,7 @@ Licence AGPL-3.0.</p>
 </tr>
 <tr>
 <td><code>X1-15PDU</code></td>
-<td>Our AMF allows 15 sessions</td>
+<td>The NRForge AMF allows 15 sessions</td>
 </tr>
 <tr>
 <td><code>X1-STATIC-IP</code>, <code>X1-AMBR</code>, <code>X1-2FLOW</code></td>
@@ -861,7 +861,7 @@ Licence AGPL-3.0.</p>
 </table></div>
 <h2 id="known-problems">Known problems</h2>
 <ul>
-<li>The gNB can not answer the AMF Configuration Update. Our AMF only logs a timeout; the later procedures are not affected.</li>
+<li>The gNB can not answer the AMF Configuration Update. The NRForge AMF only logs a timeout; the later procedures are not affected.</li>
 <li>At its first registration the UE answers &quot;synchronisation failure&quot;; it succeeds after the AMF resynchronises. This one extra authentication in the capture is normal.</li>
 <li>When the UE registers again immediately after deregistration, the first request is lost; it tries again by itself after about 10 seconds.</li>
 <li>After an AMF restart the gNB does not reconnect by itself. <code>X1-CORE-RESTART</code> restarts the gNB.</li>
