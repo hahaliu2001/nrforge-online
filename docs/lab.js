@@ -42,7 +42,21 @@ async function post(path, body) {
   } catch { error = '连不上 NRForge-Lab 服务'; }
   await refresh();
 }
-const choose = value => { chosen = value; shown = ''; refresh().then(() => innerWidth <= 860 ? $('detail').scrollIntoView() : scrollTo(0, 0)); };
+// What is shown has an address of its own, after the #: `case=S1&from=all`, `run=...`, `category=...`. So it can be kept or sent, and the browser can go back.
+const address = value => `#${new URLSearchParams(Object.entries(value).filter(([, v]) => v))}`;
+function addressed() {
+  const found = Object.fromEntries(['category', 'case', 'run', 'batch', 'from'].map(key => [key, new URLSearchParams(location.hash.slice(1)).get(key)]).filter(([, value]) => value));
+  return found.category || found.case || found.run || found.batch ? found : null;
+}
+function choose(value) {
+  if (address(value) !== location.hash) {
+    history.replaceState({top: scrollY}, '');  // to come back to the same place of a list
+    history.pushState(null, '', address(value));
+  }
+  chosen = value; shown = '';
+  refresh().then(() => innerWidth <= 860 ? $('detail').scrollIntoView() : scrollTo(0, 0));
+}
+addEventListener('popstate', e => { chosen = addressed(); shown = ''; refresh().then(() => scrollTo(0, e.state?.top || 0)); });
 const running = () => state.runs.find(r => r.state === 'RUNNING');
 
 const real = c => c.uses.includes('phy');
@@ -170,7 +184,7 @@ function pickSystem(system, only = false) {
   if (wantedSystem.simulator && !simulated(wantedSystem)) wantedSystem.simulator = '';
   follows = only;
   const query = new URLSearchParams(Object.entries(wantedSystem).filter(([, value]) => value)).toString();
-  history.replaceState(null, '', query ? `?${query}` : location.pathname);
+  history.replaceState(null, '', (query ? `?${query}` : location.pathname) + location.hash);
   redraw();
 }
 
@@ -302,7 +316,7 @@ function readyOnline(c) {  // a result that is there already, with its capture: 
   return el('div', {class: 'ready'}, el('div', {class: 'row'}, el('h2', {}, '现成的结果'), badge(c.ready.state)),
     el('p', {class: 'quiet'}, '不用运行，也不用登录。压缩包里是这次运行的全部抓包，用 Wireshark 打开。'),
     el('div', {class: 'actions'}, el('a', {class: 'button main', href: ONLINE.capture(c)}, `下载 pcap（${megabytes(c.ready.size)}）`),
-      el('button', {class: 'button', onclick: () => choose({run: `ready-${c.id}`})}, '看检查结果')));
+      el('button', {class: 'button', onclick: () => choose({run: `ready-${c.id}`, from: chosen.from})}, '看检查结果')));
 }
 
 function startOnline(c) {  // GitHub shows a request that is filled in; the visitor sends it with the own account
@@ -327,7 +341,7 @@ async function start(id) {
 function runView(r) {
   const c = state.cases.find(x => x.id === r.case), live = r.state === 'RUNNING';
   const wrong = r.checks?.filter(x => x.status === 'FAIL') || [], passed = r.checks?.filter(x => x.status === 'PASS').length || 0;
-  return [el('div', {class: 'row'}, el('h3', {}, r.title), badge(r.state)),
+  return [c ? el('p', {}, el('button', {class: 'link', onclick: () => choose({case: c.id, from: chosen.from})}, '← 返回用例')) : null, el('div', {class: 'row'}, el('h3', {}, r.title), badge(r.state)),
     el('p', {class: 'quiet'}, `${time(r.started)} · 已用 ${duration(r.seconds)}${r.combo.name ? ` · NRForge ${r.combo.name}` : ''} · RAN ${r.combo.ran} · PHY ${r.combo.phy} · 5GC ${r.combo.fivegc}${(r.thirdparty || []).map(p => ` · ${p}`).join('')}`),
     live && c ? el('progress', {max: 100, value: Math.min(97, 100 * r.seconds / seconds(c)), 'aria-label': '进度，按预计时间'}) : null,
     ONLINE ? el('div', {class: 'actions'}, r.capture ? el('a', {class: 'button main', href: r.capture, target: '_blank', rel: 'noopener'}, '下载 pcap') : null,
@@ -386,6 +400,8 @@ async function refresh() {
     const own = Object.fromEntries(state.cases.filter(c => !c.base).map(c => [c.id, c]));
     state.cases = state.cases.map(c => c.base ? {...own[c.base], parts: undefined, ...c} : c);  // ours with another core
     if ($('category')?.options.length === 1) $('category').append(...Object.entries(state.categories).map(([id, name]) => el('option', {value: id}, id === 'external' ? '专门的互通用例' : name)));
+    chosen ||= addressed();
+    if (chosen?.case && !byId(chosen.case) || chosen?.category && chosen.category !== 'all' && !state.categories[chosen.category]) chosen = null;  // an old or a wrong address
     chosen ||= interop || ONLINE ? {category: 'all'} : running() ? {run: running().id} : {category: 'all'};
     $('filters').hidden = !chosen.category;
     if (interop) $('systems').hidden = !chosen.category;
