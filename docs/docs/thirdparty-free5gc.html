@@ -61,7 +61,8 @@
 <pre><code class="language-bash">cd ~/nrforge-lab/thirdparty &amp;&amp; git clone --depth 1 --branch v0.10.2 https://github.com/free5gc/gtp5g.git gtp5g-v0.10.2
 </code></pre>
 <h3 id="原生-linux">原生 Linux</h3>
-<p>没有验证过。安装内核头文件后，用 gtp5g 自己的方法编译：</p>
+<p>安装内核头文件后，用 gtp5g 自己的方法编译：</p>
+<p>内核是 6.18 或更新的版本时，v0.10.2 编译不了。这时改用上游后面的提交 <code>a2a19e29</code>，它报的版本仍是 0.10.2；不要用 v0.10.3，free5GC v4.3.0 的 UPF 不接受。<code>./lab thirdparty free5gc</code> 会自己选，目录是 <code>gtp5g-v0.10.2-3-ga2a19e29</code>。</p>
 <pre><code class="language-bash">sudo apt install -y linux-headers-$(uname -r)
 </code></pre>
 <pre><code class="language-bash">make -C ~/nrforge-lab/thirdparty/gtp5g-v0.10.2
