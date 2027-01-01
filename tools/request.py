@@ -93,7 +93,7 @@ def summary(run: dict) -> str:
     checks, combo = run.get('checks', []), run['combo']
     others = ''.join(f', {name}' for name in run.get('thirdparty', []))
     passed = sum(c['status'] == 'PASS' for c in checks)
-    return (f"## {run['case']}: {run['state']}\n\n{passed} of {len(checks)} checks passed, {run.get('seconds', '?')} s, "
+    return (f"## {run['case']}: {run['state']}\n\n{passed} of {sum(c["status"] != "INFO" for c in checks)} checks passed, {run.get('seconds', '?')} s, "
             f"NRForge {combo['name']} (RAN {combo['ran']}, PHY {combo['phy']}, 5GC {combo['fivegc']}){others}.\n\n{blocks(checks)}")
 
 
