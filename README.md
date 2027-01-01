@@ -2,6 +2,33 @@
 
 Run tests of NRForge, a complete 5G standalone system in software, and read the results: **https://hahaliu2001.github.io/nrforge-online/**
 
+## NRForge: a complete 5G system from the core to the UE
+
+NRForge is an end-to-end 5G standalone (SA) system, designed and implemented with the assistance of Claude AI. The core, the gNB and the UE, with the physical layers of both ends and the RF simulator, are all our own code and do not depend on third-party 5G software.
+
+| Part | Content |
+|---|---|
+| NRForge-5GC | The core: registration and authentication, session management, user plane forwarding |
+| NRForge-RAN | The gNB: CU-CP, CU-UP and DU, from RRC to MAC and scheduling |
+| NRForge-PHY | The physical layers of the gNB and the UE; that of the gNB is split according to O-RAN 7.2x |
+| RF simulator | Takes the place of radio equipment and simulates noise, delay, frequency offset, multipath fading and interference |
+| NRForge-UE | The UE: the protocol stack from NAS and RRC to MAC. It runs in two ways |
+
+The two ways to run NRForge-UE:
+
+- **Without a physical layer:** Transport blocks are exchanged directly with the DU through a simulated PHY, without a waveform. It starts fast and needs few resources, and is especially suitable for testing the 5GC, the CU and the MAC of the DU.
+- **With a physical layer:** The physical layer of the UE is added, and real waveforms are sent and received through the RF simulator. It is for testing the whole chain including the PHY, for example MIMO and fading channels.
+
+The whole system has been tested end to end, including registration, data transfer, handover, paging and error handling. It also interworks with third-party software:
+
+- **Core:** Open5GS and free5GC
+- **gNB:** OCUDU, OpenAirInterface (OAI) and UERANSIM (a simulated gNB without a physical layer)
+- **UE:** OpenAirInterface (OAI)-UE and UERANSIM
+
+It is for learning, simulation, development and interworking tests; it is not commercial equipment.
+
+## This repository
+
 A request is an issue with the title `Run <case>`. GitHub Actions runs the case on a new computer and posts the result as a comment; the page shows it. The programs are not public.
 
 | File | Content |
