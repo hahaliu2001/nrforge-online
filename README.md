@@ -4,7 +4,7 @@ Run tests of NRForge, a complete 5G standalone system in software, and read the 
 
 ## NRForge: a complete 5G system from the core to the UE
 
-NRForge is an end-to-end 5G standalone (SA) system. All the work, from design and implementation to tests and documentation, was done by a single developer with the assistance of Claude AI. The core, the gNB and the UE, with the physical layers of both ends and the RF simulator, are all our own code and do not depend on third-party 5G software.
+NRForge is an end-to-end 5G standalone (SA) system. I did all the work on my own with the assistance of Claude AI, from design and implementation to tests and documentation. The core, the gNB and the UE, with the physical layers of both ends and the RF simulator, are all my own code and do not depend on third-party 5G software.
 
 | Part | Content |
 |---|---|
