@@ -4,11 +4,11 @@ Run tests of NRForge, a complete 5G standalone system in software, and read the 
 
 ## NRForge: a complete 5G system from the core to the UE
 
-NRForge is an end-to-end 5G standalone (SA) system, designed and implemented with the assistance of Claude AI. The core, the gNB and the UE, with the physical layers of both ends and the RF simulator, are all our own code and do not depend on third-party 5G software.
+NRForge is an end-to-end 5G standalone (SA) system. All the work, from design and implementation to tests and documentation, was done by a single developer with the assistance of Claude AI. The core, the gNB and the UE, with the physical layers of both ends and the RF simulator, are all our own code and do not depend on third-party 5G software.
 
 | Part | Content |
 |---|---|
-| NRForge-5GC | The core: registration and authentication, session management, user plane forwarding |
+| NRForge-5GC | The core: AMF (registration, authentication and mobility management), SMF (session management), UDM (subscription and authentication data), UPF (user plane forwarding) |
 | NRForge-RAN | The gNB: CU-CP, CU-UP and DU, from RRC to MAC and scheduling |
 | NRForge-PHY | The physical layers of the gNB and the UE; that of the gNB is split according to O-RAN 7.2x |
 | RF simulator | Takes the place of radio equipment and simulates noise, delay, frequency offset, multipath fading and interference |
