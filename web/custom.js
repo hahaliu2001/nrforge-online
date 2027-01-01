@@ -73,7 +73,9 @@ function drawPresets() {
   $('presets').replaceChildren(el('h3', {}, '系统'),
     el('div', {class: 'fields'}, select('5GC（核心网）', unique(state.presets, one => one.core), one => one.core, one => CORES[one.core]),
       select('RAN（基站）+ UE（终端）', unique(here, system), system, systemName), select('小区配置', cells, one => one.id, one => one.name)),
-    el('p', {class: 'about'}, picked.note, ' ', el('span', {class: 'quiet'}, `${picked.form.ues.length} 个终端。`)));
+    el('p', {class: 'about'}, picked.note, ' ', el('span', {class: 'quiet'}, `${picked.form.ues.length} 个终端。`)),
+    picked.ready ? el('div', {class: 'ready'}, el('h4', {}, '现成的结果'), el('p', {class: 'quiet'}, '按预设的配置和默认操作运行过一次。不用运行，也不用登录；压缩包里是全部抓包，用 Wireshark 打开。'),
+      el('div', {class: 'actions'}, el('a', {class: 'button main', href: ONLINE.captureOf(picked)}, `下载 pcap（${(picked.ready.size / 1e6).toFixed(1)} MB）`), el('a', {class: 'button', href: ONLINE.result(picked)}, '看检查结果'))) : '');
 }
 
 // What differs from the preset goes into the text of the request. The names of the fields are also those of a request that is shown.
@@ -235,9 +237,9 @@ function drawOperations() {
       onclick: () => change([...codes, code], `[data-code="${code}"]:enabled`)}, LABELS[code]))),
     body ? el('h4', {}, '改过的配置') : null, body ? words(other) : null,
     wrong.length ? el('div', {role: 'alert'}, el('strong', {class: 'FAIL'}, '现在的配置不能启动：'), el('ul', {}, ...wrong.map(text => el('li', {}, text)))) : null,
-    el('div', {class: 'actions'}, wrong.length ? el('button', {type: 'button', class: 'button main', disabled: true}, '启动系统') : el('a', {class: 'button main', href: ONLINE.system(`System ${picked.id} ${picked.core}: ${codes.join(' ')}`, body), target: '_blank', rel: 'noopener'}, '启动系统')),
-    el('p', {}, '会打开 GitHub 上一个填好的申请：登录后按“Create”就开始运行。'),
-    el('p', {class: 'quiet'}, `约 ${minutes} 分钟后在这里看到结果。申请和结果都是公开的；每人同时只能运行一个，24 小时内最多 ${ONLINE.limit} 个。`)].filter(Boolean));
+    !picked.open ? el('p', {class: 'quiet'}, '这个系统还没有在网上开放运行，可以看上面现成的结果。') : el('div', {class: 'actions'}, wrong.length ? el('button', {type: 'button', class: 'button main', disabled: true}, '启动系统') : el('a', {class: 'button main', href: ONLINE.system(`System ${picked.id} ${picked.core}: ${codes.join(' ')}`, body), target: '_blank', rel: 'noopener'}, '启动系统')),
+    !picked.open ? null : el('p', {}, '会打开 GitHub 上一个填好的申请：登录后按“Create”就开始运行。'),
+    !picked.open ? null : el('p', {class: 'quiet'}, `约 ${minutes} 分钟后在这里看到结果。申请和结果都是公开的；每人同时只能运行一个，24 小时内最多 ${ONLINE.limit} 个。`)].filter(Boolean));
 }
 
 const badge = one => el('span', {class: `state ${one.state.replace(' ', '-')}`}, STATES[one.state]);
@@ -255,12 +257,12 @@ function show() {
   $('result').hidden = !detail;
   if (!detail) return;
   const steps = detail.checks.filter(c => c.status !== 'INFO');
-  $('result').replaceChildren(...[el('div', {class: 'row'}, el('h3', {}, title(detail)), badge(detail)),
+  $('result').replaceChildren(...[el('p', {}, el('a', {href: '#'}, '← 返回选择系统')), el('div', {class: 'row'}, el('h3', {}, title(detail)), badge(detail)),
     el('p', {class: 'quiet'}, `${when(detail)} · RAN ${detail.combo.ran} · PHY ${detail.combo.phy} · 5GC ${detail.combo.fivegc}${(detail.thirdparty || []).map(p => ` · ${p}`).join('')}`),
     detail.state === 'RUNNING' ? el('p', {}, '正在运行，结束后这里显示每一步的结果。') : null,
     el('div', {class: 'actions'}, detail.capture ? el('a', {class: 'button main', href: detail.capture, target: '_blank', rel: 'noopener'}, '下载 pcap') : null,
-      detail.capture ? el('a', {class: 'button', href: ONLINE.wireshark(ENGLISH)}, 'Wireshark 配置') : null, el('a', {class: 'button', href: detail.link, target: '_blank', rel: 'noopener'}, '在 GitHub 上看')),
-    detail.capture ? el('p', {class: 'quiet'}, '下载 pcap 要先登录 GitHub；pcap 在运行后保存 30 天。') : null,
+      detail.capture ? el('a', {class: 'button', href: ONLINE.wireshark(ENGLISH)}, 'Wireshark 配置') : null, detail.link && el('a', {class: 'button', href: detail.link, target: '_blank', rel: 'noopener'}, '在 GitHub 上看')),
+    detail.capture && detail.link ? el('p', {class: 'quiet'}, '下载 pcap 要先登录 GitHub；pcap 在运行后保存 30 天。') : null,
     detail.changes ? el('h4', {}, '改过的配置') : null, detail.changes ? words(detail.changes) : null,
     el('h4', {}, !steps.length ? '操作' : detail.state === 'NOT RUN' ? '没有启动的原因' : '操作和结果'),
     steps.length ? el('ul', {class: 'checks'}, ...steps.map(c => el('li', {}, el('span', {class: `state ${c.status}`}, STATES[c.status]), el('span', {}, c.text)))) : el('ol', {class: 'chosen'}, ...detail.codes.map(code => el('li', {}, LABELS[code] || code)))].filter(Boolean));

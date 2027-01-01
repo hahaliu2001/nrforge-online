@@ -153,9 +153,15 @@ def radio() -> dict:
                                                    for (band, mhz, tdd), a in zip(every, answers)}}
 
 
+def ready() -> dict[str, dict]:
+    """The results that are there already: what the lists show of them."""
+    return {f.stem: {k: v for k, v in json.loads(f.read_text()).items() if k in ('state', 'started', 'seconds', 'size')} for f in captures.RESULTS.glob('*.json')}
+
+
 def presets() -> list[dict]:
     from nrlab import custom_parts, custom_presets
-    return [{k: one[k] for k in ('id', 'core', 'pair', 'name', 'note')}
+    there = ready()
+    return [({'ready': there[name]} if (name := captures.named(f"{one['id']} {one['core']}")) in there else {}) | {k: one[k] for k in ('id', 'core', 'pair', 'name', 'note')}
             | {'real': one['pair'] in ('ocudu+nrforge', 'oai+nrforge') or one['form']['phy']['kind'] == 'real', 'form': choices(one), 'most': most(one), 'thirdparty': custom_parts.products(one['form']),
                'tried': (tried := [custom_presets.code(step) for step in custom_presets.steps(one['form'])]), 'able': list(dict.fromkeys(tried)), 'open': f"{one['id']} {one['core']}" in systems.OPEN}
             for one in custom_presets.offer()]
@@ -167,10 +173,10 @@ def state(cases: dict, categories: dict, products: dict, combo: dict) -> dict:
 
     def why(c) -> list[str]:
         return [c.unable] if c.unable else [] if c.id in OPEN else [SLOW[0] if c.id in slow else CLOSED[0]]
-    ready = {f.stem: {k: v for k, v in json.loads(f.read_text()).items() if k in ('state', 'started', 'seconds', 'size')} for f in captures.RESULTS.glob('*.json')}
+    there = ready()
     hidden = ('interop', 'chain', 'scenario', 'external', 'broken')
     return {'cases': [({k: getattr(c, k) for k in ('id', 'base', 'core', 'title', 'thirdparty', 'unable', 'known')} if c.base else {k: v for k, v in asdict(c).items() if k not in hidden})
-                      | ({'ready': ready[c.id]} if c.id in ready else {}) | ({'online': int(TIMES[c.id])} if c.id in TIMES and c.id in OPEN else {}) | {'system': c.system, 'simulator': c.simulator, 'blocked': why(c)} for c in cases.values()],
+                      | ({'ready': there[c.id]} if c.id in there else {}) | ({'online': int(TIMES[c.id])} if c.id in TIMES and c.id in OPEN else {}) | {'system': c.system, 'simulator': c.simulator, 'blocked': why(c)} for c in cases.values()],
             'presets': presets(), 'pairs': pairs(), 'categories': categories, 'products': products, 'machine': None, 'combo': {k: combo[k] for k in ('name', 'ran', 'phy', 'fivegc')}}
 
 
@@ -205,7 +211,7 @@ def build(lab: Path, site: Path) -> int:
         with server.wireshark(load_local(), in_english)[0] as archive:
             files[name] = again(archive)
     files['.nojekyll'] = b''
-    files |= {f'results/{f.name}': f.read_bytes() for f in captures.RESULTS.glob('*.json') if f.stem in cases}
+    files |= {f'results/{f.name}': f.read_bytes() for f in captures.RESULTS.glob('*.json') if f.stem in cases or f.stem.startswith('system-')}
     if site.exists():
         shutil.rmtree(site)
     for name, data in files.items():

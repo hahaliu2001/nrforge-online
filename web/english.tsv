@@ -61,3 +61,6 @@ TAC 不能是 16777214	TAC can not be 16777214
 关闭	off
 TDD 图案	TDD pattern
 这个频段不能用这个带宽	This bandwidth is not possible in this band
+按预设的配置和默认操作运行过一次。不用运行，也不用登录；压缩包里是全部抓包，用 Wireshark 打开。	One run with the configuration of the preset and the usual operations. No need to run it or to sign in; the archive has all captures, to open with Wireshark.
+返回选择系统	Back to the choice of a system
+这个系统还没有在网上开放运行，可以看上面现成的结果。	This system can not be started online yet. The result of a run is above.

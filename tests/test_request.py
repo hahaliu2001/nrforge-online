@@ -185,7 +185,7 @@ class Request(unittest.TestCase):
 
     def test_a_ready_result_and_its_capture(self):
         import captures
-        every = captures.cases()
+        every = captures.cases() | {captures.named(k): {'known': ''} for k in systems.load()}
         found = {f.stem: json.loads(f.read_text()) for f in captures.RESULTS.glob('*.json')}
         self.assertTrue(found)
         for case, one in found.items():
@@ -193,13 +193,15 @@ class Request(unittest.TestCase):
             self.assertTrue(one['state'] == 'PASS' or one['state'] == 'FAIL' and every[case]['known'], case)
             self.assertNotRegex(json.dumps(one), r'/home/|/tmp/|/root/')
         sizes = {}
-        for case in every.values():
+        for case in captures.cases().values():
             sizes[captures.release(case)] = sizes.get(captures.release(case), 0) + 1
         self.assertLess(max(sizes.values()), 1000)
         source = re.search(r'const capture = .*', (ROOT / 'docs/online.js').read_text())[0]
         answer = subprocess.run(['node', '-e', f"const REPO = '{captures.REPO}'; {source}\nconsole.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0)).map(capture)))"],
-                                input=json.dumps(list(every.values())), capture_output=True, text=True, check=True).stdout
-        self.assertEqual(json.loads(answer), [f"https://github.com/{captures.REPO}/releases/download/{captures.release(c)}/{c['id']}.zip" for c in every.values()])
+                                input=json.dumps(list(captures.cases().values())), capture_output=True, text=True, check=True).stdout
+        self.assertEqual(json.loads(answer), [f"https://github.com/{captures.REPO}/releases/download/{captures.release(c)}/{c['id']}.zip" for c in captures.cases().values()])
+        for one in systems.load().values():
+            self.assertEqual('ready' in one, captures.named(f"{one['id']} {one['core']}") in found)
 
     def test_the_wireshark_profile(self):
         for name, button in ('files', '空口'), ('files/en', 'Air interface'):
