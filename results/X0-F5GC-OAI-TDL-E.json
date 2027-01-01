@@ -1,0 +1,1 @@
+{"case":"X0-F5GC-OAI-TDL-E","state":"FAIL","started":1798785870.7472603,"seconds":37,"thirdparty":["free5GC v4.3.1","OAI 2026.w50"],"combo":{"name":"1.0.3","ran":"65732f15","phy":"af39dda","fivegc":"e3d83ae"},"size":679,"checks":[{"status":"PASS","text":"NG Setup"},{"status":"FAIL","text":"radio server"}],"problems":["the command ended with status 1"]}

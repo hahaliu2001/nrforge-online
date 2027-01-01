@@ -1,0 +1,1 @@
+{"case":"X0-F5GC-OAI-MIMO-2X2-TDL-A","state":"FAIL","started":1798784270.9437256,"seconds":37,"thirdparty":["free5GC v4.3.1","OAI 2026.w50"],"combo":{"name":"1.0.3","ran":"65732f15","phy":"af39dda","fivegc":"e3d83ae"},"size":683,"checks":[{"status":"PASS","text":"NG Setup"},{"status":"FAIL","text":"radio server"}],"problems":["the command ended with status 1"]}
