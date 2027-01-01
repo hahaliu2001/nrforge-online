@@ -1,7 +1,11 @@
-"""A system with a preset of NRForge-Lab: `System <preset> <core>: <operations>`, the title of a request. Only known words count."""
+"""A system with a preset of NRForge-Lab: `System <preset> <core>: <operations>`, the title of a request. Only known words count.
+
+A line `Changes: {...}` of the text has other values for the core, the channel and the UEs, as `./lab preset --change` takes them. Here each value
+must have the form of FIELDS; the run asks the Lab whether they fit together, before it starts anything."""
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 from functools import lru_cache
 from pathlib import Path
@@ -9,6 +13,21 @@ from pathlib import Path
 HERE = Path(__file__).parent.parent
 OPEN = (HERE / 'presets.txt').read_text().splitlines()  # `<preset> <core>`: the systems that everyone can start
 MOST = 16  # operations
+NAME, POLICY = r'([A-Za-z0-9]([A-Za-z0-9-]{0,30}[A-Za-z0-9])?)', ('not_needed', 'preferred', 'required')
+# A text with this form, a whole number in this range, or one of these values.
+FIELDS = {'core': {'mcc': r'[0-9]{3}', 'mnc': r'[0-9]{2,3}', 'tac': range(1, 1 << 24), 'sst': range(1, 256), 'dnn': NAME, 'dnn2': NAME + '?', 'ambr_dl': range(1, 10001), 'ambr_ul': range(1, 10001),
+                   'up_integrity': POLICY, 'up_ciphering': POLICY, 'inactive': (True, False)},
+          'phy': {'layers': (1, 2, 4), 'ul_layers': (1, 2), 'snr_db': range(51), 'delay_us': range(6), 'tdl': ('', 'A', 'B', 'C', 'D', 'E'), 'delay_spread_ns': range(1, 1001),
+                  'doppler_hz': range(301), 'correlation': ('none', 'low', 'medium', 'medium-a', 'high')},
+          'ue': {'msin': r'[0-9]{9,10}', 'wrong_key': (True, False)}}
+USERS = 8
+REFUSED = 'refused.json'  # in the home directory of the run: why the Lab does not start it
+ASK = '''import json, sys
+from nrlab import custom_presets
+from nrlab.config import load_local
+preset, core = sys.argv[1].split()
+print(json.dumps(custom_presets.refusals(preset, core, json.loads(sys.argv[2]), json.loads(sys.argv[3]), load_local())))
+'''
 
 
 @lru_cache(1)
@@ -30,22 +49,61 @@ def allowed(done: list[str], able: list[str]) -> list[str]:
             and not (code.startswith('handover-') and done[-1] == 'idle') and (not code.endswith('-2') or code == 'handover-2' or second != (code == 'session-2'))]
 
 
-def read(title: str) -> tuple[str, list[str]] | None:
-    """(`<preset> <core>`, the operations), if the title is exactly a request for a system that is open."""
+def fits(value: object, form: object) -> bool:
+    if isinstance(form, str):
+        return isinstance(value, str) and re.fullmatch(form, value) is not None
+    if isinstance(form, range):
+        return type(value) is int and value in form
+    return any(type(value) is type(one) and value == one for one in form)
+
+
+def changes(body: str) -> dict | None:
+    """The changes in the text of a request, {} without any; None if they are not of the form that the page writes."""
+    lines = [line.strip() for line in body.splitlines() if line.startswith('Changes:')]
+    if not lines:
+        return {}
+    try:
+        found = json.loads(lines[0].removeprefix('Changes:')) if len(lines) == 1 and len(lines[0]) < 2000 else None
+    except (ValueError, RecursionError):
+        return None
+    if not isinstance(found, dict) or set(found) - {'core', 'phy', 'ues'}:
+        return None
+    for name in {'core', 'phy'} & set(found):
+        if not isinstance(found[name], dict) or not all(key in FIELDS[name] and fits(value, FIELDS[name][key]) for key, value in found[name].items()):
+            return None
+    ues = found.get('ues', [{'msin': '0000000001', 'wrong_key': False}])
+    if not isinstance(ues, list) or not 1 <= len(ues) <= USERS or not all(isinstance(ue, dict) and set(ue) == set(FIELDS['ue']) and all(fits(ue[key], form) for key, form in FIELDS['ue'].items()) for ue in ues):
+        return None
+    return found
+
+
+def able(one: dict, changed: dict) -> list[str]:
+    """The operations of a preset with these changes: those in a second data network only if there is one."""
+    second = ['session-2'] * (not one['pair'].endswith('+oai')) + ['ping-ul-2', 'ping-dl-2']
+    found = [code for code in one['able'] if code not in second]
+    if changed.get('core', {}).get('dnn2', one['form']['core']['dnn2']):
+        found[3:3] = second  # after access and the first pings
+    return found
+
+
+def read(title: str, body: str = '') -> tuple[str, list[str], dict] | None:
+    """(`<preset> <core>`, the operations, the changes), if this is exactly a request for a system that is open."""
     name, colon, codes = title.removeprefix('System ').partition(': ')
     if not title.startswith('System ') or not colon or name not in OPEN or name not in load():
         return None
+    if (changed := changes(body)) is None:
+        return None
     done: list[str] = []
     for code in codes.split(' '):
-        if code not in allowed(done, load()[name]['able']):
+        if code not in allowed(done, able(load()[name], changed)):
             return None
         done.append(code)
-    return name, done
+    return name, done, changed
 
 
-def command(name: str, codes: list[str]) -> list[str]:
+def command(name: str, codes: list[str], changed: dict) -> list[str]:
     preset, core = name.split(' ')
-    return ['/usr/bin/python3', './lab', 'preset', preset, '--core', core, *(['--do', *codes] if codes else [])]
+    return ['/usr/bin/python3', './lab', 'preset', preset, '--core', core, *(['--do', *codes] if codes else []), *(['--change', json.dumps(changed)] if changed else [])]
 
 
 def verdict(run: Path) -> str:
@@ -58,5 +116,10 @@ def verdict(run: Path) -> str:
     return 'PASS' if data['state'] == 'DONE' and done else 'FAIL' if data['state'] in ('DONE', 'FAIL') else ''
 
 
-def start(name: str, codes: list[str], log) -> None:
-    subprocess.run(command(name, codes), cwd=Path.home() / 'lab', stdout=log, stderr=log)
+def start(name: str, codes: list[str], changed: dict, log) -> None:
+    if changed:
+        why = json.loads(subprocess.run(['/usr/bin/python3', '-c', ASK, name, json.dumps(codes), json.dumps(changed)], cwd=Path.home() / 'lab', stdout=subprocess.PIPE, stderr=log, text=True, check=True).stdout)
+        if why:
+            (Path.home() / REFUSED).write_text(json.dumps(why))
+            return
+    subprocess.run(command(name, codes, changed), cwd=Path.home() / 'lab', stdout=log, stderr=log)

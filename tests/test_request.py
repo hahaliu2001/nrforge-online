@@ -46,6 +46,50 @@ class Request(unittest.TestCase):
                 self.assertEqual(decide(title, 'a', 99, [])[0], '', title)
             self.assertEqual(systems.command(*systems.read('System SIM-FDD-20M nrforge: access idle'))[1:], ['./lab', 'preset', 'SIM-FDD-20M', '--core', 'nrforge', '--do', 'access', 'idle'])
 
+    def test_changes(self):
+        good = {'core': {'tac': 7, 'dnn2': 'ims', 'inactive': False}, 'phy': {'snr_db': 0, 'tdl': ''}, 'ues': [{'msin': '0000000001', 'wrong_key': True}]}
+        self.assertEqual(systems.changes('Press "Create".\r\n\r\nChanges: ' + json.dumps(good) + '\r\n'), good)
+        self.assertEqual(systems.changes('nothing'), {})
+        for wrong in ('', '{', '[]', '1', '{"ran": {}}', '{"core": []}', '{"core": {"typo": 1}}', '{"core": {"tac": "7"}}', '{"core": {"tac": true}}', '{"core": {"tac": 7.0}}', '{"core": {"tac": 99999999}}', '{"core": {"dnn": "a b"}}', '{"core": {"dnn": "a\\n"}}',
+                      '{"core": {"mcc": "00١"}}', '{"core": {"inactive": 1}}', '{"phy": {"kind": "real"}}', '{"phy": {"layers": 3}}', '{"phy": {"snr_db": NaN}}', '{"ues": []}', '{"ues": [{"msin": "0000000001"}]}', '{"ues": [{"msin": "0000000001", "wrong_key": false, "k": ""}]}',
+                      json.dumps({'ues': [{'msin': '0000000001', 'wrong_key': False}] * 9}), '{}\nChanges: {}', '[' * 1900):
+            self.assertIsNone(systems.changes('Changes: ' + wrong), wrong)
+        with patch('systems.OPEN', ['SIM-FDD-20M nrforge']):
+            title = 'System SIM-FDD-20M nrforge: access session-2 ping-ul-2'
+            self.assertEqual(decide(title, 'a', 99, [])[0], '')
+            self.assertEqual(decide(title, 'a', 99, [], 'Changes: {"core": {"dnn2": "ims"}}')[0], title)
+            self.assertEqual(decide('System SIM-FDD-20M nrforge: access', 'a', 99, [], 'Changes: {"core": {"x": 1}}')[0], '')
+            self.assertEqual(systems.command(*systems.read(title, 'Changes: {"core": {"dnn2": "ims"}}'))[-2:], ['--change', '{"core": {"dnn2": "ims"}}'])
+
+    def test_the_page_has_the_same_operations_and_rules_as_the_lab(self):
+        """With the checkout of the Lab beside this one, as for tools/build.py."""
+        lab = ROOT.parent / 'NRForge-Lab'
+        if not (lab / 'nrlab').is_dir():
+            self.skipTest('no Lab')
+        sys.path.insert(0, str(lab))
+        from nrlab import custom, custom_presets
+        ue = lambda n, size=10: {'msin': str(n).zfill(size), 'wrong_key': False}
+        tries = [{}, {'core': {'dnn2': 'ims'}}, {'core': {'dnn2': ''}}, {'core': {'dnn2': 'nrforge-lab'}}, {'core': {'dnn': 'a_b'}}, {'core': {'dnn': ''}}, {'core': {'mcc': '31'}}, {'core': {'mnc': '260'}}, {'core': {'mnc': '260'}, 'ues': [ue(1, 9)]},
+                 {'core': {'tac': 0}}, {'core': {'tac': 0xFFFFFE}}, {'core': {'sst': 256}}, {'core': {'ambr_dl': 0}}, {'ues': [ue(1), ue(1)]}, {'ues': [ue(n) for n in range(1, 3)]}, {'ues': [ue(n) for n in range(1, 6)]}, {'ues': [ue(n) for n in range(1, 9)]},
+                 {'core': {'up_integrity': 'required'}}, {'core': {'up_ciphering': 'required'}}, {'core': {'up_integrity': 'preferred'}}]
+        waves = [{'phy': {'layers': 2}}, {'phy': {'layers': 2, 'ul_layers': 2}, 'ues': [ue(1)]}, {'phy': {'layers': 1, 'ul_layers': 2}}, {'phy': {'snr_db': 51}}, {'phy': {'delay_us': 6}}, {'phy': {'tdl': 'A', 'doppler_hz': 301}}]
+        ask, wanted = [], []
+        for name, one in systems.load().items():
+            form = custom_presets.form(custom_presets.load()[one['id']], one['core'])
+            for other in tries + waves * bool(one['form']['phy']):
+                if one['form']['fixed']['protection'] and {'up_integrity', 'up_ciphering'} & set(other.get('core', {})) or one['form']['fixed']['network'] and {'mcc', 'mnc', 'tac', 'sst', 'dnn2'} & set(other.get('core', {})):
+                    continue  # the page does not offer it
+                made = custom_presets.changed(form, other)
+                ask.append([one, {**one['form'], 'core': made['core'], 'phy': one['form']['phy'] and one['form']['phy'] | other.get('phy', {}), 'ues': other.get('ues', one['form']['ues'])}])
+                wrong = custom.problems(made, False, False)
+                wanted.append([bool(wrong), sorted({custom_presets.code(step) for step in custom_presets.steps(made)})])
+                self.assertEqual(sorted(systems.able(one, other)), wanted[-1][1], (name, other))
+        source = (ROOT / 'web/custom.js').read_text()
+        parts = ''.join(source[source.index(a):source.index(b)] for a, b in (('function ableOf(', '// The operations that make'), ('const POLICY', 'function changes()'), ('function problems(', 'function drawFields()')))
+        answer = subprocess.run(['node', '-e', f"{parts}; console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0)).map(([one, form]) => [problems(one, form).length > 0, ableOf(one, form.core).sort()])))"], input=json.dumps(ask), capture_output=True, text=True, check=True).stdout
+        for asked, page, lab_says in zip(ask, json.loads(answer), wanted):
+            self.assertEqual(page, lab_says, (asked[0]['id'], asked[0]['core'], asked[1]))
+
     def test_the_default_operations_of_each_preset_are_allowed(self):
         for name, one in systems.load().items():
             for n, code in enumerate(one['tried']):
@@ -71,7 +115,8 @@ class Request(unittest.TestCase):
                 self.assertEqual(systems.verdict(Path(home)), wanted)
 
     def test_the_page_reads_the_chinese_result(self):
-        text = summary({'case': 'SIM-FDD-20M nrforge', 'state': 'PASS', 'seconds': 31, 'combo': {'name': '1.0.3', 'ran': 'a1', 'phy': 'b2', 'fivegc': 'c3'}, 'checks': [{'status': 'PASS', 'text': '接入'}]}, ['Connect'])
+        with patch('request.in_english', lambda texts: ['Connect']):
+            text = summary({'case': 'SIM-FDD-20M nrforge', 'state': 'PASS', 'seconds': 31, 'combo': {'name': '1.0.3', 'ran': 'a1', 'phy': 'b2', 'fivegc': 'c3'}, 'checks': [{'status': 'PASS', 'text': '接入'}]})
         source = (ROOT / 'web/online.js').read_text()
         function = source[source.index('  function read(text)'):source.index('  async function answer')]
         answer = subprocess.run(['node', '-e', f'const REPO = "x"; {function}; console.log(JSON.stringify(read(process.argv[1]).checks))', text], capture_output=True, text=True, check=True).stdout

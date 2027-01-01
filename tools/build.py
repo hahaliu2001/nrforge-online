@@ -102,10 +102,29 @@ def again(archive) -> bytes:
     return file.getvalue()
 
 
+def choices(one: dict) -> dict:
+    """What the visitor can change, with the values of the preset; `fixed`: what the preset decides about it."""
+    from nrlab import custom_parts
+    form, own = one['form'], custom_parts.own(one['form'])
+    wave, offered = own and form['phy']['kind'] == 'real', None if own else custom_parts.PAIRS[custom_parts.pair(form)]
+    return {'core': form['core'], 'phy': {k: v for k, v in form['phy'].items() if k != 'kind'} if wave else None, 'ues': [{k: ue[k] for k in ('msin', 'wrong_key')} for ue in form['ues']],
+            'fixed': {'network': not own and not offered['network'], 'protection': not own or one['core'] == 'free5gc', 'inactive': not (one['core'] == 'nrforge' and (own or one['pair'] == 'ocudu+nrforge')),
+                      'integrity': own and bool(form['ran']['integrity_algorithms']), 'ciphering': own and form['ran']['ciphering_algorithms'] not in ('', 'nea0')}}
+
+
+def most(one: dict) -> int:
+    """UEs: as problems() of custom_phy.py and custom_parts.py."""
+    from nrlab import custom, custom_parts, custom_phy
+    form = one['form']
+    if not custom_parts.own(form):
+        return custom_parts.PAIRS[custom_parts.pair(form)]['ues']
+    return custom.USERS if form['phy']['kind'] != 'real' else custom_phy.UES if form['ran']['cells'] == 'one' else 1
+
+
 def presets() -> list[dict]:
     from nrlab import custom_parts, custom_presets
     return [{k: one[k] for k in ('id', 'core', 'pair', 'name', 'note')}
-            | {'real': one['pair'] in ('ocudu+nrforge', 'oai+nrforge') or one['form']['phy']['kind'] == 'real', 'ues': len(one['form']['ues']), 'thirdparty': custom_parts.products(one['form']),
+            | {'real': one['pair'] in ('ocudu+nrforge', 'oai+nrforge') or one['form']['phy']['kind'] == 'real', 'form': choices(one), 'most': most(one), 'thirdparty': custom_parts.products(one['form']),
                'tried': (tried := [custom_presets.code(step) for step in custom_presets.steps(one['form'])]), 'able': list(dict.fromkeys(tried)), 'open': f"{one['id']} {one['core']}" in systems.OPEN}
             for one in custom_presets.offer()]
 

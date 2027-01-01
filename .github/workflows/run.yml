@@ -10,6 +10,9 @@ on:
       case:
         description: A case of open.txt, or the title of a request for a system
         required: true
+      changes:
+        description: 'For a system: `Changes: {...}`, as in a request'
+        default: ''
 permissions: {}
 jobs:
   accept:
@@ -21,12 +24,14 @@ jobs:
       issues: write
     outputs:
       case: ${{ steps.accept.outputs.case }}
+      changes: ${{ steps.accept.outputs.changes }}
     steps:
       - uses: actions/checkout@v7
       - id: accept
         env:
           GH_TOKEN: ${{ github.token }}
           TITLE: ${{ github.event.issue.title }}
+          BODY: ${{ github.event.issue.body }}
           NUMBER: ${{ github.event.issue.number }}
           USER_LOGIN: ${{ github.event.issue.user.login }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -38,6 +43,9 @@ jobs:
     timeout-minutes: 60  # a few minutes, unless third-party software has to be built
     permissions:
       contents: read
+    env:
+      CASE: ${{ needs.accept.outputs.case || inputs.case }}
+      CHANGES: ${{ needs.accept.outputs.changes || inputs.changes }}
     outputs:
       state: ${{ steps.result.outputs.state }}
       text: ${{ steps.result.outputs.text }}
@@ -45,25 +53,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: products
-        env:
-          CASE: ${{ needs.accept.outputs.case || inputs.case }}
         run: python3 tools/request.py products
       - uses: ./.github/actions/lab
         with:
           token: ${{ secrets.RELEASES_TOKEN }}
           products: ${{ steps.products.outputs.products }}
       - name: Run the test
-        env:
-          CASE: ${{ needs.accept.outputs.case || inputs.case }}
         run: |
           python3 tools/request.py start
-          sudo chown -R "$USER" ~/nrforge-lab/runs  # a case with free5GC runs as root
+          [ ! -d ~/nrforge-lab/runs ] || sudo chown -R "$USER" ~/nrforge-lab/runs  # a case with free5GC runs as root
       - id: result
-        env:
-          CASE: ${{ needs.accept.outputs.case || inputs.case }}
         run: python3 tools/request.py result
       - id: capture
-        if: always() && steps.result.outcome == 'success'
+        if: always() && steps.result.outcome == 'success' && steps.result.outputs.state != 'REFUSED'
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:

@@ -3,7 +3,7 @@
 // an issue with the label `run` is a run, and a comment of the bot below it has the result. Text of an issue is only ever shown as text.
 (() => {
   const BASE = '/nrforge-online', REPO = 'hahaliu2001/nrforge-online', API = `https://api.github.com/repos/${REPO}/issues`;
-  const EVERY = 120000, KEPT = 'nrforge-online-runs', ASKED = 'nrforge-online-asked', BOT = 'github-actions[bot]', real = window.fetch.bind(window);  // GitHub answers 60 questions an hour without an account
+  const EVERY = 180000, KEPT = 'nrforge-online-runs', ASKED = 'nrforge-online-asked', BOT = 'github-actions[bot]', real = window.fetch.bind(window);  // GitHub answers 60 questions an hour without an account
   let fixed = null, issues = [], asked = 0, message = '';
   const results = new Map();  // of the runs that have ended
 
@@ -17,11 +17,11 @@
   async function look() {
     const old = kept();  // another page of this site has just asked
     if (old.asked > asked) ({asked, issues} = old);
-    const soon = Date.now() - Number(localStorage.getItem(ASKED)) < 600000;  // this visitor waits for a result
-    if (Date.now() - asked < (soon ? 40000 : EVERY)) return;
+    const waits = Date.now() - Number(localStorage.getItem(ASKED));  // of this visitor for a result: most come between 1 and 5 minutes
+    if (Date.now() - asked < (waits < 300000 ? 14000 : waits < 900000 ? 40000 : EVERY)) return;
     asked = Date.now();
     try {
-      issues = (await github(`${API}?state=all&labels=run&per_page=100`)).map(i => ({number: i.number, title: i.title, state: i.state, labels: i.labels.map(l => l.name), created: i.created_at, closed: i.closed_at}));
+      issues = (await github(`${API}?state=all&labels=run&per_page=100`)).map(i => ({number: i.number, title: i.title, ...(i.title.startsWith('System ') ? {body: (i.body || '').slice(0, 2500)} : {}), state: i.state, labels: i.labels.map(l => l.name), created: i.created_at, closed: i.closed_at}));
       message = '';
     } catch (problem) { message = problem instanceof TypeError ? '读不到 GitHub 上的结果，请稍后再试' : problem.message; }
     sessionStorage.setItem(KEPT, JSON.stringify({asked, issues}));
@@ -39,7 +39,9 @@
 
   function system(i) {
     const [, id, core, codes] = /^System (\S+) (\S+): (.+)$/.exec(i.title) || [], preset = fixed.presets.find(p => p.id === id && p.core === core);
-    return preset ? {...base(i), preset, codes: codes.split(' ')} : null;
+    let changes = null;
+    try { changes = JSON.parse(/^Changes: (.+)$/m.exec(i.body)?.[1] ?? 'null'); } catch { /* not by the page */ }
+    return preset ? {...base(i), preset, codes: codes.split(' '), changes} : null;
   }
 
   function read(text) {  // what tools/request.py writes; of a system also in Chinese, which the page translates itself
@@ -85,5 +87,5 @@
       return {ok: false, json: async () => ({error: problem.message})};
     }
   };
-  globalThis.ONLINE = {extra: c => 60 + 90 * c.thirdparty.length, wireshark: english => `${BASE}/files/${english ? 'en/' : ''}nrforge-wireshark.zip`, limit: 10, system: title => `https://github.com/${REPO}/issues/new?${new URLSearchParams({title, body: 'Press "Create" to start this system. The result is posted here and on the page.'})}`, request: c => `https://github.com/${REPO}/issues/new?${new URLSearchParams({title: `Run ${c.id}`, body: `Press "Create" to run ${c.id}. The result is posted here and on the page.`})}`};
+  globalThis.ONLINE = {extra: c => 60 + 90 * c.thirdparty.length, wireshark: english => `${BASE}/files/${english ? 'en/' : ''}nrforge-wireshark.zip`, limit: 10, system: (title, more) => `https://github.com/${REPO}/issues/new?${new URLSearchParams({title, body: `Press "Create" to start this system. The result is posted here and on the page.${more ? `\n\n${more}` : ''}`})}`, request: c => `https://github.com/${REPO}/issues/new?${new URLSearchParams({title: `Run ${c.id}`, body: `Press "Create" to run ${c.id}. The result is posted here and on the page.`})}`};
 })();

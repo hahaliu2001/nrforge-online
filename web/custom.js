@@ -2,7 +2,7 @@
 // A system with a preset: the visitor chooses it and the operations, GitHub runs them. Text goes in with textContent only.
 const $ = id => document.getElementById(id);
 const MOST = 16;  // operations, as in tools/systems.py
-let state = null, picked = null, codes = [], open = location.hash.slice(1), detail = null;
+let state = null, picked = null, form = null, codes = [], open = location.hash.slice(1), detail = null;
 
 function el(tag, attributes = {}, ...children) {
   const node = document.createElement(tag);
@@ -30,6 +30,13 @@ function systemName(one) {
   return `${names[gnb][0]} + ${names[ue][1]}${ue !== 'nrforge' ? '' : one.real ? ' (PHY)' : ' (sim)'}`;
 }
 
+// The operations of the preset with these changes, as able() in tools/systems.py.
+function ableOf(one, core) {
+  const second = [...(one.pair.endsWith('+oai') ? [] : ['session-2']), 'ping-ul-2', 'ping-dl-2'], found = one.able.filter(code => !second.includes(code));
+  if (core.dnn2) found.splice(3, 0, ...second);
+  return found;
+}
+
 // The operations that make sense next: the same rules as allowed() in tools/systems.py, which has the last word.
 function allowed(done, able) {
   if (!done.length) return ['access'];
@@ -43,11 +50,14 @@ function allowed(done, able) {
 function pick(like) {  // the preset that differs least from this one
   const here = state.presets.filter(one => one.core === like.core);
   picked = [one => one.id === like.id && system(one) === like.system, one => one.id === like.id, one => system(one) === like.system, () => true].map(same => here.find(same)).find(Boolean) || state.presets[0];
+  form = structuredClone(picked.form);
   codes = [...picked.tried];
-  draw();
+  drawPresets();
+  drawFields();
+  drawOperations();
 }
 
-function draw() {
+function drawPresets() {
   if (!picked) return $('presets').replaceChildren(el('p', {}, '现在没有可以在网上启动的系统。'));
   const unique = (list, key) => list.filter((one, i) => list.findIndex(other => key(other) === key(one)) === i);
   const here = state.presets.filter(one => one.core === picked.core), cells = here.filter(one => system(one) === system(picked));
@@ -56,33 +66,128 @@ function draw() {
     pick({core: one.core, id: label === '5GC（核心网）' ? picked.id : one.id, system: label === '5GC（核心网）' ? system(picked) : system(one)});
     $('presets').querySelector(`[data-preset="${label}"]`).focus();
   }}, ...options.map(one => el('option', {selected: value(one) === value(picked)}, name(one)))));
-  const change = (list, next) => { codes = list; draw(); ($('presets').querySelector(next) || $('presets').querySelector('.start-it')).focus(); };
-  const next = allowed(codes, picked.able), minutes = Math.ceil((90 + 90 * picked.thirdparty.length + codes.length * (picked.real ? 20 : 5)) / 60);
   $('presets').replaceChildren(el('h3', {}, '系统'),
     el('div', {class: 'fields'}, select('5GC（核心网）', unique(state.presets, one => one.core), one => one.core, one => CORES[one.core]),
       select('RAN（基站）+ UE（终端）', unique(here, system), system, systemName), select('小区配置', cells, one => one.id, one => one.name)),
-    el('p', {class: 'about'}, picked.note, ' ', el('span', {class: 'quiet'}, `${picked.ues} 个终端。`)),
-    el('h4', {}, `操作：${codes.length} 个，最多 ${MOST} 个`),
+    el('p', {class: 'about'}, picked.note, ' ', el('span', {class: 'quiet'}, `${picked.form.ues.length} 个终端。`)));
+}
+
+// What differs from the preset goes into the text of the request. The names of the fields are also those of a request that is shown.
+const POLICY = [['not_needed', '不要求'], ['preferred', '尽量'], ['required', '必须']];
+const TDL = [['', '没有'], ['A', 'TDL-A（没有直射径）'], ['B', 'TDL-B（没有直射径）'], ['C', 'TDL-C（没有直射径）'], ['D', 'TDL-D（有直射径）'], ['E', 'TDL-E（有直射径）']];
+const FIELDS = {
+  phy: {layers: '天线（基站 × 终端）', ul_layers: '上行最多层数', snr_db: '信噪比（dB）', delay_us: '传播时延（µs）', tdl: '多径衰落', delay_spread_ns: '时延扩展（ns）', doppler_hz: '最大多普勒频移（Hz）', correlation: '天线相关性'},
+  core: {mcc: 'MCC', mnc: 'MNC', tac: 'TAC', sst: '切片 SST', dnn: '数据网（DNN）', dnn2: '第二个数据网', ambr_dl: '下行会话速率上限（Mbit/s）', ambr_ul: '上行会话速率上限（Mbit/s）', up_integrity: '用户数据完整性保护', up_ciphering: '用户数据加密', inactive: '终端没有数据约 10 秒后'}};
+const NAMED = {layers: [[1, '1 × 1'], [2, '2 × 2，下行最多 2 层'], [4, '4 × 4，下行最多 4 层']], ul_layers: [[1, '1 层'], [2, '2 层']], tdl: TDL, correlation: [['none', '没有'], ['low', '低'], ['medium', '中'], ['medium-a', '中 A'], ['high', '高']],
+  up_integrity: POLICY, up_ciphering: POLICY, inactive: [[true, '进入 RRC_INACTIVE'], [false, '进入 RRC_IDLE']]};
+const RANGES = {tac: [1, 16777215], sst: [1, 255], ambr_dl: [1, 10000], ambr_ul: [1, 10000], snr_db: [0, 50], delay_us: [0, 5], delay_spread_ns: [1, 1000], doppler_hz: [0, 300]};
+const HINTS = {mcc: '3 位数字', mnc: '2 或 3 位数字', tac: '1 到 16777215', sst: '1 是 eMBB', dnn2: '留空就没有', snr_db: '约值；33 很好，低于 10 可能接入不了', delay_us: '单程；1 µs 约 300 米', doppler_hz: '越大变化越快'};
+
+function changes() {
+  const found = {};
+  for (const part of ['core', 'phy']) {
+    const other = Object.entries(form[part] || {}).filter(([key, value]) => value !== picked.form[part][key]);
+    if (other.length) found[part] = Object.fromEntries(other);
+  }
+  if (JSON.stringify(form.ues) !== JSON.stringify(picked.form.ues)) found.ues = form.ues;
+  return found;
+}
+
+// What can not start: the form of each value, and the rules of the Lab between them. The Lab checks everything again before the start.
+function problems(one, form) {
+  const {core, phy, ues} = form, fixed = one.form.fixed, found = [], name = /^[A-Za-z0-9]([A-Za-z0-9-]{0,30}[A-Za-z0-9])?$/;
+  if (!/^[0-9]{3}$/.test(core.mcc)) found.push('MCC 要 3 位数字');
+  if (!/^[0-9]{2,3}$/.test(core.mnc)) found.push('MNC 要 2 或 3 位数字');
+  for (const [key, [low, high]] of Object.entries(RANGES)) {
+    const value = core[key] ?? phy?.[key];
+    if (value !== undefined && !(Number.isInteger(value) && value >= low && value <= high)) found.push(`${FIELDS.core[key] || FIELDS.phy[key]} 要在 ${low} 到 ${high} 之间`);
+  }
+  if (core.tac === 0xFFFFFE) found.push('TAC 不能是 16777214');
+  if (!name.test(core.dnn) || core.dnn2 && !name.test(core.dnn2)) found.push('数据网名称只能用字母、数字和连字符，最多 32 个字符');
+  if (core.dnn === core.dnn2) found.push('两个数据网的名称相同');
+  if (!ues.every(ue => /^[0-9]+$/.test(ue.msin) && (core.mcc + core.mnc + ue.msin).length === 15)) found.push(`IMSI 一共要 15 位：MNC 是 ${core.mnc.length} 位时，后半段要 ${12 - core.mnc.length} 位`);
+  if (new Set(ues.map(ue => ue.msin)).size < ues.length) found.push('两个终端的 IMSI 相同');
+  if (ues.length > one.most) found.push(`这个系统最多 ${one.most} 个终端`);
+  if (!fixed.protection && [core.up_integrity, core.up_ciphering].includes('required') && !fixed.integrity) found.push('这个预设的基站没有打开空口完整性保护，所以核心网不能要求保护用户数据；请选“加密和完整性保护”的预设');
+  else if (!fixed.protection && core.up_ciphering === 'required' && !fixed.ciphering) found.push('这个预设的基站没有打开空口加密，所以核心网不能要求加密用户数据');
+  if (phy?.layers > 1 && ues.length > 1) found.push('MIMO 只能有 1 个终端');
+  if (phy?.ul_layers > 1 && phy.layers === 1) found.push('上行 2 层要先选 2×2 或 4×4 天线');
+  return found;
+}
+
+function drawFields() {
+  $('changes').hidden = !picked;
+  if (!picked) return;
+  const {core, phy, ues} = form, fixed = picked.form.fixed, again = (redraw, key) => { if (redraw) { drawFields(); $('fields').querySelector(`[data-key="${key}"]`)?.focus(); } drawOperations(); };
+  const input = (part, key, redraw = false) => {
+    const off = part === 'core' && fixed.network && ['mcc', 'mnc', 'tac', 'sst', 'dnn2'].includes(key), values = form[part];
+    const field = NAMED[key] ? el('select', {'data-key': key, disabled: off, onchange: e => { values[key] = NAMED[key][e.target.selectedIndex][0]; if (key === 'layers' && values.layers === 1) values.ul_layers = 1; again(redraw, key); }}, ...NAMED[key].map(([value, text]) => el('option', {selected: value === values[key], disabled: key === 'ul_layers' && value > 1 && phy.layers === 1}, text)))
+      : RANGES[key] ? el('input', {'data-key': key, type: 'number', step: 1, min: RANGES[key][0], max: RANGES[key][1], disabled: off, oninput: e => { values[key] = e.target.value === '' ? null : Number(e.target.value); again(); }})
+      : el('input', {'data-key': key, maxlength: key.startsWith('m') ? 3 : 32, disabled: off, oninput: e => { values[key] = e.target.value.trim(); again(); }, onchange: () => again(redraw, '')});
+    if (!NAMED[key]) field.value = values[key] ?? '';
+    return el('label', {class: 'field'}, el('span', {}, FIELDS[part][key]), field, off || HINTS[key] ? el('span', {class: 'quiet'}, off ? '这个组合不能改' : HINTS[key]) : null);
+  };
+  const room = Math.max(0, 15 - core.mcc.length - core.mnc.length), next = () => { const used = new Set(ues.map(u => Number(u.msin))); let n = 1; while (used.has(n)) n++; return String(n).padStart(room, '0'); };
+  const row = (u, i) => {
+    const imsi = el('input', {maxlength: 10, inputmode: 'numeric', oninput: e => { u.msin = e.target.value.trim(); again(); }});
+    imsi.value = u.msin;
+    const wrong = el('input', {type: 'checkbox', checked: u.wrong_key, onchange: e => { u.wrong_key = e.target.checked; again(); }});
+    return el('div', {class: 'one-ue'}, el('strong', {}, `UE${i + 1}`), el('label', {class: 'field'}, el('span', {}, `IMSI：${core.mcc}${core.mnc} 后面的 ${room} 位`), imsi), el('label', {class: 'inline'}, wrong, ' 终端里的密钥是错的'),
+      el('button', {type: 'button', class: 'button', disabled: ues.length === 1, onclick: () => { ues.splice(i, 1); again(true, 'add'); }}, '删除'));
+  };
+  $('fields').replaceChildren(...[el('p', {class: 'quiet'}, '改过的配置没有实际跑过，可能失败。频段、带宽和小区由预设决定。'),
+    phy ? el('h4', {}, '信道和天线') : null, phy ? el('div', {class: 'fields'}, input('phy', 'layers', true), input('phy', 'ul_layers'), input('phy', 'snr_db'), input('phy', 'delay_us'), input('phy', 'tdl', true),
+      ...(phy.tdl ? [input('phy', 'delay_spread_ns'), input('phy', 'doppler_hz')] : []), phy.tdl && phy.layers > 1 ? input('phy', 'correlation') : null) : el('p', {class: 'quiet'}, '信道和天线只有 NRForge-RAN + NRForge-UE (PHY) 可以改。'),
+    el('h4', {}, '核心网参数'), el('div', {class: 'fields'}, input('core', 'mcc', true), input('core', 'mnc', true), ...['tac', 'sst', 'dnn', 'dnn2', 'ambr_dl', 'ambr_ul'].map(key => input('core', key)),
+      ...(fixed.protection ? [] : [input('core', 'up_integrity'), input('core', 'up_ciphering')]), fixed.inactive ? null : input('core', 'inactive')),
+    el('h4', {}, '终端列表'), ...ues.map(row), el('div', {class: 'actions'}, el('button', {type: 'button', class: 'button', 'data-key': 'add', disabled: ues.length >= picked.most, onclick: () => { ues.push({msin: next(), wrong_key: false}); again(true, 'add'); }}, '添加终端'),
+      el('button', {type: 'button', class: 'button', onclick: () => { form = structuredClone(picked.form); again(true, 'add'); }}, '恢复预设的配置')),
+    el('p', {class: 'quiet'}, `最多 ${picked.most} 个终端。申请是公开的，所以这里不能填密钥，一律用内置的测试密钥。密钥错的终端会被核心网拒绝，接入显示失败是正常的。`)].filter(Boolean));
+}
+
+function words(other) {  // of changes, also those of a request: a stranger has written it, so only known fields are shown
+  const found = [];
+  for (const part of ['phy', 'core']) for (const [key, value] of Object.entries(other?.[part] || {})) if (Object.hasOwn(FIELDS[part], key)) found.push([FIELDS[part][key], NAMED[key]?.find(([v]) => v === value)?.[1] ?? (value === '' ? '没有' : String(value).slice(0, 40))]);
+  if (Array.isArray(other?.ues)) found.push(['终端个数', String(other.ues.length)], ...other.ues.slice(0, 8).filter(ue => ue?.wrong_key === true).map(ue => ['密钥错的终端', String(ue.msin).slice(0, 10)]));
+  return el('ul', {class: 'chosen plain'}, ...found.map(([name, value]) => el('li', {}, el('span', {class: 'quiet'}, name), ' ', el('span', {}, value))));
+}
+
+function drawOperations() {
+  $('operations').hidden = !picked;
+  if (!picked) return;
+  const able = ableOf(picked, form.core), kept = [];
+  for (const code of codes) if (allowed(kept, able).includes(code)) kept.push(code);  // without a second data network there is no session 2
+  codes = kept;
+  const change = (list, next) => { codes = list; drawOperations(); ($('operations').querySelector(next) || $('operations').querySelector('.button.main')).focus(); };
+  const next = allowed(codes, able), minutes = Math.ceil((90 + 90 * picked.thirdparty.length + codes.length * (picked.real ? 20 : 5)) / 60), other = changes(), wrong = problems(picked, form);
+  const body = Object.keys(other).length ? `Changes: ${JSON.stringify(other)}` : '';
+  $('operations').replaceChildren(...[el('h3', {}, `操作：${codes.length} 个，最多 ${MOST} 个`),
     el('ol', {class: 'chosen'}, ...codes.map(code => el('li', {}, LABELS[code]))),
-    el('div', {class: 'actions'}, el('button', {type: 'button', class: 'button', id: 'less', disabled: codes.length < 2, onclick: () => change(codes.slice(0, -1), '#less')}, '去掉最后一个'),
+    el('div', {class: 'actions'}, el('button', {type: 'button', class: 'button', id: 'less', disabled: codes.length < 2, onclick: () => change(codes.slice(0, -1), '#less:enabled')}, '去掉最后一个'),
       el('button', {type: 'button', class: 'button', id: 'clear', disabled: codes.length < 2, onclick: () => change(['access'], '[data-code]:enabled')}, '只留接入'),
       el('button', {type: 'button', class: 'button', id: 'usual', onclick: () => change([...picked.tried], '#usual')}, '恢复默认操作')),
     el('h4', {}, '在后面加一个操作'),
-    el('div', {class: 'actions'}, ...picked.able.filter(code => code !== 'access').map(code => el('button', {type: 'button', class: 'button', 'data-code': code, disabled: !next.includes(code), title: next.includes(code) || codes.length >= MOST ? '' : code === 'page' ? '请先加“等待进入空闲”' : '现在不能做这个操作',
+    el('div', {class: 'actions'}, ...able.filter(code => code !== 'access').map(code => el('button', {type: 'button', class: 'button', 'data-code': code, disabled: !next.includes(code), title: next.includes(code) || codes.length >= MOST ? '' : code === 'page' ? '请先加“等待进入空闲”' : '现在不能做这个操作',
       onclick: () => change([...codes, code], `[data-code="${code}"]:enabled`)}, LABELS[code]))),
-    el('div', {class: 'actions'}, el('a', {class: 'button main start-it', href: ONLINE.system(`System ${picked.id} ${picked.core}: ${codes.join(' ')}`), target: '_blank', rel: 'noopener'}, '启动系统')),
+    body ? el('h4', {}, '改过的配置') : null, body ? words(other) : null,
+    wrong.length ? el('div', {role: 'alert'}, el('strong', {class: 'FAIL'}, '现在的配置不能启动：'), el('ul', {}, ...wrong.map(text => el('li', {}, text)))) : null,
+    el('div', {class: 'actions'}, wrong.length ? el('button', {type: 'button', class: 'button main', disabled: true}, '启动系统') : el('a', {class: 'button main', href: ONLINE.system(`System ${picked.id} ${picked.core}: ${codes.join(' ')}`, body), target: '_blank', rel: 'noopener'}, '启动系统')),
     el('p', {}, '会打开 GitHub 上一个填好的申请：登录后按“Create”就开始运行。'),
-    el('p', {class: 'quiet'}, `约 ${minutes} 分钟后在这里看到结果。申请和结果都是公开的；每人同时只能运行一个，24 小时内最多 ${ONLINE.limit} 个。`));
+    el('p', {class: 'quiet'}, `约 ${minutes} 分钟后在这里看到结果。申请和结果都是公开的；每人同时只能运行一个，24 小时内最多 ${ONLINE.limit} 个。`)].filter(Boolean));
 }
 
 const badge = one => el('span', {class: `state ${one.state.replace(' ', '-')}`}, STATES[one.state]);
 const title = one => `${CORES[one.preset.core]} · ${systemName(one.preset)} · ${one.preset.name}`;
 const when = one => new Date(one.started * 1000).toLocaleString(LOCALE, {hour12: false, month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit'});
+let shown = '';
 function show() {
+  const key = JSON.stringify([state, detail]);
+  if (key === shown) return;  // a list keeps its place while it is read
+  shown = key;
   $('machine').textContent = `测试在 GitHub 的电脑上运行 · 版本组合 ${state.combo.name}`;
   $('message').hidden = !state.message;
   $('message').textContent = state.message;
-  $('runs').replaceChildren(el('h3', {}, '最近的系统'), state.runs.length ? el('ul', {class: 'checks'}, ...state.runs.map(one => el('li', {}, badge(one), el('span', {}, el('a', {href: `#${one.id}`}, title(one)), el('span', {class: 'quiet'}, ` ${when(one)}`))))) : el('p', {class: 'quiet'}, '还没有人启动过系统。'));
+  $('runs').replaceChildren(el('h3', {}, '最近的系统'), state.runs.length ? el('ul', {class: 'checks'}, ...state.runs.map(one => el('li', {}, badge(one), el('span', {}, el('a', {href: `#${one.id}`}, title(one)), el('span', {class: 'quiet'}, ` ${when(one)}${one.changes ? ' · 改过配置' : ''}`))))) : el('p', {class: 'quiet'}, '还没有人启动过系统。'));
   $('result').hidden = !detail;
   if (!detail) return;
   const steps = detail.checks.filter(c => c.status !== 'INFO');
@@ -92,7 +197,8 @@ function show() {
     el('div', {class: 'actions'}, detail.capture ? el('a', {class: 'button main', href: detail.capture, target: '_blank', rel: 'noopener'}, '下载 pcap') : null,
       detail.capture ? el('a', {class: 'button', href: ONLINE.wireshark(ENGLISH)}, 'Wireshark 配置') : null, el('a', {class: 'button', href: detail.link, target: '_blank', rel: 'noopener'}, '在 GitHub 上看')),
     detail.capture ? el('p', {class: 'quiet'}, '下载 pcap 要先登录 GitHub；pcap 在运行后保存 30 天。') : null,
-    el('h4', {}, steps.length ? '操作和结果' : '操作'),
+    detail.changes ? el('h4', {}, '改过的配置') : null, detail.changes ? words(detail.changes) : null,
+    el('h4', {}, !steps.length ? '操作' : detail.state === 'NOT RUN' ? '没有启动的原因' : '操作和结果'),
     steps.length ? el('ul', {class: 'checks'}, ...steps.map(c => el('li', {}, el('span', {class: `state ${c.status}`}, STATES[c.status]), el('span', {}, c.text)))) : el('ol', {class: 'chosen'}, ...detail.codes.map(code => el('li', {}, LABELS[code] || code)))].filter(Boolean));
 }
 
@@ -112,4 +218,5 @@ async function refresh() {
 }
 addEventListener('hashchange', async () => { open = location.hash.slice(1); await refresh(); if (detail) $('result').scrollIntoView({block: 'start'}); });
 refresh();
-setInterval(() => { if (!document.hidden) refresh(); }, 20000);
+setInterval(() => { if (!document.hidden) refresh(); }, 5000);  // GitHub is asked less often: look() in online.js
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });

@@ -24,3 +24,26 @@ Ping 上行（会话 2）	Ping uplink (session 2)
 Ping 下行（会话 2）	Ping downlink (session 2)
 运行中	Running
 没有运行	Not run
+选择系统	Choose a system
+要做的操作	Operations to do
+修改配置	Change the configuration
+改过的配置	Changed values
+改过配置	changed
+改过的配置没有实际跑过，可能失败。频段、带宽和小区由预设决定。	A changed configuration was not tried and can fail. Band, bandwidth and cells are those of the preset.
+信道和天线只有 NRForge-RAN + NRForge-UE (PHY) 可以改。	The channel and the antennas can be changed only with NRForge-RAN + NRForge-UE (PHY).
+恢复预设的配置	Back to the preset
+最多 {} 个终端。申请是公开的，所以这里不能填密钥，一律用内置的测试密钥。密钥错的终端会被核心网拒绝，接入显示失败是正常的。	Up to {0} {0:UE|UEs}. Requests are public, so no keys can be entered here; the built-in test keys are used. The core rejects a UE with a wrong key: that Connect fails is expected then.
+密钥错的终端	UE with a wrong key
+没有启动的原因	Why it was not started
+{} 要在 {} 到 {} 之间	{0} must be from {1} to {2}
+TAC 不能是 16777214	TAC can not be 16777214
+数据网名称只能用字母、数字和连字符，最多 32 个字符	The name of a data network has only letters, digits and hyphens, up to 32 characters
+这个系统最多 {} 个终端	This system has up to {0} {0:UE|UEs}
+这个预设的基站没有打开空口完整性保护，所以核心网不能要求保护用户数据；请选“加密和完整性保护”的预设	The gNB of this preset has no integrity protection on the air interface, so the core can not require protection of user data; choose the preset with ciphering and integrity protection
+这个预设的基站没有打开空口加密，所以核心网不能要求加密用户数据	The gNB of this preset does not cipher the air interface, so the core can not require ciphering of user data
+终端里的密钥是错的	The key in the UE is wrong
+{} 个	{0}
+ · 改过配置	 · changed
+核心网参数	Core network
+终端列表	UEs
+终端个数	Number of UEs

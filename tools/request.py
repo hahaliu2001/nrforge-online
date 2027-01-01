@@ -26,11 +26,11 @@ if server.ciphered(Path(sys.argv[1])):
 '''
 
 
-def decide(title: str, user: str, number: int, earlier: list[dict]) -> tuple[str, str]:
+def decide(title: str, user: str, number: int, earlier: list[dict], body: str = '') -> tuple[str, str]:
     """(case, '') or ('', why not). `earlier`: the accepted requests of the last 24 hours."""
-    case = title if systems.read(title) else title.removeprefix('Run ')
-    if case != title and case not in OPEN or case == title and not systems.read(title):
-        return '', 'There is no such test. Please start it from [the page](https://hahaliu2001.github.io/nrforge-online/), which fills in the title, and do not change it.'
+    case = title if systems.read(title, body) else title.removeprefix('Run ')
+    if case != title and case not in OPEN or case == title and not systems.read(title, body):
+        return '', 'There is no such test. Please start it from [the page](https://hahaliu2001.github.io/nrforge-online/), which fills in the request, and do not change it.'
     earlier = [i for i in earlier if i['number'] != number]
     mine = [i for i in earlier if i['user'] == user]
     if any(i['state'] == 'open' for i in mine):
@@ -57,7 +57,7 @@ def accept() -> None:
     since = f'{now - timedelta(days=1):%Y-%m-%dT%H:%M:%SZ}'
     lines = gh('api', '--paginate', f'repos/{repo}/issues?state=all&labels={LABEL}&since={since}&per_page=100', '--jq',
                f'.[] | select(.created_at > "{since}") | {{number, state, user: .user.login}} | @json').splitlines()
-    case, why = decide(env['TITLE'], user, number, [json.loads(line) for line in lines])
+    case, why = decide(env['TITLE'], user, number, [json.loads(line) for line in lines], env.get('BODY', ''))
     if why:
         comment(repo, number, why)
         gh('issue', 'close', str(number), '--repo', repo, '--reason', 'not planned')
@@ -66,28 +66,44 @@ def accept() -> None:
         comment(repo, number, f"**{case}** is starting on a machine of its own. The result will appear here and on the page. "
                               f"[Progress]({env['RUN_URL']})")
     with open(env['GITHUB_OUTPUT'], 'a') as out:
-        out.write(f'case={case}\n')
+        out.write(f"case={case}\nchanges={'Changes: ' + json.dumps(systems.changes(env.get('BODY', ''))) if case.startswith('System ') else ''}\n")
 
 
-def summary(run: dict, english: list[str] | None = None) -> str:
-    """The result of a run for everyone: the verdict, the time and the checks. `english`: their texts in English; the page reads the Chinese ones."""
+def in_english(texts: list[str]) -> list[str]:
+    """As the Lab translates them; unchanged without the Lab."""
+    translate = 'import json, sys; from nrlab.language import in_english; print(json.dumps([in_english(t) for t in json.load(sys.stdin)]))'
+    lab = Path.home() / 'lab'
+    done = lab.is_dir() and subprocess.run(['/usr/bin/python3', '-c', translate], cwd=lab, input=json.dumps(texts), capture_output=True, text=True)
+    return json.loads(done.stdout) if done and done.returncode == 0 else texts
+
+
+def blocks(checks: list[dict]) -> str:
+    """The checks in English, and as they are if that is different: the page reads these and translates them itself."""
+    def block(title: str, texts: list[str]) -> str:
+        lines = [re.sub(r'/(home|tmp)/\S+', '<path>', f"{c['status']}  {' '.join(text.split())}"[:300]).replace('```', "'''") for c, text in zip(checks, texts)]
+        return f'<details><summary>{title}</summary>\n\n```\n' + '\n'.join(lines) + '\n```\n\n</details>\n'
+    checks = checks[:150]
+    own = [c['text'] for c in checks]
+    english = in_english(own)
+    return block('All checks', english) + (block('中文', own) if english != own else '')
+
+
+def summary(run: dict) -> str:
+    """The result of a run for everyone: the verdict, the time and the checks."""
     checks, combo = run.get('checks', []), run['combo']
     others = ''.join(f', {name}' for name in run.get('thirdparty', []))
     passed = sum(c['status'] == 'PASS' for c in checks)
-    def block(title: str, texts: list[str]) -> str:
-        lines = [re.sub(r'/(home|tmp)/\S+', '<path>', f"{c['status']}  {' '.join(text.split())}"[:300]).replace('```', "'''") for c, text in zip(checks[:150], texts)]
-        return f'<details><summary>{title}</summary>\n\n```\n' + '\n'.join(lines) + '\n```\n\n</details>\n'
-    own = [c['text'] for c in checks[:150]]
-    blocks = block('All checks', english or own) + (block('中文', own) if english and english != own else '')
     return (f"## {run['case']}: {run['state']}\n\n{passed} of {len(checks)} checks passed, {run.get('seconds', '?')} s, "
-            f"NRForge {combo['name']} (RAN {combo['ran']}, PHY {combo['phy']}, 5GC {combo['fivegc']}){others}.\n\n{blocks}")
+            f"NRForge {combo['name']} (RAN {combo['ran']}, PHY {combo['phy']}, 5GC {combo['fivegc']}){others}.\n\n{blocks(checks)}")
 
 
 def report() -> None:
     env = os.environ
     repo, number, result = env['GITHUB_REPOSITORY'], int(env['NUMBER']), env.get('RESULT', '')
     state = env.get('STATE', '')
-    if result and state in ('PASS', 'FAIL'):
+    if result and state == 'REFUSED':
+        comment(repo, number, result)
+    elif result and state in ('PASS', 'FAIL'):
         if capture := env.get('CAPTURE'):
             result += f'\n[Download the pcap]({capture}) (sign in to GitHub; kept for {DAYS} days)\n'
         comment(repo, number, result)
@@ -111,7 +127,7 @@ def captures(run: Path, names: list[str], to: Path) -> None:
 
 def products() -> None:
     """For the workflow: the third-party software of a case. Only an open case gets this far, also when it is started by hand."""
-    case, system = os.environ['CASE'], systems.read(os.environ['CASE'])
+    case, system = os.environ['CASE'], systems.read(os.environ['CASE'], os.environ.get('CHANGES', ''))
     if not system and case not in OPEN:
         sys.exit('This is not open.')
     cases = json.loads((Path(__file__).parent.parent / 'docs/state.json').read_text())['cases']
@@ -121,7 +137,7 @@ def products() -> None:
 
 
 def start() -> None:
-    case, system = os.environ['CASE'], systems.read(os.environ['CASE'])
+    case, system = os.environ['CASE'], systems.read(os.environ['CASE'], os.environ.get('CHANGES', ''))
     if not system and case not in OPEN:
         sys.exit('This is not open.')
     with (Path.home() / 'run.txt').open('w') as log:  # not shown: logs are not public
@@ -131,19 +147,26 @@ def start() -> None:
             subprocess.run(['/usr/bin/python3', './lab', 'run', case], cwd=Path.home() / 'lab', stdout=log, stderr=log)
 
 
+def output(state: str, text: str) -> None:
+    mark = 'end-' + os.urandom(12).hex()
+    with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+        out.write(f"state={state}\ntext<<{mark}\n{text}\n{mark}\n")
+
+
 def result() -> None:
     """After the run: the outputs of the job."""
+    if (why := Path.home() / systems.REFUSED).is_file():
+        reasons = [{'status': 'FAIL', 'text': text} for text in json.loads(why.read_text())]
+        output('REFUSED', f"## Not started\n\nThese values do not fit together:\n\n{blocks(reasons)}")
+        return
     found = sorted(Path.home().glob('nrforge-lab/runs/*/run.json'))
     if not found:
         sys.exit('The test was not started.')
     run = json.loads(found[-1].read_text())
-    if system := systems.read(os.environ['CASE']):
+    if system := systems.read(os.environ['CASE'], os.environ.get('CHANGES', '')):
         run |= {'case': system[0], 'state': systems.verdict(found[-1].parent)}
-    translate = 'import json, sys; from nrlab.language import in_english; print(json.dumps([in_english(t) for t in json.load(sys.stdin)]))'
-    english = subprocess.run(['/usr/bin/python3', '-c', translate], cwd=Path.home() / 'lab', input=json.dumps([c['text'] for c in run.get('checks', [])[:150]]), capture_output=True, text=True)
-    text, mark = summary(run, json.loads(english.stdout) if english.returncode == 0 else None), 'end-' + os.urandom(12).hex()
-    with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
-        out.write(f"state={run['state']}\ntext<<{mark}\n{text}\n{mark}\n")
+    text = summary(run)
+    output(run['state'], text)
     captures(found[-1].parent, run.get('pcap', []), Path.home() / 'capture')
     print(text.split('<details>')[0])
 

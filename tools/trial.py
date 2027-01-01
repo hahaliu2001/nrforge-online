@@ -53,7 +53,7 @@ def run() -> None:
         with (Path.home() / 'run.txt').open('a') as log:
             before = set(Path.home().glob('nrforge-lab/runs/*/run.json'))
             if ':' in case:  # a preset, with all that is done to try it
-                systems.start(case.replace(':', ' '), [], log)
+                systems.start(case.replace(':', ' '), [], {}, log)
             else:
                 subprocess.run(['/usr/bin/python3', './lab', 'run', case], cwd=Path.home() / 'lab', stdout=log, stderr=log)
         found = sorted(set(Path.home().glob('nrforge-lab/runs/*/run.json')) - before)
