@@ -294,7 +294,7 @@
 </tr>
 <tr>
 <td><a href="case-X2-OCUDU-SMF-LATE.html">X2-OCUDU-SMF-LATE</a></td>
-<td>SMF 5 秒没有回答时，NRForge-5GC 的 AMF 把会话请求退还终端（原因值 90，没有转发），终端仍然是注册状态。OAI 终端不处理这条退回，也不重发请求，所以一直没有会话。</td>
+<td>SMF 5 秒没有回答时，NRForge-5GC 的 AMF 把会话请求退还终端（原因值 90，没有转发），终端仍然是注册状态。OAI 终端不处理这条退回，也不重发请求，所以没有会话。不是每次都发生。</td>
 </tr>
 <tr>
 <td><a href="case-X2-OAI-4PDU.html">X2-OAI-4PDU</a></td>
@@ -310,7 +310,7 @@
 </tr>
 <tr>
 <td><a href="case-X0-O5GS-OAI-ERR-DNN.html">X0-F5GC-OAI-ERR-DNN</a></td>
-<td>OAI 基站发给终端的两条 NAS 消息次序颠倒，OAI 终端把后到的一条当成完整性错误丢掉，会话 1 建不起来</td>
+<td>OAI 基站发给终端的两条 NAS 消息次序颠倒，OAI 终端把后到的一条当成完整性错误丢掉，会话 1 建不起来。不是每次都发生</td>
 </tr>
 <tr>
 <td><a href="case-X3-DU-REEST.html">X3-DU-REEST</a></td>
@@ -322,7 +322,7 @@
 </tr>
 <tr>
 <td><a href="case-REC-SMF-RESTART.html">REC-SMF-RESTART-O5GS</a></td>
-<td>Open5GS 2.8.0 的 SMF 重启后重新使用会话编号。AMF 释放一个终端的旧会话时，删掉了另一个终端的新会话</td>
+<td>Open5GS 2.8.0 的 SMF 重启后重新使用会话编号。AMF 释放一个终端的旧会话时，删掉了另一个终端的新会话。不是每次都发生</td>
 </tr>
 </tbody>
 </table></div>

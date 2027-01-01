@@ -14,7 +14,7 @@
 <h1 id="x2-ocudu-smf-late-nrforge-5gc-接-ocudu-基站和-oai-终端-smf-晚-5-秒回答">X2-OCUDU-SMF-LATE：NRForge-5GC 接 OCUDU 基站和 OAI 终端：SMF 晚 5 秒回答</h1>
 <p>分类：与外部系统互通</p>
 <p>会话请求没有丢，会话晚一点建立。</p>
-<p><strong>已知的结果：</strong> SMF 5 秒没有回答时，NRForge-5GC 的 AMF 把会话请求退还终端（原因值 90，没有转发），终端仍然是注册状态。OAI 终端不处理这条退回，也不重发请求，所以一直没有会话。</p>
+<p><strong>已知的结果：</strong> SMF 5 秒没有回答时，NRForge-5GC 的 AMF 把会话请求退还终端（原因值 90，没有转发），终端仍然是注册状态。OAI 终端不处理这条退回，也不重发请求，所以没有会话。不是每次都发生。</p>
 <h2 id="步骤">步骤</h2>
 <ol>
 <li>启动核心网和基站</li>

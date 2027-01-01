@@ -14,7 +14,7 @@
 <h1 id="x2-ocudu-smf-late-nrforge-5gc-with-ocudu-gnb-and-oai-ue-smf-answers-5-seconds-late">X2-OCUDU-SMF-LATE: NRForge-5GC with OCUDU gNB and OAI UE: SMF answers 5 seconds late</h1>
 <p>Category: Interworking with other systems</p>
 <p>The session request is not lost; the session is established a bit later.</p>
-<p><strong>Known result:</strong> When the SMF does not answer for 5 seconds, the AMF of NRForge-5GC returns the session request to the UE (cause 90, not forwarded), and the UE stays registered. The OAI UE does not handle this returned message and does not send the request again, so there is never a session.</p>
+<p><strong>Known result:</strong> When the SMF does not answer for 5 seconds, the AMF of NRForge-5GC returns the session request to the UE (cause 90, not forwarded), and the UE stays registered. The OAI UE does not handle this returned message and does not send the request again, so there is no session. It does not happen every time.</p>
 <h2 id="steps">Steps</h2>
 <ol>
 <li>Start the core and the gNB</li>

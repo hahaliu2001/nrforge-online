@@ -249,7 +249,7 @@
 <td><a href="case-X0-O5GS-OAI-IDLE-2PDU.html">X0-O5GS-OAI-IDLE-2PDU</a></td>
 </tr>
 <tr>
-<td>The OAI gNB sends the UE two NAS messages in the wrong order; the OAI UE drops the later one as an integrity error, and session 1 is not established</td>
+<td>Two NAS messages from the OAI gNB to the UE are sent out of order, the OAI UE discards the one that arrives later as an integrity error, and session 1 cannot be established</td>
 <td><a href="case-X2-OAI-ERR-DNN.html">X2-OAI-ERR-DNN</a></td>
 </tr>
 <tr>
@@ -294,7 +294,7 @@
 </tr>
 <tr>
 <td><a href="case-X2-OCUDU-SMF-LATE.html">X2-OCUDU-SMF-LATE</a></td>
-<td>When the SMF does not answer for 5 seconds, the AMF of NRForge-5GC returns the session request to the UE (cause 90, not forwarded), and the UE stays registered. The OAI UE does not handle this returned message and does not send the request again, so there is never a session.</td>
+<td>When the SMF does not answer for 5 seconds, the AMF of NRForge-5GC returns the session request to the UE (cause 90, not forwarded), and the UE stays registered. The OAI UE does not handle this returned message and does not send the request again, so there is no session. It does not happen every time.</td>
 </tr>
 <tr>
 <td><a href="case-X2-OAI-4PDU.html">X2-OAI-4PDU</a></td>
@@ -310,7 +310,7 @@
 </tr>
 <tr>
 <td><a href="case-X0-O5GS-OAI-ERR-DNN.html">X0-F5GC-OAI-ERR-DNN</a></td>
-<td>The OAI gNB sends the UE two NAS messages in the wrong order; the OAI UE drops the later one as an integrity error, and session 1 is not established</td>
+<td>The OAI gNB sends the UE two NAS messages in the wrong order; the OAI UE drops the later one as an integrity error, and session 1 is not established. It does not happen every time</td>
 </tr>
 <tr>
 <td><a href="case-X3-DU-REEST.html">X3-DU-REEST</a></td>
@@ -322,7 +322,7 @@
 </tr>
 <tr>
 <td><a href="case-REC-SMF-RESTART.html">REC-SMF-RESTART-O5GS</a></td>
-<td>After a restart the Open5GS 2.8.0 SMF uses session numbers again. When the AMF releases the old session of one UE, it deletes the new session of another</td>
+<td>After a restart the Open5GS 2.8.0 SMF uses session numbers again. When the AMF releases the old session of one UE, it deletes the new session of another. It does not happen every time</td>
 </tr>
 </tbody>
 </table></div>
