@@ -30,7 +30,7 @@
 </tr>
 <tr>
 <td>free5GC</td>
-<td>v4.3.0</td>
+<td>v4.3.1</td>
 <td>核心网</td>
 </tr>
 <tr>
@@ -51,13 +51,8 @@
 </tbody>
 </table></div>
 <h2 id="全部互通用例的结果-2026-12-31">全部互通用例的结果（2026-12-31）</h2>
-<p>互通用例共 1063 个，其中 91 个不能运行，原因写在每个用例里。能运行的 972 个用开发版的程序都运行过；修改用例、配置或产品后，先只重跑了失败的和相关的。有 NRForge 程序的 472 个，2026-12-31 用最终程序全部运行了一遍；只有第三方程序的 500 个（<code>X0</code>）没有再跑。新出现的失败各重跑 2 到 3 次，表里是最后一次的结果。</p>
-<p>时好时坏的用例：</p>
-<ul>
-<li><code>X1-RACE-TWICE</code>：同一用户在两个基站同时注册，NRForge 的 AMF 保留后完成的那个。后来的终端先完成时会被释放，UERANSIM 之后不会恢复。4 次里失败 1 次。</li>
-<li><code>IDLE-DEREG-F5GC</code>：会话刚建好时，free5GC 有时不回第一个 ping。4 次里失败 1 次。</li>
-</ul>
-<p>测试中发现的 NRForge 的问题都已修好，1.0.3 包含这些修改。从 1.0.3 的安装包跑过 17 个互通用例，都通过。</p>
+<p>互通用例共 1063 个，其中 91 个不能运行，原因写在每个用例里。能运行的 972 个都用 1.0.3 的安装包运行过，free5GC 是 v4.3.1。没有已知原因的失败重跑 1 到 2 次，表里是最后一次的结果。结果和抓包都在<a href="https://hahaliu2001.github.io/nrforge-online/">网上版</a>。</p>
+<p>时好时坏的用例见<a href="failures.html#%E6%97%B6%E5%A5%BD%E6%97%B6%E5%9D%8F%E7%9A%84%E7%94%A8%E4%BE%8B">失败的用例</a>。</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -80,22 +75,22 @@
 <td>Open5GS 接 OCUDU 基站和 OAI 终端</td>
 <td><code>X0-O5GS-OCUDU-…</code></td>
 <td>60</td>
-<td>58</td>
-<td>2</td>
+<td>57</td>
+<td>3</td>
 </tr>
 <tr>
 <td>free5GC 接 OAI 基站和 OAI 终端</td>
 <td><code>X0-F5GC-OAI-…</code></td>
 <td>86</td>
-<td>65</td>
-<td>21</td>
+<td>68</td>
+<td>18</td>
 </tr>
 <tr>
 <td>free5GC 接 OCUDU 基站和 OAI 终端</td>
 <td><code>X0-F5GC-OCUDU-…</code></td>
 <td>60</td>
-<td>50</td>
-<td>10</td>
+<td>52</td>
+<td>8</td>
 </tr>
 <tr>
 <td>Open5GS 接 UERANSIM</td>
@@ -108,8 +103,8 @@
 <td>free5GC 接 UERANSIM</td>
 <td><code>X0-F5GC-UERANSIM-…</code></td>
 <td>101</td>
-<td>89</td>
-<td>12</td>
+<td>96</td>
+<td>5</td>
 </tr>
 <tr>
 <td>NRForge-5GC 接 UERANSIM</td>
@@ -122,22 +117,22 @@
 <td>NRForge-5GC 接第三方基站和终端</td>
 <td><code>X2</code></td>
 <td>63</td>
-<td>58</td>
-<td>5</td>
+<td>57</td>
+<td>6</td>
 </tr>
 <tr>
 <td>Open5GS 接 NRForge-RAN 和 NRForge-UE</td>
 <td><code>X3</code>、<code>…-O5GS</code></td>
 <td>138</td>
-<td>131</td>
-<td>7</td>
+<td>132</td>
+<td>6</td>
 </tr>
 <tr>
 <td>free5GC 接 NRForge-RAN 和 NRForge-UE</td>
 <td><code>X4</code>、<code>…-F5GC</code></td>
 <td>100</td>
-<td>80</td>
-<td>20</td>
+<td>95</td>
+<td>5</td>
 </tr>
 <tr>
 <td>NRForge-5GC 和 NRForge-RAN 接 OAI 终端</td>
@@ -171,8 +166,8 @@
 <td>合计</td>
 <td></td>
 <td>972</td>
-<td>871</td>
-<td>101</td>
+<td>897</td>
+<td>75</td>
 </tr>
 </tbody>
 </table></div>
@@ -191,22 +186,7 @@
 </thead>
 <tbody>
 <tr>
-<td>free5GC 4.3.0 的 UPF</td>
-<td>终端空闲时缓存的下行包不会送出</td>
-<td>寻呼和恢复正常，但缓存的包丢失。没有办法避开</td>
-</tr>
-<tr>
-<td>free5GC 4.3.0 的 AMF</td>
-<td>N2 切换总是失败：检查切片时用了还没有收到的位置信息</td>
-<td>N2 切换不可用，Xn 切换正常</td>
-</tr>
-<tr>
-<td>free5GC 4.3.0 的 AMF</td>
-<td>目标基站拒绝一次切换后，AMF 用没有填过的终端编号核对它的 UE Context Release Complete，不解除源和目标的关联；同一个终端后面的 Handover Required 都被当成重复丢掉（<code>Handover Required Duplicated</code>）</td>
-<td><code>X4-NG</code> 先测切换失败，所以停在这里，还没有走到上一条的切片检查</td>
-</tr>
-<tr>
-<td>free5GC 4.3.0 的 AMF</td>
+<td>free5GC 4.3.1 的 AMF</td>
 <td>把终端的信令发在 SCTP 0 号流上，不符合 TS 38.412</td>
 <td>在 NRForge 的 CU-CP 打开 <code>m2.cp.ng_ue_on_stream0</code></td>
 </tr>
@@ -227,8 +207,13 @@
 </tr>
 <tr>
 <td>OAI 终端 2026.w50</td>
-<td>去注册消息有两处字段不符合 TS 24.501</td>
-<td>NRForge-5GC 放宽了检查</td>
+<td>去注册消息有两处字段不符合 TS 24.501，其中接入类型写成 0</td>
+<td>NRForge-5GC 放宽了检查。free5GC 一直等去注册结束，终端马上重新注册时被拒绝（<code>X0-F5GC-OAI</code>、<code>X0-F5GC-OAI-REREG</code>）</td>
+</tr>
+<tr>
+<td>OAI 终端 2026.w50</td>
+<td>只在收到 Service Accept 时启动用户面</td>
+<td>free5GC 先发 Service Accept，之后才建立承载，所以寻呼以后数据没有回应（<code>X0-F5GC-…-IDLE</code> 一类用例）</td>
 </tr>
 <tr>
 <td>OAI 终端 2026.w50</td>
@@ -246,12 +231,7 @@
 <td>接 NRForge 的基站时不会切换。NRForge 的基站不列邻区 PCI，规范允许</td>
 </tr>
 <tr>
-<td>free5GC 4.3.0 的 AMF</td>
-<td>SMF 拒绝会话后，不告诉终端；SMF 联系不上时也不回答</td>
-<td>终端等不到回答</td>
-</tr>
-<tr>
-<td>free5GC 4.3.0 的 AMF</td>
+<td>free5GC 4.3.1 的 AMF</td>
 <td>等不到终端的鉴权或安全模式回答，最后忘掉终端，但不让基站释放它</td>
 <td><code>LOST-AUTH-ALL</code>、<code>LOST-SMC-COMPLETE</code> 失败</td>
 </tr>

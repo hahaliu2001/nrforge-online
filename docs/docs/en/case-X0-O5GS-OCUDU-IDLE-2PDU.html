@@ -14,6 +14,7 @@
 <h1 id="x0-o5gs-ocudu-idle-2pdu-open5gs-with-ocudu-gnb-and-oai-ue-paging-with-2-sessions-no-nrforge-program">X0-O5GS-OCUDU-IDLE-2PDU: Open5GS with OCUDU gNB and OAI UE: Paging with 2 sessions (no NRForge program)</h1>
 <p>Category: Interworking with other systems</p>
 <p>Downlink data of the second session wakes the UE.</p>
+<p><strong>Known result:</strong> The UE comes back before its old connection is fully released, and Open5GS 2.8.0 tells the gNB to release the old connection once more; the gNB has already released it and answers with an Error Indication</p>
 <h2 id="steps">Steps</h2>
 <ol>
 <li>Start the core and the gNB, the UE connects, registers and establishes sessions (2 sessions)</li>

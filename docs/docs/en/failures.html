@@ -40,7 +40,7 @@
 </tr>
 <tr>
 <td>free5GC</td>
-<td>52</td>
+<td>10</td>
 <td>24</td>
 </tr>
 <tr>
@@ -55,7 +55,7 @@
 </tr>
 <tr>
 <td>OAI</td>
-<td>34</td>
+<td>48</td>
 <td>1</td>
 </tr>
 <tr>
@@ -65,7 +65,7 @@
 </tr>
 <tr>
 <td>Total</td>
-<td>101</td>
+<td>73</td>
 <td>98</td>
 </tr>
 </tbody>
@@ -81,8 +81,8 @@
 </thead>
 <tbody>
 <tr>
-<td>After a restart the Open5GS 2.8.0 SMF uses session numbers again. When the AMF releases the old session of one UE, it deletes the new session of another</td>
-<td><a href="case-REC-SMF-RESTART.html">REC-SMF-RESTART-O5GS</a></td>
+<td>The UE comes back before its old connection is fully released, and Open5GS 2.8.0 tells the gNB to release the old connection once more; the gNB has already released it and answers with an Error Indication</td>
+<td><a href="case-X0-O5GS-OCUDU-IDLE-2PDU.html">X0-O5GS-OCUDU-IDLE-2PDU</a></td>
 </tr>
 <tr>
 <td>After N2 was cut and connected again, Open5GS 2.8.0 releases a UE of the old connection on the new one; the gNB does not know it and answers with an Error Indication</td>
@@ -144,67 +144,31 @@
 </thead>
 <tbody>
 <tr>
-<td>After paging the UE, free5GC 4.3.0 does not deliver the buffered downlink data; in some cases later data does not pass either</td>
-<td><a href="case-S6.html">S6-F5GC</a>, <a href="case-IDLE-SEC.html">IDLE-SEC-F5GC</a>, <a href="case-IDLE-RESEL-FDD.html">IDLE-RESEL-FDD-F5GC</a>, <a href="case-IDLE-LATE-FDD.html">IDLE-LATE-FDD-F5GC</a>, <a href="case-IDLE-SIG-FDD.html">IDLE-SIG-FDD-F5GC</a>, <a href="case-IDLE-4UE.html">IDLE-4UE-F5GC</a>, <a href="case-IDLE-SECOND.html">IDLE-SECOND-F5GC</a>, <a href="case-IDLE-2GNB.html">IDLE-2GNB-F5GC</a>, <a href="case-IDLE-DATA.html">IDLE-DATA-F5GC</a>, <a href="case-X0-O5GS-OCUDU-IDLE.html">X0-F5GC-OCUDU-IDLE</a>, <a href="case-X0-O5GS-OCUDU-IDLE-3X.html">X0-F5GC-OCUDU-IDLE-3X</a>, <a href="case-X0-O5GS-OCUDU-IDLE-2PDU.html">X0-F5GC-OCUDU-IDLE-2PDU</a>, <a href="case-X0-O5GS-OCUDU-IDLE-BUFFER.html">X0-F5GC-OCUDU-IDLE-BUFFER</a>, <a href="case-X0-O5GS-OCUDU-IDLE-NEA2.html">X0-F5GC-OCUDU-IDLE-NEA2</a>, <a href="case-X0-O5GS-OCUDU-IDLE-FDD.html">X0-F5GC-OCUDU-IDLE-FDD</a>, <a href="case-X0-O5GS-OAI-IDLE.html">X0-F5GC-OAI-IDLE</a>, <a href="case-X0-O5GS-OAI-IDLE-3X.html">X0-F5GC-OAI-IDLE-3X</a>, <a href="case-X0-O5GS-OAI-IDLE-2PDU.html">X0-F5GC-OAI-IDLE-2PDU</a>, <a href="case-X0-O5GS-OAI-IDLE-BUFFER.html">X0-F5GC-OAI-IDLE-BUFFER</a>, <a href="case-X0-O5GS-OAI-IDLE-2UE.html">X0-F5GC-OAI-IDLE-2UE</a>, <a href="case-X0-O5GS-OAI-IDLE-NEA2.html">X0-F5GC-OAI-IDLE-NEA2</a>, <a href="case-X0-O5GS-OAI-IDLE-FDD.html">X0-F5GC-OAI-IDLE-FDD</a></td>
-</tr>
-<tr>
-<td>NG handover fails with free5GC 4.3.0</td>
-<td><a href="case-MOB-NG.html">MOB-NG-F5GC</a>, <a href="case-MOB-NG-PHY.html">MOB-NG-PHY-F5GC</a>, <a href="case-MOB-NG-4UE.html">MOB-NG-4UE-F5GC</a>, <a href="case-X0-O5GS-OAI-HO-NG.html">X0-F5GC-OAI-HO-NG</a>, <a href="case-X0-O5GS-OAI-HO-NG-NEA2.html">X0-F5GC-OAI-HO-NG-NEA2</a>, <a href="case-X0-O5GS-OAI-HO-NG-2PDU.html">X0-F5GC-OAI-HO-NG-2PDU</a>, <a href="case-X0-O5GS-OAI-HO-NG-5X.html">X0-F5GC-OAI-HO-NG-5X</a></td>
-</tr>
-<tr>
-<td>The free5GC 4.3.0 SMF rejected the session, but the AMF does not tell the UE, which can only send its request again</td>
-<td><a href="case-X1-SMALL-POOL.html">X0-F5GC-UERANSIM-SMALL-POOL</a>, <a href="case-X1-ERR-DNN-SUBSCRIPTION.html">X0-F5GC-UERANSIM-ERR-DNN-SUBSCRIPTION</a>, <a href="case-X1-ERR-DNN-SLICE.html">X0-F5GC-UERANSIM-ERR-DNN-SLICE</a>, <a href="case-X1-NEW-SUBSCRIPTION.html">X0-F5GC-UERANSIM-NEW-SUBSCRIPTION</a>, <a href="case-X1-UPF-DOWN-PDU.html">X0-F5GC-UERANSIM-UPF-DOWN-PDU</a></td>
-</tr>
-<tr>
-<td>The free5GC 4.3.0 SMF rejected the session, but the AMF does not tell the UE</td>
-<td><a href="case-ERR-DNN-SUB.html">ERR-DNN-SUB-F5GC</a>, <a href="case-SES-NEW-SUB.html">SES-NEW-SUB-F5GC</a></td>
-</tr>
-<tr>
-<td>free5GC 4.3.0 gets no answer from the UE and forgets it without telling the gNB to release it; later messages of the gNB get an Error Indication</td>
+<td>free5GC 4.3.1 gets no answer from the UE and forgets it without telling the gNB to release it; later messages of the gNB get an Error Indication</td>
 <td><a href="case-LOST-AUTH-ALL.html">LOST-AUTH-ALL-F5GC</a>, <a href="case-LOST-SMC-COMPLETE.html">LOST-SMC-COMPLETE-F5GC</a></td>
 </tr>
 <tr>
-<td>When the free5GC 4.3.0 AMF cannot reach the SMF, it does not answer the session request of the UE, and the OAI UE does not repeat it</td>
-<td><a href="case-X0-O5GS-OCUDU-SMF-LATE.html">X0-F5GC-OCUDU-SMF-LATE</a>, <a href="case-X0-O5GS-OAI-SMF-LATE.html">X0-F5GC-OAI-SMF-LATE</a></td>
-</tr>
-<tr>
-<td>When the UE requests a slice that is not supported, free5GC 4.3.0 tries to pass it to another AMF: Wireshark reports its Reroute NAS Request as malformed, the gNB does not understand it, and the UE gets no rejection</td>
+<td>When the UE requests a slice that is not supported, free5GC 4.3.1 tries to pass it to another AMF: Wireshark reports its Reroute NAS Request as malformed, the gNB does not understand it, and the UE gets no rejection</td>
 <td><a href="case-X1-ERR-ALL-SLICES.html">X0-F5GC-UERANSIM-ERR-ALL-SLICES</a>, <a href="case-X1-SLICE-PARTLY.html">X0-F5GC-UERANSIM-SLICE-PARTLY</a></td>
 </tr>
 <tr>
-<td>The UPF of free5GC does not send out the downlink packets buffered while the UE was idle, so these packets are still missing although paging succeeds</td>
-<td><a href="case-X4-IDLE.html">X4-IDLE</a></td>
-</tr>
-<tr>
-<td>The AMF of free5GC has two defects: after one handover failure it discards later handover requests as duplicates; and it checks the slice using location information that it has not received yet, so the handover always fails</td>
-<td><a href="case-X4-NG.html">X4-NG</a></td>
-</tr>
-<tr>
-<td>When a UE that is still connected sends a Service Request at another gNB, free5GC 4.3.0 rejects it with cause 9</td>
+<td>When a UE that is still connected sends a Service Request at another gNB, free5GC 4.3.1 rejects it with cause 9</td>
 <td><a href="case-REC-SRV-REQ.html">REC-SRV-REQ-F5GC</a></td>
 </tr>
 <tr>
-<td>When another UE registers with the same subscriber, free5GC 4.3.0 sends the gNB the UE capabilities it had stored; the gNB does not ask again and keeps sending 1 layer</td>
+<td>free5GC 4.3.1 repeats the paging every 6 seconds and has not given up yet when the UE answers after 10 seconds, so the situation that this case needs does not occur</td>
+<td><a href="case-IDLE-LATE-FDD.html">IDLE-LATE-FDD-F5GC</a></td>
+</tr>
+<tr>
+<td>When another UE registers with the same subscriber, free5GC 4.3.1 sends the gNB the UE capabilities it had stored; the gNB does not ask again and keeps sending 1 layer</td>
 <td><a href="case-DL-2L-FDD.html">DL-2L-FDD-F5GC</a></td>
 </tr>
 <tr>
-<td>After a restart of the SMF, the free5GC 4.3.0 AMF still remembers the old session; the UE gets no answer when it requests a new session with the same number</td>
-<td><a href="case-X0-O5GS-OCUDU-SMF-RESTART.html">X0-F5GC-OCUDU-SMF-RESTART</a></td>
-</tr>
-<tr>
-<td>After an idle UE registers in another tracking area, free5GC 4.3.0 does not restore the user plane of the session, so no data passes</td>
+<td>After an idle UE registers in another tracking area, free5GC 4.3.1 does not restore the user plane of the session, so no data passes</td>
 <td><a href="case-X1-2TAC.html">X0-F5GC-UERANSIM-2TAC</a></td>
 </tr>
 <tr>
-<td>When free5GC 4.3.0 pages, the first downlink packet does not reach the UE</td>
-<td><a href="case-X1-PAGING-DATA.html">X0-F5GC-UERANSIM-PAGING-DATA</a></td>
-</tr>
-<tr>
-<td>In the PDR of the second flow the free5GC 4.3.0 SMF puts the QER of the default flow first; the kernel module gtp5g 0.10.2 takes only the QFI of the first QER, so all downlink data is marked as the first flow</td>
-<td><a href="case-X1-2FLOW.html">X0-F5GC-UERANSIM-2FLOW</a></td>
-</tr>
-<tr>
-<td>free5GC 4.3.0 rejects an unknown subscriber with causes 22 and 12, not 3</td>
+<td>free5GC 4.3.1 rejects an unknown subscriber with causes 22 and 12, not 3</td>
 <td><a href="case-X1-ERR-UNKNOWN.html">X0-F5GC-UERANSIM-ERR-UNKNOWN</a></td>
 </tr>
 <tr>
@@ -257,8 +221,12 @@
 <td><a href="case-X0-O5GS-OAI-TDL-A.html">X0-O5GS-OAI-TDL-A</a>, <a href="case-X0-O5GS-OAI-TDL-B.html">X0-O5GS-OAI-TDL-B</a>, <a href="case-X0-O5GS-OAI-TDL-C.html">X0-O5GS-OAI-TDL-C</a>, <a href="case-X0-O5GS-OAI-TDL-D.html">X0-O5GS-OAI-TDL-D</a>, <a href="case-X0-O5GS-OAI-TDL-E.html">X0-O5GS-OAI-TDL-E</a>, <a href="case-X0-O5GS-OAI-MIMO-2X2-TDL-A.html">X0-O5GS-OAI-MIMO-2X2-TDL-A</a>, <a href="case-X5-OAISIM-TDLA.html">X5-OAISIM-TDLA</a>, <a href="case-X5-OAISIM-TDLC.html">X5-OAISIM-TDLC</a>, <a href="case-X7-OAISIM-TDLA.html">X7-OAISIM-TDLA</a>, <a href="case-X7-OAISIM-TDLC.html">X7-OAISIM-TDLC</a>, <a href="case-X0-O5GS-OAI-TDL-A.html">X0-F5GC-OAI-TDL-A</a>, <a href="case-X0-O5GS-OAI-TDL-B.html">X0-F5GC-OAI-TDL-B</a>, <a href="case-X0-O5GS-OAI-TDL-C.html">X0-F5GC-OAI-TDL-C</a>, <a href="case-X0-O5GS-OAI-TDL-D.html">X0-F5GC-OAI-TDL-D</a>, <a href="case-X0-O5GS-OAI-TDL-E.html">X0-F5GC-OAI-TDL-E</a>, <a href="case-X0-O5GS-OAI-MIMO-2X2-TDL-A.html">X0-F5GC-OAI-MIMO-2X2-TDL-A</a></td>
 </tr>
 <tr>
+<td>After paging, free5GC 4.3.1 sends Service Accept first and only then sets up the radio bearer of the session. The OAI UE starts the user plane only when it receives Service Accept; at that time there is no bearer yet, so the data it receives gets no answer</td>
+<td><a href="case-X0-O5GS-OCUDU-IDLE.html">X0-F5GC-OCUDU-IDLE</a>, <a href="case-X0-O5GS-OCUDU-IDLE-3X.html">X0-F5GC-OCUDU-IDLE-3X</a>, <a href="case-X0-O5GS-OCUDU-IDLE-2PDU.html">X0-F5GC-OCUDU-IDLE-2PDU</a>, <a href="case-X0-O5GS-OCUDU-IDLE-BUFFER.html">X0-F5GC-OCUDU-IDLE-BUFFER</a>, <a href="case-X0-O5GS-OCUDU-IDLE-NEA2.html">X0-F5GC-OCUDU-IDLE-NEA2</a>, <a href="case-X0-O5GS-OCUDU-IDLE-FDD.html">X0-F5GC-OCUDU-IDLE-FDD</a>, <a href="case-X0-O5GS-OAI-IDLE.html">X0-F5GC-OAI-IDLE</a>, <a href="case-X0-O5GS-OAI-IDLE-3X.html">X0-F5GC-OAI-IDLE-3X</a>, <a href="case-X0-O5GS-OAI-IDLE-2PDU.html">X0-F5GC-OAI-IDLE-2PDU</a>, <a href="case-X0-O5GS-OAI-IDLE-BUFFER.html">X0-F5GC-OAI-IDLE-BUFFER</a>, <a href="case-X0-O5GS-OAI-IDLE-2UE.html">X0-F5GC-OAI-IDLE-2UE</a>, <a href="case-X0-O5GS-OAI-IDLE-NEA2.html">X0-F5GC-OAI-IDLE-NEA2</a>, <a href="case-X0-O5GS-OAI-IDLE-FDD.html">X0-F5GC-OAI-IDLE-FDD</a></td>
+</tr>
+<tr>
 <td>OAI UE defect: the key chaining counter NCC has only 3 bits, and the UE does not handle the wrap from 7 back to 0 correctly, so later handovers fail</td>
-<td><a href="case-X0-O5GS-OAI-HO-NG-5X.html">X0-O5GS-OAI-HO-NG-5X</a>, <a href="case-X0-O5GS-OAI-HO-XN-5X.html">X0-O5GS-OAI-HO-XN-5X</a>, <a href="case-X2-OAI-HO-NG-5X.html">X2-OAI-HO-NG-5X</a>, <a href="case-X2-OAI-HO-XN-5X.html">X2-OAI-HO-XN-5X</a>, <a href="case-X0-O5GS-OAI-HO-XN-5X.html">X0-F5GC-OAI-HO-XN-5X</a></td>
+<td><a href="case-X0-O5GS-OAI-HO-NG-5X.html">X0-O5GS-OAI-HO-NG-5X</a>, <a href="case-X0-O5GS-OAI-HO-XN-5X.html">X0-O5GS-OAI-HO-XN-5X</a>, <a href="case-X2-OAI-HO-NG-5X.html">X2-OAI-HO-NG-5X</a>, <a href="case-X2-OAI-HO-XN-5X.html">X2-OAI-HO-XN-5X</a>, <a href="case-X0-O5GS-OAI-HO-NG-5X.html">X0-F5GC-OAI-HO-NG-5X</a>, <a href="case-X0-O5GS-OAI-HO-XN-5X.html">X0-F5GC-OAI-HO-XN-5X</a></td>
 </tr>
 <tr>
 <td>When the OAI 2026.w50 gNB starts before the core, it does not try NG Setup again</td>
@@ -273,16 +241,16 @@
 <td><a href="case-X0-O5GS-OCUDU-FALLBACK-DCI.html">X0-O5GS-OCUDU-FALLBACK-DCI</a>, <a href="case-X0-O5GS-OCUDU-FALLBACK-DCI.html">X0-F5GC-OCUDU-FALLBACK-DCI</a></td>
 </tr>
 <tr>
-<td>The OAI gNB sends the UE two NAS messages in the wrong order; the OAI UE drops the later one as an integrity error, and session 1 is not established</td>
-<td><a href="case-X2-OAI-ERR-DNN.html">X2-OAI-ERR-DNN</a>, <a href="case-X0-O5GS-OAI-ERR-DNN.html">X0-F5GC-OAI-ERR-DNN</a></td>
-</tr>
-<tr>
-<td>When the OAI gNB establishes several sessions almost at the same time, the NAS messages to the UE are sent out of order, and the OAI UE discards the one that arrives later as an integrity error, so one session is missing. It does not happen every time</td>
-<td><a href="case-X0-O5GS-OAI-4PDU.html">X0-O5GS-OAI-4PDU</a></td>
+<td>The deregistration message of the OAI UE has access type 0. free5GC 4.3.1 therefore keeps waiting for the deregistration to end, and rejects the UE when it registers again</td>
+<td><a href="case-X0-F5GC-OAI.html">X0-F5GC-OAI</a>, <a href="case-X0-O5GS-OAI-REREG.html">X0-F5GC-OAI-REREG</a></td>
 </tr>
 <tr>
 <td>When the UE is paged after going idle, the OAI UE recovers only session 2, and the downlink data of session 1 has nowhere to go</td>
 <td><a href="case-X0-O5GS-OAI-IDLE-2PDU.html">X0-O5GS-OAI-IDLE-2PDU</a></td>
+</tr>
+<tr>
+<td>The OAI gNB sends the UE two NAS messages in the wrong order; the OAI UE drops the later one as an integrity error, and session 1 is not established</td>
+<td><a href="case-X2-OAI-ERR-DNN.html">X2-OAI-ERR-DNN</a></td>
 </tr>
 <tr>
 <td>When the SMF does not answer for 5 seconds, the AMF of NRForge-5GC returns the session request to the UE (cause 90, not forwarded), and the UE stays registered. The OAI UE does not handle this returned message and does not send the request again, so there is never a session</td>
@@ -309,8 +277,20 @@
 <td>The same subscriber registers at two gNBs at the same time, and NRForge-5GC keeps the one that completes later. If the UE that came later completes first, it is released, and UERANSIM does not recover afterwards. Failed 1 time out of 4</td>
 </tr>
 <tr>
-<td><code>IDLE-DEREG-F5GC</code></td>
-<td>Just after the session is established, free5GC sometimes does not answer the first ping. Failed 1 time out of 4; the cause is inferred, not confirmed</td>
+<td><code>IDLE-DEREG-F5GC</code>, <code>X4-NEA2</code></td>
+<td>Just after the session is established, the first ping reaches free5GC but gets no answer. Each failed once in a few runs; the cause is inferred, not proven</td>
+</tr>
+<tr>
+<td><code>X0-F5GC-UERANSIM-PDU-AGAIN</code></td>
+<td>When the UE releases a session and establishes it again at once, free5GC sometimes takes the new request for a duplicate session and sets up the same session twice, and no data passes. Failed 2 times in 3</td>
+</tr>
+<tr>
+<td><code>X0-O5GS-OAI-SMF-RESTART</code></td>
+<td>When the gNB requests the release of the UE, Open5GS sometimes answers with an Error Indication. Failed 1 time in 2</td>
+</tr>
+<tr>
+<td><code>X0-O5GS-OCUDU-PRACH-1</code>, <code>X0-O5GS-OCUDU-4PDU</code>, <code>X2-OAI-HO-XN-2PDU</code></td>
+<td>Now and then 1 of 10 pings is lost; that packet did not reach the core. Each failed 1 time in 2; not investigated further</td>
 </tr>
 <tr>
 <td><a href="case-X2-OCUDU-SMF-LATE.html">X2-OCUDU-SMF-LATE</a></td>
@@ -321,8 +301,16 @@
 <td>When the OAI gNB establishes several sessions almost at the same time, the NAS messages to the UE are sent out of order, and the OAI UE discards the one that arrives later as an integrity error, so one session is missing. It does not happen every time.</td>
 </tr>
 <tr>
+<td><a href="case-X0-O5GS-OAI-4PDU.html">X0-O5GS-OAI-4PDU</a></td>
+<td>When the OAI gNB establishes several sessions almost at the same time, the NAS messages to the UE are sent out of order, and the OAI UE discards the one that arrives later as an integrity error, so one session is missing. It does not happen every time.</td>
+</tr>
+<tr>
 <td><a href="case-X0-O5GS-OAI-4PDU.html">X0-F5GC-OAI-4PDU</a></td>
 <td>When the OAI gNB establishes several sessions almost at the same time, the NAS messages to the UE are sent out of order, and the OAI UE discards the one that arrives later as an integrity error, so one session is missing. It does not happen every time.</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-ERR-DNN.html">X0-F5GC-OAI-ERR-DNN</a></td>
+<td>The OAI gNB sends the UE two NAS messages in the wrong order; the OAI UE drops the later one as an integrity error, and session 1 is not established</td>
 </tr>
 <tr>
 <td><a href="case-X3-DU-REEST.html">X3-DU-REEST</a></td>
@@ -331,6 +319,10 @@
 <tr>
 <td><a href="case-X4-DU-REEST.html">X4-DU-REEST</a></td>
 <td>There is no data for about 10 seconds after the handover back. This core does not support RRC_INACTIVE, so the gNB releases the UE to idle; the first ping that the test script sends at that moment may be lost. It is not a handover failure</td>
+</tr>
+<tr>
+<td><a href="case-REC-SMF-RESTART.html">REC-SMF-RESTART-O5GS</a></td>
+<td>After a restart the Open5GS 2.8.0 SMF uses session numbers again. When the AMF releases the old session of one UE, it deletes the new session of another</td>
 </tr>
 </tbody>
 </table></div>

@@ -234,16 +234,6 @@ When running as root, the capture contains only the interfaces between the core 
 </thead>
 <tbody>
 <tr>
-<td>UPF</td>
-<td>Downlink packets buffered while the UE is idle are not sent out</td>
-<td><code>X4-IDLE</code> cannot pass completely: paging and resumption work, but the buffered packets are lost. There is no way to avoid this</td>
-</tr>
-<tr>
-<td>AMF</td>
-<td>When checking the slice, it uses location information that it has not received yet</td>
-<td><code>X4-NG</code> (NG handover) always fails. Xn handover works</td>
-</tr>
-<tr>
 <td>AMF</td>
 <td>UE signalling is sent on SCTP stream 0, which does not conform to TS 38.412</td>
 <td>Turn on <code>m2.cp.ng_ue_on_stream0</code> in the NRForge CU-CP</td>
@@ -257,7 +247,7 @@ When running as root, the capture contains only the interfaces between the core 
 </table></div>
 <p>free5GC itself writes some error logs when it starts and exits, for example that the NRF rejects the token of the NEF. This does not affect the tests.</p>
 <h2 id="known-problems-with-paging">Known problems with paging</h2>
-<p>When free5GC v4.3.0 pages a UE that has gone idle:</p>
+<p>These happen when a UE that has gone idle is paged. The first was confirmed with v4.3.1; the other two were seen with v4.3.0 and not tried again with v4.3.1:</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -266,10 +256,6 @@ When running as root, the capture contains only the interfaces between the core 
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>Downlink packets that arrive during idle are lost</td>
-<td>The UPF does not deliver the buffered packets to the UE after it has resumed</td>
-</tr>
 <tr>
 <td>After the OAI-UE resumes, neither uplink nor downlink works (OAI and OCUDU gNBs)</td>
 <td>free5GC sends Service Accept first and only then sets up the radio bearer of the session. The OAI-UE starts the user plane only when it receives Service Accept; at that time there is no bearer yet, and it does not start it later either</td>

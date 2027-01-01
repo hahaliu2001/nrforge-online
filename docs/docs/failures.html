@@ -40,7 +40,7 @@
 </tr>
 <tr>
 <td>free5GC</td>
-<td>52</td>
+<td>10</td>
 <td>24</td>
 </tr>
 <tr>
@@ -55,7 +55,7 @@
 </tr>
 <tr>
 <td>OAI</td>
-<td>34</td>
+<td>48</td>
 <td>1</td>
 </tr>
 <tr>
@@ -65,7 +65,7 @@
 </tr>
 <tr>
 <td>合计</td>
-<td>101</td>
+<td>73</td>
 <td>98</td>
 </tr>
 </tbody>
@@ -81,8 +81,8 @@
 </thead>
 <tbody>
 <tr>
-<td>Open5GS 2.8.0 的 SMF 重启后重新使用会话编号。AMF 释放一个终端的旧会话时，删掉了另一个终端的新会话</td>
-<td><a href="case-REC-SMF-RESTART.html">REC-SMF-RESTART-O5GS</a></td>
+<td>终端在旧连接还没有释放完时又回来，Open5GS 2.8.0 让基站把旧连接再释放一次；基站已经释放，回 Error Indication</td>
+<td><a href="case-X0-O5GS-OCUDU-IDLE-2PDU.html">X0-O5GS-OCUDU-IDLE-2PDU</a></td>
 </tr>
 <tr>
 <td>N2 断开再连上后，Open5GS 2.8.0 在新的连接上释放旧连接的终端，基站不认识它，回 Error Indication</td>
@@ -144,67 +144,31 @@
 </thead>
 <tbody>
 <tr>
-<td>free5GC 4.3.0 寻呼到终端以后，没有把缓存的下行数据送给它；有的用例里之后的数据也不通</td>
-<td><a href="case-S6.html">S6-F5GC</a>、<a href="case-IDLE-SEC.html">IDLE-SEC-F5GC</a>、<a href="case-IDLE-RESEL-FDD.html">IDLE-RESEL-FDD-F5GC</a>、<a href="case-IDLE-LATE-FDD.html">IDLE-LATE-FDD-F5GC</a>、<a href="case-IDLE-SIG-FDD.html">IDLE-SIG-FDD-F5GC</a>、<a href="case-IDLE-4UE.html">IDLE-4UE-F5GC</a>、<a href="case-IDLE-SECOND.html">IDLE-SECOND-F5GC</a>、<a href="case-IDLE-2GNB.html">IDLE-2GNB-F5GC</a>、<a href="case-IDLE-DATA.html">IDLE-DATA-F5GC</a>、<a href="case-X0-O5GS-OCUDU-IDLE.html">X0-F5GC-OCUDU-IDLE</a>、<a href="case-X0-O5GS-OCUDU-IDLE-3X.html">X0-F5GC-OCUDU-IDLE-3X</a>、<a href="case-X0-O5GS-OCUDU-IDLE-2PDU.html">X0-F5GC-OCUDU-IDLE-2PDU</a>、<a href="case-X0-O5GS-OCUDU-IDLE-BUFFER.html">X0-F5GC-OCUDU-IDLE-BUFFER</a>、<a href="case-X0-O5GS-OCUDU-IDLE-NEA2.html">X0-F5GC-OCUDU-IDLE-NEA2</a>、<a href="case-X0-O5GS-OCUDU-IDLE-FDD.html">X0-F5GC-OCUDU-IDLE-FDD</a>、<a href="case-X0-O5GS-OAI-IDLE.html">X0-F5GC-OAI-IDLE</a>、<a href="case-X0-O5GS-OAI-IDLE-3X.html">X0-F5GC-OAI-IDLE-3X</a>、<a href="case-X0-O5GS-OAI-IDLE-2PDU.html">X0-F5GC-OAI-IDLE-2PDU</a>、<a href="case-X0-O5GS-OAI-IDLE-BUFFER.html">X0-F5GC-OAI-IDLE-BUFFER</a>、<a href="case-X0-O5GS-OAI-IDLE-2UE.html">X0-F5GC-OAI-IDLE-2UE</a>、<a href="case-X0-O5GS-OAI-IDLE-NEA2.html">X0-F5GC-OAI-IDLE-NEA2</a>、<a href="case-X0-O5GS-OAI-IDLE-FDD.html">X0-F5GC-OAI-IDLE-FDD</a></td>
-</tr>
-<tr>
-<td>free5GC 4.3.0 的 NG 切换不成功</td>
-<td><a href="case-MOB-NG.html">MOB-NG-F5GC</a>、<a href="case-MOB-NG-PHY.html">MOB-NG-PHY-F5GC</a>、<a href="case-MOB-NG-4UE.html">MOB-NG-4UE-F5GC</a>、<a href="case-X0-O5GS-OAI-HO-NG.html">X0-F5GC-OAI-HO-NG</a>、<a href="case-X0-O5GS-OAI-HO-NG-NEA2.html">X0-F5GC-OAI-HO-NG-NEA2</a>、<a href="case-X0-O5GS-OAI-HO-NG-2PDU.html">X0-F5GC-OAI-HO-NG-2PDU</a>、<a href="case-X0-O5GS-OAI-HO-NG-5X.html">X0-F5GC-OAI-HO-NG-5X</a></td>
-</tr>
-<tr>
-<td>free5GC 4.3.0 的 SMF 拒绝了会话，但 AMF 不告诉终端，终端只能重发请求</td>
-<td><a href="case-X1-SMALL-POOL.html">X0-F5GC-UERANSIM-SMALL-POOL</a>、<a href="case-X1-ERR-DNN-SUBSCRIPTION.html">X0-F5GC-UERANSIM-ERR-DNN-SUBSCRIPTION</a>、<a href="case-X1-ERR-DNN-SLICE.html">X0-F5GC-UERANSIM-ERR-DNN-SLICE</a>、<a href="case-X1-NEW-SUBSCRIPTION.html">X0-F5GC-UERANSIM-NEW-SUBSCRIPTION</a>、<a href="case-X1-UPF-DOWN-PDU.html">X0-F5GC-UERANSIM-UPF-DOWN-PDU</a></td>
-</tr>
-<tr>
-<td>free5GC 4.3.0 的 SMF 拒绝了会话，但 AMF 不告诉终端</td>
-<td><a href="case-ERR-DNN-SUB.html">ERR-DNN-SUB-F5GC</a>、<a href="case-SES-NEW-SUB.html">SES-NEW-SUB-F5GC</a></td>
-</tr>
-<tr>
-<td>free5GC 4.3.0 等不到终端的回答，忘掉了终端，但没有让基站释放它，之后基站的消息得到 Error Indication</td>
+<td>free5GC 4.3.1 等不到终端的回答，忘掉了终端，但没有让基站释放它，之后基站的消息得到 Error Indication</td>
 <td><a href="case-LOST-AUTH-ALL.html">LOST-AUTH-ALL-F5GC</a>、<a href="case-LOST-SMC-COMPLETE.html">LOST-SMC-COMPLETE-F5GC</a></td>
 </tr>
 <tr>
-<td>free5GC 4.3.0 的 AMF 联系不上 SMF 时不回答终端的会话请求，OAI 终端也不重发</td>
-<td><a href="case-X0-O5GS-OCUDU-SMF-LATE.html">X0-F5GC-OCUDU-SMF-LATE</a>、<a href="case-X0-O5GS-OAI-SMF-LATE.html">X0-F5GC-OAI-SMF-LATE</a></td>
-</tr>
-<tr>
-<td>终端请求的切片不支持时，free5GC 4.3.0 想把它转给别的 AMF：发给基站的 Reroute NAS Request 被 Wireshark 判为格式错误，基站不认识，终端没有得到拒绝</td>
+<td>终端请求的切片不支持时，free5GC 4.3.1 想把它转给别的 AMF：发给基站的 Reroute NAS Request 被 Wireshark 判为格式错误，基站不认识，终端没有得到拒绝</td>
 <td><a href="case-X1-ERR-ALL-SLICES.html">X0-F5GC-UERANSIM-ERR-ALL-SLICES</a>、<a href="case-X1-SLICE-PARTLY.html">X0-F5GC-UERANSIM-SLICE-PARTLY</a></td>
 </tr>
 <tr>
-<td>free5GC 的 UPF 不会送出 UE 空闲时缓存的下行包，所以寻呼成功后仍缺这几个包</td>
-<td><a href="case-X4-IDLE.html">X4-IDLE</a></td>
-</tr>
-<tr>
-<td>free5GC 的 AMF 有两个缺陷：一次切换失败后，把后面的切换请求当成重复而丢掉；检查切片时用了还没有收到的位置信息，所以切换总是失败</td>
-<td><a href="case-X4-NG.html">X4-NG</a></td>
-</tr>
-<tr>
-<td>终端还连着时在另一个基站发 Service Request，free5GC 4.3.0 用原因值 9 拒绝</td>
+<td>终端还连着时在另一个基站发 Service Request，free5GC 4.3.1 用原因值 9 拒绝</td>
 <td><a href="case-REC-SRV-REQ.html">REC-SRV-REQ-F5GC</a></td>
 </tr>
 <tr>
-<td>另一个终端用同一个用户重新注册时，free5GC 4.3.0 把以前保存的终端能力发给基站，基站不再询问，所以仍按 1 层发送</td>
+<td>free5GC 4.3.1 每 6 秒重发一次寻呼，终端 10 秒后回答时它还没有放弃，所以没有出现这个用例要的情形</td>
+<td><a href="case-IDLE-LATE-FDD.html">IDLE-LATE-FDD-F5GC</a></td>
+</tr>
+<tr>
+<td>另一个终端用同一个用户重新注册时，free5GC 4.3.1 把以前保存的终端能力发给基站，基站不再询问，所以仍按 1 层发送</td>
 <td><a href="case-DL-2L-FDD.html">DL-2L-FDD-F5GC</a></td>
 </tr>
 <tr>
-<td>SMF 重启后，free5GC 4.3.0 的 AMF 仍记着旧会话，终端用同一个编号请求新会话时得不到回答</td>
-<td><a href="case-X0-O5GS-OCUDU-SMF-RESTART.html">X0-F5GC-OCUDU-SMF-RESTART</a></td>
-</tr>
-<tr>
-<td>空闲的终端在另一个跟踪区注册后，free5GC 4.3.0 没有恢复会话的用户面，数据不通</td>
+<td>空闲的终端在另一个跟踪区注册后，free5GC 4.3.1 没有恢复会话的用户面，数据不通</td>
 <td><a href="case-X1-2TAC.html">X0-F5GC-UERANSIM-2TAC</a></td>
 </tr>
 <tr>
-<td>free5GC 4.3.0 寻呼时，第一个下行包没有送到终端</td>
-<td><a href="case-X1-PAGING-DATA.html">X0-F5GC-UERANSIM-PAGING-DATA</a></td>
-</tr>
-<tr>
-<td>free5GC 4.3.0 的 SMF 在第二条流的 PDR 里把默认流的 QER 排在前面，内核模块 gtp5g 0.10.2 只取第一个 QER 的 QFI，所以下行数据都标成第一条流</td>
-<td><a href="case-X1-2FLOW.html">X0-F5GC-UERANSIM-2FLOW</a></td>
-</tr>
-<tr>
-<td>free5GC 4.3.0 拒绝未知的用户时用原因值 22 和 12，不是 3</td>
+<td>free5GC 4.3.1 拒绝未知的用户时用原因值 22 和 12，不是 3</td>
 <td><a href="case-X1-ERR-UNKNOWN.html">X0-F5GC-UERANSIM-ERR-UNKNOWN</a></td>
 </tr>
 <tr>
@@ -257,8 +221,12 @@
 <td><a href="case-X0-O5GS-OAI-TDL-A.html">X0-O5GS-OAI-TDL-A</a>、<a href="case-X0-O5GS-OAI-TDL-B.html">X0-O5GS-OAI-TDL-B</a>、<a href="case-X0-O5GS-OAI-TDL-C.html">X0-O5GS-OAI-TDL-C</a>、<a href="case-X0-O5GS-OAI-TDL-D.html">X0-O5GS-OAI-TDL-D</a>、<a href="case-X0-O5GS-OAI-TDL-E.html">X0-O5GS-OAI-TDL-E</a>、<a href="case-X0-O5GS-OAI-MIMO-2X2-TDL-A.html">X0-O5GS-OAI-MIMO-2X2-TDL-A</a>、<a href="case-X5-OAISIM-TDLA.html">X5-OAISIM-TDLA</a>、<a href="case-X5-OAISIM-TDLC.html">X5-OAISIM-TDLC</a>、<a href="case-X7-OAISIM-TDLA.html">X7-OAISIM-TDLA</a>、<a href="case-X7-OAISIM-TDLC.html">X7-OAISIM-TDLC</a>、<a href="case-X0-O5GS-OAI-TDL-A.html">X0-F5GC-OAI-TDL-A</a>、<a href="case-X0-O5GS-OAI-TDL-B.html">X0-F5GC-OAI-TDL-B</a>、<a href="case-X0-O5GS-OAI-TDL-C.html">X0-F5GC-OAI-TDL-C</a>、<a href="case-X0-O5GS-OAI-TDL-D.html">X0-F5GC-OAI-TDL-D</a>、<a href="case-X0-O5GS-OAI-TDL-E.html">X0-F5GC-OAI-TDL-E</a>、<a href="case-X0-O5GS-OAI-MIMO-2X2-TDL-A.html">X0-F5GC-OAI-MIMO-2X2-TDL-A</a></td>
 </tr>
 <tr>
+<td>终端被寻呼后，free5GC 4.3.1 先发 Service Accept，之后才建立会话的无线承载。OAI 终端只在收到 Service Accept 时启动用户面，这时还没有承载，所以收到的数据没有回应</td>
+<td><a href="case-X0-O5GS-OCUDU-IDLE.html">X0-F5GC-OCUDU-IDLE</a>、<a href="case-X0-O5GS-OCUDU-IDLE-3X.html">X0-F5GC-OCUDU-IDLE-3X</a>、<a href="case-X0-O5GS-OCUDU-IDLE-2PDU.html">X0-F5GC-OCUDU-IDLE-2PDU</a>、<a href="case-X0-O5GS-OCUDU-IDLE-BUFFER.html">X0-F5GC-OCUDU-IDLE-BUFFER</a>、<a href="case-X0-O5GS-OCUDU-IDLE-NEA2.html">X0-F5GC-OCUDU-IDLE-NEA2</a>、<a href="case-X0-O5GS-OCUDU-IDLE-FDD.html">X0-F5GC-OCUDU-IDLE-FDD</a>、<a href="case-X0-O5GS-OAI-IDLE.html">X0-F5GC-OAI-IDLE</a>、<a href="case-X0-O5GS-OAI-IDLE-3X.html">X0-F5GC-OAI-IDLE-3X</a>、<a href="case-X0-O5GS-OAI-IDLE-2PDU.html">X0-F5GC-OAI-IDLE-2PDU</a>、<a href="case-X0-O5GS-OAI-IDLE-BUFFER.html">X0-F5GC-OAI-IDLE-BUFFER</a>、<a href="case-X0-O5GS-OAI-IDLE-2UE.html">X0-F5GC-OAI-IDLE-2UE</a>、<a href="case-X0-O5GS-OAI-IDLE-NEA2.html">X0-F5GC-OAI-IDLE-NEA2</a>、<a href="case-X0-O5GS-OAI-IDLE-FDD.html">X0-F5GC-OAI-IDLE-FDD</a></td>
+</tr>
+<tr>
 <td>OAI 终端的缺陷：密钥链的计数 NCC 只有 3 位，从 7 回到 0 时终端没有正确处理，之后的切换失败</td>
-<td><a href="case-X0-O5GS-OAI-HO-NG-5X.html">X0-O5GS-OAI-HO-NG-5X</a>、<a href="case-X0-O5GS-OAI-HO-XN-5X.html">X0-O5GS-OAI-HO-XN-5X</a>、<a href="case-X2-OAI-HO-NG-5X.html">X2-OAI-HO-NG-5X</a>、<a href="case-X2-OAI-HO-XN-5X.html">X2-OAI-HO-XN-5X</a>、<a href="case-X0-O5GS-OAI-HO-XN-5X.html">X0-F5GC-OAI-HO-XN-5X</a></td>
+<td><a href="case-X0-O5GS-OAI-HO-NG-5X.html">X0-O5GS-OAI-HO-NG-5X</a>、<a href="case-X0-O5GS-OAI-HO-XN-5X.html">X0-O5GS-OAI-HO-XN-5X</a>、<a href="case-X2-OAI-HO-NG-5X.html">X2-OAI-HO-NG-5X</a>、<a href="case-X2-OAI-HO-XN-5X.html">X2-OAI-HO-XN-5X</a>、<a href="case-X0-O5GS-OAI-HO-NG-5X.html">X0-F5GC-OAI-HO-NG-5X</a>、<a href="case-X0-O5GS-OAI-HO-XN-5X.html">X0-F5GC-OAI-HO-XN-5X</a></td>
 </tr>
 <tr>
 <td>OAI 2026.w50 的基站先于核心网启动时，不会再次尝试 NG Setup</td>
@@ -273,16 +241,16 @@
 <td><a href="case-X0-O5GS-OCUDU-FALLBACK-DCI.html">X0-O5GS-OCUDU-FALLBACK-DCI</a>、<a href="case-X0-O5GS-OCUDU-FALLBACK-DCI.html">X0-F5GC-OCUDU-FALLBACK-DCI</a></td>
 </tr>
 <tr>
-<td>OAI 基站发给终端的两条 NAS 消息次序颠倒，OAI 终端把后到的一条当成完整性错误丢掉，会话 1 建不起来</td>
-<td><a href="case-X2-OAI-ERR-DNN.html">X2-OAI-ERR-DNN</a>、<a href="case-X0-O5GS-OAI-ERR-DNN.html">X0-F5GC-OAI-ERR-DNN</a></td>
-</tr>
-<tr>
-<td>OAI 基站几乎同时建立多个会话时，发给终端的 NAS 消息次序颠倒，OAI 终端把后到的一条当成完整性错误丢掉，这时少一个会话。不是每次都发生</td>
-<td><a href="case-X0-O5GS-OAI-4PDU.html">X0-O5GS-OAI-4PDU</a></td>
+<td>OAI 终端的去注册消息里，接入类型写成 0。free5GC 4.3.1 因此一直等去注册结束，终端随后重新注册时被拒绝</td>
+<td><a href="case-X0-F5GC-OAI.html">X0-F5GC-OAI</a>、<a href="case-X0-O5GS-OAI-REREG.html">X0-F5GC-OAI-REREG</a></td>
 </tr>
 <tr>
 <td>终端空闲后被寻呼，OAI 终端只恢复会话 2，会话 1 的下行数据没有地方送</td>
 <td><a href="case-X0-O5GS-OAI-IDLE-2PDU.html">X0-O5GS-OAI-IDLE-2PDU</a></td>
+</tr>
+<tr>
+<td>OAI 基站发给终端的两条 NAS 消息次序颠倒，OAI 终端把后到的一条当成完整性错误丢掉，会话 1 建不起来</td>
+<td><a href="case-X2-OAI-ERR-DNN.html">X2-OAI-ERR-DNN</a></td>
 </tr>
 <tr>
 <td>SMF 5 秒没有回答时，NRForge-5GC 的 AMF 把会话请求退还终端（原因值 90，没有转发），终端仍然是注册状态。OAI 终端不处理这条退回，也不重发请求，所以一直没有会话</td>
@@ -309,8 +277,20 @@
 <td>同一用户在两个基站同时注册，NRForge-5GC 保留后完成的那个。后来的终端先完成时会被释放，UERANSIM 之后不会恢复。4 次里失败 1 次</td>
 </tr>
 <tr>
-<td><code>IDLE-DEREG-F5GC</code></td>
-<td>会话刚建好时，free5GC 有时不回第一个 ping。4 次里失败 1 次；原因是推断，没有证实</td>
+<td><code>IDLE-DEREG-F5GC</code>、<code>X4-NEA2</code></td>
+<td>会话刚建好时，第一个 ping 已经到了 free5GC，但没有回应。各在几次里失败 1 次；原因是推断，没有证实</td>
+</tr>
+<tr>
+<td><code>X0-F5GC-UERANSIM-PDU-AGAIN</code></td>
+<td>终端释放会话后马上又建，free5GC 有时把新请求当成重复的会话，同一个会话建立两次，数据不通。3 次里失败 2 次</td>
+</tr>
+<tr>
+<td><code>X0-O5GS-OAI-SMF-RESTART</code></td>
+<td>基站请求释放终端时，Open5GS 有时回 Error Indication。2 次里失败 1 次</td>
+</tr>
+<tr>
+<td><code>X0-O5GS-OCUDU-PRACH-1</code>、<code>X0-O5GS-OCUDU-4PDU</code>、<code>X2-OAI-HO-XN-2PDU</code></td>
+<td>10 个 ping 偶尔丢 1 个，那个包没有到核心网。各在 2 次里失败 1 次，没有继续查</td>
 </tr>
 <tr>
 <td><a href="case-X2-OCUDU-SMF-LATE.html">X2-OCUDU-SMF-LATE</a></td>
@@ -321,8 +301,16 @@
 <td>OAI 基站几乎同时建立多个会话时，发给终端的 NAS 消息次序颠倒，OAI 终端把后到的一条当成完整性错误丢掉，这时少一个会话。不是每次都发生。</td>
 </tr>
 <tr>
+<td><a href="case-X0-O5GS-OAI-4PDU.html">X0-O5GS-OAI-4PDU</a></td>
+<td>OAI 基站几乎同时建立多个会话时，发给终端的 NAS 消息次序颠倒，OAI 终端把后到的一条当成完整性错误丢掉，这时少一个会话。不是每次都发生。</td>
+</tr>
+<tr>
 <td><a href="case-X0-O5GS-OAI-4PDU.html">X0-F5GC-OAI-4PDU</a></td>
 <td>OAI 基站几乎同时建立多个会话时，发给终端的 NAS 消息次序颠倒，OAI 终端把后到的一条当成完整性错误丢掉，这时少一个会话。不是每次都发生。</td>
+</tr>
+<tr>
+<td><a href="case-X0-O5GS-OAI-ERR-DNN.html">X0-F5GC-OAI-ERR-DNN</a></td>
+<td>OAI 基站发给终端的两条 NAS 消息次序颠倒，OAI 终端把后到的一条当成完整性错误丢掉，会话 1 建不起来</td>
 </tr>
 <tr>
 <td><a href="case-X3-DU-REEST.html">X3-DU-REEST</a></td>
@@ -331,6 +319,10 @@
 <tr>
 <td><a href="case-X4-DU-REEST.html">X4-DU-REEST</a></td>
 <td>切换回来后约 10 秒没有数据，这个核心网不支持 RRC_INACTIVE，基站就把 UE 释放到空闲；测试脚本这时发的第一个 ping 可能丢掉。不是切换失败</td>
+</tr>
+<tr>
+<td><a href="case-REC-SMF-RESTART.html">REC-SMF-RESTART-O5GS</a></td>
+<td>Open5GS 2.8.0 的 SMF 重启后重新使用会话编号。AMF 释放一个终端的旧会话时，删掉了另一个终端的新会话</td>
 </tr>
 </tbody>
 </table></div>

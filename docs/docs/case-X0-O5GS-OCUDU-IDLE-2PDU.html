@@ -14,6 +14,7 @@
 <h1 id="x0-o5gs-ocudu-idle-2pdu-open5gs-接-ocudu-基站和-oai-终端-2-个会话时的寻呼-没有-nrforge-的程序">X0-O5GS-OCUDU-IDLE-2PDU：Open5GS 接 OCUDU 基站和 OAI 终端：2 个会话时的寻呼（没有 NRForge 的程序）</h1>
 <p>分类：与外部系统互通</p>
 <p>第 2 个会话的下行数据把终端叫醒。</p>
+<p><strong>已知的结果：</strong> 终端在旧连接还没有释放完时又回来，Open5GS 2.8.0 让基站把旧连接再释放一次；基站已经释放，回 Error Indication</p>
 <h2 id="步骤">步骤</h2>
 <ol>
 <li>启动核心网和基站，终端接入、注册、建立会话（2 个会话）</li>

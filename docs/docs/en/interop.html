@@ -30,7 +30,7 @@
 </tr>
 <tr>
 <td>free5GC</td>
-<td>v4.3.0</td>
+<td>v4.3.1</td>
 <td>Core</td>
 </tr>
 <tr>
@@ -51,13 +51,8 @@
 </tbody>
 </table></div>
 <h2 id="results-of-all-interworking-cases-2026-12-31">Results of all interworking cases (2026-12-31)</h2>
-<p>There are 1063 interworking cases. 91 of them cannot run; the reason is given in each case. The 972 that can run have all been run with programs of the development version; after changes to cases, configuration or product, at first only the failed and related ones were run again. The 472 with NRForge programs were all run once with the final programs on 2026-12-31; the 500 with third-party programs only (<code>X0</code>) were not run again. Each new failure was run again 2 to 3 times; the table shows the last result.</p>
-<p>Cases that sometimes pass and sometimes fail:</p>
-<ul>
-<li><code>X1-RACE-TWICE</code>: the same user registers at two gNBs at the same time, and the NRForge AMF keeps the one that completes last. If the later UE completes first, it is released, and UERANSIM does not recover afterwards. Failed 1 time in 4.</li>
-<li><code>IDLE-DEREG-F5GC</code>: just after the session is established, free5GC sometimes does not answer the first ping. Failed 1 time in 4.</li>
-</ul>
-<p>All NRForge problems found in the tests are fixed, and 1.0.3 contains these changes. 17 interworking cases were run from the 1.0.3 installation package, and all passed.</p>
+<p>There are 1063 interworking cases. 91 of them cannot run; the reason is given in each case. The 972 that can run were all run with the 1.0.3 installation package, with free5GC v4.3.1. Failures without a known reason were run again once or twice; the table shows the last result. The results and captures are in the <a href="https://hahaliu2001.github.io/nrforge-online/">online version</a>.</p>
+<p>For cases that sometimes pass and sometimes fail see <a href="failures.html#cases-that-sometimes-fail">Failing cases</a>.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -80,22 +75,22 @@
 <td>Open5GS with OCUDU gNB and OAI UE</td>
 <td><code>X0-O5GS-OCUDU-…</code></td>
 <td>60</td>
-<td>58</td>
-<td>2</td>
+<td>57</td>
+<td>3</td>
 </tr>
 <tr>
 <td>free5GC with OAI gNB and OAI UE</td>
 <td><code>X0-F5GC-OAI-…</code></td>
 <td>86</td>
-<td>65</td>
-<td>21</td>
+<td>68</td>
+<td>18</td>
 </tr>
 <tr>
 <td>free5GC with OCUDU gNB and OAI UE</td>
 <td><code>X0-F5GC-OCUDU-…</code></td>
 <td>60</td>
-<td>50</td>
-<td>10</td>
+<td>52</td>
+<td>8</td>
 </tr>
 <tr>
 <td>Open5GS with UERANSIM</td>
@@ -108,8 +103,8 @@
 <td>free5GC with UERANSIM</td>
 <td><code>X0-F5GC-UERANSIM-…</code></td>
 <td>101</td>
-<td>89</td>
-<td>12</td>
+<td>96</td>
+<td>5</td>
 </tr>
 <tr>
 <td>NRForge-5GC with UERANSIM</td>
@@ -122,22 +117,22 @@
 <td>NRForge-5GC with third-party gNB and UE</td>
 <td><code>X2</code></td>
 <td>63</td>
-<td>58</td>
-<td>5</td>
+<td>57</td>
+<td>6</td>
 </tr>
 <tr>
 <td>Open5GS with NRForge-RAN and NRForge-UE</td>
 <td><code>X3</code>, <code>…-O5GS</code></td>
 <td>138</td>
-<td>131</td>
-<td>7</td>
+<td>132</td>
+<td>6</td>
 </tr>
 <tr>
 <td>free5GC with NRForge-RAN and NRForge-UE</td>
 <td><code>X4</code>, <code>…-F5GC</code></td>
 <td>100</td>
-<td>80</td>
-<td>20</td>
+<td>95</td>
+<td>5</td>
 </tr>
 <tr>
 <td>NRForge-5GC and NRForge-RAN with OAI UE</td>
@@ -171,8 +166,8 @@
 <td>Total</td>
 <td></td>
 <td>972</td>
-<td>871</td>
-<td>101</td>
+<td>897</td>
+<td>75</td>
 </tr>
 </tbody>
 </table></div>
@@ -191,22 +186,7 @@
 </thead>
 <tbody>
 <tr>
-<td>UPF of free5GC 4.3.0</td>
-<td>Downlink packets buffered while the UE is idle are not delivered</td>
-<td>Paging and resume work, but the buffered packets are lost. There is no way around it</td>
-</tr>
-<tr>
-<td>AMF of free5GC 4.3.0</td>
-<td>N2 handover always fails: the slice check uses location information that has not been received yet</td>
-<td>N2 handover cannot be used; Xn handover works</td>
-</tr>
-<tr>
-<td>AMF of free5GC 4.3.0</td>
-<td>After the target gNB rejects a handover, the AMF checks its UE Context Release Complete against a UE number that was never filled in, and does not remove the association of source and target; all later Handover Required messages of the same UE are dropped as duplicates (<code>Handover Required Duplicated</code>)</td>
-<td><code>X4-NG</code> tests the handover failure first, so it stops here and does not reach the slice check of the previous row</td>
-</tr>
-<tr>
-<td>AMF of free5GC 4.3.0</td>
+<td>AMF of free5GC 4.3.1</td>
 <td>Sends the signalling of the UE on SCTP stream 0, which does not comply with TS 38.412</td>
 <td>Switch on <code>m2.cp.ng_ue_on_stream0</code> in the NRForge CU-CP</td>
 </tr>
@@ -227,8 +207,13 @@
 </tr>
 <tr>
 <td>OAI UE 2026.w50</td>
-<td>Two fields of the deregistration message do not comply with TS 24.501</td>
-<td>NRForge-5GC relaxed the check</td>
+<td>Two fields of the deregistration message do not comply with TS 24.501; one is the access type, which is 0</td>
+<td>NRForge-5GC relaxed the check. free5GC keeps waiting for the deregistration to end and rejects the UE when it registers again at once (<code>X0-F5GC-OAI</code>, <code>X0-F5GC-OAI-REREG</code>)</td>
+</tr>
+<tr>
+<td>OAI UE 2026.w50</td>
+<td>Starts the user plane only when it receives Service Accept</td>
+<td>free5GC sends Service Accept first and sets up the bearer afterwards, so data gets no answer after paging (cases such as <code>X0-F5GC-…-IDLE</code>)</td>
 </tr>
 <tr>
 <td>OAI UE 2026.w50</td>
@@ -246,12 +231,7 @@
 <td>It does not hand over when connected to the NRForge gNB. The NRForge gNB does not list the PCI of neighbour cells, which the specification allows</td>
 </tr>
 <tr>
-<td>AMF of free5GC 4.3.0</td>
-<td>Does not tell the UE after the SMF has rejected a session; does not answer either when the SMF cannot be reached</td>
-<td>The UE gets no answer</td>
-</tr>
-<tr>
-<td>AMF of free5GC 4.3.0</td>
+<td>AMF of free5GC 4.3.1</td>
 <td>When the authentication or security mode answer of the UE does not come, it finally forgets the UE, but does not have the gNB release it</td>
 <td><code>LOST-AUTH-ALL</code> and <code>LOST-SMC-COMPLETE</code> fail</td>
 </tr>

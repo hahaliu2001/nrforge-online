@@ -232,16 +232,6 @@
 </thead>
 <tbody>
 <tr>
-<td>UPF</td>
-<td>终端空闲时缓存的下行包不会送出</td>
-<td><code>X4-IDLE</code> 不能全部通过：寻呼和恢复正常，但缓存的包丢失。没有办法避开</td>
-</tr>
-<tr>
-<td>AMF</td>
-<td>检查切片时用了还没有收到的位置信息</td>
-<td><code>X4-NG</code>（NG 切换）总是失败。Xn 切换正常</td>
-</tr>
-<tr>
 <td>AMF</td>
 <td>终端的信令发在 SCTP 0 号流上，不符合 TS 38.412</td>
 <td>在 NRForge 的 CU-CP 打开 <code>m2.cp.ng_ue_on_stream0</code></td>
@@ -255,7 +245,7 @@
 </table></div>
 <p>free5GC 启动和退出时自己会写一些错误日志，例如 NRF 拒绝 NEF 的令牌，不影响测试。</p>
 <h2 id="寻呼的已知问题">寻呼的已知问题</h2>
-<p>free5GC v4.3.0 在终端空闲后被寻呼时：</p>
+<p>终端空闲后被寻呼时，第一条在 v4.3.1 上确认过；后两条是在 v4.3.0 上看到的，没有用 v4.3.1 重新试：</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -264,10 +254,6 @@
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>空闲时到达的下行包丢失</td>
-<td>UPF 没有把缓存的包送给恢复后的终端</td>
-</tr>
 <tr>
 <td>OAI-UE 恢复后上下行都不通（OAI 和 OCUDU 基站）</td>
 <td>free5GC 先发 Service Accept，之后才建立会话的无线承载。OAI-UE 只在收到 Service Accept 时启动用户面，这时承载还没有，之后也不再启动</td>
