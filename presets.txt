@@ -64,11 +64,13 @@ OCUDU-NRF-FDD free5gc
 OCUDU-NRF-100M nrforge
 OCUDU-NRF-MIMO nrforge
 OCUDU-NRF-NOISE nrforge
+OAI-OAI nrforge
 OAI-OAI open5gs
 OAI-OAI-FDD nrforge
 OAI-OAI-FDD open5gs
 OAI-OAI-100M nrforge
 OAI-OAI-MIMO nrforge
+OAI-OAI-3UE nrforge
 OAI-OAI-AWGN nrforge
 OCUDU-OAI nrforge
 OCUDU-OAI open5gs

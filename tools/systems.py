@@ -1,6 +1,6 @@
 """A system with a preset of NRForge-Lab: `System <preset> <core>: <operations>`, the title of a request. Only known words count.
 
-A line `Changes: {...}` of the text has other values for the core, the channel and the UEs, as `./lab preset --change` takes them. Here each value
+A line `Changes: {...}` of the text has other values for the core, the channel, the gNB and the UEs, as `./lab preset --change` takes them. Here each value
 must have the form of FIELDS; the run asks the Lab whether they fit together, before it starts anything."""
 from __future__ import annotations
 
@@ -14,11 +14,17 @@ HERE = Path(__file__).parent.parent
 OPEN = (HERE / 'presets.txt').read_text().splitlines()  # `<preset> <core>`: the systems that everyone can start
 MOST = 16  # operations
 NAME, POLICY = r'([A-Za-z0-9]([A-Za-z0-9-]{0,30}[A-Za-z0-9])?)', ('not_needed', 'preferred', 'required')
-# A text with this form, a whole number in this range, or one of these values.
+FLAG, PCI, SECOND = (True, False), range(1008), {'du': (2, 1), 'xn': (3, 1), 'ng': (3, 1), 'three': (2, 1, 3)}  # the cells to which UE 1 goes
+# A text with this form, a whole number in this range, or one of these values. A list: any of them.
 FIELDS = {'core': {'mcc': r'[0-9]{3}', 'mnc': r'[0-9]{2,3}', 'tac': range(1, 1 << 24), 'sst': range(1, 256), 'dnn': NAME, 'dnn2': NAME + '?', 'ambr_dl': range(1, 10001), 'ambr_ul': range(1, 10001),
                    'up_integrity': POLICY, 'up_ciphering': POLICY, 'inactive': (True, False)},
           'phy': {'layers': (1, 2, 4), 'ul_layers': (1, 2), 'snr_db': range(51), 'delay_us': range(6), 'tdl': ('', 'A', 'B', 'C', 'D', 'E'), 'delay_spread_ns': range(1, 1001),
                   'doppler_hz': range(301), 'correlation': ('none', 'low', 'medium', 'medium-a', 'high')},
+          'ran': {'band': (1, 3, 78), 'bandwidth_mhz': range(5, 101), 'arfcn': [(None,), range(3279166)], 'gscn': [(None,), range(2, 26640)], 'ssb_periodicity_ms': (5, 10, 20, 40, 80, 160), 'ssb_index': range(8),
+                  'prach_config_index': [(None,), range(263)], 'prach_root': range(838), 'cells': ('one', *SECOND), 'pci': PCI, 'du2_pci': PCI, 'gnb2_pci': PCI, 'tdd': ('7d2u', '4ul', '5+5', '10+10'),
+                  'dl_256qam': FLAG, 'ul_256qam': FLAG, 'link_adaptation': FLAG, 'drb_rlc_um': FLAG, 'rohc': FLAG, 'integrity_algorithms': ('', 'nia1', 'nia2', 'nia2,nia1'),
+                  'ciphering_algorithms': ('', 'nea1', 'nea2', 'nea2,nea1'), 'max_pdu_sessions': range(1, 5)},
+          'other': {'cell': r'[A-Z0-9-]{0,20}', 'pci': PCI, 'simulator': ('', 'nrforge', 'oai'), 'channel': r'[A-Z0-9-]{0,20}', 'integrity': ('nia1', 'nia2'), 'ciphering': ('nea0', 'nea1', 'nea2'), 'up_integrity': FLAG},
           'ue': {'msin': r'[0-9]{9,10}', 'wrong_key': (True, False)}}
 USERS = 8
 REFUSED = 'refused.json'  # in the home directory of the run: why the Lab does not start it
@@ -50,6 +56,8 @@ def allowed(done: list[str], able: list[str]) -> list[str]:
 
 
 def fits(value: object, form: object) -> bool:
+    if isinstance(form, list):
+        return any(fits(value, one) for one in form)
     if isinstance(form, str):
         return isinstance(value, str) and re.fullmatch(form, value) is not None
     if isinstance(form, range):
@@ -66,9 +74,9 @@ def changes(body: str) -> dict | None:
         found = json.loads(lines[0].removeprefix('Changes:')) if len(lines) == 1 and len(lines[0]) < 2000 else None
     except (ValueError, RecursionError):
         return None
-    if not isinstance(found, dict) or set(found) - {'core', 'phy', 'ues'}:
+    if not isinstance(found, dict) or set(found) - {'core', 'phy', 'ran', 'other', 'ues'}:
         return None
-    for name in {'core', 'phy'} & set(found):
+    for name in {'core', 'phy', 'ran', 'other'} & set(found):
         if not isinstance(found[name], dict) or not all(key in FIELDS[name] and fits(value, FIELDS[name][key]) for key, value in found[name].items()):
             return None
     ues = found.get('ues', [{'msin': '0000000001', 'wrong_key': False}])
@@ -78,11 +86,15 @@ def changes(body: str) -> dict | None:
 
 
 def able(one: dict, changed: dict) -> list[str]:
-    """The operations of a preset with these changes: those in a second data network only if there is one."""
+    """The operations of a preset with these changes: those in a second data network and the handovers only if there is one to go to."""
     second = ['session-2'] * (not one['pair'].endswith('+oai')) + ['ping-ul-2', 'ping-dl-2']
     found = [code for code in one['able'] if code not in second]
     if changed.get('core', {}).get('dnn2', one['form']['core']['dnn2']):
         found[3:3] = second  # after access and the first pings
+    if one['form']['ran']:
+        found = [code for code in found if not code.startswith('handover-')]
+        at = found.index('idle')
+        found[at:at] = [f'handover-{n}' for n in SECOND.get(changed.get('ran', {}).get('cells', one['form']['ran']['cells']), ())]
     return found
 
 

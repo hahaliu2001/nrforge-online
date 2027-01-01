@@ -2,7 +2,7 @@
 // A system with a preset: the visitor chooses it and the operations, GitHub runs them. Text goes in with textContent only.
 const $ = id => document.getElementById(id);
 const MOST = 16;  // operations, as in tools/systems.py
-let state = null, picked = null, form = null, codes = [], open = location.hash.slice(1), detail = null;
+let state = null, radio = null, picked = null, form = null, codes = [], open = location.hash.slice(1), detail = null;
 
 function el(tag, attributes = {}, ...children) {
   const node = document.createElement(tag);
@@ -31,10 +31,14 @@ function systemName(one) {
 }
 
 // The operations of the preset with these changes, as able() in tools/systems.py.
-function ableOf(one, core) {
+const SECOND = {one: [], du: [2, 1], xn: [3, 1], ng: [3, 1], three: [2, 1, 3]};  // the cells to which UE 1 goes
+function ableOf(one, {core, ran}) {
   const second = [...(one.pair.endsWith('+oai') ? [] : ['session-2']), 'ping-ul-2', 'ping-dl-2'], found = one.able.filter(code => !second.includes(code));
   if (core.dnn2) found.splice(3, 0, ...second);
-  return found;
+  if (!ran) return found;
+  const here = found.filter(code => !code.startsWith('handover-'));
+  here.splice(here.indexOf('idle'), 0, ...SECOND[ran.cells].map(n => `handover-${n}`));
+  return here;
 }
 
 // The operations that make sense next: the same rules as allowed() in tools/systems.py, which has the last word.
@@ -77,15 +81,27 @@ const POLICY = [['not_needed', '不要求'], ['preferred', '尽量'], ['required
 const TDL = [['', '没有'], ['A', 'TDL-A（没有直射径）'], ['B', 'TDL-B（没有直射径）'], ['C', 'TDL-C（没有直射径）'], ['D', 'TDL-D（有直射径）'], ['E', 'TDL-E（有直射径）']];
 const FIELDS = {
   phy: {layers: '天线（基站 × 终端）', ul_layers: '上行最多层数', snr_db: '信噪比（dB）', delay_us: '传播时延（µs）', tdl: '多径衰落', delay_spread_ns: '时延扩展（ns）', doppler_hz: '最大多普勒频移（Hz）', correlation: '天线相关性'},
-  core: {mcc: 'MCC', mnc: 'MNC', tac: 'TAC', sst: '切片 SST', dnn: '数据网（DNN）', dnn2: '第二个数据网', ambr_dl: '下行会话速率上限（Mbit/s）', ambr_ul: '上行会话速率上限（Mbit/s）', up_integrity: '用户数据完整性保护', up_ciphering: '用户数据加密', inactive: '终端没有数据约 10 秒后'}};
+  core: {mcc: 'MCC', mnc: 'MNC', tac: 'TAC', sst: '切片 SST', dnn: '数据网（DNN）', dnn2: '第二个数据网', ambr_dl: '下行会话速率上限（Mbit/s）', ambr_ul: '上行会话速率上限（Mbit/s）', up_integrity: '用户数据完整性保护', up_ciphering: '用户数据加密', inactive: '终端没有数据约 10 秒后'},
+  ran: {band: '频段', bandwidth_mhz: '带宽', arfcn: '频点（NR-ARFCN）', tdd: 'TDD 图案', ssb_periodicity_ms: 'SSB 周期', ssb_index: 'SSB 序号', gscn: 'SSB 频率位置（GSCN）', prach_config_index: 'PRACH 配置序号', prach_root: 'PRACH 根序列',
+    cells: '小区组成', pci: '小区 1 的 PCI', du2_pci: '小区 2 的 PCI', gnb2_pci: '小区 3 的 PCI', integrity_algorithms: '空口完整性算法', ciphering_algorithms: '空口加密算法', max_pdu_sessions: '每个终端的会话数上限',
+    link_adaptation: '链路自适应', dl_256qam: '下行 256QAM', ul_256qam: '上行 256QAM', drb_rlc_um: '数据用 RLC UM（不重传）', rohc: '包头压缩 ROHC'},
+  other: {cell: '小区', pci: '小区的 PCI', simulator: '射频模拟器', channel: '信道', integrity: '空口完整性算法', ciphering: '空口加密算法', up_integrity: '用户数据也做完整性保护'}};
 const NAMED = {layers: [[1, '1 × 1'], [2, '2 × 2，下行最多 2 层'], [4, '4 × 4，下行最多 4 层']], ul_layers: [[1, '1 层'], [2, '2 层']], tdl: TDL, correlation: [['none', '没有'], ['low', '低'], ['medium', '中'], ['medium-a', '中 A'], ['high', '高']],
-  up_integrity: POLICY, up_ciphering: POLICY, inactive: [[true, '进入 RRC_INACTIVE'], [false, '进入 RRC_IDLE']]};
-const RANGES = {tac: [1, 16777215], sst: [1, 255], ambr_dl: [1, 10000], ambr_ul: [1, 10000], snr_db: [0, 50], delay_us: [0, 5], delay_spread_ns: [1, 1000], doppler_hz: [0, 300]};
-const HINTS = {mcc: '3 位数字', mnc: '2 或 3 位数字', tac: '1 到 16777215', sst: '1 是 eMBB', dnn2: '留空就没有', snr_db: '约值；33 很好，低于 10 可能接入不了', delay_us: '单程；1 µs 约 300 米', doppler_hz: '越大变化越快'};
+  up_integrity: POLICY, up_ciphering: POLICY, inactive: [[true, '进入 RRC_INACTIVE'], [false, '进入 RRC_IDLE']],
+  band: [[1, 'n1 · FDD · 15 kHz'], [3, 'n3 · FDD · 15 kHz'], [78, 'n78 · TDD · 30 kHz']], tdd: [['7d2u', '5 ms：7 个下行、1 个特殊、2 个上行'], ['4ul', '同上，特殊时隙有 4 个上行符号'], ['5+5', '两段图案，5 + 5 ms'], ['10+10', '两段图案，10 + 10 ms']],
+  ssb_periodicity_ms: [5, 10, 20, 40, 80, 160].map(v => [v, `${v} ms`]), ssb_index: [0, 1, 2, 3, 4, 5, 6, 7].map(v => [v, String(v)]), max_pdu_sessions: [1, 2, 3, 4].map(v => [v, String(v)]),
+  cells: [['one', '1 个小区'], ['du', '2 个小区：同一基站的两个 DU'], ['xn', '2 个小区：两个基站，用 Xn 切换'], ['ng', '2 个小区：两个基站，经核心网切换'], ['three', '3 个小区：两个 DU，加另一个基站（Xn）']],
+  integrity_algorithms: [['', '不保护'], ['nia1', 'NIA1'], ['nia2', 'NIA2'], ['nia2,nia1', 'NIA2，其次 NIA1']], ciphering_algorithms: [['', '不加密'], ['nea1', 'NEA1'], ['nea2', 'NEA2'], ['nea2,nea1', 'NEA2，其次 NEA1']],
+  simulator: [['', '不加信道'], ['nrforge', 'NRForge 射频模拟器'], ['oai', 'OAI rfsimulator']], integrity: [['nia1', 'NIA1'], ['nia2', 'NIA2']], ciphering: [['nea0', '不加密'], ['nea1', 'NEA1'], ['nea2', 'NEA2']]};
+const TICKS = ['link_adaptation', 'dl_256qam', 'ul_256qam', 'drb_rlc_um', 'rohc'];
+const RANGES = {tac: [1, 16777215], sst: [1, 255], ambr_dl: [1, 10000], ambr_ul: [1, 10000], snr_db: [0, 50], delay_us: [0, 5], delay_spread_ns: [1, 1000], doppler_hz: [0, 300], prach_root: [0, 837], pci: [0, 1007], du2_pci: [0, 1007], gnb2_pci: [0, 1007]};
+const HINTS = {mcc: '3 位数字', mnc: '2 或 3 位数字', tac: '1 到 16777215', sst: '1 是 eMBB', dnn2: '留空就没有', snr_db: '约值；33 很好，低于 10 可能接入不了', delay_us: '单程；1 µs 约 300 米', doppler_hz: '越大变化越快', ssb_index: '一个小区只发一个 SSB', du2_pci: '同一基站的另一个 DU', gnb2_pci: '另一个基站'};
+const carrier = ran => radio?.carriers[`${ran.band} ${ran.bandwidth_mhz} ${ran.band === 78 && NAMED.tdd.some(([v]) => v === ran.tdd) ? ran.tdd : '7d2u'}`];
+const mostOf = (one, {phy, ran}) => phy && ran.cells !== 'one' ? 1 : one.most;
 
 function changes() {
   const found = {};
-  for (const part of ['core', 'phy']) {
+  for (const part of ['core', 'phy', 'ran', 'other']) {
     const other = Object.entries(form[part] || {}).filter(([key, value]) => value !== picked.form[part][key]);
     if (other.length) found[part] = Object.fromEntries(other);
   }
@@ -95,38 +111,78 @@ function changes() {
 
 // What can not start: the form of each value, and the rules of the Lab between them. The Lab checks everything again before the start.
 function problems(one, form) {
-  const {core, phy, ues} = form, fixed = one.form.fixed, found = [], name = /^[A-Za-z0-9]([A-Za-z0-9-]{0,30}[A-Za-z0-9])?$/;
+  const {core, phy, ues, ran, other} = form, fixed = one.form.fixed, found = [], name = /^[A-Za-z0-9]([A-Za-z0-9-]{0,30}[A-Za-z0-9])?$/;
   if (!/^[0-9]{3}$/.test(core.mcc)) found.push('MCC 要 3 位数字');
   if (!/^[0-9]{2,3}$/.test(core.mnc)) found.push('MNC 要 2 或 3 位数字');
   for (const [key, [low, high]] of Object.entries(RANGES)) {
-    const value = core[key] ?? phy?.[key];
-    if (value !== undefined && !(Number.isInteger(value) && value >= low && value <= high)) found.push(`${FIELDS.core[key] || FIELDS.phy[key]} 要在 ${low} 到 ${high} 之间`);
+    const part = ['core', 'phy', 'ran', 'other'].find(name => form[name] && Object.hasOwn(form[name], key)), value = form[part]?.[key];
+    if (part && !(Number.isInteger(value) && value >= low && value <= high)) found.push(`${FIELDS[part][key]} 要在 ${low} 到 ${high} 之间`);
   }
   if (core.tac === 0xFFFFFE) found.push('TAC 不能是 16777214');
   if (!name.test(core.dnn) || core.dnn2 && !name.test(core.dnn2)) found.push('数据网名称只能用字母、数字和连字符，最多 32 个字符');
   if (core.dnn === core.dnn2) found.push('两个数据网的名称相同');
   if (!ues.every(ue => /^[0-9]+$/.test(ue.msin) && (core.mcc + core.mnc + ue.msin).length === 15)) found.push(`IMSI 一共要 15 位：MNC 是 ${core.mnc.length} 位时，后半段要 ${12 - core.mnc.length} 位`);
   if (new Set(ues.map(ue => ue.msin)).size < ues.length) found.push('两个终端的 IMSI 相同');
-  if (ues.length > one.most) found.push(`这个系统最多 ${one.most} 个终端`);
-  if (!fixed.protection && [core.up_integrity, core.up_ciphering].includes('required') && !fixed.integrity) found.push('这个预设的基站没有打开空口完整性保护，所以核心网不能要求保护用户数据；请选“加密和完整性保护”的预设');
-  else if (!fixed.protection && core.up_ciphering === 'required' && !fixed.ciphering) found.push('这个预设的基站没有打开空口加密，所以核心网不能要求加密用户数据');
+  if (ues.length > mostOf(one, form)) found.push(`这个系统最多 ${mostOf(one, form)} 个终端`);
+  if (!fixed.protection && [core.up_integrity, core.up_ciphering].includes('required') && !ran.integrity_algorithms) found.push('核心网要求保护用户数据时，基站要选空口完整性算法');
+  else if (!fixed.protection && core.up_ciphering === 'required' && !ran.ciphering_algorithms) found.push('核心网要求加密用户数据时，基站要选空口加密算法');
   if (phy?.layers > 1 && ues.length > 1) found.push('MIMO 只能有 1 个终端');
   if (phy?.ul_layers > 1 && phy.layers === 1) found.push('上行 2 层要先选 2×2 或 4×4 天线');
+  if (phy?.layers > 1 && !ran.link_adaptation) found.push('MIMO 要打开链路自适应');
+  if (phy && ran.cells === 'three') found.push('真实 PHY 最多 2 个小区');
+  if (ran?.ciphering_algorithms && !ran.integrity_algorithms) found.push('空口加密要先选完整性算法');
+  if (ran && (ran.band !== 78 ? ran.ssb_index > 3 : ran.ssb_index > 6 && ran.tdd !== '10+10')) found.push('这个频段和 TDD 图案不能用这个 SSB 序号');
+  if (ran && radio && !radio.bandwidths[ran.band].includes(ran.bandwidth_mhz)) found.push('这个频段不能用这个带宽');
+  const range = ran && ran.arfcn !== null && carrier(ran)?.arfcn;
+  if (range && !(Number.isInteger(ran.arfcn) && ran.arfcn >= range[0] && ran.arfcn <= range[1] && (ran.arfcn - range[0]) % range[2] === 0)) found.push(`频点要在 ${range[0]} 到 ${range[1]} 之间，步长 ${range[2]}`);
+  if (ran && ran.cells !== 'one') {
+    const ids = [ran.pci, ...(['du', 'three'].includes(ran.cells) ? [ran.du2_pci] : []), ...(['xn', 'ng', 'three'].includes(ran.cells) ? [ran.gnb2_pci] : [])];
+    if (new Set(ids).size < ids.length) found.push('两个小区的 PCI 相同');
+  }
+  if (other?.simulator && other.cell) found.push('加信道时只能用默认的小区');
   return found;
+}
+
+// The choices of a field, [value, name, whether it can not be chosen now]. Some depend on others and on what the Lab has calculated.
+function options(part, key) {
+  const {phy, ran, other} = form, offered = state.pairs[picked.pair], at = ran && carrier(ran), auto = value => [null, at ? `自动（${value}）` : '自动'];
+  const found = {ul_layers: () => NAMED.ul_layers.map(([v, name]) => [v, name, v > 1 && phy.layers === 1]),
+    cells: () => NAMED.cells.map(([v, name]) => [v, name, v === 'three' && !!phy]),
+    bandwidth_mhz: () => (radio?.bandwidths[ran.band] || [ran.bandwidth_mhz]).map(v => [v, `${v} MHz`]),
+    ssb_index: () => NAMED.ssb_index.slice(0, ran.band === 78 ? 8 : 4),
+    gscn: () => [auto(at?.auto.gscn), ...(ran.arfcn === null && at?.gscn || []).map(v => [v, String(v)])],
+    prach_config_index: () => [auto(at?.auto.prach_config_index), ...(ran.tdd !== 'custom' && at?.prach || []).map(([v, format]) => [v, `${v} · 格式 ${format}`])],
+    ciphering_algorithms: () => NAMED.ciphering_algorithms.map(([v, name]) => [v, name, v && !ran.integrity_algorithms]),
+    cell: () => offered.cells.map(([v, name]) => [v, name, v && other.simulator]), simulator: () => NAMED.simulator.filter(([v]) => !v || offered.channels[v]), channel: () => offered.channels[other.simulator]}[key]?.() || NAMED[key];
+  const now = form[part][key];
+  return !found || found.some(([v]) => v === now) ? found : [...found, [now, key === 'tdd' ? '预设的图案' : String(now), true]];
+}
+function follow(part, key) {  // what the change of one field means for others
+  const {phy, ran, other} = form;
+  if (key === 'layers' && phy.layers === 1) phy.ul_layers = 1;
+  if (key === 'band') Object.assign(ran, {bandwidth_mhz: ran.band === 78 ? 40 : 20, arfcn: null, gscn: null, prach_config_index: null, ssb_index: 0});
+  if (key === 'bandwidth_mhz') Object.assign(ran, {arfcn: null, gscn: null, prach_config_index: null});
+  if (key === 'tdd') ran.prach_config_index = null;
+  if (key === 'arfcn' && ran.arfcn !== null) ran.gscn = null;
+  if (key === 'integrity_algorithms' && !ran.integrity_algorithms) ran.ciphering_algorithms = '';
+  if (key === 'simulator') { other.channel = other.simulator ? state.pairs[picked.pair].channels[other.simulator][0][0] : ''; if (other.simulator) other.cell = ''; }
 }
 
 function drawFields() {
   $('changes').hidden = !picked;
   if (!picked) return;
-  const {core, phy, ues} = form, fixed = picked.form.fixed, again = (redraw, key) => { if (redraw) { drawFields(); $('fields').querySelector(`[data-key="${key}"]`)?.focus(); } drawOperations(); };
-  const input = (part, key, redraw = false) => {
-    const off = part === 'core' && fixed.network && ['mcc', 'mnc', 'tac', 'sst', 'dnn2'].includes(key), values = form[part];
-    const field = NAMED[key] ? el('select', {'data-key': key, disabled: off, onchange: e => { values[key] = NAMED[key][e.target.selectedIndex][0]; if (key === 'layers' && values.layers === 1) values.ul_layers = 1; again(redraw, key); }}, ...NAMED[key].map(([value, text]) => el('option', {selected: value === values[key], disabled: key === 'ul_layers' && value > 1 && phy.layers === 1}, text)))
-      : RANGES[key] ? el('input', {'data-key': key, type: 'number', step: 1, min: RANGES[key][0], max: RANGES[key][1], disabled: off, oninput: e => { values[key] = e.target.value === '' ? null : Number(e.target.value); again(); }})
-      : el('input', {'data-key': key, maxlength: key.startsWith('m') ? 3 : 32, disabled: off, oninput: e => { values[key] = e.target.value.trim(); again(); }, onchange: () => again(redraw, '')});
-    if (!NAMED[key]) field.value = values[key] ?? '';
-    return el('label', {class: 'field'}, el('span', {}, FIELDS[part][key]), field, off || HINTS[key] ? el('span', {class: 'quiet'}, off ? '这个组合不能改' : HINTS[key]) : null);
+  const {core, phy, ues, ran, other} = form, fixed = picked.form.fixed, again = (redraw, key) => { if (redraw) { drawFields(); $('fields').querySelector(`[data-key="${key}"]`)?.focus(); } drawOperations(); };
+  const input = (part, key) => {
+    const off = part === 'core' && fixed.network && ['mcc', 'mnc', 'tac', 'sst', 'dnn2'].includes(key), values = form[part], list = options(part, key), at = key === 'arfcn' && carrier(ran);
+    const field = list ? el('select', {'data-key': key, disabled: off, onchange: e => { values[key] = list[e.target.selectedIndex][0]; follow(part, key); again(true, key); }}, ...list.map(([value, text, not]) => el('option', {selected: value === values[key], disabled: !!not}, text)))
+      : RANGES[key] || key === 'arfcn' ? el('input', {'data-key': key, type: 'number', step: 1, min: (RANGES[key] || at?.arfcn)?.[0], max: (RANGES[key] || at?.arfcn)?.[1], placeholder: at ? `自动（${at.auto.arfcn}）` : null, disabled: off, oninput: e => { values[key] = e.target.value === '' ? null : Number(e.target.value); follow(part, key); again(); }, onchange: () => key === 'arfcn' && again(true, '')})
+      : el('input', {'data-key': key, maxlength: key.startsWith('m') ? 3 : 32, disabled: off, oninput: e => { values[key] = e.target.value.trim(); again(); }, onchange: () => key.startsWith('m') && again(true, '')});
+    if (!list) field.value = values[key] ?? '';
+    const hint = off ? '这个组合不能改' : at ? `${at.arfcn[0]} 到 ${at.arfcn[1]}，步长 ${at.arfcn[2]}` : key === 'gscn' && ran.arfcn !== null ? '自己填了频点时自动选' : key === 'pci' && part === 'ran' ? '' : HINTS[key];
+    return el('label', {class: 'field'}, el('span', {}, FIELDS[part][key]), field, hint ? el('span', {class: 'quiet'}, hint) : null);
   };
+  const inputs = (part, keys) => el('div', {class: 'fields'}, ...keys.filter(Boolean).map(key => input(part, key)));
+  const tick = (part, key) => el('label', {class: 'inline'}, el('input', {type: 'checkbox', 'data-key': key, checked: form[part][key], onchange: e => { form[part][key] = e.target.checked; again(); }}), ` ${FIELDS[part][key]}`);
   const room = Math.max(0, 15 - core.mcc.length - core.mnc.length), next = () => { const used = new Set(ues.map(u => Number(u.msin))); let n = 1; while (used.has(n)) n++; return String(n).padStart(room, '0'); };
   const row = (u, i) => {
     const imsi = el('input', {maxlength: 10, inputmode: 'numeric', oninput: e => { u.msin = e.target.value.trim(); again(); }});
@@ -135,19 +191,27 @@ function drawFields() {
     return el('div', {class: 'one-ue'}, el('strong', {}, `UE${i + 1}`), el('label', {class: 'field'}, el('span', {}, `IMSI：${core.mcc}${core.mnc} 后面的 ${room} 位`), imsi), el('label', {class: 'inline'}, wrong, ' 终端里的密钥是错的'),
       el('button', {type: 'button', class: 'button', disabled: ues.length === 1, onclick: () => { ues.splice(i, 1); again(true, 'add'); }}, '删除'));
   };
-  $('fields').replaceChildren(...[el('p', {class: 'quiet'}, '改过的配置没有实际跑过，可能失败。频段、带宽和小区由预设决定。'),
-    phy ? el('h4', {}, '信道和天线') : null, phy ? el('div', {class: 'fields'}, input('phy', 'layers', true), input('phy', 'ul_layers'), input('phy', 'snr_db'), input('phy', 'delay_us'), input('phy', 'tdl', true),
-      ...(phy.tdl ? [input('phy', 'delay_spread_ns'), input('phy', 'doppler_hz')] : []), phy.tdl && phy.layers > 1 ? input('phy', 'correlation') : null) : el('p', {class: 'quiet'}, '信道和天线只有 NRForge-RAN + NRForge-UE (PHY) 可以改。'),
-    el('h4', {}, '核心网参数'), el('div', {class: 'fields'}, input('core', 'mcc', true), input('core', 'mnc', true), ...['tac', 'sst', 'dnn', 'dnn2', 'ambr_dl', 'ambr_ul'].map(key => input('core', key)),
-      ...(fixed.protection ? [] : [input('core', 'up_integrity'), input('core', 'up_ciphering')]), fixed.inactive ? null : input('core', 'inactive')),
-    el('h4', {}, '终端列表'), ...ues.map(row), el('div', {class: 'actions'}, el('button', {type: 'button', class: 'button', 'data-key': 'add', disabled: ues.length >= picked.most, onclick: () => { ues.push({msin: next(), wrong_key: false}); again(true, 'add'); }}, '添加终端'),
-      el('button', {type: 'button', class: 'button', onclick: () => { form = structuredClone(picked.form); again(true, 'add'); }}, '恢复预设的配置')),
-    el('p', {class: 'quiet'}, `最多 ${picked.most} 个终端。申请是公开的，所以这里不能填密钥，一律用内置的测试密钥。密钥错的终端会被核心网拒绝，接入显示失败是正常的。`)].filter(Boolean));
+  const waves = ran && !phy && state.presets.find(one => one.core === picked.core && one.form.phy && one.form.ran.band === ran.band && one.form.ran.cells === 'one') || ran && !phy && state.presets.find(one => one.core === picked.core && one.form.phy);
+  const channel = phy ? [inputs('phy', ['layers', 'ul_layers', 'snr_db', 'delay_us', 'tdl', ...(phy.tdl ? ['delay_spread_ns', 'doppler_hz', phy.layers > 1 && 'correlation'] : [])])]
+    : other && Object.keys(state.pairs[picked.pair].channels).length ? [inputs('other', ['simulator', other.simulator && 'channel'])]
+    : ran ? [el('p', {class: 'quiet'}, '现在选的终端用模拟 PHY，没有波形，所以没有信道和天线。换成带物理层的 NRForge-UE (PHY) 就可以设置。'),
+        waves ? el('div', {class: 'actions'}, el('button', {type: 'button', class: 'button', onclick: () => { pick({core: waves.core, id: waves.id, system: system(waves)}); $('fields').querySelector('[data-key="layers"]').focus(); }}, '换成 NRForge-UE (PHY)')) : null]
+    : [el('p', {class: 'quiet'}, '这个组合不能设置信道和天线；天线数由“小区”决定。')];
+  const station = ran ? [inputs('ran', ['band', 'bandwidth_mhz', 'arfcn', ran.band === 78 && 'tdd', 'ssb_periodicity_ms', 'ssb_index', 'gscn', 'prach_config_index', 'prach_root', 'cells', 'pci', ['du', 'three'].includes(ran.cells) && 'du2_pci', ['xn', 'ng', 'three'].includes(ran.cells) && 'gnb2_pci',
+      'integrity_algorithms', 'ciphering_algorithms', 'max_pdu_sessions']), el('div', {class: 'ticks'}, ...TICKS.map(key => tick('ran', key)))]
+    : other ? [inputs('other', ['cell', state.pairs[picked.pair].pci && 'pci', 'integrity', 'ciphering']), el('div', {class: 'ticks'}, tick('other', 'up_integrity'))] : [el('p', {class: 'quiet'}, 'UERANSIM 基站没有无线参数，网络参数和核心网一样。')];
+  $('fields').replaceChildren(...[el('p', {class: 'quiet'}, '改过的配置没有实际跑过，可能失败。'),
+    el('h4', {}, '信道和天线'), ...channel,
+    el('h4', {}, '核心网参数'), inputs('core', ['mcc', 'mnc', 'tac', 'sst', 'dnn', 'dnn2', 'ambr_dl', 'ambr_ul', ...(fixed.protection ? [] : ['up_integrity', 'up_ciphering']), !fixed.inactive && 'inactive']),
+    el('h4', {}, '终端列表'), ...ues.map(row), el('div', {class: 'actions'}, el('button', {type: 'button', class: 'button', 'data-key': 'add', disabled: ues.length >= mostOf(picked, form), onclick: () => { ues.push({msin: next(), wrong_key: false}); again(true, 'add'); }}, '添加终端')),
+    el('p', {class: 'quiet'}, `最多 ${mostOf(picked, form)} 个终端。申请是公开的，所以这里不能填密钥，一律用内置的测试密钥。密钥错的终端会被核心网拒绝，接入显示失败是正常的。`),
+    el('h4', {}, '基站参数'), ...station,
+    el('div', {class: 'actions'}, el('button', {type: 'button', class: 'button', 'data-key': 'back', onclick: () => { form = structuredClone(picked.form); again(true, 'back'); }}, '恢复预设的配置'))].filter(Boolean));
 }
 
 function words(other) {  // of changes, also those of a request: a stranger has written it, so only known fields are shown
   const found = [];
-  for (const part of ['phy', 'core']) for (const [key, value] of Object.entries(other?.[part] || {})) if (Object.hasOwn(FIELDS[part], key)) found.push([FIELDS[part][key], NAMED[key]?.find(([v]) => v === value)?.[1] ?? (value === '' ? '没有' : String(value).slice(0, 40))]);
+  for (const part of ['phy', 'core', 'ran', 'other']) for (const [key, value] of Object.entries(other?.[part] || {})) if (Object.hasOwn(FIELDS[part], key)) found.push([FIELDS[part][key], NAMED[key]?.find(([v]) => v === value)?.[1] ?? (value === '' ? '没有' : value === null ? '自动' : value === true ? '打开' : value === false ? '关闭' : String(value).slice(0, 40))]);
   if (Array.isArray(other?.ues)) found.push(['终端个数', String(other.ues.length)], ...other.ues.slice(0, 8).filter(ue => ue?.wrong_key === true).map(ue => ['密钥错的终端', String(ue.msin).slice(0, 10)]));
   return el('ul', {class: 'chosen plain'}, ...found.map(([name, value]) => el('li', {}, el('span', {class: 'quiet'}, name), ' ', el('span', {}, value))));
 }
@@ -155,7 +219,7 @@ function words(other) {  // of changes, also those of a request: a stranger has 
 function drawOperations() {
   $('operations').hidden = !picked;
   if (!picked) return;
-  const able = ableOf(picked, form.core), kept = [];
+  const able = ableOf(picked, form), kept = [];
   for (const code of codes) if (allowed(kept, able).includes(code)) kept.push(code);  // without a second data network there is no session 2
   codes = kept;
   const change = (list, next) => { codes = list; drawOperations(); ($('operations').querySelector(next) || $('operations').querySelector('.button.main')).focus(); };
@@ -206,7 +270,10 @@ async function refresh() {
   try {
     const now = await get('/api/systems'), first = !state;
     state = now;
-    if (first) pick({core: 'nrforge', id: 'SIM-FDD-20M'});
+    if (first) {
+      pick({core: 'nrforge', id: 'SIM-FDD-20M'});
+      get('/api/radio').then(found => { radio = found; drawFields(); drawOperations(); }).catch(() => {});  // without it these fields keep the values of the preset
+    }
     detail = open ? await get(`/api/runs/${open}`) : null;
     if (detail && !detail.preset) detail = null;
   } catch (problem) {

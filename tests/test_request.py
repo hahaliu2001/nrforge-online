@@ -4,6 +4,7 @@ import subprocess
 import sys
 import unittest
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -47,11 +48,11 @@ class Request(unittest.TestCase):
             self.assertEqual(systems.command(*systems.read('System SIM-FDD-20M nrforge: access idle'))[1:], ['./lab', 'preset', 'SIM-FDD-20M', '--core', 'nrforge', '--do', 'access', 'idle'])
 
     def test_changes(self):
-        good = {'core': {'tac': 7, 'dnn2': 'ims', 'inactive': False}, 'phy': {'snr_db': 0, 'tdl': ''}, 'ues': [{'msin': '0000000001', 'wrong_key': True}]}
+        good = {'ran': {'arfcn': None, 'bandwidth_mhz': 50, 'rohc': True}, 'other': {'cell': 'TDD-40M'}, 'core': {'tac': 7, 'dnn2': 'ims', 'inactive': False}, 'phy': {'snr_db': 0, 'tdl': ''}, 'ues': [{'msin': '0000000001', 'wrong_key': True}]}
         self.assertEqual(systems.changes('Press "Create".\r\n\r\nChanges: ' + json.dumps(good) + '\r\n'), good)
         self.assertEqual(systems.changes('nothing'), {})
-        for wrong in ('', '{', '[]', '1', '{"ran": {}}', '{"core": []}', '{"core": {"typo": 1}}', '{"core": {"tac": "7"}}', '{"core": {"tac": true}}', '{"core": {"tac": 7.0}}', '{"core": {"tac": 99999999}}', '{"core": {"dnn": "a b"}}', '{"core": {"dnn": "a\\n"}}',
-                      '{"core": {"mcc": "00١"}}', '{"core": {"inactive": 1}}', '{"phy": {"kind": "real"}}', '{"phy": {"layers": 3}}', '{"phy": {"snr_db": NaN}}', '{"ues": []}', '{"ues": [{"msin": "0000000001"}]}', '{"ues": [{"msin": "0000000001", "wrong_key": false, "k": ""}]}',
+        for wrong in ('', '{', '[]', '1', '{"core": []}', '{"core": {"typo": 1}}', '{"core": {"tac": "7"}}', '{"core": {"tac": true}}', '{"core": {"tac": 7.0}}', '{"core": {"tac": 99999999}}', '{"core": {"dnn": "a b"}}', '{"core": {"dnn": "a\\n"}}',
+                      '{"core": {"mcc": "00١"}}', '{"core": {"inactive": 1}}', '{"phy": {"kind": "real"}}', '{"phy": {"layers": 3}}', '{"phy": {"snr_db": NaN}}', '{"ran": {"tdd": "custom"}}', '{"ran": {"tdd_uplink_slots": 2}}', '{"ran": {"arfcn": "1"}}', '{"ran": {"band": true}}', '{"other": {"cell": "a b"}}', '{"parts": {}}', '{"ues": []}', '{"ues": [{"msin": "0000000001"}]}', '{"ues": [{"msin": "0000000001", "wrong_key": false, "k": ""}]}',
                       json.dumps({'ues': [{'msin': '0000000001', 'wrong_key': False}] * 9}), '{}\nChanges: {}', '[' * 1900):
             self.assertIsNone(systems.changes('Changes: ' + wrong), wrong)
         with patch('systems.OPEN', ['SIM-FDD-20M nrforge']):
@@ -68,27 +69,38 @@ class Request(unittest.TestCase):
             self.skipTest('no Lab')
         sys.path.insert(0, str(lab))
         from nrlab import custom, custom_presets
+        from nrlab.config import load_local
         ue = lambda n, size=10: {'msin': str(n).zfill(size), 'wrong_key': False}
         tries = [{}, {'core': {'dnn2': 'ims'}}, {'core': {'dnn2': ''}}, {'core': {'dnn2': 'nrforge-lab'}}, {'core': {'dnn': 'a_b'}}, {'core': {'dnn': ''}}, {'core': {'mcc': '31'}}, {'core': {'mnc': '260'}}, {'core': {'mnc': '260'}, 'ues': [ue(1, 9)]},
                  {'core': {'tac': 0}}, {'core': {'tac': 0xFFFFFE}}, {'core': {'sst': 256}}, {'core': {'ambr_dl': 0}}, {'ues': [ue(1), ue(1)]}, {'ues': [ue(n) for n in range(1, 3)]}, {'ues': [ue(n) for n in range(1, 6)]}, {'ues': [ue(n) for n in range(1, 9)]},
                  {'core': {'up_integrity': 'required'}}, {'core': {'up_ciphering': 'required'}}, {'core': {'up_integrity': 'preferred'}}]
         waves = [{'phy': {'layers': 2}}, {'phy': {'layers': 2, 'ul_layers': 2}, 'ues': [ue(1)]}, {'phy': {'layers': 1, 'ul_layers': 2}}, {'phy': {'snr_db': 51}}, {'phy': {'delay_us': 6}}, {'phy': {'tdl': 'A', 'doppler_hz': 301}}]
-        ask, wanted = [], []
+        gnb = [{'ran': one} for one in ({'bandwidth_mhz': 10}, {'bandwidth_mhz': 50, 'ssb_periodicity_ms': 40, 'prach_root': 7}, {'band': 1}, {'band': 78, 'bandwidth_mhz': 40}, {'band': 78, 'bandwidth_mhz': 100, 'tdd': '10+10', 'ssb_index': 7}, {'band': 78, 'bandwidth_mhz': 40, 'ssb_index': 7},
+                                        {'band': 3, 'bandwidth_mhz': 20, 'ssb_index': 4}, {'band': 3, 'bandwidth_mhz': 20, 'arfcn': 1}, {'band': 78, 'bandwidth_mhz': 40, 'arfcn': 630001}, {'band': 78, 'bandwidth_mhz': 40, 'arfcn': 630000}, {'cells': 'du'}, {'cells': 'xn', 'gnb2_pci': 42, 'pci': 42},
+                                        {'cells': 'one'}, {'cells': 'three'}, {'ciphering_algorithms': 'nea2', 'integrity_algorithms': ''}, {'integrity_algorithms': 'nia2', 'ciphering_algorithms': 'nea2'}, {'link_adaptation': False, 'rohc': True}, {'pci': 1008}, {'max_pdu_sessions': 4, 'drb_rlc_um': True})]
+        gnb += [{'core': {'up_integrity': 'required', 'up_ciphering': 'required'}, 'ran': {'integrity_algorithms': 'nia2', 'ciphering_algorithms': cipher}} for cipher in ('', 'nea1')]
+        ask, wanted, whole = [], [], []
         for name, one in systems.load().items():
             form = custom_presets.form(custom_presets.load()[one['id']], one['core'])
-            for other in tries + waves * bool(one['form']['phy']):
+            own = one['id'] in ('SIM-FDD-20M', 'SIM-TDD-40M', 'REAL-FDD-20M', 'REAL-TDD-40M', 'REAL-MIMO-2X2') and one['core'] == 'nrforge'
+            for other in tries + waves * bool(one['form']['phy']) + gnb * own:
                 if one['form']['fixed']['protection'] and {'up_integrity', 'up_ciphering'} & set(other.get('core', {})) or one['form']['fixed']['network'] and {'mcc', 'mnc', 'tac', 'sst', 'dnn2'} & set(other.get('core', {})):
                     continue  # the page does not offer it
                 made = custom_presets.changed(form, other)
-                ask.append([one, {**one['form'], 'core': made['core'], 'phy': one['form']['phy'] and one['form']['phy'] | other.get('phy', {}), 'ues': other.get('ues', one['form']['ues'])}])
+                self.assertIsNotNone(systems.changes('Changes: ' + json.dumps(other)) if 'ran' in other and other['ran'] != {'pci': 1008} else {}, other)
+                ask.append([one, {**one['form'], 'core': made['core'], 'phy': one['form']['phy'] and one['form']['phy'] | other.get('phy', {}), 'ran': one['form']['ran'] and one['form']['ran'] | other.get('ran', {}), 'ues': other.get('ues', one['form']['ues'])}])
+                whole.append(made if 'ran' in other else None)
                 wrong = custom.problems(made, False, False)
                 wanted.append([bool(wrong), sorted({custom_presets.code(step) for step in custom_presets.steps(made)})])
                 self.assertEqual(sorted(systems.able(one, other)), wanted[-1][1], (name, other))
+        with ThreadPoolExecutor(4) as pool:  # with the radio, which takes longer
+            for answer, errors in zip(wanted, pool.map(lambda made: made and custom.check(made, load_local())['errors'], whole)):
+                answer[0] |= bool(errors)
         source = (ROOT / 'web/custom.js').read_text()
-        parts = ''.join(source[source.index(a):source.index(b)] for a, b in (('function ableOf(', '// The operations that make'), ('const POLICY', 'function changes()'), ('function problems(', 'function drawFields()')))
-        answer = subprocess.run(['node', '-e', f"{parts}; console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0)).map(([one, form]) => [problems(one, form).length > 0, ableOf(one, form.core).sort()])))"], input=json.dumps(ask), capture_output=True, text=True, check=True).stdout
-        for asked, page, lab_says in zip(ask, json.loads(answer), wanted):
-            self.assertEqual(page, lab_says, (asked[0]['id'], asked[0]['core'], asked[1]))
+        parts = f"const radio = {(ROOT / 'docs/radio.json').read_text()};" + ''.join(source[source.index(a):source.index(b)] for a, b in (('const SECOND', '// The operations that make'), ('const POLICY', 'function changes()'), ('function problems(', 'function drawFields()')))
+        answer = subprocess.run(['node', '-e', f"{parts}; console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0)).map(([one, form]) => [problems(one, form).length > 0, ableOf(one, form).sort()])))"], input=json.dumps(ask), capture_output=True, text=True, check=True).stdout
+        different = [(asked[0]['id'], asked[0]['core'], asked[1]['ran'], page, lab_says) for asked, page, lab_says in zip(ask, json.loads(answer), wanted) if page != lab_says]
+        self.assertEqual(different, [])
 
     def test_the_default_operations_of_each_preset_are_allowed(self):
         for name, one in systems.load().items():

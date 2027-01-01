@@ -85,3 +85,4 @@ html[lang=en] .ops { grid-template-columns: 70px minmax(0, 1fr); }
 .chosen.plain li::before { content: none; }
 #changes > summary { font-size: 18px; font-weight: 600; color: inherit; } #changes { font-size: inherit; }
 .one-ue { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end; padding: 8px 0; border-bottom: 1px solid var(--line); } .one-ue .inline { font-size: 14px; }
+#fields h4 { margin-top: 22px; } #fields .ticks { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 14px; }

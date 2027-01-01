@@ -29,8 +29,6 @@ Ping 下行（会话 2）	Ping downlink (session 2)
 修改配置	Change the configuration
 改过的配置	Changed values
 改过配置	changed
-改过的配置没有实际跑过，可能失败。频段、带宽和小区由预设决定。	A changed configuration was not tried and can fail. Band, bandwidth and cells are those of the preset.
-信道和天线只有 NRForge-RAN + NRForge-UE (PHY) 可以改。	The channel and the antennas can be changed only with NRForge-RAN + NRForge-UE (PHY).
 恢复预设的配置	Back to the preset
 最多 {} 个终端。申请是公开的，所以这里不能填密钥，一律用内置的测试密钥。密钥错的终端会被核心网拒绝，接入显示失败是正常的。	Up to {0} {0:UE|UEs}. Requests are public, so no keys can be entered here; the built-in test keys are used. The core rejects a UE with a wrong key: that Connect fails is expected then.
 密钥错的终端	UE with a wrong key
@@ -39,11 +37,27 @@ Ping 下行（会话 2）	Ping downlink (session 2)
 TAC 不能是 16777214	TAC can not be 16777214
 数据网名称只能用字母、数字和连字符，最多 32 个字符	The name of a data network has only letters, digits and hyphens, up to 32 characters
 这个系统最多 {} 个终端	This system has up to {0} {0:UE|UEs}
-这个预设的基站没有打开空口完整性保护，所以核心网不能要求保护用户数据；请选“加密和完整性保护”的预设	The gNB of this preset has no integrity protection on the air interface, so the core can not require protection of user data; choose the preset with ciphering and integrity protection
-这个预设的基站没有打开空口加密，所以核心网不能要求加密用户数据	The gNB of this preset does not cipher the air interface, so the core can not require ciphering of user data
 终端里的密钥是错的	The key in the UE is wrong
 {} 个	{0}
  · 改过配置	 · changed
 核心网参数	Core network
 终端列表	UEs
 终端个数	Number of UEs
+改过的配置没有实际跑过，可能失败。	A changed configuration was not tried and can fail.
+基站参数	gNB
+核心网要求保护用户数据时，基站要选空口完整性算法	When the core requires protection of user data, choose an integrity algorithm for the air interface of the gNB
+核心网要求加密用户数据时，基站要选空口加密算法	When the core requires ciphering of user data, choose a ciphering algorithm for the air interface of the gNB
+空口加密要先选完整性算法	Ciphering of the air interface needs an integrity algorithm
+这个频段和 TDD 图案不能用这个 SSB 序号	This SSB index is not possible with this band and TDD pattern
+频点要在 {} 到 {} 之间，步长 {}	The ARFCN must be from {0} to {1}, in steps of {2}
+{} 到 {}，步长 {}	{0} to {1}, in steps of {2}
+自己填了频点时自动选	Chosen automatically when you enter an ARFCN
+两个小区的 PCI 相同	Two cells have the same PCI
+预设的图案	Pattern of the preset
+现在选的终端用模拟 PHY，没有波形，所以没有信道和天线。换成带物理层的 NRForge-UE (PHY) 就可以设置。	The UE chosen now has a simulated PHY: no waveform, so no channel and no antennas. Change to NRForge-UE (PHY), which has a physical layer, to set them.
+换成 NRForge-UE (PHY)	Change to NRForge-UE (PHY)
+这个组合不能设置信道和天线；天线数由“小区”决定。	The channel and the antennas can not be set for this combination; the cell decides the number of antennas.
+打开	on
+关闭	off
+TDD 图案	TDD pattern
+这个频段不能用这个带宽	This bandwidth is not possible in this band

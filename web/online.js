@@ -62,8 +62,9 @@
     }
     if (path === '/api/systems') {
       await look();
-      return {presets: fixed.presets.filter(p => p.open), combo: fixed.combo, runs: issues.map(system).filter(Boolean).slice(0, 30), message};
+      return {presets: fixed.presets.filter(p => p.open), pairs: fixed.pairs, combo: fixed.combo, runs: issues.map(system).filter(Boolean).slice(0, 30), message};
     }
+    if (path === '/api/radio') return (await real(`${BASE}/radio.json`)).json();
     const number = /^\/api\/runs\/(\d+)$/.exec(path)?.[1], issue = issues.find(i => String(i.number) === number), one = issue && (run(issue) || system(issue));
     if (!one) throw new Error('没有这个结果');
     if (one.state === 'RUNNING') return one;

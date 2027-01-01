@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from pathlib import Path
 
@@ -108,8 +109,14 @@ def choices(one: dict) -> dict:
     form, own = one['form'], custom_parts.own(one['form'])
     wave, offered = own and form['phy']['kind'] == 'real', None if own else custom_parts.PAIRS[custom_parts.pair(form)]
     return {'core': form['core'], 'phy': {k: v for k, v in form['phy'].items() if k != 'kind'} if wave else None, 'ues': [{k: ue[k] for k in ('msin', 'wrong_key')} for ue in form['ues']],
-            'fixed': {'network': not own and not offered['network'], 'protection': not own or one['core'] == 'free5gc', 'inactive': not (one['core'] == 'nrforge' and (own or one['pair'] == 'ocudu+nrforge')),
-                      'integrity': own and bool(form['ran']['integrity_algorithms']), 'ciphering': own and form['ran']['ciphering_algorithms'] not in ('', 'nea0')}}
+            'fixed': {'network': not own and not offered['network'], 'protection': not own or one['core'] == 'free5gc', 'inactive': not (one['core'] == 'nrforge' and (own or one['pair'] == 'ocudu+nrforge'))},
+            'ran': {k: form['ran'][k] for k in systems.FIELDS['ran']} if own else None, 'other': form['other'] if not own and offered['security'] else None}
+
+
+def pairs() -> dict:
+    """What the gNB and the UE of a combination with third-party software offer, in words of the Lab."""
+    from nrlab import custom_parts
+    return {'+'.join(names): {k: what[k] for k in ('cells', 'channels', 'pci')} for names, what in custom_parts.PAIRS.items()}
 
 
 def most(one: dict) -> int:
@@ -118,7 +125,28 @@ def most(one: dict) -> int:
     form = one['form']
     if not custom_parts.own(form):
         return custom_parts.PAIRS[custom_parts.pair(form)]['ues']
-    return custom.USERS if form['phy']['kind'] != 'real' else custom_phy.UES if form['ran']['cells'] == 'one' else 1
+    return custom.USERS if form['phy']['kind'] != 'real' else custom_phy.UES  # one with more than one cell, as the page knows
+
+
+def radio() -> dict:
+    """What the Lab calculates for each band, bandwidth and TDD pattern: the page has no server to ask. Raster points and PRACH are those of the carrier that the Lab chooses."""
+    from nrlab import custom
+    from nrlab.config import load_local
+    local = load_local()
+
+    def ask(band: int, bandwidth: int, tdd: str) -> dict:
+        form = json.loads(json.dumps(custom.DEFAULT))
+        form['ran'] |= {'band': band, 'bandwidth_mhz': bandwidth, 'tdd': tdd, 'cells': 'one'}
+        found = custom.check(form, local)
+        if found['errors']:
+            sys.exit(f"The Lab can not calculate the radio: {found['errors']}")
+        return found['radio']
+    bandwidths = {band: ask(band, 20, '7d2u')['bandwidths'] for band in systems.FIELDS['ran']['band']}
+    every = [(band, mhz, tdd) for band, list_ in bandwidths.items() for mhz in list_ for tdd in (systems.FIELDS['ran']['tdd'] if band == 78 else ('7d2u',))]
+    with ThreadPoolExecutor(4) as pool:
+        answers = list(pool.map(lambda one: ask(*one), every))
+    return {'bandwidths': bandwidths, 'carriers': {f'{band} {mhz} {tdd}': {'arfcn': a['arfcn'], 'auto': {k: a['chosen'][k] for k in ('arfcn', 'gscn', 'prach_config_index')}, 'gscn': [s['gscn'] for s in a['ssb']], 'prach': [[p['index'], p['format']] for p in a['prach']]}
+                                                   for (band, mhz, tdd), a in zip(every, answers)}}
 
 
 def presets() -> list[dict]:
@@ -136,7 +164,7 @@ def state(cases: dict, categories: dict, products: dict, combo: dict) -> dict:
     hidden = ('interop', 'chain', 'scenario', 'external', 'broken')
     return {'cases': [({k: getattr(c, k) for k in ('id', 'base', 'core', 'title', 'thirdparty', 'unable', 'known')} if c.base else {k: v for k, v in asdict(c).items() if k not in hidden})
                       | {'system': c.system, 'simulator': c.simulator, 'blocked': why(c)} for c in cases.values()],
-            'presets': presets(), 'categories': categories, 'products': products, 'machine': None, 'combo': {k: combo[k] for k in ('name', 'ran', 'phy', 'fivegc')}}
+            'presets': presets(), 'pairs': pairs(), 'categories': categories, 'products': products, 'machine': None, 'combo': {k: combo[k] for k in ('name', 'ran', 'phy', 'fivegc')}}
 
 
 def build(lab: Path, site: Path) -> int:
@@ -165,6 +193,7 @@ def build(lab: Path, site: Path) -> int:
     more = [line.split('\t') for line in (HERE / 'web/english.tsv').read_text().splitlines()]
     files['english.json'] = json.dumps(english() + more + [[new, text] for _, new, text in WORDS] + [list(CLOSED)], ensure_ascii=False).encode()
     files['state.json'] = json.dumps(state(cases, CATEGORIES, {k: v[0] for k, v in PRODUCTS.items()}, load_local().combo), ensure_ascii=False).encode()
+    files['radio.json'] = json.dumps(radio(), separators=(',', ':')).encode()
     for name, in_english in ('files/nrforge-wireshark.zip', False), ('files/en/nrforge-wireshark.zip', True):
         with server.wireshark(load_local(), in_english)[0] as archive:
             files[name] = again(archive)
