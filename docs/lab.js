@@ -283,7 +283,7 @@ function caseView(c) {
   if (!last.length && state.last[c.id]) last = [state.last[c.id]];  // older than the runs in the list
   return [el('p', {}, el('button', {class: 'link', onclick: () => choose({category: chosen.from || c.category})}, `← ${interop ? '互通用例' : chosen.from === 'all' ? '全部用例' : state.categories[c.category]}`)),
     el('h3', {}, c.title), c.thirdparty.length ? el('p', {class: 'quiet'}, systemText(systemOf(c))) : null, el('p', {}, c.what), el('h2', {}, '步骤'), el('ol', {}, ...c.steps.map(s => el('li', {}, s))),
-    ONLINE ? startOnline(c) : el('div', {class: 'actions'},
+    ...ONLINE ? [readyOnline(c), startOnline(c)] : [], ONLINE ? null : el('div', {class: 'actions'},
       waiting ? el('button', {class: 'button', onclick: () => post('/api/cancel', {case: c.id})}, '取消排队')
         : el('button', {class: 'button main', disabled: current?.case === c.id || c.blocked.length > 0, onclick: () => start(c.id)}, current ? '加入排队' : '开始测试'),
       current ? el('button', {class: 'button', onclick: () => choose({run: current.id})}, `看正在跑的 ${current.case}`) : null),
@@ -295,11 +295,21 @@ function caseView(c) {
       el('div', {class: 'row'}, el('span', {}, [time(r.started), duration(r.seconds)].filter(Boolean).join(' · ')), badge(r.state))))] : [])];
 }
 
+const megabytes = size => size < 1e5 ? '< 0.1 MB' : `${(size / 1e6).toFixed(size < 1e7 ? 1 : 0)} MB`;
+
+function readyOnline(c) {  // a result that is there already, with its capture: nobody has to run the case to see it
+  if (!c.ready) return null;
+  return el('div', {class: 'ready'}, el('div', {class: 'row'}, el('h2', {}, '现成的结果'), badge(c.ready.state)),
+    el('p', {class: 'quiet'}, '不用运行，也不用登录。压缩包里是这次运行的全部抓包，用 Wireshark 打开。'),
+    el('div', {class: 'actions'}, el('a', {class: 'button main', href: ONLINE.capture(c)}, `下载 pcap（${megabytes(c.ready.size)}）`),
+      el('button', {class: 'button', onclick: () => choose({run: `ready-${c.id}`})}, '看检查结果')));
+}
+
 function startOnline(c) {  // GitHub shows a request that is filled in; the visitor sends it with the own account
   if (c.blocked.length) return null;
-  return el('div', {}, el('div', {class: 'actions'}, el('a', {class: 'button main', href: ONLINE.request(c), target: '_blank', rel: 'noopener'}, '开始测试')),
+  return el('div', {}, c.ready ? el('h2', {}, '自己运行一次') : null, el('div', {class: 'actions'}, el('a', {class: c.ready ? 'button' : 'button main', href: ONLINE.request(c), target: '_blank', rel: 'noopener'}, '开始测试')),
     el('p', {}, '会打开 GitHub 上一个填好的申请：登录后按“Create”就开始运行。'),
-    el('p', {class: 'quiet'}, `约 ${duration(seconds(c) + ONLINE.extra(c))}后在这里看到结果。申请和结果都是公开的；每人同时只能运行一个，24 小时内最多 ${ONLINE.limit} 个。`));
+    el('p', {class: 'quiet'}, `约 ${duration(ONLINE.wait(c, seconds(c)))}后在这里看到结果。申请和结果都是公开的；每人同时只能运行一个，24 小时内最多 ${ONLINE.limit} 个。`));
 }
 
 async function start(id) {
@@ -318,10 +328,10 @@ function runView(r) {
   const c = state.cases.find(x => x.id === r.case), live = r.state === 'RUNNING';
   const wrong = r.checks?.filter(x => x.status === 'FAIL') || [], passed = r.checks?.filter(x => x.status === 'PASS').length || 0;
   return [el('div', {class: 'row'}, el('h3', {}, r.title), badge(r.state)),
-    el('p', {class: 'quiet'}, `${time(r.started)} · 已用 ${duration(r.seconds)} · RAN ${r.combo.ran} · PHY ${r.combo.phy} · 5GC ${r.combo.fivegc}${(r.thirdparty || []).map(p => ` · ${p}`).join('')}`),
+    el('p', {class: 'quiet'}, `${time(r.started)} · 已用 ${duration(r.seconds)}${r.combo.name ? ` · NRForge ${r.combo.name}` : ''} · RAN ${r.combo.ran} · PHY ${r.combo.phy} · 5GC ${r.combo.fivegc}${(r.thirdparty || []).map(p => ` · ${p}`).join('')}`),
     live && c ? el('progress', {max: 100, value: Math.min(97, 100 * r.seconds / seconds(c)), 'aria-label': '进度，按预计时间'}) : null,
     ONLINE ? el('div', {class: 'actions'}, r.capture ? el('a', {class: 'button main', href: r.capture, target: '_blank', rel: 'noopener'}, '下载 pcap') : null,
-      live ? null : el('a', {class: 'button', href: ONLINE.wireshark(ENGLISH)}, 'Wireshark 配置'), el('a', {class: 'button', href: r.link, target: '_blank', rel: 'noopener'}, '在 GitHub 上看'),
+      live ? null : el('a', {class: 'button', href: ONLINE.wireshark(ENGLISH)}, 'Wireshark 配置'), r.link ? el('a', {class: 'button', href: r.link, target: '_blank', rel: 'noopener'}, '在 GitHub 上看') : null,
       live || !c ? null : el('button', {class: 'button', onclick: () => choose({case: r.case})}, '再跑一次')) : el('div', {class: 'actions'},
       live ? el('button', {class: 'button', onclick: () => post('/api/stop', {})}, '停止') : null,
       ...(r.pcap || []).map((p, i) => el('a', {class: 'button main', href: `/files/${r.id}/pcap/${i}`}, '下载 pcap')),
@@ -330,7 +340,7 @@ function runView(r) {
       live ? null : el('a', {class: 'button', href: `/files/${r.id}/logs${ENGLISH ? '-en' : ''}.zip`}, '下载全部日志'),
       live ? null : el('a', {class: 'button', href: `/files/wireshark${ENGLISH ? '-en' : ''}.zip`}, 'Wireshark 配置'),
       live || !c ? null : el('button', {class: 'button', onclick: () => choose({case: r.case})}, '再跑一次')),
-    ONLINE && r.capture ? el('p', {class: 'quiet'}, '下载 pcap 要先登录 GitHub；pcap 在运行后保存 30 天。') : null,
+    ONLINE && r.capture && r.link ? el('p', {class: 'quiet'}, '下载 pcap 要先登录 GitHub；pcap 在运行后保存 30 天。') : null,
     ...(r.notes || []).map(n => el('p', {}, `说明：${n}`)),
     ...(r.problems?.length ? [el('h2', {}, '原因'), el('ul', {}, ...r.problems.map(p => el('li', {}, p)))] : []),
     r.checks?.length ? el('h2', {}, `检查：${passed} 项通过${wrong.length ? `，${wrong.length} 项失败` : ''}`) : null,

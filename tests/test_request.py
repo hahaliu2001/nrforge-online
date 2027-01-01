@@ -183,6 +183,24 @@ class Request(unittest.TestCase):
                 captures(run, ['all.pcap', 'out/core.pcap', 'missing.pcap'], to)
             self.assertEqual({p.name for p in to.iterdir()}, {'all.pcap', 'out-core.pcap'})
 
+    def test_a_ready_result_and_its_capture(self):
+        import captures
+        every = captures.cases()
+        found = {f.stem: json.loads(f.read_text()) for f in captures.RESULTS.glob('*.json')}
+        self.assertTrue(found)
+        for case, one in found.items():
+            self.assertTrue(one['case'] == case and case in every and 0 < one['size'] < captures.LARGEST and one['checks'])
+            self.assertTrue(one['state'] == 'PASS' or one['state'] == 'FAIL' and every[case]['known'], case)
+            self.assertNotRegex(json.dumps(one), r'/home/|/tmp/|/root/')
+        sizes = {}
+        for case in every.values():
+            sizes[captures.release(case)] = sizes.get(captures.release(case), 0) + 1
+        self.assertLess(max(sizes.values()), 1000)
+        source = re.search(r'const capture = .*', (ROOT / 'docs/online.js').read_text())[0]
+        answer = subprocess.run(['node', '-e', f"const REPO = '{captures.REPO}'; {source}\nconsole.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0)).map(capture)))"],
+                                input=json.dumps(list(every.values())), capture_output=True, text=True, check=True).stdout
+        self.assertEqual(json.loads(answer), [f"https://github.com/{captures.REPO}/releases/download/{captures.release(c)}/{c['id']}.zip" for c in every.values()])
+
     def test_the_wireshark_profile(self):
         for name, button in ('files', '空口'), ('files/en', 'Air interface'):
             with zipfile.ZipFile(ROOT / 'docs' / name / 'nrforge-wireshark.zip') as archive:

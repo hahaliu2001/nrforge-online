@@ -1,0 +1,1 @@
+{"case":"ERR-POLICY","state":"PASS","started":1798739595.1863382,"seconds":13,"combo":{"name":"1.0.3","ran":"65732f15","phy":"af39dda","fivegc":"e3d83ae"},"size":62808,"checks":[{"status":"PASS","text":"session_refused: UE address: None, user plane at the UE: False"},{"status":"PASS","text":"still_registered: the UE stays registered"}],"problems":[]}

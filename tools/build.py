@@ -20,6 +20,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent.parent
 sys.path.insert(0, str(HERE / 'tools'))
+import captures  # noqa: E402
 import systems  # noqa: E402
 from request import OPEN, PER_USER  # noqa: E402
 
@@ -38,6 +39,9 @@ WORDS = [('在一台电脑上运行完整的 5G 系统', '在网上运行完整�
 WORDS.append(('加载一个验证过的预设，或者自己设置核心网、终端和基站；启动后手动操作：接入、ping、切换、寻呼、重启基站等。', '选一个验证过的预设，再选要做的操作和顺序：接入、ping、切换、寻呼等。系统自动启动、逐个操作，然后给出结果和抓包。',
               'Choose a preset that was tried, then the operations and their order: connect, ping, handover, paging and so on. The system starts, does them one after the other and ends with the results and a capture.'))
 CLOSED = '这个用例还没有在网上开放', 'This case can not be run online yet'
+SLOW = ('GitHub 的免费电脑太慢，这个用例常常超时失败，所以不在网上运行。可以直接看本机运行的结果，或者下载 pcap',
+        'The free computers of GitHub are too slow: this case often fails there because of its time limits, so it is not run online. See the result of a run on a faster computer, or download its pcap')
+TIMES = dict(line.split() for line in (HERE / 'times.txt').read_text().splitlines())  # seconds at GitHub
 
 
 # Sentences of the documentation that are different here.
@@ -159,11 +163,14 @@ def presets() -> list[dict]:
 
 def state(cases: dict, categories: dict, products: dict, combo: dict) -> dict:
     """What /api/state of the Lab says, without its computer and its runs."""
+    slow = (HERE / 'slow.txt').read_text().split()
+
     def why(c) -> list[str]:
-        return [c.unable] if c.unable else [] if c.id in OPEN else [CLOSED[0]]
+        return [c.unable] if c.unable else [] if c.id in OPEN else [SLOW[0] if c.id in slow else CLOSED[0]]
+    ready = {f.stem: {k: v for k, v in json.loads(f.read_text()).items() if k in ('state', 'started', 'seconds', 'size')} for f in captures.RESULTS.glob('*.json')}
     hidden = ('interop', 'chain', 'scenario', 'external', 'broken')
     return {'cases': [({k: getattr(c, k) for k in ('id', 'base', 'core', 'title', 'thirdparty', 'unable', 'known')} if c.base else {k: v for k, v in asdict(c).items() if k not in hidden})
-                      | {'system': c.system, 'simulator': c.simulator, 'blocked': why(c)} for c in cases.values()],
+                      | ({'ready': ready[c.id]} if c.id in ready else {}) | ({'online': int(TIMES[c.id])} if c.id in TIMES and c.id in OPEN else {}) | {'system': c.system, 'simulator': c.simulator, 'blocked': why(c)} for c in cases.values()],
             'presets': presets(), 'pairs': pairs(), 'categories': categories, 'products': products, 'machine': None, 'combo': {k: combo[k] for k in ('name', 'ran', 'phy', 'fivegc')}}
 
 
@@ -191,13 +198,14 @@ def build(lab: Path, site: Path) -> int:
         online = online.replace(f'{{{{{name}}}}}', value)
     files['online.js'] = online.encode()
     more = [line.split('\t') for line in (HERE / 'web/english.tsv').read_text().splitlines()]
-    files['english.json'] = json.dumps(english() + more + [[new, text] for _, new, text in WORDS] + [list(CLOSED)], ensure_ascii=False).encode()
+    files['english.json'] = json.dumps(english() + more + [[new, text] for _, new, text in WORDS] + [list(CLOSED), list(SLOW)], ensure_ascii=False).encode()
     files['state.json'] = json.dumps(state(cases, CATEGORIES, {k: v[0] for k, v in PRODUCTS.items()}, load_local().combo), ensure_ascii=False).encode()
     files['radio.json'] = json.dumps(radio(), separators=(',', ':')).encode()
     for name, in_english in ('files/nrforge-wireshark.zip', False), ('files/en/nrforge-wireshark.zip', True):
         with server.wireshark(load_local(), in_english)[0] as archive:
             files[name] = again(archive)
     files['.nojekyll'] = b''
+    files |= {f'results/{f.name}': f.read_bytes() for f in captures.RESULTS.glob('*.json') if f.stem in cases}
     if site.exists():
         shutil.rmtree(site)
     for name, data in files.items():

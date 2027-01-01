@@ -27,6 +27,8 @@
     sessionStorage.setItem(KEPT, JSON.stringify({asked, issues}));
   }
 
+  const capture = c => `https://github.com/${REPO}/releases/download/captures-${c.thirdparty.length ? `interop-${c.core}` : 'nrforge'}/${c.id}.zip`;  // as tools/captures.py
+
   function run(i) {
     const id = i.title.replace(/^Run /, ''), one = fixed.cases.find(c => c.id === id);
     return one ? {...base(i), case: id, title: one.title} : null;
@@ -58,6 +60,7 @@
       await look();
       const runs = issues.map(run).filter(Boolean), last = {};
       for (const r of runs) if (r.state !== 'NOT RUN') last[r.case] ??= {id: r.id, state: r.state, started: r.started};
+      for (const c of fixed.cases) if (c.ready) last[c.id] ??= {id: `ready-${c.id}`, ...c.ready};
       return {...fixed, runs: runs.slice(0, 30), last, waiting: [], batch: [], paused: false, message};
     }
     if (path === '/api/systems') {
@@ -65,6 +68,8 @@
       return {presets: fixed.presets.filter(p => p.open), pairs: fixed.pairs, combo: fixed.combo, runs: issues.map(system).filter(Boolean).slice(0, 30), message};
     }
     if (path === '/api/radio') return (await real(`${BASE}/radio.json`)).json();
+    const ready = fixed.cases.find(c => c.ready && path === `/api/runs/ready-${c.id}`);
+    if (ready) return {...await (await real(`${BASE}/results/${ready.id}.json`)).json(), id: `ready-${ready.id}`, title: ready.title, capture: capture(ready)};
     const number = /^\/api\/runs\/(\d+)$/.exec(path)?.[1], issue = issues.find(i => String(i.number) === number), one = issue && (run(issue) || system(issue));
     if (!one) throw new Error('没有这个结果');
     if (one.state === 'RUNNING') return one;
@@ -88,5 +93,5 @@
       return {ok: false, json: async () => ({error: problem.message})};
     }
   };
-  globalThis.ONLINE = {extra: c => 60 + 90 * c.thirdparty.length, wireshark: english => `${BASE}/files/${english ? 'en/' : ''}nrforge-wireshark.zip`, limit: {{LIMIT}}, system: (title, more) => `https://github.com/${REPO}/issues/new?${new URLSearchParams({title, body: `Press "Create" to start this system. The result is posted here and on the page.${more ? `\n\n${more}` : ''}`})}`, request: c => `https://github.com/${REPO}/issues/new?${new URLSearchParams({title: `Run ${c.id}`, body: `Press "Create" to run ${c.id}. The result is posted here and on the page.`})}`};
+  globalThis.ONLINE = {capture, wait: (c, seconds) => (c.online || seconds) + 60 + 90 * c.thirdparty.length, wireshark: english => `${BASE}/files/${english ? 'en/' : ''}nrforge-wireshark.zip`, limit: {{LIMIT}}, system: (title, more) => `https://github.com/${REPO}/issues/new?${new URLSearchParams({title, body: `Press "Create" to start this system. The result is posted here and on the page.${more ? `\n\n${more}` : ''}`})}`, request: c => `https://github.com/${REPO}/issues/new?${new URLSearchParams({title: `Run ${c.id}`, body: `Press "Create" to run ${c.id}. The result is posted here and on the page.`})}`};
 })();

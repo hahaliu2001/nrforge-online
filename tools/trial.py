@@ -8,6 +8,7 @@ import sys
 import time
 from pathlib import Path
 
+import captures
 import systems
 
 PARTS = 8
@@ -60,6 +61,9 @@ def run() -> None:
         data = json.loads(found[-1].read_text()) if found else {'state': 'NOT RUN'}
         if found and ':' in case:
             data['state'] = systems.verdict(found[-1].parent) or data['state']
+        if found and ':' not in case:
+            subprocess.run(['sudo', 'chown', '-R', os.environ['USER'], found[-1].parent])  # a case with free5GC runs as root
+            captures.pack(found[-1].parent, Path.home() / 'ready')
         found = [f"{data['state']:8} {case} {time.time() - start:.0f} s"]
         if data['state'] != 'PASS':  # what the page shows of a result, too
             found += [f"    - {c['text']}" for c in data.get('checks', []) if c['status'] == 'FAIL'] + [f'    - {p}' for p in data.get('problems', [])]

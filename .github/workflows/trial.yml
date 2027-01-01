@@ -33,3 +33,34 @@ jobs:
         env:
           CASES: ${{ steps.cases.outputs.cases }}
         run: python3 tools/trial.py run
+      - if: always() && steps.cases.outputs.cases != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: captures-${{ matrix.part }}
+          path: ~/ready/*.zip
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 3
+      - if: always() && steps.cases.outputs.cases != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: results-${{ matrix.part }}
+          path: ~/ready/*.json
+          if-no-files-found: ignore
+          retention-days: 30
+  keep:  # no program of the test system runs here
+    needs: trial
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: captures-*
+          path: ready
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: "[ ! -d ready ] || python3 tools/captures.py upload ready"

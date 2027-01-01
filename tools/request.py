@@ -113,14 +113,14 @@ def report() -> None:
     gh('issue', 'close', str(number), '--repo', repo)
 
 
-def captures(run: Path, names: list[str], to: Path) -> None:
+def captures(run: Path, names: list[str], to: Path, lab: Path = Path.home() / 'lab') -> None:
     """The captures of the run for everyone, without its logs. A capture that can not be read must not hide the result."""
     to.mkdir()
     for name in names:
         if (run / name).is_file():
             shutil.copy(run / name, to / name.replace('/', '-'))
     whole, clear = to / 'all.pcap', to / 'all-clear.pcap'
-    if whole.is_file() and subprocess.run(['/usr/bin/python3', '-c', CLEAR, run, whole, clear], cwd=Path.home() / 'lab', capture_output=True).returncode:
+    if whole.is_file() and subprocess.run(['/usr/bin/python3', '-c', CLEAR, run, whole, clear], cwd=lab, capture_output=True).returncode:
         print('No capture in clear.')
         clear.unlink(missing_ok=True)
 
