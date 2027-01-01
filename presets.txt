@@ -14,6 +14,7 @@ SIM-HO-XN open5gs
 SIM-HO-XN free5gc
 SIM-HO-NG nrforge
 SIM-HO-NG open5gs
+SIM-HO-NG free5gc
 SIM-3CELLS nrforge
 SIM-8UE nrforge
 SIM-8UE open5gs
@@ -43,6 +44,7 @@ NRF-OAI open5gs
 NRF-OAI free5gc
 NRF-OAI-FDD nrforge
 NRF-OAI-FDD open5gs
+NRF-OAI-FDD free5gc
 NRF-OAI-100M nrforge
 NRF-OAI-MORE-UL nrforge
 NRF-OAI-NOISE nrforge
@@ -66,8 +68,10 @@ OCUDU-NRF-MIMO nrforge
 OCUDU-NRF-NOISE nrforge
 OAI-OAI nrforge
 OAI-OAI open5gs
+OAI-OAI free5gc
 OAI-OAI-FDD nrforge
 OAI-OAI-FDD open5gs
+OAI-OAI-FDD free5gc
 OAI-OAI-100M nrforge
 OAI-OAI-MIMO nrforge
 OAI-OAI-3UE nrforge
