@@ -23,7 +23,7 @@
 <tbody>
 <tr>
 <td>Version</td>
-<td>free5GC v4.3.0, commit <code>ab1280ed</code>; gtp5g v0.10.2, commit <code>952fb419</code></td>
+<td>free5GC v4.3.1, commit <code>dfd75e53</code>; gtp5g v0.10.3-1-ga4c2bc4a, commit <code>a4c2bc4a</code></td>
 </tr>
 <tr>
 <td>Source code</td>
@@ -39,7 +39,7 @@
 <p><strong>Read this first:</strong> the user plane of free5GC is a kernel module (gtp5g), which accepts only real root. An error in the module affects the whole system,
 so do not use it on an important machine. If you only want a third-party core, <a href="thirdparty-open5gs.html">Open5GS</a> is simpler.</p>
 </blockquote>
-<p>gtp5g must be older than v0.10.3; free5GC v4.3.0 does not accept newer versions.</p>
+<p>gtp5g must be older than v0.10.4; free5GC v4.3.1 does not accept newer versions. Here it is one commit after v0.10.3, the first that can be built for the 7.0 kernel of Ubuntu.</p>
 <p>One command can replace steps 1 to 3, only loading the module is left to you: <code>./lab thirdparty free5gc</code>, see <a href="thirdparty.html#automatic-installation">Automatic installation</a>. To do it by hand, first complete the <a href="thirdparty.html#preparation">preparation for third-party software</a>.</p>
 <h2 id="1-install-the-dependencies">1. Install the dependencies</h2>
 <p>MongoDB is installed in the same way as for Open5GS, see the three MongoDB commands in <a href="thirdparty-open5gs.html#1-install-the-dependencies">step 1 of Open5GS</a>. Building the kernel module also needs:</p>
@@ -51,21 +51,21 @@ so do not use it on an important machine. If you only want a third-party core, <
 <pre><code class="language-bash">cd ~/nrforge-lab/thirdparty/deps &amp;&amp; echo '625e6b3f7170876645a980a9c5813c1bba8b3182ba2d06f002b8dcbb599b9f1f  go1.26.12.linux-amd64.tar.gz' | sha256sum -c &amp;&amp; tar xzf go1.26.12.linux-amd64.tar.gz
 </code></pre>
 <h2 id="2-build-free5gc">2. Build free5GC</h2>
-<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty &amp;&amp; git clone --depth 1 --branch v4.3.0 --recurse-submodules --shallow-submodules https://github.com/free5gc/free5gc.git free5gc-v4.3.0
+<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty &amp;&amp; git clone --depth 1 --branch v4.3.1 --recurse-submodules --shallow-submodules https://github.com/free5gc/free5gc.git free5gc-v4.3.1
 </code></pre>
-<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty/free5gc-v4.3.0 &amp;&amp; PATH=$HOME/nrforge-lab/thirdparty/deps/go/bin:$PATH make -j2
+<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty/free5gc-v4.3.1 &amp;&amp; PATH=$HOME/nrforge-lab/thirdparty/deps/go/bin:$PATH make -j2
 </code></pre>
 <p>The subscriber data is written through its web console, so the server program of the console is needed too. The web page itself is not needed, so Node.js does not have to be installed:</p>
-<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty/free5gc-v4.3.0/webconsole &amp;&amp; PATH=$HOME/nrforge-lab/thirdparty/deps/go/bin:$PATH CGO_ENABLED=0 go build -o bin/webconsole ./server.go
+<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty/free5gc-v4.3.1/webconsole &amp;&amp; PATH=$HOME/nrforge-lab/thirdparty/deps/go/bin:$PATH CGO_ENABLED=0 go build -o bin/webconsole ./server.go
 </code></pre>
 <h2 id="3-build-the-kernel-module-gtp5g">3. Build the kernel module gtp5g</h2>
-<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty &amp;&amp; git clone --depth 1 --branch v0.10.2 https://github.com/free5gc/gtp5g.git gtp5g-v0.10.2
+<pre><code class="language-bash">cd ~/nrforge-lab/thirdparty &amp;&amp; git clone --branch v0.10.3 https://github.com/free5gc/gtp5g.git gtp5g-v0.10.3-1-ga4c2bc4a &amp;&amp; git -C gtp5g-v0.10.3-1-ga4c2bc4a checkout a4c2bc4a
 </code></pre>
 <h3 id="native-linux">Native Linux</h3>
 <p>Not verified. After installing the kernel headers, build with gtp5g's own method:</p>
 <pre><code class="language-bash">sudo apt install -y linux-headers-$(uname -r)
 </code></pre>
-<pre><code class="language-bash">make -C ~/nrforge-lab/thirdparty/gtp5g-v0.10.2
+<pre><code class="language-bash">make -C ~/nrforge-lab/thirdparty/gtp5g-v0.10.3-1-ga4c2bc4a
 </code></pre>
 <h3 id="wsl2">WSL2</h3>
 <p>The WSL kernel has no header package. You must first get the kernel source code of the same version and build the symbol table. Show the kernel version:</p>
@@ -83,11 +83,11 @@ so do not use it on an important machine. If you only want a third-party core, <
 <pre><code class="language-bash">cd ~/nrforge-lab/thirdparty/wsl-kernel &amp;&amp; cp vmlinux.symvers Module.symvers &amp;&amp; make -j2 modules_prepare
 </code></pre>
 <p>Finally build the module:</p>
-<pre><code class="language-bash">make -C ~/nrforge-lab/thirdparty/gtp5g-v0.10.2 KDIR=$HOME/nrforge-lab/thirdparty/wsl-kernel
+<pre><code class="language-bash">make -C ~/nrforge-lab/thirdparty/gtp5g-v0.10.3-1-ga4c2bc4a KDIR=$HOME/nrforge-lab/thirdparty/wsl-kernel
 </code></pre>
 <p>The message <code>Skipping BTF generation</code> at the end is normal. After WSL updates the kernel, the module must be built again.</p>
 <h3 id="load-the-module">Load the module</h3>
-<pre><code class="language-bash">sudo modprobe udp_tunnel &amp;&amp; sudo insmod ~/nrforge-lab/thirdparty/gtp5g-v0.10.2/gtp5g.ko
+<pre><code class="language-bash">sudo modprobe udp_tunnel &amp;&amp; sudo insmod ~/nrforge-lab/thirdparty/gtp5g-v0.10.3-1-ga4c2bc4a/gtp5g.ko
 </code></pre>
 <pre><code class="language-bash">lsmod | grep gtp5g
 </code></pre>
@@ -95,12 +95,12 @@ so do not use it on an important machine. If you only want a third-party core, <
 <pre><code class="language-bash">sudo rmmod gtp5g
 </code></pre>
 <h2 id="4-confirm-that-the-build-succeeded">4. Confirm that the build succeeded</h2>
-<pre><code class="language-bash">ls ~/nrforge-lab/thirdparty/free5gc-v4.3.0/bin/amf ~/nrforge-lab/thirdparty/free5gc-v4.3.0/bin/upf ~/nrforge-lab/thirdparty/free5gc-v4.3.0/webconsole/bin/webconsole
+<pre><code class="language-bash">ls ~/nrforge-lab/thirdparty/free5gc-v4.3.1/bin/amf ~/nrforge-lab/thirdparty/free5gc-v4.3.1/bin/upf ~/nrforge-lab/thirdparty/free5gc-v4.3.1/webconsole/bin/webconsole
 </code></pre>
 <p>It should list 3 files, with no error. Then look at the kernel module:</p>
-<pre><code class="language-bash">modinfo ~/nrforge-lab/thirdparty/gtp5g-v0.10.2/gtp5g.ko | grep -E '^version|vermagic'
+<pre><code class="language-bash">modinfo ~/nrforge-lab/thirdparty/gtp5g-v0.10.3-1-ga4c2bc4a/gtp5g.ko | grep -E '^version|vermagic'
 </code></pre>
-<p><code>version</code> should be 0.10.2, and the kernel version in <code>vermagic</code> should be the same as <code>uname -r</code>. After loading the module, check whether the case can run; the command should print &quot;It can run&quot;:</p>
+<p><code>version</code> should be 0.10.3, and the kernel version in <code>vermagic</code> should be the same as <code>uname -r</code>. After loading the module, check whether the case can run; the command should print &quot;It can run&quot;:</p>
 <pre><code class="language-bash">./lab check X4-ATTACH
 </code></pre>
 <h2 id="5-run-a-case">5. Run a case</h2>

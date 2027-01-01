@@ -22,7 +22,17 @@
 </header>
 <p id="message" role="alert" hidden></p>
 <div id="home">
-  <h2>在网上运行完整的 5G 系统</h2>
+  <h2>NRForge：从核心网到终端的完整 5G 系统</h2>
+  <p>NRForge 是一套端到端的 5G 独立组网（SA）系统，由 Claude AI 辅助设计和实现。从核心网、基站到终端，包括两端的物理层和射频模拟器，都是自己的代码，不依赖第三方的 5G 软件。</p>
+  <dl class="parts">
+    <dt>NRForge-5GC</dt><dd>核心网：注册和鉴权、会话管理、用户面转发</dd>
+    <dt>NRForge-RAN</dt><dd>基站：CU-CP、CU-UP 和 DU，从 RRC 到 MAC 和调度</dd>
+    <dt>NRForge-PHY</dt><dd>基站和终端的物理层，基站侧按 O-RAN 7.2x 拆分</dd>
+    <dt>射频模拟器</dt><dd>代替无线电设备，模拟噪声、时延、频偏、多径衰落和干扰</dd>
+    <dt>NRForge-UE</dt><dd>终端：从 NAS、RRC 到 MAC 的协议栈</dd>
+  </dl>
+  <p>整个系统做过端到端测试，包括接入、数据传输、切换、寻呼和异常处理；也和第三方软件实现了互通：核心网 Open5GS、free5GC，基站 OCUDU，基站和终端 OpenAirInterface（OAI）、UERANSIM。它用于学习、仿真、开发和互通测试，不是商用设备。</p>
+  <h2 class="next">在网上运行完整的 5G 系统</h2>
   <p>核心网、基站和终端都在 GitHub 的一台电脑上运行，空口由软件模拟，不需要无线电设备。每次测试用一台新的电脑，互不影响，结束后给出检查结果和抓包。</p>
   <p id="now" class="quiet"></p>
   <div class="cards">

@@ -33,6 +33,7 @@ WORDS = [('在一台电脑上运行完整的 5G 系统', '在网上运行完整�
          ('系统介绍、安装、使用方法、每个用例的说明，以及怎样用 Wireshark 看抓包。', '系统介绍、功能、每个用例的说明，以及怎样用 Wireshark 看抓包。',
           'About the system, its features, a description of each case, and how to read the captures with Wireshark.')]
 CLOSED = '这个用例还没有在网上开放', 'This case can not be run online yet'
+SMALL = 'OCUDU 至少要 5 个 CPU 核，GitHub 的免费电脑只有 4 个', 'OCUDU needs at least 5 CPUs; the free computers of GitHub have 4'
 
 
 # Sentences of the documentation that are different here.
@@ -102,7 +103,7 @@ def again(archive) -> bytes:
 def state(cases: dict, categories: dict, products: dict, combo: dict) -> dict:
     """What /api/state of the Lab says, without its computer and its runs."""
     def why(c) -> list[str]:
-        return [c.unable] if c.unable else [] if c.id in OPEN else [CLOSED[0]]
+        return [c.unable] if c.unable else [] if c.id in OPEN else [SMALL[0]] if 'ocudu' in c.thirdparty else [CLOSED[0]]
     hidden = ('interop', 'chain', 'scenario', 'external', 'broken')
     return {'cases': [({k: getattr(c, k) for k in ('id', 'base', 'core', 'title', 'thirdparty', 'unable', 'known')} if c.base else {k: v for k, v in asdict(c).items() if k not in hidden})
                       | {'system': c.system, 'simulator': c.simulator, 'blocked': why(c)} for c in cases.values()],
@@ -132,7 +133,7 @@ def build(lab: Path, site: Path) -> int:
         online = online.replace(f'{{{{{name}}}}}', value)
     files['online.js'] = online.encode()
     more = [line.split('\t') for line in (HERE / 'web/english.tsv').read_text().splitlines()]
-    files['english.json'] = json.dumps(english() + more + [[new, text] for _, new, text in WORDS] + [list(CLOSED)], ensure_ascii=False).encode()
+    files['english.json'] = json.dumps(english() + more + [[new, text] for _, new, text in WORDS] + [list(CLOSED), list(SMALL)], ensure_ascii=False).encode()
     files['state.json'] = json.dumps(state(cases, CATEGORIES, {k: v[0] for k, v in PRODUCTS.items()}, load_local().combo), ensure_ascii=False).encode()
     for name, in_english in ('files/nrforge-wireshark.zip', False), ('files/en/nrforge-wireshark.zip', True):
         with server.wireshark(load_local(), in_english)[0] as archive:
