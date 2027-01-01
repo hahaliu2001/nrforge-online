@@ -62,8 +62,7 @@ so do not use it on an important machine. If you only want a third-party core, <
 <pre><code class="language-bash">cd ~/nrforge-lab/thirdparty &amp;&amp; git clone --depth 1 --branch v0.10.2 https://github.com/free5gc/gtp5g.git gtp5g-v0.10.2
 </code></pre>
 <h3 id="native-linux">Native Linux</h3>
-<p>After installing the kernel headers, build with gtp5g's own method:</p>
-<p>With kernel 6.18 or later, v0.10.2 can not be built. Use the later upstream commit <code>a2a19e29</code> instead, which still gives its version as 0.10.2; do not use v0.10.3, which the UPF of free5GC v4.3.0 does not accept. <code>./lab thirdparty free5gc</code> selects the right one by itself, in the directory <code>gtp5g-v0.10.2-3-ga2a19e29</code>.</p>
+<p>Not verified. After installing the kernel headers, build with gtp5g's own method:</p>
 <pre><code class="language-bash">sudo apt install -y linux-headers-$(uname -r)
 </code></pre>
 <pre><code class="language-bash">make -C ~/nrforge-lab/thirdparty/gtp5g-v0.10.2
