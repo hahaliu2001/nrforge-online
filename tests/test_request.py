@@ -13,6 +13,7 @@ ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 from thirdparty import key
 from trial import load, split
+import systems
 from request import OPEN, PER_DAY, PER_USER, captures, decide, summary
 
 
@@ -33,6 +34,49 @@ class Request(unittest.TestCase):
         self.assertEqual(decide('Run S1', 'a', 99, runs(PER_USER - 1))[0], 'S1')
         self.assertFalse(decide('Run S1', 'a', 99, runs(PER_USER))[0])
         self.assertFalse(decide('Run S1', 'z', 999, runs(PER_DAY))[0])
+
+    def test_a_system(self):
+        with patch('systems.OPEN', ['SIM-FDD-20M nrforge', 'SIM-HO-XN nrforge']):
+            good = 'System SIM-HO-XN nrforge: access ping-ul handover-3 handover-1 idle page reconnect'
+            self.assertEqual(decide(good, 'a', 99, []), (good, ''))
+            self.assertEqual(decide('Run S1', 'a', 99, []), ('S1', ''))
+            for title in ('System SIM-HO-XN nrforge', 'System SIM-HO-XN nrforge:', 'System SIM-HO-XN nrforge: ', 'System SIM-HO-XN open5gs: access', 'System SIM-HO-XN nrforge: ping-ul', 'System SIM-HO-XN nrforge: access access',
+                          'System SIM-HO-XN nrforge: access  idle', 'System SIM-HO-XN nrforge: access page', 'System SIM-HO-XN nrforge: access handover-1', 'System SIM-HO-XN nrforge: access handover-2', 'System SIM-HO-XN nrforge: access $(id)',
+                          'System SIM-HO-XN nrforge: access\nidle', 'System SIM-HO-XN nrforge: access ' + 'ping-ul ' * 15 + 'ping-ul', 'Run System SIM-HO-XN nrforge: access', 'system SIM-HO-XN nrforge: access', 'Run ', 'System '):
+                self.assertEqual(decide(title, 'a', 99, [])[0], '', title)
+            self.assertEqual(systems.command(*systems.read('System SIM-FDD-20M nrforge: access idle'))[1:], ['./lab', 'preset', 'SIM-FDD-20M', '--core', 'nrforge', '--do', 'access', 'idle'])
+
+    def test_the_default_operations_of_each_preset_are_allowed(self):
+        for name, one in systems.load().items():
+            for n, code in enumerate(one['tried']):
+                self.assertIn(code, systems.allowed(one['tried'][:n], one['able']), name)
+            title = f"System {name}: {' '.join([max(one['able'], key=len)] * systems.MOST)}"
+            self.assertLess(len(title), 256, 'the most that GitHub takes')
+        self.assertLessEqual(set(systems.OPEN), set(systems.load()))
+
+    def test_the_page_has_the_same_rules(self):
+        able = list(dict.fromkeys(code for one in systems.load().values() for code in one['able']))
+        lists = [[], ['access']] + [['access', a, b, c] for a in able for b in able for c in able] + [['access'] * 16]
+        source = (ROOT / 'web/custom.js').read_text()
+        function = source[source.index('function allowed('):source.index('function pick(')]
+        ask = [[done, some] for done in lists for some in (able, [code for code in able if code != 'session-2'])]
+        answer = subprocess.run(['node', '-e', f"const MOST = {systems.MOST}; {function}; console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0)).map(a => allowed(...a))))"], input=json.dumps(ask), capture_output=True, text=True, check=True).stdout
+        self.assertEqual(json.loads(answer), [systems.allowed(*one) for one in ask])
+
+    def test_the_verdict_of_a_system(self):
+        with TemporaryDirectory() as home:
+            for state, replay, wanted in (('DONE', 'DONE', 'PASS'), ('FAIL', 'DONE', 'FAIL'), ('DONE', 'RUNNING', 'FAIL'), ('STOPPED', 'RUNNING', '')):
+                (Path(home) / 'run.json').write_text(json.dumps({'state': state}))
+                (Path(home) / 'live.json').write_text(json.dumps({'replay': {'state': replay}}))
+                self.assertEqual(systems.verdict(Path(home)), wanted)
+
+    def test_the_page_reads_the_chinese_result(self):
+        text = summary({'case': 'SIM-FDD-20M nrforge', 'state': 'PASS', 'seconds': 31, 'combo': {'name': '1.0.3', 'ran': 'a1', 'phy': 'b2', 'fivegc': 'c3'}, 'checks': [{'status': 'PASS', 'text': '接入'}]}, ['Connect'])
+        source = (ROOT / 'web/online.js').read_text()
+        function = source[source.index('  function read(text)'):source.index('  async function answer')]
+        answer = subprocess.run(['node', '-e', f'const REPO = "x"; {function}; console.log(JSON.stringify(read(process.argv[1]).checks))', text], capture_output=True, text=True, check=True).stdout
+        self.assertEqual(json.loads(answer), [{'status': 'PASS', 'text': '接入'}])
+        self.assertLess(text.index('Connect'), text.index('接入'))
 
     def test_summary(self):
         text = summary({'case': 'S1', 'state': 'FAIL', 'seconds': 5, 'combo': {'name': '1', 'ran': 'a1', 'phy': 'b2', 'fivegc': 'c3'}, 'checks': [
@@ -91,10 +135,12 @@ class Request(unittest.TestCase):
     def test_the_parts_of_a_trial(self):
         cases = load()
         parts = split('simulated', cases)
-        self.assertEqual(sorted(sum(parts, [])), sorted(i for i, c in cases.items() if 'phy' not in c['uses'] and not c['thirdparty']))
+        self.assertEqual(sorted(sum(parts, [])), sorted(i for i, c in cases.items() if ':' not in i and 'phy' not in c['uses'] and not c['thirdparty']))
         times = [sum(cases[i]['seconds'] for i in p) for p in parts]
         self.assertLess(max(times), 5400)
         self.assertRaises(SystemExit, split, 'S1 $(id)', cases)
+        self.assertEqual(len(sum(split('systems', cases), [])), len(systems.load()))
+        self.assertEqual(sum(split('SIM-FDD-20M:open5gs', cases), []), ['SIM-FDD-20M:open5gs'])
         both = sum(split('open5gs+ueransim', cases), [])
         self.assertGreater(len(both), 90)
         self.assertTrue(all(set(cases[i]['thirdparty']) == {'open5gs', 'ueransim'} for i in both))

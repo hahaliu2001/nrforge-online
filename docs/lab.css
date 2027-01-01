@@ -77,3 +77,8 @@ details { margin-top: 6px; font-size: 13px; } summary { cursor: pointer; color: 
 .item .row > :last-child:not(:first-child) { white-space: nowrap; } html[lang=en] #category { max-width: 210px; } html[lang=en] .choices label { flex-wrap: wrap; } html[lang=en] .choices label span:not(.quiet) { flex: 1; }
 html[lang=en] .ops { grid-template-columns: 70px minmax(0, 1fr); }
 .notice { margin: 10px 0; padding: 10px 14px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; } .notice ul { margin: 6px 0 0; padding-left: 20px; }
+/* Added to lab.css: the operations of the page for presets. */
+.chosen { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.chosen li { counter-increment: step; padding: 3px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); font-size: 14px; }
+.chosen li::before { content: counter(step) ". "; color: var(--quiet); }
+#custom .panel { margin-bottom: 14px; }

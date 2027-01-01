@@ -1,0 +1,5 @@
+/* Added to lab.css: the operations of the page for presets. */
+.chosen { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.chosen li { counter-increment: step; padding: 3px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); font-size: 14px; }
+.chosen li::before { content: counter(step) ". "; color: var(--quiet); }
+#custom .panel { margin-bottom: 14px; }

@@ -1,4 +1,4 @@
-# An issue with the title `Run <case>` runs this case and gets the result as a comment.
+# An issue with the title `Run <case>`, or `System <preset> <core>: <operations>`, runs this and gets the result as a comment.
 # Only the job `run` sees the secret, and only this repository's own code runs; the text of an issue is never executed.
 name: Run
 run-name: ${{ github.event_name == 'issues' && format('Request {0}', github.event.issue.number) || format('By hand, {0}', inputs.case) }}
@@ -8,12 +8,12 @@ on:
   workflow_dispatch:
     inputs:
       case:
-        description: A case of open.txt
+        description: A case of open.txt, or the title of a request for a system
         required: true
 permissions: {}
 jobs:
   accept:
-    if: github.event_name == 'issues' && startsWith(github.event.issue.title, 'Run ')
+    if: github.event_name == 'issues' && (startsWith(github.event.issue.title, 'Run ') || startsWith(github.event.issue.title, 'System '))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -56,16 +56,18 @@ jobs:
         env:
           CASE: ${{ needs.accept.outputs.case || inputs.case }}
         run: |
-          cd ~/lab && { /usr/bin/python3 ./lab run "$CASE" > ~/run.txt 2>&1 || true; }
+          python3 tools/request.py start
           sudo chown -R "$USER" ~/nrforge-lab/runs  # a case with free5GC runs as root
       - id: result
+        env:
+          CASE: ${{ needs.accept.outputs.case || inputs.case }}
         run: python3 tools/request.py result
       - id: capture
         if: always() && steps.result.outcome == 'success'
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ needs.accept.outputs.case || inputs.case }}
+          name: ${{ steps.products.outputs.name }}
           path: ~/capture/*.pcap
           retention-days: 30
   report:

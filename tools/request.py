@@ -1,5 +1,5 @@
-"""Requests for a run: an issue with the title `Run <case>`. Everything in an issue is the text of a stranger:
-only a title that is exactly one of the known cases counts, the rest is never used."""
+"""Requests for a run: an issue with the title `Run <case>`, or `System <preset> <core>: <operations>` (systems.py). Everything in an issue is the text of a stranger:
+only a title that is exactly one of the known ones counts, the rest is never used."""
 from __future__ import annotations
 
 import json
@@ -10,6 +10,8 @@ import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+import systems
 
 OPEN = (Path(__file__).parent.parent / 'open.txt').read_text().split()  # the cases that everyone can run
 PER_USER, PER_DAY = 10, 200  # runs in 24 hours
@@ -26,9 +28,9 @@ if server.ciphered(Path(sys.argv[1])):
 
 def decide(title: str, user: str, number: int, earlier: list[dict]) -> tuple[str, str]:
     """(case, '') or ('', why not). `earlier`: the accepted requests of the last 24 hours."""
-    case = title.removeprefix('Run ')
-    if case not in OPEN or title == case:
-        return '', f"There is no such test. The title must be `Run <case>`, with a case that [the page](https://hahaliu2001.github.io/nrforge-online/tests.html) can start."
+    case = title if systems.read(title) else title.removeprefix('Run ')
+    if case != title and case not in OPEN or case == title and not systems.read(title):
+        return '', 'There is no such test. Please start it from [the page](https://hahaliu2001.github.io/nrforge-online/), which fills in the title, and do not change it.'
     earlier = [i for i in earlier if i['number'] != number]
     mine = [i for i in earlier if i['user'] == user]
     if any(i['state'] == 'open' for i in mine):
@@ -67,14 +69,18 @@ def accept() -> None:
         out.write(f'case={case}\n')
 
 
-def summary(run: dict) -> str:
-    """The result of a run for everyone: the verdict, the time and the checks."""
+def summary(run: dict, english: list[str] | None = None) -> str:
+    """The result of a run for everyone: the verdict, the time and the checks. `english`: their texts in English; the page reads the Chinese ones."""
     checks, combo = run.get('checks', []), run['combo']
     others = ''.join(f', {name}' for name in run.get('thirdparty', []))
     passed = sum(c['status'] == 'PASS' for c in checks)
-    lines = [re.sub(r'/(home|tmp)/\S+', '<path>', f"{c['status']}  {' '.join(c['text'].split())}"[:300]).replace('```', "'''") for c in checks[:150]]
+    def block(title: str, texts: list[str]) -> str:
+        lines = [re.sub(r'/(home|tmp)/\S+', '<path>', f"{c['status']}  {' '.join(text.split())}"[:300]).replace('```', "'''") for c, text in zip(checks[:150], texts)]
+        return f'<details><summary>{title}</summary>\n\n```\n' + '\n'.join(lines) + '\n```\n\n</details>\n'
+    own = [c['text'] for c in checks[:150]]
+    blocks = block('All checks', english or own) + (block('中文', own) if english and english != own else '')
     return (f"## {run['case']}: {run['state']}\n\n{passed} of {len(checks)} checks passed, {run.get('seconds', '?')} s, "
-            f"NRForge {combo['name']} (RAN {combo['ran']}, PHY {combo['phy']}, 5GC {combo['fivegc']}){others}.\n\n<details><summary>All checks</summary>\n\n```\n" + '\n'.join(lines) + '\n```\n\n</details>\n')
+            f"NRForge {combo['name']} (RAN {combo['ran']}, PHY {combo['phy']}, 5GC {combo['fivegc']}){others}.\n\n{blocks}")
 
 
 def report() -> None:
@@ -105,12 +111,24 @@ def captures(run: Path, names: list[str], to: Path) -> None:
 
 def products() -> None:
     """For the workflow: the third-party software of a case. Only an open case gets this far, also when it is started by hand."""
-    case = os.environ['CASE']
-    if case not in OPEN:
-        sys.exit('This case is not in open.txt.')
+    case, system = os.environ['CASE'], systems.read(os.environ['CASE'])
+    if not system and case not in OPEN:
+        sys.exit('This is not open.')
     cases = json.loads((Path(__file__).parent.parent / 'docs/state.json').read_text())['cases']
+    found = systems.load()[system[0]]['thirdparty'] if system else next(c['thirdparty'] for c in cases if c['id'] == case)
     with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
-        out.write(f"products={' '.join(next(c['thirdparty'] for c in cases if c['id'] == case))}\n")
+        out.write(f"products={' '.join(found)}\nname={system[0].replace(' ', '-') if system else case}\n")
+
+
+def start() -> None:
+    case, system = os.environ['CASE'], systems.read(os.environ['CASE'])
+    if not system and case not in OPEN:
+        sys.exit('This is not open.')
+    with (Path.home() / 'run.txt').open('w') as log:  # not shown: logs are not public
+        if system:
+            systems.start(*system, log)
+        else:
+            subprocess.run(['/usr/bin/python3', './lab', 'run', case], cwd=Path.home() / 'lab', stdout=log, stderr=log)
 
 
 def result() -> None:
@@ -119,7 +137,11 @@ def result() -> None:
     if not found:
         sys.exit('The test was not started.')
     run = json.loads(found[-1].read_text())
-    text, mark = summary(run), 'end-' + os.urandom(12).hex()
+    if system := systems.read(os.environ['CASE']):
+        run |= {'case': system[0], 'state': systems.verdict(found[-1].parent)}
+    translate = 'import json, sys; from nrlab.language import in_english; print(json.dumps([in_english(t) for t in json.load(sys.stdin)]))'
+    english = subprocess.run(['/usr/bin/python3', '-c', translate], cwd=Path.home() / 'lab', input=json.dumps([c['text'] for c in run.get('checks', [])[:150]]), capture_output=True, text=True)
+    text, mark = summary(run, json.loads(english.stdout) if english.returncode == 0 else None), 'end-' + os.urandom(12).hex()
     with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
         out.write(f"state={run['state']}\ntext<<{mark}\n{text}\n{mark}\n")
     captures(found[-1].parent, run.get('pcap', []), Path.home() / 'capture')
@@ -127,4 +149,4 @@ def result() -> None:
 
 
 if __name__ == '__main__':
-    {'accept': accept, 'products': products, 'result': result, 'report': report}[sys.argv[1]]()
+    {'accept': accept, 'products': products, 'start': start, 'result': result, 'report': report}[sys.argv[1]]()

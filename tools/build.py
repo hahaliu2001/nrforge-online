@@ -2,7 +2,8 @@
 
     python3 tools/build.py LAB      LAB: a checkout of NRForge-Lab
 
-What the site can not do is left out: the custom system needs a computer of one's own. The cases of open.txt can be run, the others only read.
+What the site can not do is left out. The cases of open.txt and the presets of presets.txt can be run. A system that runs at GitHub takes no orders:
+web/custom.* let the visitor choose a preset and the operations before the start.
 """
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent.parent
 sys.path.insert(0, str(HERE / 'tools'))
+import systems  # noqa: E402
 from request import OPEN, PER_USER  # noqa: E402
 
 REPO = 'hahaliu2001/nrforge-online'
@@ -32,6 +34,8 @@ WORDS = [('在一台电脑上运行完整的 5G 系统', '在网上运行完整�
           'The core network, the base station and the UE all run on one computer of GitHub; the radio is simulated in software. Each test gets a new computer, so tests do not affect each other, and ends with the results of its checks and a capture.'),
          ('系统介绍、安装、使用方法、每个用例的说明，以及怎样用 Wireshark 看抓包。', '系统介绍、功能、每个用例的说明，以及怎样用 Wireshark 看抓包。',
           'About the system, its features, a description of each case, and how to read the captures with Wireshark.')]
+WORDS.append(('加载一个验证过的预设，或者自己设置核心网、终端和基站；启动后手动操作：接入、ping、切换、寻呼、重启基站等。', '选一个验证过的预设，再选要做的操作和顺序：接入、ping、切换、寻呼等。系统自动启动、逐个操作，然后给出结果和抓包。',
+              'Choose a preset that was tried, then the operations and their order: connect, ping, handover, paging and so on. The system starts, does them one after the other and ends with the results and a capture.'))
 CLOSED = '这个用例还没有在网上开放', 'This case can not be run online yet'
 
 
@@ -55,7 +59,6 @@ def once(text: str, old: str, new: str, times: int = 1) -> str:
 
 
 def html(text: str) -> str:
-    text = once(text, '    <a href="/custom.html">定制系统</a>\n', '')
     text = once(text, '<script src="/lang.js"></script>', f'<meta http-equiv="Content-Security-Policy" content="{POLICY}">\n<script src="/online.js"></script>\n<script src="/lang.js"></script>')
     return re.sub(r'(href|src)="/', rf'\1="{BASE}/', text)
 
@@ -99,6 +102,14 @@ def again(archive) -> bytes:
     return file.getvalue()
 
 
+def presets() -> list[dict]:
+    from nrlab import custom_parts, custom_presets
+    return [{k: one[k] for k in ('id', 'core', 'pair', 'name', 'note')}
+            | {'real': one['pair'] in ('ocudu+nrforge', 'oai+nrforge') or one['form']['phy']['kind'] == 'real', 'ues': len(one['form']['ues']), 'thirdparty': custom_parts.products(one['form']),
+               'tried': (tried := [custom_presets.code(step) for step in custom_presets.steps(one['form'])]), 'able': list(dict.fromkeys(tried)), 'open': f"{one['id']} {one['core']}" in systems.OPEN}
+            for one in custom_presets.offer()]
+
+
 def state(cases: dict, categories: dict, products: dict, combo: dict) -> dict:
     """What /api/state of the Lab says, without its computer and its runs."""
     def why(c) -> list[str]:
@@ -106,7 +117,7 @@ def state(cases: dict, categories: dict, products: dict, combo: dict) -> dict:
     hidden = ('interop', 'chain', 'scenario', 'external', 'broken')
     return {'cases': [({k: getattr(c, k) for k in ('id', 'base', 'core', 'title', 'thirdparty', 'unable', 'known')} if c.base else {k: v for k, v in asdict(c).items() if k not in hidden})
                       | {'system': c.system, 'simulator': c.simulator, 'blocked': why(c)} for c in cases.values()],
-            'categories': categories, 'products': products, 'machine': None, 'combo': {k: combo[k] for k in ('name', 'ran', 'phy', 'fivegc')}}
+            'presets': presets(), 'categories': categories, 'products': products, 'machine': None, 'combo': {k: combo[k] for k in ('name', 'ran', 'phy', 'fivegc')}}
 
 
 def build(lab: Path, site: Path) -> int:
@@ -121,12 +132,13 @@ def build(lab: Path, site: Path) -> int:
     pages = {name: (web / name).read_text() for name in ('index.html', 'tests.html', 'interop.html')}
     for old, new, _ in WORDS:
         pages['index.html'] = once(pages['index.html'], old, new)
-    pages['index.html'], cards = re.subn(r'    <a class="card" href="/(custom|docs/thirdparty)\.html">.*</a>\n', '', pages['index.html'])
-    if cards != 2:
+    pages['index.html'], cards = re.subn(r'    <a class="card" href="/docs/thirdparty\.html">.*</a>\n', '', pages['index.html'])
+    if cards != 1:
         sys.exit('The cards of the start page have changed.')
     files |= {name: html(text).encode() for name, text in pages.items()}
+    files |= {'custom.html': html((HERE / 'web/custom.html').read_text()).encode(), 'custom.js': (HERE / 'web/custom.js').read_bytes()}
     files |= {name: script(name, (web / name).read_text()).encode() for name in SCRIPTS}
-    files['lab.css'] = (web / 'lab.css').read_bytes()
+    files['lab.css'] = (web / 'lab.css').read_bytes() + (HERE / 'web/online.css').read_bytes()
     online = (HERE / 'web/online.js').read_text()
     for name, value in {'BASE': BASE, 'REPO': REPO, 'LIMIT': str(PER_USER)}.items():
         online = online.replace(f'{{{{{name}}}}}', value)

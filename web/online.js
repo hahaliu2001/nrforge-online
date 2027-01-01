@@ -28,13 +28,21 @@
 
   function run(i) {
     const id = i.title.replace(/^Run /, ''), one = fixed.cases.find(c => c.id === id);
-    if (!one) return null;
+    return one ? {...base(i), case: id, title: one.title} : null;
+  }
+  function base(i) {
     const started = Date.parse(i.created) / 1000;
-    return {id: String(i.number), case: id, title: one.title, started, state: i.state === 'open' ? 'RUNNING' : i.labels.includes('PASS') ? 'PASS' : i.labels.includes('FAIL') ? 'FAIL' : 'NOT RUN',
+    return {id: String(i.number), started, state: i.state === 'open' ? 'RUNNING' : i.labels.includes('PASS') ? 'PASS' : i.labels.includes('FAIL') ? 'FAIL' : 'NOT RUN',
       seconds: Math.round((i.state === 'open' ? Date.now() : Date.parse(i.closed)) / 1000 - started), link: `https://github.com/${REPO}/issues/${Number(i.number)}`, combo: fixed.combo, checks: []};
   }
 
-  function read(text) {  // what tools/request.py writes
+  function system(i) {
+    const [, id, core, codes] = /^System (\S+) (\S+): (.+)$/.exec(i.title) || [], preset = fixed.presets.find(p => p.id === id && p.core === core);
+    return preset ? {...base(i), preset, codes: codes.split(' ')} : null;
+  }
+
+  function read(text) {  // what tools/request.py writes; of a system also in Chinese, which the page translates itself
+    text = text.replace(/<details><summary>All checks<[^]*(?=<details><summary>中文<)/, '');
     const combo = /NRForge ([\w.-]+) \(RAN (\w+), PHY (\w+), 5GC (\w+)\)/.exec(text), others = /5GC \w+\)((?:, [\w .()-]+)*)\.$/m.exec(text)?.[1], seconds = /checks passed, (\d+) s/.exec(text);
     const capture = new RegExp(`\\((https://github\\.com/${REPO}/actions/runs/\\d+/artifacts/\\d+)\\)`).exec(text);
     return {...(capture ? {capture: capture[1]} : {}), combo: combo ? {name: combo[1], ran: combo[2], phy: combo[3], fivegc: combo[4]} : {ran: '?', phy: '?', fivegc: '?'}, ...(others ? {thirdparty: others.slice(2).split(', ')} : {}), ...(seconds ? {seconds: Number(seconds[1])} : {}),
@@ -49,7 +57,11 @@
       for (const r of runs) if (r.state !== 'NOT RUN') last[r.case] ??= {id: r.id, state: r.state, started: r.started};
       return {...fixed, runs: runs.slice(0, 30), last, waiting: [], batch: [], paused: false, message};
     }
-    const number = /^\/api\/runs\/(\d+)$/.exec(path)?.[1], issue = issues.find(i => String(i.number) === number), one = issue && run(issue);
+    if (path === '/api/systems') {
+      await look();
+      return {presets: fixed.presets.filter(p => p.open), combo: fixed.combo, runs: issues.map(system).filter(Boolean).slice(0, 30), message};
+    }
+    const number = /^\/api\/runs\/(\d+)$/.exec(path)?.[1], issue = issues.find(i => String(i.number) === number), one = issue && (run(issue) || system(issue));
     if (!one) throw new Error('没有这个结果');
     if (one.state === 'RUNNING') return one;
     if (!results.has(number)) {
@@ -71,5 +83,5 @@
       return {ok: false, json: async () => ({error: problem.message})};
     }
   };
-  globalThis.ONLINE = {extra: c => 60 + 90 * c.thirdparty.length, wireshark: english => `${BASE}/files/${english ? 'en/' : ''}nrforge-wireshark.zip`, limit: {{LIMIT}}, request: c => `https://github.com/${REPO}/issues/new?${new URLSearchParams({title: `Run ${c.id}`, body: `Press "Create" to run ${c.id}. The result is posted here and on the page.`})}`};
+  globalThis.ONLINE = {extra: c => 60 + 90 * c.thirdparty.length, wireshark: english => `${BASE}/files/${english ? 'en/' : ''}nrforge-wireshark.zip`, limit: {{LIMIT}}, system: title => `https://github.com/${REPO}/issues/new?${new URLSearchParams({title, body: 'Press "Create" to start this system. The result is posted here and on the page.'})}`, request: c => `https://github.com/${REPO}/issues/new?${new URLSearchParams({title: `Run ${c.id}`, body: `Press "Create" to run ${c.id}. The result is posted here and on the page.`})}`};
 })();

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       cases:
-        description: Cases with spaces between, `simulated` (ours with the simulated PHY), or all with some software, e.g. `open5gs+ueransim`
+        description: Cases and presets (`ID:core`) with spaces between, `systems` (all presets), `simulated` (ours with the simulated PHY), or all with some software, e.g. `open5gs+ueransim`
         default: simulated
 permissions: {}
 jobs:
