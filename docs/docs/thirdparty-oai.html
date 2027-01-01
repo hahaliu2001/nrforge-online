@@ -53,12 +53,12 @@
 </code></pre>
 <ul>
 <li><code>CPATH</code> 让编译器找到 SIMDE，两条命令都要。</li>
-<li><code>OAI_ZMQ</code> 用来接 OCUDU，<code>ENABLE_TELNETSRV</code> 用来让基站释放空闲的 UE 和开始切换。</li>
+<li><code>OAI_ZMQ</code> 用来接 OCUDU，<code>ENABLE_TELNETSRV</code> 用来让基站释放空闲的终端和开始切换。</li>
 </ul>
 <h2 id="3-确认编译成功">3. 确认编译成功</h2>
 <pre><code class="language-bash">ls ~/nrforge-lab/thirdparty/openairinterface5g-2026.w50/build/nr-softmodem ~/nrforge-lab/thirdparty/openairinterface5g-2026.w50/build/nr-uesoftmodem ~/nrforge-lab/thirdparty/openairinterface5g-2026.w50/build/librfsimulator.so ~/nrforge-lab/thirdparty/openairinterface5g-2026.w50/build/liboai_zmqdevif.so ~/nrforge-lab/thirdparty/openairinterface5g-2026.w50/build/libtelnetsrv_ci.so
 </code></pre>
-<p>应列出 5 个文件，没有报错。前两个是基站和终端，后面是 rfsimulator、ZeroMQ 和 telnet 的模块。再检查用例能不能跑，应显示“可以运行”：</p>
+<p>应列出 5 个文件，没有报错。前两个是基站和终端，后面是 rfsimulator、ZeroMQ 和 telnet 的模块。再检查用例能不能运行，应显示“可以运行”：</p>
 <pre><code class="language-bash">./lab check X5-ATTACH
 </code></pre>
 <h2 id="4-跑一个用例">4. 跑一个用例</h2>
@@ -178,7 +178,7 @@
 </tr>
 <tr>
 <td><a href="case-X5-CHANNEL.html">X5-CHANNEL</a></td>
-<td>中间加上 NRForge 的信道模拟器，不加损伤，只确认能连接（真实 PHY）</td>
+<td>中间加上 NRForge 的射频模拟器，不加损伤，只确认能连接（真实 PHY）</td>
 </tr>
 <tr>
 <td><code>X0-O5GS-OAI-…</code>、<code>X0-F5GC-OAI-…</code></td>
@@ -364,7 +364,7 @@
 <p>没有射频硬件，都用 OAI 的 rfsimulator：采样通过 TCP 传输。中间有一个小程序调整定时、幅度和节奏，由脚本自动启动。信道有两种加法，多数用例都不加：</p>
 <ul>
 <li><strong>OAI 自己的信道模型</strong>（选项 <code>chanmod</code>）：由接收信号的 OAI 程序计算。OAI 只当终端时（<code>X5-OAISIM-…</code>）只有下行有信道，只当基站时（<code>X7-OAISIM-…</code>）只有上行有。</li>
-<li><strong>NRForge-PHY 的信道模拟器</strong> <code>nrforge_rfsim_channel</code>（<code>X5-CHANNEL</code>、<code>X5-CH-…</code>、<code>X7-CH-…</code>）：放在中间，上下行都能加噪声、时延、多径、多普勒和频偏。</li>
+<li><strong>NRForge-PHY 的射频模拟器</strong> <code>nrforge_rfsim_channel</code>（<code>X5-CHANNEL</code>、<code>X5-CH-…</code>、<code>X7-CH-…</code>）：放在中间，上下行都能加噪声、时延、多径、多普勒和频偏。</li>
 </ul>
 <p>只有接 OCUDU 时用 ZeroMQ。</p>
 <p>NRForge-PHY 比实时慢得多，所以有 NRForge 的基站或终端时，速率按空口的时间算，用例也久一些。</p>
@@ -449,7 +449,7 @@
 </tr>
 <tr>
 <td>K1、K2 小于 3</td>
-<td>缺省不支持。脚本用 <code>--ue-capability-rx2tx 2</code> 改成 2</td>
+<td>默认不支持。脚本用 <code>--ue-capability-rx2tx 2</code> 改成 2</td>
 </tr>
 <tr>
 <td>PUCCH 格式 3</td>
@@ -498,7 +498,7 @@
 </tr>
 <tr>
 <td>OAI 基站</td>
-<td>UE 不活动时不会自己释放连接</td>
+<td>终端不活动时不会自己释放连接</td>
 <td>空闲用例通过 telnet 命令 <code>rrc ctx_rel_req</code> 触发</td>
 </tr>
 </tbody>

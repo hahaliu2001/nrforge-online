@@ -75,7 +75,7 @@ The processes communicate over standard interfaces, and the signalling and the u
 </tr>
 <tr>
 <td>NRForge-PHY</td>
-<td>Channel simulator</td>
+<td>RF simulator</td>
 <td>Noise, delay, frequency offset, path loss, multipath fading and interference</td>
 <td>C++</td>
 </tr>
@@ -211,7 +211,7 @@ The processes communicate over standard interfaces, and the signalling and the u
 <tr>
 <td>Air interface</td>
 <td>Passes transport blocks on directly</td>
-<td>Real coding, modulation and waveform, through the channel simulator</td>
+<td>Real coding, modulation and waveform, through the RF simulator</td>
 </tr>
 <tr>
 <td>Suitable for</td>
@@ -289,16 +289,16 @@ The processes communicate over standard interfaces, and the signalling and the u
 </tbody>
 </table></div>
 <p><a href="pcap.html#follow-one-connection">Reading the pcap</a> shows the same procedure message by message.</p>
-<h2 id="what-it-can-not-be-used-for">What it can not be used for</h2>
+<h2 id="what-it-cannot-be-used-for">What it cannot be used for</h2>
 <ul>
-<li><strong>No real radio:</strong> it can not be connected to an antenna or a commercial phone. This is the next planned phase.</li>
+<li><strong>No real radio:</strong> it cannot be connected to an antenna or a commercial phone. This is the next planned phase.</li>
 <li><strong>Not real-time:</strong> the whole chain with the real PHY is slower than real time; all rates in the documents are calculated with air interface time.</li>
 <li><strong>Small scale:</strong> by default the 5GC supports at most 8 gNBs and 32 online UEs; each DU supports at most 8 UEs.</li>
 <li><strong>Only part of the standard:</strong> it is based on the specifications of 3GPP Release 18, but implements only selected functions, see <a href="features.html">functions</a> and <a href="compare.html">comparison of functions</a>.</li>
 </ul>
 <p>Sources: NRForge-RAN <code>docs/architecture.md</code>, NRForge-PHY <code>planning/ROADMAP.md</code>, NRForge-5GC <code>docs/interop-features.md</code>.</p>
 </main>
-<aside aria-label="On this page"><a href="#components">Components</a><a href="#interfaces">Interfaces</a><a href="#two-kinds-of-phy">Two kinds of PHY</a><a href="#a-ue-from-access-to-internet-use">A UE from access to Internet use</a><a href="#what-it-can-not-be-used-for">What it can not be used for</a></aside>
+<aside aria-label="On this page"><a href="#components">Components</a><a href="#interfaces">Interfaces</a><a href="#two-kinds-of-phy">Two kinds of PHY</a><a href="#a-ue-from-access-to-internet-use">A UE from access to Internet use</a><a href="#what-it-cannot-be-used-for">What it cannot be used for</a></aside>
 </div>
 <script src="../docs.js"></script>
 </body>

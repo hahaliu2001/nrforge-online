@@ -4087,7 +4087,7 @@
 </tr>
 <tr>
 <td><a href="case-X5-CHANNEL.html">X5-CHANNEL</a></td>
-<td>OAI 终端接 NRForge-RAN 和 NRForge-5GC：经过 NRForge 的信道模拟器（真实 PHY）</td>
+<td>OAI 终端接 NRForge-RAN 和 NRForge-5GC：经过 NRForge 的射频模拟器（真实 PHY）</td>
 <td>约 1 分钟</td>
 </tr>
 <tr>
@@ -4485,7 +4485,7 @@
 <tbody>
 <tr>
 <td>小区</td>
-<td>SSB 位置正确；UE 收到的 MIB 和 SIB1 与基站发的相同</td>
+<td>SSB 位置正确；终端收到的 MIB 和 SIB1 与基站发的相同</td>
 </tr>
 <tr>
 <td>随机接入</td>
@@ -4493,7 +4493,7 @@
 </tr>
 <tr>
 <td>逐个比对</td>
-<td>每个 DCI、每个上下行传输块、每个 HARQ-ACK 和 SR，UE 和基站两端一致</td>
+<td>每个 DCI、每个上下行传输块、每个 HARQ-ACK 和 SR，终端和基站两端一致</td>
 </tr>
 <tr>
 <td>信令</td>
@@ -4560,7 +4560,7 @@ args = [&quot;d1&quot;]                # 脚本里的运行名
 [chain.ran]                  # 脚本要的基站目录，和 NRForge-RAN 的 make_run.py 选项
 &quot;f1drxl&quot; = &quot;--preset fdd-15khz-20mhz --max-dl-prbs 100 --max-ul-prbs 48 --no-drx-short-cycle&quot;
 </code></pre>
-<p>脚本是 <code>verify_ue_m5.sh</code> 时，<code>args</code> 写它的选项，例如 <code>[&quot;--cycles&quot;, &quot;20&quot;]</code>。加密的用例写 <code>ciphered = true</code>，会另外检查 F1 上没有明文。其他键（<code>first</code>、<code>ue</code>、<code>ue_file</code>、<code>ue_files</code>、<code>core</code>、<code>environment</code>、<code>fading</code>）见 <code>nrlab/chain.py</code>。<code>make_run.py</code> 没有预设的小区，写一个 <code>[chain.cell]</code> 表：<code>preset</code> 是最接近的预设，其他键是要改的值；基站选项里写 <code>--preset lab-cell</code>，<code>ue_file</code> 写 <code>cell.conf</code>。基站和 UE 的配置都由 <code>nrlab/cells.py</code> 生成，例子见 <code>cases/CELL-FDD-10M.toml</code>。</p>
+<p>脚本是 <code>verify_ue_m5.sh</code> 时，<code>args</code> 写它的选项，例如 <code>[&quot;--cycles&quot;, &quot;20&quot;]</code>。加密的用例写 <code>ciphered = true</code>，会另外检查 F1 上没有明文。其他键（<code>first</code>、<code>ue</code>、<code>ue_file</code>、<code>ue_files</code>、<code>core</code>、<code>environment</code>、<code>fading</code>）见 <code>nrlab/chain.py</code>。<code>make_run.py</code> 没有预设的小区，写一个 <code>[chain.cell]</code> 表：<code>preset</code> 是最接近的预设，其他键是要改的值；基站选项里写 <code>--preset lab-cell</code>，<code>ue_file</code> 写 <code>cell.conf</code>。基站和终端的配置都由 <code>nrlab/cells.py</code> 生成，例子见 <code>cases/CELL-FDD-10M.toml</code>。</p>
 <p>产品脚本没有的步骤写在本仓库的 <code>nrlab/scenario.py</code>，用 <code>[scenario]</code> 表选择，只用模拟 PHY：</p>
 <pre><code class="language-toml">[scenario]
 steps = &quot;handover&quot;           # nrlab/scenario.py 的 STEPS 里的名称
@@ -4571,7 +4571,7 @@ core_changes = [&quot;small_pool&quot;]         # 可选：核心网配置的临
 restarts_core = { cpp = [&quot;udm&quot;], open5gs = [&quot;udr&quot;] }   # 可选：用例会重启的程序；true 是全部
 </code></pre>
 <p><code>late = true</code> 时步骤自己请求会话，<code>waits = true</code> 时步骤自己发起注册。</p>
-<p>空闲寻呼、会话和故障恢复的步骤在 <code>nrlab/core_steps.py</code>，注册和安全、拒绝和上限、数据面、流程冲突的步骤在 <code>nrlab/core_more.py</code>，NAS 消息丢失的步骤在 <code>nrlab/core_lost.py</code>，三家核心网共用。只测 RAN 的步骤（接口中断、对方不回答、切换中途失败、拒绝接入、重建、空口丢包）在 <code>nrlab/ran_steps.py</code>，只用 NRForge-5GC；<code>move_s</code> 是 UE 从一个小区移动到另一个要几秒，不写是 6 秒；<code>air_loss</code> 是空口丢包的百分比，要用 <code>tc</code> 和内核模块 <code>sch_netem</code>。正常流程的组合（两个会话或传数据时切换，INACTIVE 下的各种操作，小区禁止接入，程序晚启动）在 <code>nrlab/ran_normal.py</code>；<code>no_service = true</code> 是 UE 一开始找不到可用的小区，<code>late_du2 = true</code> 是 DU2 可以晚启动。从真实 PHY 移植的流程（专用前导、PDCCH order、SR 丢失、换小区恢复、DRX、两段式 TDD、短 PUCCH、保证速率）在 <code>nrlab/ran_ported.py</code>，编号以 <code>-SIM</code> 结尾。<code>fade_s</code> 是 UE 收不到信号的秒数，模拟空口的速度是实际的十分之一，所以 1.5 秒是空口时间 150 毫秒。<code>cells</code> 是几种小区配置，基站依次用每一种启动：<code>name</code> 是报告里的名称，<code>preset</code> 是网管的无线预设，其他键是要改的值。丢掉、改坏或插入一条 F1、E1、Xn 消息的步骤在 <code>nrlab/ran_messages.py</code>；<code>relays = [&quot;f1&quot;]</code> 是在哪些接口中间放转发程序（<code>nrlab/ran_relay.py</code>，可以是 <code>f1</code>、<code>e1</code>、<code>xn</code>）。转发程序只改这次运行的基站配置里的地址，不改产品。RRC 消息都经过 F1，所以也能丢掉或改坏一条 RRC 消息。丢消息的用例写 <code>lossy = [0]</code>（哪个 UE）、<code>message</code>（<code>core_lost.py</code> 的 <code>MESSAGES</code> 里的名称）和 <code>times</code>（丢几次，99 是一直丢到核心网放弃）。用例编号写进 <code>nrlab/config.py</code> 的 <code>WITH_CORE</code>，就自动有接 Open5GS 和 free5GC 的两个用例。</p>
+<p>空闲寻呼、会话和故障恢复的步骤在 <code>nrlab/core_steps.py</code>，注册和安全、拒绝和上限、数据面、流程冲突的步骤在 <code>nrlab/core_more.py</code>，NAS 消息丢失的步骤在 <code>nrlab/core_lost.py</code>，三家核心网共用。只测 RAN 的步骤（接口中断、对方不回答、切换中途失败、拒绝接入、重建、空口丢包）在 <code>nrlab/ran_steps.py</code>，只用 NRForge-5GC；<code>move_s</code> 是终端从一个小区移动到另一个要几秒，不写是 6 秒；<code>air_loss</code> 是空口丢包的百分比，要用 <code>tc</code> 和内核模块 <code>sch_netem</code>。正常流程的组合（两个会话或传数据时切换，INACTIVE 下的各种操作，小区禁止接入，程序晚启动）在 <code>nrlab/ran_normal.py</code>；<code>no_service = true</code> 是终端一开始找不到可用的小区，<code>late_du2 = true</code> 是 DU2 可以晚启动。从真实 PHY 移植的流程（专用前导、PDCCH order、SR 丢失、换小区恢复、DRX、两段式 TDD、短 PUCCH、保证速率）在 <code>nrlab/ran_ported.py</code>，编号以 <code>-SIM</code> 结尾。<code>fade_s</code> 是终端收不到信号的秒数，模拟空口的速度是实际的十分之一，所以 1.5 秒是空口时间 150 毫秒。<code>cells</code> 是几种小区配置，基站依次用每一种启动：<code>name</code> 是报告里的名称，<code>preset</code> 是网管的无线预设，其他键是要改的值。丢掉、改坏或插入一条 F1、E1、Xn 消息的步骤在 <code>nrlab/ran_messages.py</code>；<code>relays = [&quot;f1&quot;]</code> 是在哪些接口中间放转发程序（<code>nrlab/ran_relay.py</code>，可以是 <code>f1</code>、<code>e1</code>、<code>xn</code>）。转发程序只改这次运行的基站配置里的地址，不改产品。RRC 消息都经过 F1，所以也能丢掉或改坏一条 RRC 消息。丢消息的用例写 <code>lossy = [0]</code>（哪个终端）、<code>message</code>（<code>core_lost.py</code> 的 <code>MESSAGES</code> 里的名称）和 <code>times</code>（丢几次，99 是一直丢到核心网放弃）。用例编号写进 <code>nrlab/config.py</code> 的 <code>WITH_CORE</code>，就自动有接 Open5GS 和 free5GC 的两个用例。</p>
 <p>接第三方软件的用例，写用到的软件和互通脚本的用例编号：</p>
 <pre><code class="language-toml">core = &quot;open5gs&quot;             # 核心网：不写是 NRForge-5GC，或者 open5gs、free5gc（要 root）
 thirdparty = [&quot;open5gs&quot;, &quot;ocudu&quot;, &quot;oai&quot;]   # 名称在 nrlab/config.py 的 PRODUCTS 里，版本在 combo.toml 里

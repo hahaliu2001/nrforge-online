@@ -33,14 +33,14 @@ SCRIPTS = ('home.js', 'lab.js', 'lang.js')
 WORDS = [('在一台电脑上运行完整的 5G 系统', '在网上运行完整的 5G 系统', 'Run a complete 5G system online'),
          ('核心网、基站和终端都在这台电脑上运行，空口由软件模拟，不需要无线电设备。每个用例启动一套自己的系统，结束后给出检查结果、抓包和日志。',
           '核心网、基站和终端都在 GitHub 的一台电脑上运行，空口由软件模拟，不需要无线电设备。每次测试用一台新的电脑，互不影响，结束后给出检查结果和抓包。',
-          'The core network, the base station and the UE all run on one computer of GitHub; the radio is simulated in software. Each test gets a new computer, so tests do not affect each other, and ends with the results of its checks and a capture.'),
+          'The core network, the base station and the UE all run on one of GitHub\'s computers; the radio is simulated in software. Each test gets a new computer, so tests do not affect each other, and ends with the results of its checks and a capture.'),
          ('系统介绍、安装、使用方法、每个用例的说明，以及怎样用 Wireshark 看抓包。', '系统介绍、功能、每个用例的说明，以及怎样用 Wireshark 看抓包。',
           'About the system, its features, a description of each case, and how to read the captures with Wireshark.')]
 WORDS.append(('加载一个验证过的预设，或者自己设置核心网、终端和基站；启动后手动操作：接入、ping、切换、寻呼、重启基站等。', '选一个验证过的预设，再选要做的操作和顺序：接入、ping、切换、寻呼等。系统自动启动、逐个操作，然后给出结果和抓包。',
-              'Choose a preset that was tried, then the operations and their order: connect, ping, handover, paging and so on. The system starts, does them one after the other and ends with the results and a capture.'))
-CLOSED = '这个用例还没有在网上开放', 'This case can not be run online yet'
+              'Choose a tested preset, then the operations and their order: connect, ping, handover, paging and so on. The system starts, does them one after the other and ends with the results and a capture.'))
+CLOSED = '这个用例还没有在网上开放', 'This case cannot be run online yet'
 SLOW = ('GitHub 的免费电脑太慢，这个用例常常超时失败，所以不在网上运行。可以直接看本机运行的结果，或者下载 pcap',
-        'The free computers of GitHub are too slow: this case often fails there because of its time limits, so it is not run online. See the result of a run on a faster computer, or download its pcap')
+        'GitHub\'s free computers are too slow: this case often fails there because of its time limits, so it is not run online. See the result of a run on a faster computer, or download its pcap')
 TIMES = dict(line.split() for line in (HERE / 'times.txt').read_text().splitlines())  # seconds at GitHub
 
 

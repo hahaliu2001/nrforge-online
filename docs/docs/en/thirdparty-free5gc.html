@@ -77,7 +77,7 @@ so do not use it on an important machine. If you only want a third-party core, <
 <p>Use the configuration of the running kernel:</p>
 <pre><code class="language-bash">cd ~/nrforge-lab/thirdparty/wsl-kernel &amp;&amp; zcat /proc/config.gz &gt; .config &amp;&amp; make olddefconfig &amp;&amp; make kernelrelease
 </code></pre>
-<p>The last line must be exactly the same as <code>uname -r</code>, otherwise the module can not be loaded. Then build the object files of the kernel to get the symbol table. This step takes the longest:</p>
+<p>The last line must be exactly the same as <code>uname -r</code>, otherwise the module cannot be loaded. Then build the object files of the kernel to get the symbol table. This step takes the longest:</p>
 <pre><code class="language-bash">cd ~/nrforge-lab/thirdparty/wsl-kernel &amp;&amp; make -j2 modpost
 </code></pre>
 <pre><code class="language-bash">cd ~/nrforge-lab/thirdparty/wsl-kernel &amp;&amp; cp vmlinux.symvers Module.symvers &amp;&amp; make -j2 modules_prepare
@@ -128,7 +128,7 @@ When running as root, the capture contains only the interfaces between the core 
 </tr>
 <tr>
 <td><a href="case-X4-IDLE.html">X4-IDLE</a></td>
-<td>Idle and paging. Can not pass completely because of a defect in free5GC</td>
+<td>Idle and paging. Cannot pass completely because of a defect in free5GC</td>
 </tr>
 <tr>
 <td><a href="case-X4-NG.html">X4-NG</a></td>
@@ -236,7 +236,7 @@ When running as root, the capture contains only the interfaces between the core 
 <tr>
 <td>UPF</td>
 <td>Downlink packets buffered while the UE is idle are not sent out</td>
-<td><code>X4-IDLE</code> can not pass completely: paging and resumption work, but the buffered packets are lost. There is no way to avoid this</td>
+<td><code>X4-IDLE</code> cannot pass completely: paging and resumption work, but the buffered packets are lost. There is no way to avoid this</td>
 </tr>
 <tr>
 <td>AMF</td>

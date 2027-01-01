@@ -56,7 +56,7 @@
 <h2 id="3-确认编译成功">3. 确认编译成功</h2>
 <pre><code class="language-bash">~/nrforge-lab/thirdparty/ocudu-release_26_10/build/apps/gnb/gnb --version
 </code></pre>
-<p>应显示 <code>OCUDU 5G gNB version 26.10.0 (e0db566)</code>。用例还要 OAI 的终端，先<a href="thirdparty-oai.html">安装 OAI</a>，再检查能不能跑，应显示“可以运行”：</p>
+<p>应显示 <code>OCUDU 5G gNB version 26.10.0 (e0db566)</code>。用例还要 OAI 的终端，先<a href="thirdparty-oai.html">安装 OAI</a>，再检查能不能运行，应显示“可以运行”：</p>
 <pre><code class="language-bash">./lab check X2-OCUDU-LOAD
 </code></pre>
 <h2 id="4-跑一个用例">4. 跑一个用例</h2>
@@ -253,12 +253,12 @@
 <p><code>X6-MIMO-…</code> 用本仓库的 <code>nrlab/ocudu_antennas.cpp</code>：基站的每根发射天线一个 ZeroMQ 通道，合成多天线的一路送给终端；上行仍是一根。</p>
 </li>
 <li>
-<p><code>X6-CH-…</code> 在转接程序和终端之间加上 NRForge 的信道模拟器。</p>
+<p><code>X6-CH-…</code> 在转接程序和终端之间加上 NRForge 的射频模拟器。</p>
 </li>
 </ul>
 <p>仿真比实时慢，<code>X6-LOAD</code> 的速率按空口的时间算。</p>
 <h2 id="配置">配置</h2>
-<p>小区是 n78 TDD，30 kHz，40 MHz，单天线。和 OCUDU 的缺省值不同的：</p>
+<p>小区是 n78 TDD，30 kHz，40 MHz，单天线。和 OCUDU 的默认值不同的：</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -271,7 +271,7 @@
 <tr>
 <td><code>nia_pref_list</code>、<code>nea_pref_list</code></td>
 <td><code>nia1</code>、<code>nea0</code></td>
-<td>测试用的 UE 使用 NIA1，不加密</td>
+<td>测试用的终端使用 NIA1，不加密</td>
 </tr>
 <tr>
 <td><code>prach_config_index</code></td>
@@ -281,7 +281,7 @@
 <tr>
 <td><code>prach_frequency_start</code></td>
 <td>10</td>
-<td>缺省位置盖住公共 PUCCH，基站发不出 Msg4</td>
+<td>默认位置盖住公共 PUCCH，基站发不出 Msg4</td>
 </tr>
 <tr>
 <td>PDCP 和 RLC 的 <code>sn</code></td>
@@ -296,7 +296,7 @@
 <tr>
 <td><code>nof_pf_per_paging_cycle</code></td>
 <td><code>halfT</code></td>
-<td>搜索空间 0 只在偶数帧，缺省值会让一半的 UE 收不到寻呼</td>
+<td>搜索空间 0 只在偶数帧，默认值会让一半的终端收不到寻呼</td>
 </tr>
 <tr>
 <td><code>default_pg_cycle_in_rf</code></td>
@@ -313,7 +313,7 @@
 <h2 id="已知问题">已知问题</h2>
 <ul>
 <li>不支持 AMF Configuration Update，只记一条错误。NRForge 的 AMF 会超时一次，不影响后面的流程。</li>
-<li>UE 的信令固定发在 SCTP 0 号流上，不符合 TS 38.412。NRForge-5GC 接受。</li>
+<li>终端的信令固定发在 SCTP 0 号流上，不符合 TS 38.412。NRForge-5GC 接受。</li>
 <li><code>tx_gain</code> 不能大于 0，否则 ZeroMQ 的配置会被拒绝。</li>
 </ul>
 </main>

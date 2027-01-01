@@ -180,7 +180,7 @@ For the comparison with Open5GS, free5GC, OCUDU, OAI and UERANSIM, see <a href="
 </thead>
 <tbody>
 <tr>
-<td>Channel simulator</td>
+<td>RF simulator</td>
 <td>Noise, delay, frequency offset and clock error, path loss (can change over time), TDL-A to TDL-E fading, downlink interference</td>
 </tr>
 <tr>
@@ -333,7 +333,7 @@ and &quot;5GC 3&quot; is section 3 of NRForge-5GC <code>docs/interop-features.md
 <tr>
 <td>Multipath fading (TDL-A to TDL-E)</td>
 <td>Off</td>
-<td>An option of the channel simulator; there are cases for all five; TDL-B 100 ns and TDL-C 300 ns were tested at 10 and 100 Hz, the others at 30 ns and 10 Hz</td>
+<td>An option of the RF simulator; there are cases for all five; TDL-B 100 ns and TDL-C 300 ns were tested at 10 and 100 Hz, the others at 30 ns and 10 Hz</td>
 <td>2026-12-25</td>
 <td>PHY 36</td>
 </tr>
@@ -354,7 +354,7 @@ and &quot;5GC 3&quot; is section 3 of NRForge-5GC <code>docs/interop-features.md
 <tr>
 <td>PDSCH interleaving</td>
 <td>Off</td>
-<td>Only for DCI 1_1; the OAI UE has no de-interleaving, so it can not be used with this</td>
+<td>Only for DCI 1_1; the OAI UE has no de-interleaving, so it cannot be used with this</td>
 <td>2026-12-26</td>
 <td>PHY 38</td>
 </tr>
@@ -472,7 +472,7 @@ and &quot;5GC 3&quot; is section 3 of NRForge-5GC <code>docs/interop-features.md
 </tr>
 </tbody>
 </table></div>
-<p>The handover tests use two independent physical layer chains. They can verify the procedure and the real access to the target cell. They can not verify interference between cells.</p>
+<p>The handover tests use two independent physical layer chains. They can verify the procedure and the real access to the target cell. They cannot verify interference between cells.</p>
 <h2 id="bearers-and-qos">Bearers and QoS</h2>
 <div class="table"><table>
 <thead>

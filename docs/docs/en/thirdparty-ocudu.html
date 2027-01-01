@@ -253,7 +253,7 @@
 <p><code>X6-MIMO-…</code> uses <code>nrlab/ocudu_antennas.cpp</code> from this repository: each transmit antenna of the gNB has one ZeroMQ channel, and they are combined into one multi-antenna stream for the UE; the uplink still has one antenna.</p>
 </li>
 <li>
-<p><code>X6-CH-…</code> adds the NRForge channel simulator between the adapter program and the UE.</p>
+<p><code>X6-CH-…</code> adds the NRForge RF simulator between the adapter program and the UE.</p>
 </li>
 </ul>
 <p>The simulation is slower than real time; the rate of <code>X6-LOAD</code> is calculated in air interface time.</p>
@@ -281,7 +281,7 @@
 <tr>
 <td><code>prach_frequency_start</code></td>
 <td>10</td>
-<td>The default position covers the common PUCCH, and the gNB can not send Msg4</td>
+<td>The default position covers the common PUCCH, and the gNB cannot send Msg4</td>
 </tr>
 <tr>
 <td><code>sn</code> of PDCP and RLC</td>

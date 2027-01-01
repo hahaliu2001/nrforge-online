@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>X5-CHANNEL: OAI UE with NRForge-RAN and NRForge-5GC: Through the NRForge channel simulator (real PHY) · NRForge-Lab</title>
+<title>X5-CHANNEL: OAI UE with NRForge-RAN and NRForge-5GC: Through the NRForge RF simulator (real PHY) · NRForge-Lab</title>
 <link rel="stylesheet" href="../docs.css">
 </head>
 <body>
@@ -11,16 +11,16 @@
 <div class="columns">
 <nav aria-label="Chapters"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="compare.html">Comparison</a><a href="tests.html" aria-current="page">Test cases</a><a href="pcap.html">Reading a pcap</a><a href="interop.html">Interworking</a><a href="failures.html">Failing cases</a><a href="thirdparty.html">Third-party software</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
 <main>
-<h1 id="x5-channel-oai-ue-with-nrforge-ran-and-nrforge-5gc-through-the-nrforge-channel-simulator-real-phy">X5-CHANNEL: OAI UE with NRForge-RAN and NRForge-5GC: Through the NRForge channel simulator (real PHY)</h1>
+<h1 id="x5-channel-oai-ue-with-nrforge-ran-and-nrforge-5gc-through-the-nrforge-rf-simulator-real-phy">X5-CHANNEL: OAI UE with NRForge-RAN and NRForge-5GC: Through the NRForge RF simulator (real PHY)</h1>
 <p>Category: Interworking with other systems</p>
-<p>Put the NRForge-PHY channel simulator between the OAI UE and the NRForge gNB without noise, multipath or frequency offset, only to confirm that they connect this way. Cases with noise and multipath are written only after this passes.</p>
+<p>Put the NRForge-PHY RF simulator between the OAI UE and the NRForge gNB without noise, multipath or frequency offset, only to confirm that they connect this way. Cases with noise and multipath are written only after this passes.</p>
 <h2 id="steps">Steps</h2>
 <ol>
-<li>Start the gNB and the channel simulator</li>
-<li>The OAI UE connects, registers and establishes a session through the channel simulator</li>
+<li>Start the gNB and the RF simulator</li>
+<li>The OAI UE connects, registers and establishes a session through the RF simulator</li>
 <li>Ping 10 times</li>
 <li>Deregister</li>
-<li>Confirm that both uplink and downlink signals passed through the channel simulator and that it reported no errors</li>
+<li>Confirm that both uplink and downlink signals passed through the RF simulator and that it reported no errors</li>
 </ol>
 <h2 id="run">Run</h2>
 <p>Select this case on the test page and press &quot;Start the test&quot;, or use the command line:</p>

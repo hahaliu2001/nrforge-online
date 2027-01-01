@@ -51,7 +51,7 @@
 </tbody>
 </table></div>
 <h2 id="results-of-all-interworking-cases-2026-12-31">Results of all interworking cases (2026-12-31)</h2>
-<p>There are 1063 interworking cases. 91 of them can not run; the reason is given in each case. The 972 that can run have all been run with programs of the development version; after changes to cases, configuration or product, at first only the failed and related ones were run again. The 472 with NRForge programs were all run once with the final programs on 2026-12-31; the 500 with third-party programs only (<code>X0</code>) were not run again. Each new failure was run again 2 to 3 times; the table shows the last result.</p>
+<p>There are 1063 interworking cases. 91 of them cannot run; the reason is given in each case. The 972 that can run have all been run with programs of the development version; after changes to cases, configuration or product, at first only the failed and related ones were run again. The 472 with NRForge programs were all run once with the final programs on 2026-12-31; the 500 with third-party programs only (<code>X0</code>) were not run again. Each new failure was run again 2 to 3 times; the table shows the last result.</p>
 <p>Cases that sometimes pass and sometimes fail:</p>
 <ul>
 <li><code>X1-RACE-TWICE</code>: the same user registers at two gNBs at the same time, and the NRForge AMF keeps the one that completes last. If the later UE completes first, it is released, and UERANSIM does not recover afterwards. Failed 1 time in 4.</li>
@@ -177,7 +177,7 @@
 </tbody>
 </table></div>
 <p>The reason is given for every failed case; they are summarised in <a href="failures.html">Failing cases</a>.</p>
-<p><strong>Case that does not exist</strong>: handover of the OAI UE between NRForge cells. It was tried: the UE can not measure the neighbour cell and does not report it, see the table below. Instead, the test is re-establishment in another cell after the cell is lost (<code>X5-DU-REEST</code>).</p>
+<p><strong>Case that does not exist</strong>: handover of the OAI UE between NRForge cells. It was tried: the UE cannot measure the neighbour cell and does not report it, see the table below. Instead, the test is re-establishment in another cell after the cell is lost (<code>X5-DU-REEST</code>).</p>
 <p>The earlier results with 1.0.2 are no longer listed: <code>X1-2PDU</code>, which failed then, was a defect of the NRForge SMF and is fixed in 1.0.3; <code>X6</code> and <code>X7</code> could not run at that time.</p>
 <h2 id="known-problems-of-the-third-party-software">Known problems of the third-party software</h2>
 <p>The third-party source code was not changed, and the problems were not reported upstream.</p>
@@ -198,7 +198,7 @@
 <tr>
 <td>AMF of free5GC 4.3.0</td>
 <td>N2 handover always fails: the slice check uses location information that has not been received yet</td>
-<td>N2 handover can not be used; Xn handover works</td>
+<td>N2 handover cannot be used; Xn handover works</td>
 </tr>
 <tr>
 <td>AMF of free5GC 4.3.0</td>
@@ -218,7 +218,7 @@
 <tr>
 <td>OAI UE 2026.w50</td>
 <td>With DFT-s-OFDM in the uplink, the reference signal sequence is taken by the position of the PRB in the carrier; it should be taken from the start of the sequence. The sequence group number of Msg3 is not calculated from the cell number either</td>
-<td>Only transmissions that start at PRB 0 are correct. The OAI gNB puts Msg3 at PRB 0, and interworking is normal; the OCUDU gNB puts it at PRB 4, can not decode it, and the UE can not connect (<code>X0-…-OCUDU-DFTS</code>). There is no way around it</td>
+<td>Only transmissions that start at PRB 0 are correct. The OAI gNB puts Msg3 at PRB 0, and interworking is normal; the OCUDU gNB puts it at PRB 4, cannot decode it, and the UE cannot connect (<code>X0-…-OCUDU-DFTS</code>). There is no way around it</td>
 </tr>
 <tr>
 <td>OAI UE 2026.w50</td>
@@ -247,7 +247,7 @@
 </tr>
 <tr>
 <td>AMF of free5GC 4.3.0</td>
-<td>Does not tell the UE after the SMF has rejected a session; does not answer either when the SMF can not be reached</td>
+<td>Does not tell the UE after the SMF has rejected a session; does not answer either when the SMF cannot be reached</td>
 <td>The UE gets no answer</td>
 </tr>
 <tr>
@@ -262,7 +262,7 @@
 </tr>
 <tr>
 <td>AMF of Open5GS 2.8.0</td>
-<td>Does not resend a lost Configuration Update Command: when timer T3555 expires, it can not find this UE</td>
+<td>Does not resend a lost Configuration Update Command: when timer T3555 expires, it cannot find this UE</td>
 <td><code>LOST-CONFIG</code> fails; data is not affected</td>
 </tr>
 <tr>
@@ -283,7 +283,7 @@
 <tr>
 <td>rfsimulator of OAI 2026.w50</td>
 <td>The channel models TDL-A to TDL-E do not allocate the memory for the Doppler phase and crash as soon as they are used</td>
-<td>All cases with these channels fail; use the NRForge channel simulator when a fading channel is needed</td>
+<td>All cases with these channels fail; use the NRForge RF simulator when a fading channel is needed</td>
 </tr>
 <tr>
 <td>gNB of OAI 2026.w50</td>

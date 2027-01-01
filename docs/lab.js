@@ -1,6 +1,6 @@
 'use strict';
 // The page shows what /api/state and /api/runs/<id> say. Text goes in with textContent only.
-const STATES = {PASS: '通过', FAIL: '失败', INFO: '只显示', RUNNING: '正在跑', STOPPED: '已停止', DONE: '已结束', 'CUT OFF': '被中断', WAITING: '排队中', 'NOT RUN': '没能启动'};
+const STATES = {PASS: '通过', FAIL: '失败', INFO: '只显示', RUNNING: '正在运行', STOPPED: '已停止', DONE: '已结束', 'CUT OFF': '被中断', WAITING: '排队中', 'NOT RUN': '没能启动'};
 const $ = id => document.getElementById(id);
 let state = null, chosen = null, shown = '', log = {run: null, name: null, next: null, text: ''}, busy = false, error = '';
 const PARTS = {core: '5GC', ue: 'UE（终端）', ran: 'RAN（基站）'};
@@ -88,7 +88,7 @@ function queueList() {
   const run = running(), waiting = state.waiting, items = localStorage.getItem(CLOSED) === batchName(state.batch) ? [] : state.batch, bad = items.filter(failed).length;
   const done = items.filter(i => !['WAITING', 'RUNNING'].includes(i.state)).length, over = done === items.length;
   return [
-    state.paused ? el('h2', {}, `上次没跑完的排队（${waiting.length}）`) : run || waiting.length ? el('h2', {}, '正在跑和排队') : items.length ? el('h2', {}, '批量运行') : null,
+    state.paused ? el('h2', {}, `上次没跑完的排队（${waiting.length}）`) : run || waiting.length ? el('h2', {}, '正在运行和排队') : items.length ? el('h2', {}, '批量运行') : null,
     items.length && over ? el('div', {class: 'last'}, el('button', {class: 'item', 'aria-current': !!chosen.batch, onclick: () => choose({batch: true})},
       el('div', {class: 'row'}, el('span', {}, `上一批：${items.length} 个`), el('span', {class: `state ${bad ? 'FAIL' : 'PASS'}`}, bad ? `${bad} 个没有通过` : '全部通过'))),
       el('button', {class: 'close', 'aria-label': '不再显示这一批', title: '不再显示这一批', onclick: () => { localStorage.setItem(CLOSED, batchName(items)); lists(); }}, '×')) :
@@ -122,7 +122,7 @@ function lists() {
   const runs = state.runs.filter(r => byId(r.case) ? here(byId(r.case)) : !interop);
   $('runs').replaceChildren(...(runs.length ? runs.map(r =>
     el('button', {class: 'item', 'aria-current': chosen.run === r.id, onclick: () => choose({run: r.id})},
-      el('div', {class: 'row'}, el('span', {}, `${r.case} · ${time(r.started)}`), badge(r.state)))) : [el('p', {class: 'quiet'}, state.runs.length ? '最近 30 次结果里没有这一页的用例' : '还没有跑过')]));
+      el('div', {class: 'row'}, el('span', {}, `${r.case} · ${time(r.started)}`), badge(r.state)))) : [el('p', {class: 'quiet'}, state.runs.length ? interop ? '最近没有互通结果' : '最近没有这一页的结果' : '还没有运行过')]));
   const m = state.machine;
   $('machine').textContent = ONLINE ? `测试在 GitHub 的电脑上运行 · 版本组合 ${state.combo.name}` : `可用内存 ${(m.memory_mb / 1000).toFixed(1)} GB · CPU 已用 ${m.used.toFixed(1)} / ${m.cpus} 核 · 版本组合 ${state.combo.name}`;
   const message = error || state.message;
@@ -183,7 +183,7 @@ function showSystems() {
     if (name === 'simulator') input.disabled = value !== '' && !input.checked && !simulated({...wantedSystem, simulator: value});
     if (name === 'simulator' && input.disabled) input.parentElement.lastChild.textContent = '';
     input.parentElement.className = input.disabled || !count ? 'none' : '';
-    input.parentElement.title = !input.disabled ? name === 'ue' ? MEANING[value] || '' : '' : name === 'simulator' ? noSimulator(value, wantedSystem) : !value ? '只有一种 RAN 可以选' : ue && !WORKS[ue].includes(value) ? '不能和所选的 UE 一起用' : '这种组合还没有用例';
+    input.parentElement.title = !input.disabled ? name === 'ue' ? MEANING[value] || '' : name === 'simulator' && value === 'none' ? '空口不加噪声和衰落，或者没有射频信号' : '' : name === 'simulator' ? noSimulator(value, wantedSystem) : !value ? '只有一种 RAN 可以选' : ue && !WORKS[ue].includes(value) ? '不能和所选的 UE 一起用' : '这种组合还没有用例';
   }
 }
 
@@ -234,7 +234,7 @@ function categoryView(category) {
   const row = c => el('div', {class: c.unable ? 'pick unable' : 'pick'}, ONLINE ? null : el('input', {type: 'checkbox', value: c.id, checked: picked.has(c.id), disabled: c.blocked.length > 0, 'aria-label': `选择 ${c.title}`,
     onchange: event => { picked[event.target.checked ? 'add' : 'delete'](c.id); showPicked(cases); }}),
   el('button', {class: 'item', onclick: () => choose({case: c.id, from: category})},
-    el('div', {class: 'row'}, el('strong', {}, c.base && !byId(c.base).thirdparty.length ? byId(c.base).title : c.title), result(c) ? badge(result(c)) : el('span', {class: 'quiet'}, c.unable ? '不能跑' : '还没跑过')),
+    el('div', {class: 'row'}, el('strong', {}, c.base && !byId(c.base).thirdparty.length ? byId(c.base).title : c.title), result(c) ? badge(result(c)) : el('span', {class: 'quiet'}, c.unable ? '不能运行' : ONLINE ? '没有结果' : '未运行')),
     el('div', {}, c.what), el('div', {class: 'quiet'}, `${c.id} · 约 ${duration(seconds(c))}${note(c) ? ` · ${note(c)}` : ''}`)));
   const byCategory = cases => Object.keys(state.categories).map(id => [id, cases.filter(c => c.category === id)]).filter(([, found]) => found.length);
   if (interop) {
@@ -243,11 +243,11 @@ function categoryView(category) {
     const unable = cases.length - ables(cases);
     const inCategories = found => byCategory(found).flatMap(([id, some]) => [el('h3', {class: 'part'}, `${id === 'external' ? '专门的互通用例' : state.categories[id]}（${ables(some)}）`), ...some.map(row)]);
     return [...many.map(([name, found]) => el('button', {class: 'item', onclick: () => pickSystem(systemOf(found[0]))},
-      el('div', {class: 'row'}, el('span', {}, name), el('span', {class: 'quiet'}, `${ables(found)} 个用例，点开看`)))),
-      el('p', {class: 'quiet'}, `${many.length ? '其他组合：' : ''}${cases.length - unable} 个用例${unable ? `；另有 ${unable} 个不能跑，原因写在用例下面` : ''}`), whyNone(cases), cases.length || picked.size ? el('div', {class: 'actions', id: 'picked'}, ...pickedBar(cases)) : null,
+      el('div', {class: 'row'}, el('span', {}, name), el('span', {class: 'quiet'}, `${ables(found)} 个用例`)))),
+      el('p', {class: 'quiet'}, `${many.length ? '其他组合：' : ''}${cases.length - unable} 个用例${unable ? `；另有 ${unable} 个不能运行，原因写在用例下面` : ''}`), whyNone(cases), cases.length || picked.size ? el('div', {class: 'actions', id: 'picked'}, ...pickedBar(cases)) : null,
       ...(external().some(c => fits(c)) ? combinations(cases).flatMap(([name, found]) => [el('h2', {}, `${name}（${ables(found)}）`), ...(found.some(c => c.base) ? inCategories(found) : found.map(row))]) : noCombination())];
   }
-  return [el('h3', {}, category === 'all' ? '全部用例' : state.categories[category]), el('p', {class: 'quiet'}, `${ables(cases)} 个用例${ables(cases) < cases.length ? `；另有 ${cases.length - ables(cases)} 个不能跑，原因写在用例下面` : ''}`), whyNone(cases),
+  return [el('h3', {}, category === 'all' ? '全部用例' : state.categories[category]), el('p', {class: 'quiet'}, `${ables(cases)} 个用例${ables(cases) < cases.length ? `；另有 ${cases.length - ables(cases)} 个不能运行，原因写在用例下面` : ''}`), whyNone(cases),
     cases.length || picked.size ? el('div', {class: 'actions', id: 'picked'}, ...pickedBar(cases)) : null,
     ...byCategory(cases).flatMap(([id, found]) => [category === 'all' ? el('h2', {}, `${state.categories[id]}（${ables(found)}）`) : null, ...found.map(row)])];
 }
@@ -296,7 +296,7 @@ function batchView() {
     el('progress', {max: items.length || 1, value: done, 'aria-label': '这一批的进度'}),
     el('div', {class: 'actions'}, ...(state.waiting.length ? queueButtons() : []),
       bad.length && !state.paused ? el('button', {class: 'button', onclick: () => startAll(bad.map(i => i.case))}, `重跑没有通过的（${bad.length}）`) : null),
-    ...group('没有通过', bad), ...group('正在跑', of('RUNNING')), ...group('通过', of('PASS')), ...group('排队中', of('WAITING'))];
+    ...group('没有通过', bad), ...group('正在运行', of('RUNNING')), ...group('通过', of('PASS')), ...group('排队中', of('WAITING'))];
 }
 
 function caseView(c) {
@@ -308,10 +308,10 @@ function caseView(c) {
     ...ONLINE ? [readyOnline(c), startOnline(c)] : [], ONLINE ? null : el('div', {class: 'actions'},
       waiting ? el('button', {class: 'button', onclick: () => post('/api/cancel', {case: c.id})}, '取消排队')
         : el('button', {class: 'button main', disabled: current?.case === c.id || c.blocked.length > 0, onclick: () => start(c.id)}, current ? '加入排队' : '开始测试'),
-      current ? el('button', {class: 'button', onclick: () => choose({run: current.id})}, `看正在跑的 ${current.case}`) : null),
-    ...c.blocked.map(reason => el('p', {}, `${c.unable ? '不能跑' : '不能在页面里运行'}：${reason}`)),
+      current ? el('button', {class: 'button', onclick: () => choose({run: current.id})}, `看正在运行的 ${current.case}`) : null),
+    ...c.blocked.map(reason => el('p', {}, `${c.unable ? '不能运行' : '不能在页面里运行'}：${reason}`)),
     c.known ? el('p', {}, `已知的结果：${c.known}`) : null,
-    ONLINE ? null : el('p', {class: 'quiet'}, `${state.last[c.id]?.passed ? '上次用了' : '还没有跑通过，估计要'} ${duration(seconds(c))}。使用私有的核心网，不影响已经启动的 5GC。`),
+    ONLINE ? null : el('p', {class: 'quiet'}, `${state.last[c.id]?.passed ? '上次用了' : '还没有通过，估计要'} ${duration(seconds(c))}。使用私有的核心网，不影响已经启动的 5GC。`),
     el('p', {}, el('a', {href: `/nrforge-online/docs/case-${c.base || c.id}.html`}, '用例说明')),
     ...(last.length ? [el('h2', {}, '最近的结果'), ...last.map(r => el('button', {class: 'item', onclick: () => choose({run: r.id})},
       el('div', {class: 'row'}, el('span', {}, [time(r.started), duration(r.seconds)].filter(Boolean).join(' · ')), badge(r.state))))] : [])];
@@ -431,6 +431,7 @@ async function refresh() {
   if (again) { again = false; await refresh(); }
 }
 $('filters').addEventListener('input', redraw);
+if (ONLINE) $('result').querySelector('[value=none]').textContent = '没有结果';  // it was run, but not here
 if (ONLINE) $('result').append(el('option', {value: 'open'}, '可以在网上运行'));
 $('systems')?.addEventListener('change', event => pickSystem(...choice(event.target.name, event.target.value)));
 $('filters').addEventListener('submit', event => event.preventDefault());

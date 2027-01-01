@@ -74,7 +74,7 @@
 </tr>
 <tr>
 <td>NRForge-PHY</td>
-<td>信道模拟器</td>
+<td>射频模拟器</td>
 <td>噪声、时延、频偏、路损、多径衰落和干扰</td>
 <td>C++</td>
 </tr>
@@ -210,7 +210,7 @@
 <tr>
 <td>空口</td>
 <td>直接转交传输块</td>
-<td>真实的编码、调制和波形，经过信道模拟器</td>
+<td>真实的编码、调制和波形，经过射频模拟器</td>
 </tr>
 <tr>
 <td>适合</td>
@@ -225,7 +225,7 @@
 </tbody>
 </table></div>
 <p>真实 PHY 是指物理层的代码是真实的。收发的仍是软件里的采样，不是无线电信号，运行也比真实时间慢。</p>
-<h2 id="一个-ue-从接入到上网">一个 UE 从接入到上网</h2>
+<h2 id="一个终端从接入到上网">一个终端从接入到上网</h2>
 <div class="table"><table>
 <thead>
 <tr>
@@ -242,7 +242,7 @@
 </tr>
 <tr>
 <td>2. 找小区</td>
-<td>UE 搜到 SSB，读 MIB 和 SIB1，驻留</td>
+<td>终端搜到 SSB，读 MIB 和 SIB1，驻留</td>
 <td>Uu</td>
 </tr>
 <tr>
@@ -257,7 +257,7 @@
 </tr>
 <tr>
 <td>5. 鉴权</td>
-<td>AMF 从 UDM 取鉴权数据，UE 和网络互相验证（5G-AKA）</td>
+<td>AMF 从 UDM 取鉴权数据，终端和网络互相验证（5G-AKA）</td>
 <td>NG、SBI</td>
 </tr>
 <tr>
@@ -277,7 +277,7 @@
 </tr>
 <tr>
 <td>9. 上网</td>
-<td>UE 的 IP 包经过空口、F1-U 和 N3 到达数据网</td>
+<td>终端的 IP 包经过空口、F1-U 和 N3 到达数据网</td>
 <td>Uu、F1-U、N3</td>
 </tr>
 <tr>
@@ -292,12 +292,12 @@
 <ul>
 <li><strong>没有真实射频：</strong> 不能接天线和商用手机。这是计划中的下一阶段。</li>
 <li><strong>不是实时的：</strong> 真实 PHY 的整链比真实时间慢，文档里的速率都按空口时间计算。</li>
-<li><strong>规模小：</strong> 5GC 默认最多 8 个基站、32 个在线 UE；每个 DU 最多 8 个 UE。</li>
+<li><strong>规模小：</strong> 5GC 默认最多 8 个基站、32 个在线终端；每个 DU 最多 8 个终端。</li>
 <li><strong>只做一部分标准：</strong> 以 3GPP Release 18 为规范依据，但只实现选定的功能，见<a href="features.html">功能</a>和<a href="compare.html">功能对比</a>。</li>
 </ul>
 <p>出处：NRForge-RAN <code>docs/architecture.md</code>、NRForge-PHY <code>planning/ROADMAP.md</code>、NRForge-5GC <code>docs/interop-features.md</code>。</p>
 </main>
-<aside aria-label="本页内容"><a href="#组成">组成</a><a href="#接口">接口</a><a href="#两种-phy">两种 PHY</a><a href="#一个-ue-从接入到上网">一个 UE 从接入到上网</a><a href="#不能用它做什么">不能用它做什么</a></aside>
+<aside aria-label="本页内容"><a href="#组成">组成</a><a href="#接口">接口</a><a href="#两种-phy">两种 PHY</a><a href="#一个终端从接入到上网">一个终端从接入到上网</a><a href="#不能用它做什么">不能用它做什么</a></aside>
 </div>
 <script src="docs.js"></script>
 </body>

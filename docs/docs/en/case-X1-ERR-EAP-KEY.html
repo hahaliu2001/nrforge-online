@@ -14,7 +14,7 @@
 <h1 id="x1-err-eap-key-nrforge-5gc-with-ueransim-wrong-key-with-eap-aka">X1-ERR-EAP-KEY: NRForge-5GC with UERANSIM: Wrong key with EAP-AKA'</h1>
 <p>Category: Interworking with other systems</p>
 <p>The UE's key is wrong, so it rejects the network within EAP and registration must not succeed. The other UE is not affected.</p>
-<p><strong>Can not run:</strong> NRForge-5GC supports only 5G-AKA; use free5GC as the core instead</p>
+<p><strong>Cannot run:</strong> NRForge-5GC supports only 5G-AKA; use free5GC as the core instead</p>
 <h2 id="steps">Steps</h2>
 <ol>
 <li>The UE rejects the network</li>
@@ -30,7 +30,7 @@
 <h2 id="with-another-core">With another core</h2>
 <p>The same steps and checks without any NRForge program, for comparison:</p>
 <ul>
-<li><code>X0-O5GS-UERANSIM-ERR-EAP-KEY</code> can not run: Open5GS does not support EAP-AKA' and treats it as 5G-AKA</li>
+<li><code>X0-O5GS-UERANSIM-ERR-EAP-KEY</code> cannot run: Open5GS does not support EAP-AKA' and treats it as 5G-AKA</li>
 <li><code>X0-F5GC-UERANSIM-ERR-EAP-KEY</code>: free5GC, needs root</li>
 </ul>
 <p><a href="tests.html#how-to-read-the-results">How to read the results</a> · <a href="pcap.html">Reading a pcap</a></p>

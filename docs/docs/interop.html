@@ -192,7 +192,7 @@
 <tbody>
 <tr>
 <td>free5GC 4.3.0 的 UPF</td>
-<td>UE 空闲时缓存的下行包不会送出</td>
+<td>终端空闲时缓存的下行包不会送出</td>
 <td>寻呼和恢复正常，但缓存的包丢失。没有办法避开</td>
 </tr>
 <tr>
@@ -202,12 +202,12 @@
 </tr>
 <tr>
 <td>free5GC 4.3.0 的 AMF</td>
-<td>目标基站拒绝一次切换后，AMF 用没有填过的 UE 编号核对它的 UE Context Release Complete，不解除源和目标的关联；同一个 UE 后面的 Handover Required 都被当成重复丢掉（<code>Handover Required Duplicated</code>）</td>
+<td>目标基站拒绝一次切换后，AMF 用没有填过的终端编号核对它的 UE Context Release Complete，不解除源和目标的关联；同一个终端后面的 Handover Required 都被当成重复丢掉（<code>Handover Required Duplicated</code>）</td>
 <td><code>X4-NG</code> 先测切换失败，所以停在这里，还没有走到上一条的切片检查</td>
 </tr>
 <tr>
 <td>free5GC 4.3.0 的 AMF</td>
-<td>把 UE 的信令发在 SCTP 0 号流上，不符合 TS 38.412</td>
+<td>把终端的信令发在 SCTP 0 号流上，不符合 TS 38.412</td>
 <td>在 NRForge 的 CU-CP 打开 <code>m2.cp.ng_ue_on_stream0</code></td>
 </tr>
 <tr>
@@ -233,7 +233,7 @@
 <tr>
 <td>OAI 终端 2026.w50</td>
 <td>声明支持 <code>inactiveState</code>，收到带 <code>suspendConfig</code> 的 RRCRelease 时却断言退出（<code>Inactive State not supported</code>）</td>
-<td>NRForge 的基站在 UE 10 秒没有数据后让它进入 RRC_INACTIVE，OAI 终端就退出。<code>X5-IDLE</code> 让核心网不发辅助信息，终端进入 RRC_IDLE，避开这个缺陷</td>
+<td>NRForge 的基站在终端 10 秒没有数据后让它进入 RRC_INACTIVE，OAI 终端就退出。<code>X5-IDLE</code> 让核心网不发辅助信息，终端进入 RRC_IDLE，避开这个缺陷</td>
 </tr>
 <tr>
 <td>OAI 终端 2026.w50</td>
@@ -283,7 +283,7 @@
 <tr>
 <td>OAI 2026.w50 的 rfsimulator</td>
 <td>信道模型 TDL-A 到 TDL-E 没有分配保存多普勒相位的内存，一用到就崩溃</td>
-<td>这些信道的用例都失败；要衰落信道时用 NRForge 的信道模拟器</td>
+<td>这些信道的用例都失败；要衰落信道时用 NRForge 的射频模拟器</td>
 </tr>
 <tr>
 <td>OAI 2026.w50 的基站</td>

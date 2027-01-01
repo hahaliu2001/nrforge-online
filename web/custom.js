@@ -94,7 +94,7 @@ const NAMED = {layers: [[1, '1 × 1'], [2, '2 × 2，下行最多 2 层'], [4, '
   ssb_periodicity_ms: [5, 10, 20, 40, 80, 160].map(v => [v, `${v} ms`]), ssb_index: [0, 1, 2, 3, 4, 5, 6, 7].map(v => [v, String(v)]), max_pdu_sessions: [1, 2, 3, 4].map(v => [v, String(v)]),
   cells: [['one', '1 个小区'], ['du', '2 个小区：同一基站的两个 DU'], ['xn', '2 个小区：两个基站，用 Xn 切换'], ['ng', '2 个小区：两个基站，经核心网切换'], ['three', '3 个小区：两个 DU，加另一个基站（Xn）']],
   integrity_algorithms: [['', '不保护'], ['nia1', 'NIA1'], ['nia2', 'NIA2'], ['nia2,nia1', 'NIA2，其次 NIA1']], ciphering_algorithms: [['', '不加密'], ['nea1', 'NEA1'], ['nea2', 'NEA2'], ['nea2,nea1', 'NEA2，其次 NEA1']],
-  simulator: [['', '不加信道'], ['nrforge', 'NRForge 射频模拟器'], ['oai', 'OAI rfsimulator']], integrity: [['nia1', 'NIA1'], ['nia2', 'NIA2']], ciphering: [['nea0', '不加密'], ['nea1', 'NEA1'], ['nea2', 'NEA2']]};
+  simulator: [['', '理想信道（不加噪声和衰落）'], ['nrforge', 'NRForge 射频模拟器'], ['oai', 'OAI rfsimulator']], integrity: [['nia1', 'NIA1'], ['nia2', 'NIA2']], ciphering: [['nea0', '不加密'], ['nea1', 'NEA1'], ['nea2', 'NEA2']]};
 const TICKS = ['link_adaptation', 'dl_256qam', 'ul_256qam', 'drb_rlc_um', 'rohc'];
 const RANGES = {tac: [1, 16777215], sst: [1, 255], ambr_dl: [1, 10000], ambr_ul: [1, 10000], snr_db: [0, 50], delay_us: [0, 5], delay_spread_ns: [1, 1000], doppler_hz: [0, 300], prach_root: [0, 837], pci: [0, 1007], du2_pci: [0, 1007], gnb2_pci: [0, 1007]};
 const HINTS = {mcc: '3 位数字', mnc: '2 或 3 位数字', tac: '1 到 16777215', sst: '1 是 eMBB', dnn2: '留空就没有', snr_db: '约值；33 很好，低于 10 可能接入不了', delay_us: '单程；1 µs 约 300 米', doppler_hz: '越大变化越快', ssb_index: '一个小区只发一个 SSB', du2_pci: '同一基站的另一个 DU', gnb2_pci: '另一个基站'};

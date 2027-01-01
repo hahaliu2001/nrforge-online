@@ -14,7 +14,7 @@
 <h1 id="x1-err-gnb-slice-nrforge-5gc-with-ueransim-wrong-gnb-slice">X1-ERR-GNB-SLICE: NRForge-5GC with UERANSIM: Wrong gNB slice</h1>
 <p>Category: Interworking with other systems</p>
 <p>The gNB has only slice 3, which the core does not have. NG Setup must be rejected; the normal gNB is not affected.</p>
-<p><strong>Can not run:</strong> NRForge-5GC does not check the slice at NG Setup; use Open5GS as the core instead</p>
+<p><strong>Cannot run:</strong> NRForge-5GC does not check the slice at NG Setup; use Open5GS as the core instead</p>
 <h2 id="steps">Steps</h2>
 <ol>
 <li>NG Setup is rejected, the cause is unsupported slice</li>
@@ -29,7 +29,7 @@
 <p>The same steps and checks without any NRForge program, for comparison:</p>
 <ul>
 <li><code>X0-O5GS-UERANSIM-ERR-GNB-SLICE</code>: Open5GS</li>
-<li><code>X0-F5GC-UERANSIM-ERR-GNB-SLICE</code> can not run: free5GC does not check the slices in NG Setup</li>
+<li><code>X0-F5GC-UERANSIM-ERR-GNB-SLICE</code> cannot run: free5GC does not check the slices in NG Setup</li>
 </ul>
 <p><a href="tests.html#how-to-read-the-results">How to read the results</a> · <a href="pcap.html">Reading a pcap</a></p>
 </main>

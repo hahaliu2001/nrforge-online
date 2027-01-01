@@ -61,7 +61,7 @@
 <p>应显示 <code>Open5GS v2.8.0</code>。数据库也要装好：</p>
 <pre><code class="language-bash">mongod --version &amp;&amp; mongosh --version
 </code></pre>
-<p>检查用例能不能跑，应显示“可以运行”：</p>
+<p>检查用例能不能运行，应显示“可以运行”：</p>
 <pre><code class="language-bash">./lab check X3-ATTACH
 </code></pre>
 <h2 id="4-跑一个用例">4. 跑一个用例</h2>
@@ -80,7 +80,7 @@
 <tbody>
 <tr>
 <td><a href="case-X3-2UE.html">X3-2UE</a></td>
-<td>2 个 UE 同时在线</td>
+<td>2 个终端同时在线</td>
 </tr>
 <tr>
 <td><a href="case-X3-IDLE.html">X3-IDLE</a></td>
@@ -144,15 +144,15 @@
 </tr>
 <tr>
 <td><code>IDLE-…-O5GS</code>、<code>SES-…-O5GS</code>、<code>REC-…-O5GS</code></td>
-<td>接 NRForge 的基站和 UE：空闲寻呼、会话和故障恢复，新加 22 个，例如 <code>IDLE-2GNB-O5GS</code>，步骤见 <a href="case-IDLE-2GNB.html">IDLE-2GNB</a>（模拟 PHY）</td>
+<td>接 NRForge 的基站和终端：空闲寻呼、会话和故障恢复，新加 22 个，例如 <code>IDLE-2GNB-O5GS</code>，步骤见 <a href="case-IDLE-2GNB.html">IDLE-2GNB</a>（模拟 PHY）</td>
 </tr>
 <tr>
 <td><code>ACC-…-O5GS</code>、<code>SEC-…-O5GS</code>、<code>ERR-…-O5GS</code>、<code>DATA-…-O5GS</code>、<code>RACE-…-O5GS</code> 等</td>
-<td>接 NRForge 的基站和 UE：注册和安全、拒绝和上限、数据面、流程冲突，再加 35 个。例如 <code>RACE-TWICE-O5GS</code>，步骤见 <a href="case-RACE-TWICE.html">RACE-TWICE</a>（模拟 PHY）</td>
+<td>接 NRForge 的基站和终端：注册和安全、拒绝和上限、数据面、流程冲突，再加 35 个。例如 <code>RACE-TWICE-O5GS</code>，步骤见 <a href="case-RACE-TWICE.html">RACE-TWICE</a>（模拟 PHY）</td>
 </tr>
 <tr>
 <td><code>LOST-…-O5GS</code></td>
-<td>接 NRForge 的基站和 UE：NAS 消息丢失，核心网要重发，16 个，例如 <code>LOST-SMC-O5GS</code>，步骤见 <a href="case-LOST-SMC.html">LOST-SMC</a>（模拟 PHY）</td>
+<td>接 NRForge 的基站和终端：NAS 消息丢失，核心网要重发，16 个，例如 <code>LOST-SMC-O5GS</code>，步骤见 <a href="case-LOST-SMC.html">LOST-SMC</a>（模拟 PHY）</td>
 </tr>
 <tr>
 <td><a href="case-X0-O5GS-UERANSIM.html">X0-O5GS-UERANSIM</a></td>
@@ -194,7 +194,7 @@
 <tr>
 <td>完整性算法</td>
 <td>只有 NIA1</td>
-<td>测试用的 UE 使用 NIA1</td>
+<td>测试用的终端使用 NIA1</td>
 </tr>
 <tr>
 <td>加密算法</td>
@@ -204,7 +204,7 @@
 <tr>
 <td>PLMN</td>
 <td>001/01</td>
-<td>和基站、UE 一致</td>
+<td>和基站、终端一致</td>
 </tr>
 <tr>
 <td>N2、N3 地址</td>

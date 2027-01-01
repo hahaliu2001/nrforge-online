@@ -12,10 +12,10 @@
 <nav aria-label="Chapters"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="compare.html">Comparison</a><a href="tests.html">Test cases</a><a href="pcap.html">Reading a pcap</a><a href="interop.html">Interworking</a><a href="failures.html" aria-current="page">Failing cases</a><a href="thirdparty.html">Third-party software</a><a href="thirdparty-open5gs.html" class="part">Open5GS</a><a href="thirdparty-free5gc.html" class="part">free5GC</a><a href="thirdparty-ueransim.html" class="part">UERANSIM</a><a href="thirdparty-ocudu.html" class="part">OCUDU</a><a href="thirdparty-oai.html" class="part">OAI</a></nav>
 <main>
 <h1 id="failing-cases-and-their-causes">Failing cases and their causes</h1>
-<p>Some cases are already known to fail, and some combinations can not run at all. This page lists them by where the cause lies. The content comes from the case files and is the same as &quot;Known result&quot; on the page of each case.</p>
+<p>Some cases are already known to fail, and some combinations cannot run at all. This page lists them by where the cause lies. The content comes from the case files and is the same as &quot;Known result&quot; on the page of each case.</p>
 <ul>
 <li><strong>Fails</strong>: the case can run, but at least one check does not pass. A failure is still shown as a failure; a known cause does not turn it into a pass.</li>
-<li><strong>Can not run</strong>: a function or configuration that the case needs is missing; it can not be selected on the test page.</li>
+<li><strong>Cannot run</strong>: a function or configuration that the case needs is missing; it cannot be selected on the test page.</li>
 </ul>
 <p>The source code of the third-party software has not been modified. For ways to avoid its problems, see <a href="interop.html#known-problems-of-the-third-party-software">Known problems of the third-party software</a>. For the functions that each system supports, see <a href="compare.html">comparison of functions</a>.</p>
 <h2 id="overview">Overview</h2>
@@ -24,7 +24,7 @@
 <tr>
 <th>Cause</th>
 <th>Cases that fail</th>
-<th>Cases that can not run</th>
+<th>Cases that cannot run</th>
 </tr>
 </thead>
 <tbody>
@@ -109,7 +109,7 @@
 <td><a href="case-IDLE-SIG-FDD.html">IDLE-SIG-FDD-O5GS</a></td>
 </tr>
 <tr>
-<td>After a UE deregisters, Open5GS 2.8.0 keeps its context, which still counts towards the limit, so a new UE can not connect</td>
+<td>After a UE deregisters, Open5GS 2.8.0 keeps its context, which still counts towards the limit, so a new UE cannot connect</td>
 <td><a href="case-X1-ERR-UE-LIMIT.html">X0-O5GS-UERANSIM-ERR-UE-LIMIT</a></td>
 </tr>
 <tr>
@@ -164,7 +164,7 @@
 <td><a href="case-LOST-AUTH-ALL.html">LOST-AUTH-ALL-F5GC</a>, <a href="case-LOST-SMC-COMPLETE.html">LOST-SMC-COMPLETE-F5GC</a></td>
 </tr>
 <tr>
-<td>When the free5GC 4.3.0 AMF can not reach the SMF, it does not answer the session request of the UE, and the OAI UE does not repeat it</td>
+<td>When the free5GC 4.3.0 AMF cannot reach the SMF, it does not answer the session request of the UE, and the OAI UE does not repeat it</td>
 <td><a href="case-X0-O5GS-OCUDU-SMF-LATE.html">X0-F5GC-OCUDU-SMF-LATE</a>, <a href="case-X0-O5GS-OAI-SMF-LATE.html">X0-F5GC-OAI-SMF-LATE</a></td>
 </tr>
 <tr>
@@ -334,7 +334,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="can-not-run-nrforge">Can not run: NRForge</h2>
+<h2 id="cannot-run-nrforge">Cannot run: NRForge</h2>
 <div class="table"><table>
 <thead>
 <tr>
@@ -397,7 +397,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="can-not-run-open5gs">Can not run: Open5GS</h2>
+<h2 id="cannot-run-open5gs">Cannot run: Open5GS</h2>
 <div class="table"><table>
 <thead>
 <tr>
@@ -411,7 +411,7 @@
 <td><a href="case-MOB-XN.html">MOB-XN-O5GS</a>, <a href="case-IDLE-PAGING-FDD.html">IDLE-PAGING-FDD-O5GS</a></td>
 </tr>
 <tr>
-<td>This core can not disable a 5G subscriber</td>
+<td>This core cannot disable a 5G subscriber</td>
 <td><a href="case-ERR-DISABLED.html">ERR-DISABLED-O5GS</a>, <a href="case-X1-ERR-DISABLED.html">X0-O5GS-UERANSIM-ERR-DISABLED</a></td>
 </tr>
 <tr>
@@ -428,7 +428,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="can-not-run-free5gc">Can not run: free5GC</h2>
+<h2 id="cannot-run-free5gc">Cannot run: free5GC</h2>
 <div class="table"><table>
 <thead>
 <tr>
@@ -450,7 +450,7 @@
 <td><a href="case-MOB-XN.html">MOB-XN-F5GC</a>, <a href="case-IDLE-PAGING-FDD.html">IDLE-PAGING-FDD-F5GC</a></td>
 </tr>
 <tr>
-<td>This core can not disable a 5G subscriber</td>
+<td>This core cannot disable a 5G subscriber</td>
 <td><a href="case-ERR-DISABLED.html">ERR-DISABLED-F5GC</a>, <a href="case-X1-ERR-DISABLED.html">X0-F5GC-UERANSIM-ERR-DISABLED</a></td>
 </tr>
 <tr>
@@ -471,7 +471,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="can-not-run-oai">Can not run: OAI</h2>
+<h2 id="cannot-run-oai">Cannot run: OAI</h2>
 <div class="table"><table>
 <thead>
 <tr>
@@ -486,7 +486,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="can-not-run-the-test-method">Can not run: the test method</h2>
+<h2 id="cannot-run-the-test-method">Cannot run: the test method</h2>
 <div class="table"><table>
 <thead>
 <tr>
@@ -496,11 +496,11 @@
 </thead>
 <tbody>
 <tr>
-<td>The test script can not yet configure the user plane security policy in free5GC</td>
+<td>The test script cannot yet configure the user plane security policy in free5GC</td>
 <td><a href="case-MOB-XN-SEC.html">MOB-XN-SEC-F5GC</a>, <a href="case-MOB-NG-SEC.html">MOB-NG-SEC-F5GC</a>, <a href="case-MOB-NG-SEC-SIM.html">MOB-NG-SEC-SIM-F5GC</a>, <a href="case-MOB-10X.html">MOB-10X-F5GC</a>, <a href="case-ERR-POLICY.html">ERR-POLICY-F5GC</a>, <a href="case-IDLE-UPI.html">IDLE-UPI-F5GC</a>, <a href="case-UPI-REQ.html">UPI-REQ-F5GC</a>, <a href="case-UPI-PREF.html">UPI-PREF-F5GC</a>, <a href="case-UPI-OFF.html">UPI-OFF-F5GC</a>, <a href="case-UPI-ONLY.html">UPI-ONLY-F5GC</a></td>
 </tr>
 <tr>
-<td>The test script can not yet configure several sessions in free5GC</td>
+<td>The test script cannot yet configure several sessions in free5GC</td>
 <td><a href="case-SES-2PDU.html">SES-2PDU-F5GC</a>, <a href="case-SES-2FLOW.html">SES-2FLOW-F5GC</a>, <a href="case-SES-2UE.html">SES-2UE-F5GC</a>, <a href="case-SES-IDLE.html">SES-IDLE-F5GC</a>, <a href="case-SES-HO-XN.html">SES-HO-XN-F5GC</a>, <a href="case-SES-HO-NG.html">SES-HO-NG-F5GC</a></td>
 </tr>
 <tr>
@@ -508,7 +508,7 @@
 <td><a href="case-ACC-NAS.html">ACC-NAS-O5GS</a>, <a href="case-SES-MODIFY.html">SES-MODIFY-O5GS</a>, <a href="case-ACC-NAS.html">ACC-NAS-F5GC</a>, <a href="case-SES-MODIFY.html">SES-MODIFY-F5GC</a></td>
 </tr>
 <tr>
-<td>The test script can not yet configure QoS flows with guaranteed bit rate and priority in this core</td>
+<td>The test script cannot yet configure QoS flows with guaranteed bit rate and priority in this core</td>
 <td><a href="case-QOS-GBR-DL.html">QOS-GBR-DL-O5GS</a>, <a href="case-QOS-PRIORITY.html">QOS-PRIORITY-O5GS</a>, <a href="case-QOS-GBR-DL.html">QOS-GBR-DL-F5GC</a>, <a href="case-QOS-PRIORITY.html">QOS-PRIORITY-F5GC</a></td>
 </tr>
 <tr>
@@ -524,7 +524,7 @@
 <li>If it fails both times and is not on this page, it is a problem that has not been analysed yet.</li>
 </ol>
 </main>
-<aside aria-label="On this page"><a href="#overview">Overview</a><a href="#fails-open5gs">Fails: Open5GS</a><a href="#fails-free5gc">Fails: free5GC</a><a href="#fails-ueransim">Fails: UERANSIM</a><a href="#fails-ocudu">Fails: OCUDU</a><a href="#fails-oai">Fails: OAI</a><a href="#cases-that-sometimes-fail">Cases that sometimes fail</a><a href="#can-not-run-nrforge">Can not run: NRForge</a><a href="#can-not-run-open5gs">Can not run: Open5GS</a><a href="#can-not-run-free5gc">Can not run: free5GC</a><a href="#can-not-run-oai">Can not run: OAI</a><a href="#can-not-run-the-test-method">Can not run: the test method</a><a href="#if-you-see-a-failure-that-is-not-listed-here">If you see a failure that is not listed here</a></aside>
+<aside aria-label="On this page"><a href="#overview">Overview</a><a href="#fails-open5gs">Fails: Open5GS</a><a href="#fails-free5gc">Fails: free5GC</a><a href="#fails-ueransim">Fails: UERANSIM</a><a href="#fails-ocudu">Fails: OCUDU</a><a href="#fails-oai">Fails: OAI</a><a href="#cases-that-sometimes-fail">Cases that sometimes fail</a><a href="#cannot-run-nrforge">Cannot run: NRForge</a><a href="#cannot-run-open5gs">Cannot run: Open5GS</a><a href="#cannot-run-free5gc">Cannot run: free5GC</a><a href="#cannot-run-oai">Cannot run: OAI</a><a href="#cannot-run-the-test-method">Cannot run: the test method</a><a href="#if-you-see-a-failure-that-is-not-listed-here">If you see a failure that is not listed here</a></aside>
 </div>
 <script src="../docs.js"></script>
 </body>

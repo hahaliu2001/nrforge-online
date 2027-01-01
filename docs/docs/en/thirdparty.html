@@ -138,7 +138,7 @@ There are now 439 cases only for third-party software, most of them added later.
 <p>All third-party software goes into the same directory:</p>
 <pre><code class="language-bash">mkdir -p ~/nrforge-lab/thirdparty/deps
 </code></pre>
-<p>The directory names must be the same as below, or the test scripts can not find them:</p>
+<p>The directory names must be the same as below, or the test scripts cannot find them:</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -177,7 +177,7 @@ There are now 439 cases only for third-party software, most of them added later.
 <p>Compiling C++ takes much memory: with too many compiler threads, the memory of WSL is used up and all of WSL restarts. So all commands here use only 2 threads (<code>-j2</code>).</p>
 <ul>
 <li>Compile only one product at a time, and run no cases while compiling.</li>
-<li>OCUDU and OAI compiled with the commands here are optimised for the CPU of the machine and can not be copied to another machine.</li>
+<li>OCUDU and OAI compiled with the commands here are optimised for the CPU of the machine and cannot be copied to another machine.</li>
 </ul>
 <p>Measured on 2026-12-28 on a WSL2 with 24 cores and 15 GB of memory, with 2 threads at the lowest priority:</p>
 <div class="table"><table>
@@ -229,7 +229,7 @@ There are now 439 cases only for third-party software, most of them added later.
 </tbody>
 </table></div>
 <h2 id="how-to-run">How to run</h2>
-<p>First check that the software is installed. The command prints &quot;It can run&quot;, or the reason why it can not, for example which software is missing and in which directory it looks for it:</p>
+<p>First check that the software is installed. The command prints &quot;It can run&quot;, or the reason why it cannot, for example which software is missing and in which directory it looks for it:</p>
 <pre><code class="language-bash">./lab check X1-2GNB
 </code></pre>
 <p>Then run it. Open &quot;Third-party interworking&quot; on the web page, or use the command line, for example <code>./lab run X1-2GNB</code>. The numbers are grouped by combination:</p>
@@ -285,7 +285,7 @@ There are now 439 cases only for third-party software, most of them added later.
 </tbody>
 </table></div>
 <ul>
-<li>For a case that can not run, the page gives the reason, for example which software is not installed. A batch run skips such cases.</li>
+<li>For a case that cannot run, the page gives the reason, for example which software is not installed. A batch run skips such cases.</li>
 <li><strong>The free5GC cases need root</strong> and can only be run in a terminal, see <a href="thirdparty-free5gc.html">Install free5GC</a>. The results are still shown on the page.</li>
 <li>The scripts start everything in a private network namespace, clean up automatically at the end, and do not touch a core that is already running.</li>
 <li>The configuration of the third-party software is generated at run time and written into the result directory; you do not need to change it. The section &quot;Configuration&quot; of each page says what is changed.</li>

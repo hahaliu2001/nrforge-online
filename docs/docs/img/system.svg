@@ -55,7 +55,7 @@
 <text class="t" x="690.0" y="497">O-RU</text><text class="s" x="690.0" y="514">基站低层物理层</text>
 <path class="l" d="M620 501L590 501"/>
 <rect class="e" x="460" y="478" width="130" height="46" rx="6"/>
-<text class="t" x="525.0" y="497">信道模拟器</text><text class="s" x="525.0" y="514">噪声、衰落</text>
+<text class="t" x="525.0" y="497">射频模拟器</text><text class="s" x="525.0" y="514">噪声、衰落</text>
 <path class="l" d="M525 524L525 548"/>
 <rect class="b" x="460" y="548" width="130" height="46" rx="6"/>
 <text class="t" x="525.0" y="567">UE RU</text><text class="s" x="525.0" y="584">终端低层物理层</text>

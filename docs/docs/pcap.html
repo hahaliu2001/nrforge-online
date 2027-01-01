@@ -93,7 +93,7 @@
 <tr>
 <td>空口 RRC 和 NAS</td>
 <td><code>mac-nr &amp;&amp; nr-rrc</code></td>
-<td>UE 和基站之间的信令</td>
+<td>终端和基站之间的信令</td>
 </tr>
 <tr>
 <td>核心网 NGAP</td>
@@ -112,7 +112,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>只看一个 UE 的空口，用它的地址过滤，例如 <code>ip.addr == 127.1.1.101</code>。用户数据用 <code>gtp</code>，只看 ping 用 <code>icmp</code>。</p>
+<p>只看一个终端的空口，用它的地址过滤，例如 <code>ip.addr == 127.1.1.101</code>。用户数据用 <code>gtp</code>，只看 ping 用 <code>icmp</code>。</p>
 <h2 id="地址">地址</h2>
 <p>各进程的地址见<a href="index.html#%E6%8E%A5%E5%8F%A3">系统介绍</a>。空口的帧没有真实的 IP，用下面的地址表示方向：</p>
 <div class="table"><table>
@@ -129,15 +129,15 @@
 </tr>
 <tr>
 <td>127.1.小区.101 起</td>
-<td>UE，每个 C-RNTI 一个。切换、重建、恢复或重新接入后 C-RNTI 变了，地址也会变</td>
+<td>终端，每个 C-RNTI 一个。切换、重建、恢复或重新接入后 C-RNTI 变了，地址也会变</td>
 </tr>
 <tr>
 <td>127.1.小区.255</td>
-<td>发给所有 UE：系统消息、随机接入响应</td>
+<td>发给所有终端：系统消息、随机接入响应</td>
 </tr>
 </tbody>
 </table></div>
-<p>要跟着同一个 UE 看完切换、重建或恢复，用它的编号过滤，例如 <code>mac-nr.ueid == 1</code>：这时地址变了，编号不变。重新接入算新的 UE，编号也会变。</p>
+<p>要跟着同一个终端看完切换、重建或恢复，用它的编号过滤，例如 <code>mac-nr.ueid == 1</code>：这时地址变了，编号不变。重新接入算新的终端，编号也会变。</p>
 <h2 id="打开加密的用例">打开加密的用例</h2>
 <p>S5、S8 等用例打开了空口加密。安全模式完成之后，<code>all.pcap</code> 里空口和 F1 上的 RRC、NAS 和用户数据都是密文。F1 上的密文还会被 Wireshark 当成 RRC 来解析，显示成不相干的消息名（例如 Security Mode Failure）或者 <code>Malformed Packet</code>。这不是系统的错误。</p>
 <p>看这些用例时，打开同一个压缩包里的 <code>all-clear.pcap</code>，它是解密后的，用 <code>NRForge</code> 配置打开，不用另外输入密钥。2026-12-28 以前下载的配置要重新下载，否则 Wireshark 4.6 仍把 F1 和空口的 RRC 当成密文，不解析。不用这个配置时，在 Wireshark 里打开 Edit → Preferences → Protocols → PDCP-NR，勾上“Ignore RRC security parameters”。</p>
@@ -237,13 +237,13 @@
 <td>3.746</td>
 <td>NG</td>
 <td>Authentication request</td>
-<td>网络向 UE 发起鉴权</td>
+<td>网络向终端发起鉴权</td>
 </tr>
 <tr>
 <td>3.846</td>
 <td>空口</td>
 <td>Authentication response</td>
-<td>UE 的应答，由 UDM 核对</td>
+<td>终端的应答，由 UDM 核对</td>
 </tr>
 <tr>
 <td>3.866</td>
@@ -267,13 +267,13 @@
 <td>3.994</td>
 <td>F1</td>
 <td>Security Mode Command（RRC）</td>
-<td>建立空口安全，缺省是空算法</td>
+<td>建立空口安全，默认是空算法</td>
 </tr>
 <tr>
 <td>4.151</td>
 <td>空口</td>
 <td>RRC Reconfiguration，Registration accept</td>
-<td>UE 得到 5G-GUTI</td>
+<td>终端得到 5G-GUTI</td>
 </tr>
 <tr>
 <td>4.248</td>
@@ -298,7 +298,7 @@
 <td>4.624</td>
 <td>空口</td>
 <td>PDU session establishment request</td>
-<td>UE 请求会话</td>
+<td>终端请求会话</td>
 </tr>
 <tr>
 <td>4.626</td>
@@ -328,7 +328,7 @@
 <td>4.688</td>
 <td>空口</td>
 <td>RRC Reconfiguration，PDU session establishment accept</td>
-<td>UE 得到 IP 地址</td>
+<td>终端得到 IP 地址</td>
 </tr>
 <tr>
 <td>4.886</td>
@@ -365,7 +365,7 @@
 <td>14.248</td>
 <td>空口</td>
 <td>PDU session release request</td>
-<td>UE 请求释放会话</td>
+<td>终端请求释放会话</td>
 </tr>
 <tr>
 <td>14.253</td>
@@ -377,7 +377,7 @@
 <td>14.871</td>
 <td>空口</td>
 <td>Deregistration request</td>
-<td>UE 去注册</td>
+<td>终端去注册</td>
 </tr>
 <tr>
 <td>14.874</td>
@@ -389,11 +389,11 @@
 <td>14.908</td>
 <td>空口</td>
 <td>RRC Release</td>
-<td>UE 回到空闲态</td>
+<td>终端回到空闲态</td>
 </tr>
 </tbody>
 </table></div>
-<p>这样的过程重复 3 轮，后两轮的 UE 地址是 127.1.1.102 和 127.1.1.103。</p>
+<p>这样的过程重复 3 轮，后两轮的终端地址是 127.1.1.102 和 127.1.1.103。</p>
 <h2 id="空口的帧是怎么来的">空口的帧是怎么来的</h2>
 <p>空口不是抓的无线信号，而是由 FAPI 消息里的传输块还原成 Wireshark 认识的 MAC-NR 格式。所以要注意：</p>
 <ul>

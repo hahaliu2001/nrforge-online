@@ -14,7 +14,7 @@
 <h1 id="x1-implicit-dereg-nrforge-5gc-with-ueransim-implicit-deregistration-after-a-long-silence">X1-IMPLICIT-DEREG: NRForge-5GC with UERANSIM: Implicit deregistration after a long silence</h1>
 <p>Category: Interworking with other systems</p>
 <p>An idle UE makes no more contact; after the core timer expires the core removes it without sending a message. T3512 is changed to 60 seconds, but Open5GS still waits 10 minutes. The UE must be able to connect again when it comes back.</p>
-<p><strong>Can not run:</strong> No implicit deregistration timer was found for NRForge-5GC; use Open5GS as the core instead</p>
+<p><strong>Cannot run:</strong> No implicit deregistration timer was found for NRForge-5GC; use Open5GS as the core instead</p>
 <h2 id="steps">Steps</h2>
 <ol>
 <li>The UE goes idle, then pause it</li>
@@ -30,7 +30,7 @@
 <p>The same steps and checks without any NRForge program, for comparison:</p>
 <ul>
 <li><code>X0-O5GS-UERANSIM-IMPLICIT-DEREG</code>: Open5GS</li>
-<li><code>X0-F5GC-UERANSIM-IMPLICIT-DEREG</code> can not run: No implicit deregistration timer was found in free5GC</li>
+<li><code>X0-F5GC-UERANSIM-IMPLICIT-DEREG</code> cannot run: No implicit deregistration timer was found in free5GC</li>
 </ul>
 <p><a href="tests.html#how-to-read-the-results">How to read the results</a> · <a href="pcap.html">Reading a pcap</a></p>
 </main>

@@ -179,7 +179,7 @@ License CSSL v1.0, official website <a href="https://openairinterface.org">https
 </tr>
 <tr>
 <td><a href="case-X5-CHANNEL.html">X5-CHANNEL</a></td>
-<td>With the NRForge channel simulator in between, without impairments; only confirms that the connection works (real PHY)</td>
+<td>With the NRForge RF simulator in between, without impairments; only confirms that the connection works (real PHY)</td>
 </tr>
 <tr>
 <td><code>X0-O5GS-OAI-…</code>, <code>X0-F5GC-OAI-…</code></td>
@@ -262,7 +262,7 @@ License CSSL v1.0, official website <a href="https://openairinterface.org">https
 </tr>
 <tr>
 <td><a href="case-X5-MIMO-4L.html">X5-MIMO-4L</a></td>
-<td>4 downlink layers. <strong>Can not run</strong></td>
+<td>4 downlink layers. <strong>Cannot run</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -353,11 +353,11 @@ License CSSL v1.0, official website <a href="https://openairinterface.org">https
 </tr>
 <tr>
 <td><a href="case-X7-MIMO-2L.html">X7-MIMO-2L</a></td>
-<td>2 downlink layers. <strong>Can not run</strong></td>
+<td>2 downlink layers. <strong>Cannot run</strong></td>
 </tr>
 <tr>
 <td><a href="case-X7-MIMO-4L.html">X7-MIMO-4L</a></td>
-<td>4 downlink layers. <strong>Can not run</strong></td>
+<td>4 downlink layers. <strong>Cannot run</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -366,7 +366,7 @@ License CSSL v1.0, official website <a href="https://openairinterface.org">https
 A channel can be added in two ways; most cases add none:</p>
 <ul>
 <li><strong>OAI's own channel model</strong> (option <code>chanmod</code>): computed by the OAI program that receives the signal. When OAI is only the UE (<code>X5-OAISIM-…</code>), only the downlink has a channel; when it is only the gNB (<code>X7-OAISIM-…</code>), only the uplink has one.</li>
-<li><strong>The channel simulator of NRForge-PHY</strong>, <code>nrforge_rfsim_channel</code> (<code>X5-CHANNEL</code>, <code>X5-CH-…</code>, <code>X7-CH-…</code>): placed in between; it can add noise, delay, multipath, Doppler and frequency offset in both uplink and downlink.</li>
+<li><strong>The RF simulator of NRForge-PHY</strong>, <code>nrforge_rfsim_channel</code> (<code>X5-CHANNEL</code>, <code>X5-CH-…</code>, <code>X7-CH-…</code>): placed in between; it can add noise, delay, multipath, Doppler and frequency offset in both uplink and downlink.</li>
 </ul>
 <p>ZeroMQ is used only when connecting to OCUDU.</p>
 <p>NRForge-PHY is much slower than real time. So when the NRForge gNB or UE takes part, rates are calculated in air interface time, and the cases take longer.</p>
@@ -435,7 +435,7 @@ A channel can be added in two ways; most cases add none:</p>
 </tr>
 </tbody>
 </table></div>
-<p>A normal user has no real-time priority when starting the programs, and can not lock much memory. The scripts handle this with <code>setpriv</code> and <code>prlimit</code>; root is not needed.</p>
+<p>A normal user has no real-time priority when starting the programs, and cannot lock much memory. The scripts handle this with <code>setpriv</code> and <code>prlimit</code>; root is not needed.</p>
 <h2 id="functions-the-ue-does-not-support">Functions the UE does not support</h2>
 <div class="table"><table>
 <thead>
@@ -459,7 +459,7 @@ A channel can be added in two ways; most cases add none:</p>
 </tr>
 <tr>
 <td>Handover when connected to the NRForge gNB</td>
-<td>The UE can not measure the neighbour cells and does not report event A3, see below</td>
+<td>The UE cannot measure the neighbour cells and does not report event A3, see below</td>
 </tr>
 </tbody>
 </table></div>
@@ -490,7 +490,7 @@ A channel can be added in two ways; most cases add none:</p>
 </tr>
 <tr>
 <td>OAI UE</td>
-<td>When the gNB does not list the PCIs of the neighbour cells, the UE searches by itself. From the synchronization signal of its own cell it wrongly detects 8 cells that do not exist. They fill all 8 places and are never cleared, so the real neighbour cell can not get in any more</td>
+<td>When the gNB does not list the PCIs of the neighbour cells, the UE searches by itself. From the synchronization signal of its own cell it wrongly detects 8 cells that do not exist. They fill all 8 places and are never cleared, so the real neighbour cell cannot get in any more</td>
 <td>No handover when connected to the NRForge gNB. The NRForge gNB does not list neighbour PCIs, which the specification allows. Re-establishment is used instead: <code>X5-DU-REEST</code></td>
 </tr>
 <tr>

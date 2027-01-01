@@ -7,13 +7,13 @@ async function refresh() {
     const reply = await fetch('/api/state'), state = await reply.json(), run = state.runs.find(r => r.state === 'RUNNING');
     const count = all => {  // by the last result of each
       const cases = all.filter(c => !c.unable), known = cases.filter(c => state.last[c.id]), passed = known.filter(c => state.last[c.id].state === 'PASS').length;
-      return `${cases.length} 个用例：${passed} 个通过，${known.length - passed} 个没有通过，${cases.length - known.length} 个未运行${all.length > cases.length ? `；另有 ${all.length - cases.length} 个不能运行` : ''}`;
+      return `${cases.length} 个用例：${passed} 个通过，${known.length - passed} 个没有通过，${cases.length - known.length} 个${globalThis.ONLINE ? '在这里没有结果' : '未运行'}${all.length > cases.length ? `；另有 ${all.length - cases.length} 个不能运行` : ''}`;
     };
     $('own').textContent = count(state.cases.filter(c => !c.thirdparty.length));
     $('external').textContent = count(state.cases.filter(c => c.thirdparty.length));
-    if (globalThis.ONLINE) { $('machine').textContent = `测试在 GitHub 的电脑上运行 · 版本组合 ${state.combo.name}`; $('now').textContent = state.runs.filter(r => r.state === 'RUNNING').length ? `${state.runs.filter(r => r.state === 'RUNNING').length} 个用例正在运行` : '现在没有用例在跑'; return; }
+    if (globalThis.ONLINE) { $('machine').textContent = `测试在 GitHub 的电脑上运行 · 版本组合 ${state.combo.name}`; $('now').textContent = state.runs.filter(r => r.state === 'RUNNING').length ? `${state.runs.filter(r => r.state === 'RUNNING').length} 个用例正在运行` : '现在没有用例在运行'; return; }
     $('machine').textContent = `可用内存 ${(state.machine.memory_mb / 1000).toFixed(1)} GB · CPU 已用 ${state.machine.used.toFixed(1)} / ${state.machine.cpus} 核 · 版本组合 ${state.combo.name}`;
-    $('now').textContent = run ? `正在跑 ${run.case}：${run.title}${state.waiting.length ? `，还有 ${state.waiting.length} 个在排队` : ''}` : state.waiting.length ? `${state.waiting.length} 个用例在排队` : '现在没有用例在跑';
+    $('now').textContent = run ? `正在运行 ${run.case}：${run.title}${state.waiting.length ? `，还有 ${state.waiting.length} 个在排队` : ''}` : state.waiting.length ? `${state.waiting.length} 个用例在排队` : '现在没有用例在运行';
     $('message').hidden = true;
   } catch {
     $('message').hidden = false;
