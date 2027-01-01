@@ -3,7 +3,7 @@
 // an issue with the label `run` is a run, and a comment of the bot below it has the result. Text of an issue is only ever shown as text.
 (() => {
   const BASE = '{{BASE}}', REPO = '{{REPO}}', API = `https://api.github.com/repos/${REPO}/issues`;
-  const EVERY = 120000, KEPT = 'nrforge-online-runs', BOT = 'github-actions[bot]', real = window.fetch.bind(window);  // GitHub answers 60 questions an hour without an account
+  const EVERY = 120000, KEPT = 'nrforge-online-runs', ASKED = 'nrforge-online-asked', BOT = 'github-actions[bot]', real = window.fetch.bind(window);  // GitHub answers 60 questions an hour without an account
   let fixed = null, issues = [], asked = 0, message = '';
   const results = new Map();  // of the runs that have ended
 
@@ -17,7 +17,8 @@
   async function look() {
     const old = kept();  // another page of this site has just asked
     if (old.asked > asked) ({asked, issues} = old);
-    if (Date.now() - asked < EVERY) return;
+    const soon = Date.now() - Number(localStorage.getItem(ASKED)) < 600000;  // this visitor waits for a result
+    if (Date.now() - asked < (soon ? 40000 : EVERY)) return;
     asked = Date.now();
     try {
       issues = (await github(`${API}?state=all&labels=run&per_page=100`)).map(i => ({number: i.number, title: i.title, state: i.state, labels: i.labels.map(l => l.name), created: i.created_at, closed: i.closed_at}));
@@ -73,6 +74,7 @@
     return all;
   }
 
+  document.addEventListener('click', e => { if (e.target.closest?.(`a[href^="https://github.com/${REPO}/issues/new"]`)) localStorage.setItem(ASKED, Date.now()); });
   window.fetch = async (path, options) => {
     if (typeof path !== 'string' || !path.startsWith('/api/')) return real(path, options);
     try {
