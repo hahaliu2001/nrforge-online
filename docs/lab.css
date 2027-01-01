@@ -36,7 +36,7 @@ pre { background: var(--code); border-radius: 6px; padding: 12px; margin: 0; max
 @media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); padding: 14px; } header { padding: 12px 14px; } }
 :root { --dl: #257de0; --ul: #f47230; --srs: #00b894; } @media (prefers-color-scheme: dark) { :root { --dl: #338ced; --ul: #e76624; --srs: #00a888; } }
 #phy { max-width: 980px; margin: 0 auto; padding: 18px 24px; } #phy[aria-busy] { opacity: .5; } #phy figure { margin: 0 0 16px; padding: 14px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
-#phy h2 { margin-top: 0; margin-bottom: 2px; } #choices { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 10px; } #choices[hidden], #choices label[hidden] { display: none; }
+#phy h2.title { font-size: 22px; margin-bottom: 8px; } #phy h2 { margin-top: 0; margin-bottom: 2px; } #choices { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 10px; } #choices[hidden], #choices label[hidden] { display: none; }
 #choices select { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; }
 #totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0; } #totals div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
 #totals dt { color: var(--quiet); font-size: 13px; } #totals dd { margin: 0; font-size: 18px; font-weight: 600; }
@@ -51,10 +51,11 @@ details { margin-top: 6px; font-size: 13px; } summary { cursor: pointer; color: 
 #home h2.next { margin-top: 34px; } .parts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 14px 0; } .parts dt { font-weight: 600; } .parts dd { margin: 0; } .parts ul { margin: 6px 0 0; padding-left: 20px; } .parts li + li { margin-top: 4px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 20px; }
 .card { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; text-decoration: none; } a.card { color: inherit; }
-.cards .card:last-child { grid-column: 1 / -1; } .card:hover { border-color: var(--accent); } .card strong { font-size: 18px; color: var(--accent); } .card .quiet { margin-top: auto; }
-#systems { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; margin-bottom: 18px; } #systems[hidden] { display: none; }
-#systems fieldset { margin: 0; padding: 6px 12px 10px; border: 1px solid var(--line); border-radius: 8px; min-width: 0; } #systems legend { font-weight: 600; padding: 0 6px; }
-#systems label { display: flex; align-items: center; gap: 8px; padding: 4px 0; cursor: pointer; } #systems label .quiet { margin-left: auto; } #systems label.none { color: var(--quiet); } #systems input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+@media (min-width: 900px) { .cards:has(> :nth-child(7)) { grid-template-columns: repeat(12, minmax(0, 1fr)); } .cards:has(> :nth-child(7)) .card { grid-column: span 3; } .cards:has(> :nth-child(7)) .card:nth-child(-n+3) { grid-column: span 4; } }  /* 3 and 4 in a row */
+.card:hover { border-color: var(--accent); } .card strong { font-size: 18px; color: var(--accent); } .card .quiet { margin-top: auto; }
+#systems { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 18px; } #systems[hidden] { display: none; }
+#systems fieldset { margin: 0; padding: 6px 10px 10px; border: 1px solid var(--line); border-radius: 8px; min-width: 0; } #systems legend { font-weight: 600; padding: 0 6px; }
+#systems label { display: flex; align-items: center; gap: 7px; padding: 4px 0; font-size: 14px; cursor: pointer; } #systems label .quiet { margin-left: auto; } #systems label.none { color: var(--quiet); } #systems input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
 @media (max-width: 620px) { #systems { grid-template-columns: minmax(0, 1fr); } }
 #systems label:has(input:disabled) { cursor: not-allowed; } #systems label.none:has(input:disabled) { opacity: .55; }
 .unable .item { opacity: .6; } h3.part { margin: 18px 0 6px; font-size: 15px; }
@@ -77,6 +78,8 @@ details { margin-top: 6px; font-size: 13px; } summary { cursor: pointer; color: 
 .item .row > :last-child:not(:first-child) { white-space: nowrap; } html[lang=en] #category { max-width: 210px; } html[lang=en] .choices label { flex-wrap: wrap; } html[lang=en] .choices label span:not(.quiet) { flex: 1; }
 html[lang=en] .ops { grid-template-columns: 70px minmax(0, 1fr); }
 .notice { margin: 10px 0; padding: 10px 14px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; } .notice ul { margin: 6px 0 0; padding-left: 20px; }
+.last { display: flex; gap: 6px; } .last .item { flex: 1; min-width: 0; } .last .close { font: inherit; color: var(--quiet); background: none; border: 0; padding: 0 6px; margin-bottom: 6px; cursor: pointer; } .last .close:hover { color: var(--ink); }
+#system details { margin: 0; font-size: inherit; } #system summary { color: inherit; } #system summary strong { font-size: 18px; margin: 0 10px 0 4px; } #system summary .quiet { margin-left: 10px; } #system details[open] summary { margin-bottom: 10px; }
 /* Added to lab.css: the operations of the page for presets. */
 .chosen { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
 .chosen li { counter-increment: step; padding: 3px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); font-size: 14px; }

@@ -82,11 +82,16 @@ function remaining() {
   return total(state.waiting.map(byId)) + (c ? Math.max(0, seconds(c) - (Date.now() / 1000 - run.started)) : 0);
 }
 
+const CLOSED = 'nrforge-closed-batch', batchName = items => items.map(i => `${i.case} ${i.run}`).join();  // the finished batch that the user does not want to see any more
+
 function queueList() {
-  const run = running(), waiting = state.waiting, items = state.batch, bad = items.filter(failed).length;
-  const done = items.filter(i => !['WAITING', 'RUNNING'].includes(i.state)).length;
+  const run = running(), waiting = state.waiting, items = localStorage.getItem(CLOSED) === batchName(state.batch) ? [] : state.batch, bad = items.filter(failed).length;
+  const done = items.filter(i => !['WAITING', 'RUNNING'].includes(i.state)).length, over = done === items.length;
   return [
     state.paused ? el('h2', {}, `上次没跑完的排队（${waiting.length}）`) : run || waiting.length ? el('h2', {}, '正在跑和排队') : items.length ? el('h2', {}, '批量运行') : null,
+    items.length && over ? el('div', {class: 'last'}, el('button', {class: 'item', 'aria-current': !!chosen.batch, onclick: () => choose({batch: true})},
+      el('div', {class: 'row'}, el('span', {}, `上一批：${items.length} 个`), el('span', {class: `state ${bad ? 'FAIL' : 'PASS'}`}, bad ? `${bad} 个没有通过` : '全部通过'))),
+      el('button', {class: 'close', 'aria-label': '不再显示这一批', title: '不再显示这一批', onclick: () => { localStorage.setItem(CLOSED, batchName(items)); lists(); }}, '×')) :
     items.length ? el('button', {class: 'item', 'aria-current': !!chosen.batch, onclick: () => choose({batch: true})},
       el('div', {class: 'row'}, el('span', {}, `这一批 ${done} / ${items.length}`), el('span', {class: bad ? 'state FAIL' : 'quiet'}, bad ? `${bad} 个没有通过` : '')),
       el('progress', {max: items.length, value: done, 'aria-label': '这一批的进度'})) : null,
@@ -104,9 +109,11 @@ const queueButtons = () => state.paused
   : [el('button', {class: 'button', onclick: () => post('/api/clear', {})}, '清空排队'),
     running() ? el('button', {class: 'button', onclick: async () => { await post('/api/clear', {}); if (!error) await post('/api/stop', {}); }}, '停止并清空') : null].filter(Boolean);
 
+const ables = cases => cases.filter(c => !c.unable).length;
+
 function lists() {
   const row = (name, category, cases) => el('button', {class: 'item', 'aria-current': chosen.category === category, onclick: () => choose({category})},
-    el('div', {class: 'row'}, el('span', {}, name), el('span', {class: 'quiet'}, `${cases.filter(c => state.last[c.id]?.state === 'PASS').length} / ${cases.length} 通过`)));
+    el('div', {class: 'row'}, el('span', {}, name), el('span', {class: 'quiet'}, `${cases.filter(c => !c.unable && state.last[c.id]?.state === 'PASS').length} / ${ables(cases)} 通过`)));
   $('categories')?.replaceChildren(row('全部用例', 'all', state.cases.filter(here)), ...Object.entries(state.categories).flatMap(([id, name]) => {
     const cases = state.cases.filter(c => here(c) && c.category === id);
     return cases.length ? [row(name, id, cases)] : [];
@@ -128,7 +135,7 @@ const simulated = system => kinds().some(c => fits(c, system));  // there are ca
 const usable = system => allOurs(system) || simulated({...system, simulator: ''});
 
 function noSimulator(value, {core, ue, ran}) {  // why this RF simulator can not be chosen with these systems
-  if (allOurs({core, ue, ran})) return '这不是互通，用例在“NRForge System 测试用例”页面';
+  if (allOurs({core, ue, ran})) return '这不是互通，用例在“NRForge 系统测试用例”页面';
   if (ue === 'simulated' || ue === 'ueransim' || ran === 'ueransim') return '没有射频信号：模拟 PHY 和 UERANSIM 都不生成波形';
   if (core && core !== 'ours' && value === 'nrforge') return '接第三方 5GC 时不测：核心网不影响空口';
   if (value === 'oai' && ran === 'ocudu') return 'OCUDU 用 ZeroMQ 收发信号，不经过 OAI rfsimulator';
@@ -162,6 +169,7 @@ function showSystems() {
       ...['', ...(part === 'simulator' ? Object.keys(SIMULATORS) : order.filter(name => cases.some(c => systemOf(c)[part] === name)))].map(value => el('label', {},
         el('input', {type: 'radio', name: part, value}), !value ? '全部' : part === 'simulator' ? SIMULATORS[value] : maker(part, value), el('span', {class: 'quiet'}))))));
     if (!Object.hasOwn(SIMULATORS, wantedSystem.simulator)) wantedSystem.simulator = '';
+    for (const part of Object.keys(PARTS)) if (!cases.some(c => systemOf(c)[part] === wantedSystem[part])) wantedSystem[part] = '';  // no such system
     const [next, only] = choice('ue', wantedSystem.ue);  // the address of the page may have a combination that does not exist
     Object.assign(wantedSystem, next);
     follows = only;
@@ -199,7 +207,7 @@ function combinations(cases) {
 
 function noCombination() {
   if (allOurs(wantedSystem)) {
-    return [el('p', {}, `三个都选 NRForge 就不是互通：这 ${state.cases.length - external().length} 个用例在`, el('a', {href: '/nrforge-online/tests.html'}, 'NRForge System 测试用例'), '页面。')];
+    return [el('p', {}, `三个都选 NRForge 就不是互通：这 ${state.cases.length - external().length} 个用例在`, el('a', {href: '/nrforge-online/tests.html'}, 'NRForge 系统测试用例'), '页面。')];
   }
   const near = external().filter(c => Object.keys(PARTS).filter(part => wantedSystem[part] && systemOf(c)[part] !== wantedSystem[part]).length === 1);
   return [el('p', {}, '这种组合没有用例。改一项就有的组合：'),
@@ -232,16 +240,16 @@ function categoryView(category) {
   if (interop) {
     const many = wantedSystem.core ? [] : combinations(cases).filter(([, found]) => found.length > fewCases);
     cases = cases.filter(c => !many.some(([, found]) => found.includes(c)));
-    const unable = cases.filter(c => c.unable).length, able = found => found.filter(c => !c.unable).length;
-    const inCategories = found => byCategory(found).flatMap(([id, some]) => [el('h3', {class: 'part'}, `${id === 'external' ? '专门的互通用例' : state.categories[id]}（${able(some)}）`), ...some.map(row)]);
+    const unable = cases.length - ables(cases);
+    const inCategories = found => byCategory(found).flatMap(([id, some]) => [el('h3', {class: 'part'}, `${id === 'external' ? '专门的互通用例' : state.categories[id]}（${ables(some)}）`), ...some.map(row)]);
     return [...many.map(([name, found]) => el('button', {class: 'item', onclick: () => pickSystem(systemOf(found[0]))},
-      el('div', {class: 'row'}, el('span', {}, name), el('span', {class: 'quiet'}, `${able(found)} 个用例，点开看`)))),
+      el('div', {class: 'row'}, el('span', {}, name), el('span', {class: 'quiet'}, `${ables(found)} 个用例，点开看`)))),
       el('p', {class: 'quiet'}, `${many.length ? '其他组合：' : ''}${cases.length - unable} 个用例${unable ? `；另有 ${unable} 个不能跑，原因写在用例下面` : ''}`), whyNone(cases), cases.length || picked.size ? el('div', {class: 'actions', id: 'picked'}, ...pickedBar(cases)) : null,
-      ...(external().some(c => fits(c)) ? combinations(cases).flatMap(([name, found]) => [el('h2', {}, `${name}（${able(found)}）`), ...(found.some(c => c.base) ? inCategories(found) : found.map(row))]) : noCombination())];
+      ...(external().some(c => fits(c)) ? combinations(cases).flatMap(([name, found]) => [el('h2', {}, `${name}（${ables(found)}）`), ...(found.some(c => c.base) ? inCategories(found) : found.map(row))]) : noCombination())];
   }
-  return [el('h3', {}, category === 'all' ? '全部用例' : state.categories[category]), el('p', {class: 'quiet'}, `${cases.length} 个用例`), whyNone(cases),
+  return [el('h3', {}, category === 'all' ? '全部用例' : state.categories[category]), el('p', {class: 'quiet'}, `${ables(cases)} 个用例${ables(cases) < cases.length ? `；另有 ${cases.length - ables(cases)} 个不能跑，原因写在用例下面` : ''}`), whyNone(cases),
     cases.length || picked.size ? el('div', {class: 'actions', id: 'picked'}, ...pickedBar(cases)) : null,
-    ...byCategory(cases).flatMap(([id, found]) => [category === 'all' ? el('h2', {}, `${state.categories[id]}（${found.length}）`) : null, ...found.map(row)])];
+    ...byCategory(cases).flatMap(([id, found]) => [category === 'all' ? el('h2', {}, `${state.categories[id]}（${ables(found)}）`) : null, ...found.map(row)])];
 }
 
 function pickedBar(listed) {
