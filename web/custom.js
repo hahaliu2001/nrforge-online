@@ -244,7 +244,7 @@ function drawOperations() {
 
 const badge = one => el('span', {class: `state ${one.state.replace(' ', '-')}`}, STATES[one.state]);
 const title = one => `${CORES[one.preset.core]} · ${systemName(one.preset)} · ${one.preset.name}`;
-const when = one => new Date(one.started * 1000).toLocaleString(LOCALE, {hour12: false, month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit'});
+const when = one => dated(one.started);
 let shown = '';
 function show() {
   const key = JSON.stringify([state, detail]);

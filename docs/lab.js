@@ -26,7 +26,6 @@ function el(tag, attributes = {}, ...children) {
   return node;
 }
 const badge = s => el('span', {class: `state ${s.replace(' ', '-')}`}, STATES[s] || s);
-const time = t => new Date(t * 1000).toLocaleString(LOCALE, {month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit'});
 const duration = s => s == null ? '' : s < 90 ? `${s} 秒` : s < 5400 ? `${Math.round(s / 60)} 分钟` : `${(s / 3600).toFixed(1)} 小时`;
 
 async function get(path) {
@@ -122,7 +121,7 @@ function lists() {
   const runs = state.runs.filter(r => byId(r.case) ? here(byId(r.case)) : !interop);
   $('runs').replaceChildren(...(runs.length ? runs.map(r =>
     el('button', {class: 'item', 'aria-current': chosen.run === r.id, onclick: () => choose({run: r.id})},
-      el('div', {class: 'row'}, el('span', {}, `${r.case} · ${time(r.started)}`), badge(r.state)))) : [el('p', {class: 'quiet'}, state.runs.length ? interop ? '最近没有互通结果' : '最近没有这一页的结果' : '还没有运行过')]));
+      el('div', {class: 'row'}, el('span', {}, `${r.case} · ${dated(r.started)}`), badge(r.state)))) : [el('p', {class: 'quiet'}, state.runs.length ? interop ? '最近没有互通结果' : '最近没有这一页的结果' : '还没有运行过')]));
   const m = state.machine;
   $('machine').textContent = ONLINE ? `测试在 GitHub 的电脑上运行 · 版本组合 ${state.combo.name}` : `可用内存 ${(m.memory_mb / 1000).toFixed(1)} GB · CPU 已用 ${m.used.toFixed(1)} / ${m.cpus} 核 · 版本组合 ${state.combo.name}`;
   const message = error || state.message;
@@ -314,7 +313,7 @@ function caseView(c) {
     ONLINE ? null : el('p', {class: 'quiet'}, `${state.last[c.id]?.passed ? '上次用了' : '还没有通过，估计要'} ${duration(seconds(c))}。使用私有的核心网，不影响已经启动的 5GC。`),
     el('p', {}, el('a', {href: `/nrforge-online/docs/case-${c.base || c.id}.html`}, '用例说明')),
     ...(last.length ? [el('h2', {}, '最近的结果'), ...last.map(r => el('button', {class: 'item', onclick: () => choose({run: r.id})},
-      el('div', {class: 'row'}, el('span', {}, [time(r.started), duration(r.seconds)].filter(Boolean).join(' · ')), badge(r.state))))] : [])];
+      el('div', {class: 'row'}, el('span', {}, [dated(r.started), duration(r.seconds)].filter(Boolean).join(' · ')), badge(r.state))))] : [])];
 }
 
 const megabytes = size => size < 1e5 ? '< 0.1 MB' : `${(size / 1e6).toFixed(size < 1e7 ? 1 : 0)} MB`;
@@ -350,7 +349,7 @@ function runView(r) {
   const c = state.cases.find(x => x.id === r.case), live = r.state === 'RUNNING';
   const wrong = r.checks?.filter(x => x.status === 'FAIL') || [], passed = r.checks?.filter(x => x.status === 'PASS').length || 0;
   return [c ? el('p', {}, el('button', {class: 'link', onclick: () => choose({case: c.id, from: chosen.from})}, '← 返回用例')) : null, el('div', {class: 'row'}, el('h3', {}, r.title), badge(r.state)),
-    el('p', {class: 'quiet'}, `${time(r.started)} · 已用 ${duration(r.seconds)}${r.combo.name ? ` · NRForge ${r.combo.name}` : ''} · RAN ${r.combo.ran} · PHY ${r.combo.phy} · 5GC ${r.combo.fivegc}${(r.thirdparty || []).map(p => ` · ${p}`).join('')}`),
+    el('p', {class: 'quiet'}, `${dated(r.started)} · 已用 ${duration(r.seconds)}${r.combo.name ? ` · NRForge ${r.combo.name}` : ''} · RAN ${r.combo.ran} · PHY ${r.combo.phy} · 5GC ${r.combo.fivegc}${(r.thirdparty || []).map(p => ` · ${p}`).join('')}`),
     live && c ? el('progress', {max: 100, value: Math.min(97, 100 * r.seconds / seconds(c)), 'aria-label': '进度，按预计时间'}) : null,
     ONLINE ? el('div', {class: 'actions'}, r.capture ? el('a', {class: 'button main', href: r.capture, target: '_blank', rel: 'noopener'}, '下载 pcap') : null,
       live ? null : el('a', {class: 'button', href: ONLINE.wireshark(ENGLISH)}, 'Wireshark 配置'), r.link ? el('a', {class: 'button', href: r.link, target: '_blank', rel: 'noopener'}, '在 GitHub 上看') : null,

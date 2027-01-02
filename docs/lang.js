@@ -53,6 +53,8 @@ else {
   const KEPT = 'nrforge-language';
   globalThis.ENGLISH = localStorage.getItem(KEPT) !== 'zh';
   globalThis.LOCALE = ENGLISH ? 'en-GB' : 'zh-CN';
+  // Seconds since 1970 as `Jan 1, 2027, 15:19` or `2027年1月1日 15:19`.
+  globalThis.dated = t => new Date(t * 1000).toLocaleString(ENGLISH ? 'en-US' : 'zh-CN', {year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
   globalThis.inEnglish = text => text;
   const button = () => {
     const b = document.createElement('button');
