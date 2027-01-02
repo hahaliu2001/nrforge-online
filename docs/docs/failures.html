@@ -31,7 +31,7 @@
 <tr>
 <td>NRForge</td>
 <td>0</td>
-<td>36</td>
+<td>15</td>
 </tr>
 <tr>
 <td>Open5GS</td>
@@ -66,11 +66,11 @@
 <tr>
 <td>合计</td>
 <td>73</td>
-<td>98</td>
+<td>77</td>
 </tr>
 </tbody>
 </table></div>
-<p>一共有 1468 个用例。</p>
+<p>一共有 1497 个用例。</p>
 <h2 id="会失败-open5gs">会失败：Open5GS</h2>
 <div class="table"><table>
 <thead>
@@ -262,6 +262,175 @@
 </tr>
 </tbody>
 </table></div>
+<h2 id="1-0-4-里失败的用例">1.0.4 里失败的用例</h2>
+<p>1.0.4 的全量运行里，有 23 个用例因为已知原因失败。除了 <code>X2-OAI-SMF-LATE</code> 和 <code>X2-OCUDU-SMF-LATE</code> 是两边的做法配不上，其余都是第三方软件的问题。每个都核对过，这次失败的检查和写明的原因一致：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>用例</th>
+<th>这次看到什么</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X5-OAISIM-TDLA</code>、<code>X5-OAISIM-TDLC</code>、<code>X7-OAISIM-TDLA</code>、<code>X7-OAISIM-TDLC</code></td>
+<td>OAI 程序崩溃，没有接入</td>
+<td>OAI 的信道模型 TDL-A 到 TDL-E 没有分配保存多普勒相位的内存</td>
+</tr>
+<tr>
+<td><code>X5-MIMO-2L</code></td>
+<td>接入正常，传数据时终端退出，之后全部丢包</td>
+<td>OAI 终端不能把较长的反馈放进只占 2 个 PRB 的 PUCCH 格式 2，断言退出</td>
+</tr>
+<tr>
+<td><code>X2-OAI-HO-NG-5X</code>、<code>X2-OAI-HO-XN-5X</code></td>
+<td>来回切换多次后，有一次切换失败</td>
+<td>OAI 终端的密钥计数 NCC 从 7 回到 0 时处理不对，密钥不一致</td>
+</tr>
+<tr>
+<td><code>X2-OAI-ERR-DNN</code></td>
+<td>正确的会话 1 没有建立</td>
+<td>OAI 基站把两条 NAS 消息的次序发反，OAI 终端丢掉后到的一条</td>
+</tr>
+<tr>
+<td><code>X2-OAI-SMF-LATE</code>、<code>X2-OCUDU-SMF-LATE</code></td>
+<td>SMF 晚 5 秒回答后，终端没有会话</td>
+<td>NRForge-5GC 把会话请求退还终端，OAI 终端不处理，也不重发</td>
+</tr>
+<tr>
+<td><code>X2-OAI-RAN-FIRST</code></td>
+<td>基站没有连上核心网</td>
+<td>OAI 基站先启动时，不会再次尝试连接</td>
+</tr>
+<tr>
+<td><code>X6-PUCCH-F3</code></td>
+<td>从符号 4 和符号 8 开始的格式 3 没有解出</td>
+<td>OCUDU 只支持从符号 0 开始</td>
+</tr>
+<tr>
+<td><code>REC-SMF-RESTART-O5GS</code></td>
+<td>SMF 重启后，第二个终端 ping 不通</td>
+<td>Open5GS 重新使用会话编号，释放旧会话时误删另一个终端的新会话</td>
+</tr>
+<tr>
+<td><code>REC-SMF-NO-ANSWER-O5GS</code></td>
+<td>SMF 恢复后 150 秒仍然没有数据</td>
+<td>Open5GS 的 UPF 不再处理这个 SMF 的请求</td>
+</tr>
+<tr>
+<td><code>REC-N2-CUT-O5GS</code></td>
+<td>多 1 条 Error Indication，业务检查通过</td>
+<td>Open5GS 在新连接上释放旧连接的终端，基站不认识它</td>
+</tr>
+<tr>
+<td><code>ERR-UE-LIMIT-O5GS</code></td>
+<td>终端不能注册，AMF 异常退出</td>
+<td>Open5GS 仍留着已离开的终端，占着名额；AMF 自己也会崩溃</td>
+</tr>
+<tr>
+<td><code>LOST-CONFIG-O5GS</code></td>
+<td>丢失的配置更新命令没有重发</td>
+<td>Open5GS 的定时器到期时找不到这个终端</td>
+</tr>
+<tr>
+<td><code>LOST-CONFIG-COMPLETE-O5GS</code></td>
+<td>不重发，之后寻呼和 ping 也不通</td>
+<td>Open5GS 不认识自己刚分配的临时标识，拒绝终端</td>
+</tr>
+<tr>
+<td><code>IDLE-SIG-FDD-O5GS</code></td>
+<td>终端多进入一次空闲，第一次恢复后没有数据</td>
+<td>Open5GS 没有先建立安全上下文，就要求基站建会话；基站按标准拒绝，Open5GS 随后释放终端</td>
+</tr>
+<tr>
+<td><code>LOST-AUTH-ALL-F5GC</code>、<code>LOST-SMC-COMPLETE-F5GC</code></td>
+<td>多 1 条 Error Indication，其他检查都通过</td>
+<td>free5GC 放弃终端时没有通知基站，之后不认识基站发来的消息</td>
+</tr>
+<tr>
+<td><code>REC-SRV-REQ-F5GC</code></td>
+<td>在另一个基站发的 Service Request 被拒绝，终端重新注册</td>
+<td>free5GC 不接受还连着的终端从另一个基站来的请求</td>
+</tr>
+<tr>
+<td><code>DL-2L-FDD-F5GC</code></td>
+<td>下行一直是 1 层，没有用 2 层</td>
+<td>free5GC 把同一用户以前的终端能力发给基站，基站不再询问新终端</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-0-4-里重跑过的用例">1.0.4 里重跑过的用例</h2>
+<p>下面 8 个第一次失败时还没有写明原因，所以重跑，再查日志。前 5 个重跑通过，后 3 个又失败：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>用例</th>
+<th>重跑</th>
+<th>失败时看到什么</th>
+<th>原因</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RAN-HO-PATH-SWITCH</code></td>
+<td>通过</td>
+<td>抓包里有 2 条 NGAP Error Indication，其他检查都通过</td>
+<td>NRForge-RAN 的小缺陷。切换还没有完成，原基站以为终端断链，就请求核心网释放它。核心网已经在处理切换，回了 Error Indication。那一次切换照样完成，业务正常；其他时序没有专门测过。下一版修</td>
+<td>日志和代码</td>
+</tr>
+<tr>
+<td><code>DRX-LONG</code></td>
+<td>通过</td>
+<td>空闲时监听的时隙占 0.352，上限 0.35</td>
+<td>统计的时间太短，只有 344 个时隙，差一个时隙就会超过上限。终端的监听和按配置算出的完全相同（都是 0.468，含一次测量上报），没有多监听</td>
+<td>日志</td>
+</tr>
+<tr>
+<td><code>X5-REEST</code></td>
+<td>通过</td>
+<td>终端断链后没有重建，而是重新接入</td>
+<td>OAI 终端重新同步太慢。10 秒没有数据，基站已经按规定让它进入 INACTIVE，它只能重新接入。修改前后的程序各再跑 4 次，都通过</td>
+<td>日志和对比</td>
+</tr>
+<tr>
+<td><code>X2-OAI-HO-F1</code></td>
+<td>通过</td>
+<td>第二次切换（回到小区 1）失败</td>
+<td>OAI 基站的问题。终端还没有收到切换命令，目标小区就收到一个编号相同的前导，误以为终端已经到了。终端真正发来的前导都被它忽略，1 秒后 T304 到期，切换失败，终端重新建立连接。那个前导从哪里来没有查清</td>
+<td>两端的日志</td>
+</tr>
+<tr>
+<td><code>X2-OAI-HO-NG-NEA2</code></td>
+<td>通过</td>
+<td>第二次切换（回到小区 1）失败</td>
+<td>OAI 基站的问题，和上一个类似。目标小区把终端的第一个前导认错（63 认成 4），终端没有收到给自己的应答。基站却认为接入已经成功，忽略了之后的前导，T304 到期</td>
+<td>两端的日志</td>
+</tr>
+<tr>
+<td><code>X6-CH-TDLC</code></td>
+<td>失败</td>
+<td>一次上行丢 3.0%，一次 10 个 ping 丢 1 个</td>
+<td>信道衰落时丢包，可能和 OCUDU 在衰落时的调度有关，没有证实。1.0.3 和 1.0.4 的程序各再跑 3 次，都是失败 1 次，不是新问题</td>
+<td>对比</td>
+</tr>
+<tr>
+<td>预设：OCUDU 基站和 OAI 终端接 free5GC</td>
+<td>失败</td>
+<td>终端重新接入时被拒绝，原因是 Congestion</td>
+<td>free5GC 一直停在上一次去注册的过程里，没有结束，所以拒绝新的注册。这个预设里没有 NRForge 的程序。单独再跑 6 次都通过</td>
+<td>日志和对比</td>
+</tr>
+<tr>
+<td>预设：NRForge 真实 PHY，TDD 40 MHz，接 Open5GS</td>
+<td>失败</td>
+<td>寻呼后 5 个 ping 都没有回应</td>
+<td>模拟的空口比实际慢约 30 倍，终端的寻呼时刻最晚要等约 9.5 秒，Open5GS 等 6 秒就放弃。寻呼时刻由临时标识决定，每次不同，约三分之一的机会失败。修改前的程序 6 次里也失败 1 次</td>
+<td>日志、计算和对比</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="时好时坏的用例">时好时坏的用例</h2>
 <p>这些用例有时通过，有时失败，多数和各程序收发消息的先后有关；没有算进上面的总数：</p>
 <div class="table"><table>
@@ -291,6 +460,10 @@
 <tr>
 <td><code>X0-O5GS-OCUDU-PRACH-1</code>、<code>X0-O5GS-OCUDU-4PDU</code>、<code>X2-OAI-HO-XN-2PDU</code></td>
 <td>10 个 ping 偶尔丢 1 个，那个包没有到核心网。各在 2 次里失败 1 次，没有继续查</td>
+</tr>
+<tr>
+<td>预设：NRForge 模拟 PHY，8 个终端</td>
+<td>电脑很忙时，模拟 PHY 会丢下行消息</td>
 </tr>
 <tr>
 <td><a href="case-X2-OCUDU-SMF-LATE.html">X2-OCUDU-SMF-LATE</a></td>
@@ -336,32 +509,12 @@
 </thead>
 <tbody>
 <tr>
-<td>NRForge-5GC 的 AMF、SMF、UPF 必须一起重启；请改用 Open5GS 或 free5GC 作核心网</td>
-<td><a href="case-REC-AMF-RESTART.html">REC-AMF-RESTART</a>、<a href="case-REC-SMF-RESTART.html">REC-SMF-RESTART</a>、<a href="case-REC-UPF-RESTART.html">REC-UPF-RESTART</a>、<a href="case-X1-AMF-RESTART.html">X1-AMF-RESTART</a>、<a href="case-X1-SMF-RESTART.html">X1-SMF-RESTART</a>、<a href="case-X1-UPF-RESTART.html">X1-UPF-RESTART</a></td>
-</tr>
-<tr>
-<td>NRForge-5GC 的 AMF、SMF、UPF 必须一起重启；请看整个核心网重启的用例，或用 Open5GS、free5GC 作核心网</td>
-<td><a href="case-X2-OCUDU-AMF-RESTART.html">X2-OCUDU-AMF-RESTART</a>、<a href="case-X2-OCUDU-SMF-RESTART.html">X2-OCUDU-SMF-RESTART</a>、<a href="case-X2-OCUDU-UPF-RESTART.html">X2-OCUDU-UPF-RESTART</a>、<a href="case-X2-OAI-AMF-RESTART.html">X2-OAI-AMF-RESTART</a>、<a href="case-X2-OAI-SMF-RESTART.html">X2-OAI-SMF-RESTART</a>、<a href="case-X2-OAI-UPF-RESTART.html">X2-OAI-UPF-RESTART</a></td>
-</tr>
-<tr>
-<td>NRForge-5GC 的 NAS 信令固定用 128-NIA1，不加密，没有别的算法可选；请改用 Open5GS 或 free5GC 作核心网</td>
-<td><a href="case-SEC-NAS-NO-CIPHER.html">SEC-NAS-NO-CIPHER</a>、<a href="case-X1-ALGORITHMS.html">X1-ALGORITHMS</a>、<a href="case-X1-ALGORITHMS-MIXED.html">X1-ALGORITHMS-MIXED</a>、<a href="case-X1-ALGORITHM-ORDER.html">X1-ALGORITHM-ORDER</a>、<a href="case-X1-ERR-NO-CIPHERING.html">X1-ERR-NO-CIPHERING</a></td>
-</tr>
-<tr>
 <td>NRForge-5GC 只支持明文的 SUCI；请改用 Open5GS 或 free5GC 作核心网</td>
 <td><a href="case-X1-SUCI.html">X1-SUCI</a>、<a href="case-X1-ERR-SUCI-KEY-ID.html">X1-ERR-SUCI-KEY-ID</a>、<a href="case-X1-ERR-SUCI-KEY.html">X1-ERR-SUCI-KEY</a></td>
 </tr>
 <tr>
-<td>没有找到 NRForge-5GC 的隐式去注册定时器；请改用 Open5GS 作核心网</td>
-<td><a href="case-IDLE-IMPLICIT.html">IDLE-IMPLICIT</a>、<a href="case-X1-IMPLICIT-DEREG.html">X1-IMPLICIT-DEREG</a></td>
-</tr>
-<tr>
-<td>NRForge-5GC 不能按签约分配地址；请改用 Open5GS 或 free5GC 作核心网</td>
-<td><a href="case-SES-STATIC-IP.html">SES-STATIC-IP</a>、<a href="case-X1-STATIC-IP.html">X1-STATIC-IP</a></td>
-</tr>
-<tr>
-<td>NRForge-5GC 的 UPF 丢弃 IP 分片；请改用 Open5GS 或 free5GC 作核心网</td>
-<td><a href="case-DATA-FRAGMENTS.html">DATA-FRAGMENTS</a>、<a href="case-X1-FRAGMENTS.html">X1-FRAGMENTS</a></td>
+<td>NRForge-5GC 的 NAS 信令有 NEA0、NEA2 和 NIA1、NIA2，没有 1、3 号加密和 3 号完整性；请改用 Open5GS 或 free5GC 作核心网</td>
+<td><a href="case-X1-ALGORITHMS.html">X1-ALGORITHMS</a>、<a href="case-X1-ALGORITHMS-MIXED.html">X1-ALGORITHMS-MIXED</a></td>
 </tr>
 <tr>
 <td>NRForge-5GC 只支持 5G-AKA；请改用 free5GC 作核心网</td>
@@ -516,7 +669,7 @@
 <li>两次都失败，而且不在这一页里，就是还没有分析过的问题。</li>
 </ol>
 </main>
-<aside aria-label="本页内容"><a href="#总览">总览</a><a href="#会失败-open5gs">会失败：Open5GS</a><a href="#会失败-free5gc">会失败：free5GC</a><a href="#会失败-ueransim">会失败：UERANSIM</a><a href="#会失败-ocudu">会失败：OCUDU</a><a href="#会失败-oai">会失败：OAI</a><a href="#时好时坏的用例">时好时坏的用例</a><a href="#不能运行-nrforge">不能运行：NRForge</a><a href="#不能运行-open5gs">不能运行：Open5GS</a><a href="#不能运行-free5gc">不能运行：free5GC</a><a href="#不能运行-oai">不能运行：OAI</a><a href="#不能运行-测试方法">不能运行：测试方法</a><a href="#遇到这里没有的失败">遇到这里没有的失败</a></aside>
+<aside aria-label="本页内容"><a href="#总览">总览</a><a href="#会失败-open5gs">会失败：Open5GS</a><a href="#会失败-free5gc">会失败：free5GC</a><a href="#会失败-ueransim">会失败：UERANSIM</a><a href="#会失败-ocudu">会失败：OCUDU</a><a href="#会失败-oai">会失败：OAI</a><a href="#1-0-4-里失败的用例">1.0.4 里失败的用例</a><a href="#1-0-4-里重跑过的用例">1.0.4 里重跑过的用例</a><a href="#时好时坏的用例">时好时坏的用例</a><a href="#不能运行-nrforge">不能运行：NRForge</a><a href="#不能运行-open5gs">不能运行：Open5GS</a><a href="#不能运行-free5gc">不能运行：free5GC</a><a href="#不能运行-oai">不能运行：OAI</a><a href="#不能运行-测试方法">不能运行：测试方法</a><a href="#遇到这里没有的失败">遇到这里没有的失败</a></aside>
 </div>
 <script src="docs.js"></script>
 </body>

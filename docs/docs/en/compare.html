@@ -94,13 +94,13 @@
 </tr>
 <tr>
 <td>NAS ciphering</td>
-<td>✗ NEA0 only</td>
+<td>Partial: NEA2, tested, off by default</td>
 <td>✓ NEA1, 2, 3</td>
 <td>✓ NEA1, 2, 3</td>
 </tr>
 <tr>
 <td>NAS integrity protection</td>
-<td>Partial: NIA1</td>
+<td>Partial: NIA1, 2, tested</td>
 <td>✓ NIA1, 2, 3</td>
 <td>✓ NIA1, 2, 3</td>
 </tr>
@@ -112,7 +112,7 @@
 </tr>
 <tr>
 <td>IP fragments</td>
-<td>✗ Dropped</td>
+<td>✓ tested</td>
 <td>✓ tested</td>
 <td>✓ tested</td>
 </tr>
@@ -226,7 +226,7 @@
 </tr>
 <tr>
 <td>Fixed IP address per user</td>
-<td>✗</td>
+<td>✓ tested</td>
 <td>✓ tested</td>
 <td>✓ tested</td>
 </tr>
@@ -299,7 +299,7 @@
 </tbody>
 </table></div>
 <p><strong>What NRForge-5GC is good for:</strong> showing complete procedures together with NRForge-RAN, including the RRC_INACTIVE assistance information that neither Open5GS nor free5GC has; all interfaces can be captured, and it runs on one computer without root.
-<strong>What it is not good for:</strong> if you need the standard interfaces between network functions (SBI, PFCP), NAS ciphering, several slices, IPv6 or a large number of users, use Open5GS or free5GC.</p>
+<strong>What it is not good for:</strong> if you need the standard interfaces between network functions (SBI, PFCP), several slices, IPv6 or a large number of users, use Open5GS or free5GC.</p>
 <h2 id="gnb">gNB</h2>
 <p>The gNB of UERANSIM has no physical layer, MAC, RLC or PDCP. It only passes on RRC messages and user data over UDP, so it is not in this table, see <a href="#what-ueransim-simulates">below</a>.</p>
 <div class="table"><table>
@@ -380,13 +380,13 @@
 </tr>
 <tr>
 <td>FR1 bandwidth, FDD 15 kHz</td>
-<td>10 to 50 MHz</td>
+<td>5 to 50 MHz</td>
 <td>5 to 50 MHz</td>
 <td>5 to 50 MHz</td>
 </tr>
 <tr>
 <td>FR1 bandwidth, TDD 30 kHz</td>
-<td>15 to 100 MHz</td>
+<td>10 to 100 MHz</td>
 <td>10 to 100 MHz</td>
 <td>5 to 100 MHz</td>
 </tr>
@@ -683,7 +683,7 @@
 </tr>
 <tr>
 <td>Bandwidth</td>
-<td>FDD 10 to 50 MHz, TDD 15 to 100 MHz</td>
+<td>FDD 5 to 50 MHz, TDD 10 to 100 MHz</td>
 <td>FR1 5 to 100 MHz, FR2</td>
 <td>–</td>
 </tr>
@@ -803,13 +803,13 @@
 </tr>
 <tr>
 <td>NAS ciphering</td>
-<td>✗ NEA0 only</td>
+<td>NEA2, tested</td>
 <td>NEA1, 2</td>
 <td>NEA1, 2, 3, tested</td>
 </tr>
 <tr>
 <td>NAS integrity protection</td>
-<td>NIA1</td>
+<td>NIA1, 2, tested</td>
 <td>NIA1, 2</td>
 <td>NIA1, 2, 3, tested</td>
 </tr>

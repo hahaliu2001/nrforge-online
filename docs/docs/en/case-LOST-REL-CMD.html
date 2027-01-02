@@ -13,7 +13,7 @@
 <main>
 <h1 id="lost-rel-cmd-session-release-command-lost-simulated-phy">LOST-REL-CMD: Session release command lost (simulated PHY)</h1>
 <p>Category: Abnormal cases</p>
-<p>The UE requests session release and the core's command is lost. Only free5GC retransmits it; here this is only recorded. Afterwards the UE must be able to have a session.</p>
+<p>The UE asks for the release of its session, and the command of the core gets lost. NRForge-5GC and free5GC repeat it after 16 seconds, but the UE has no data, so the gNB may release it before: this is only recorded. Afterwards the UE must be able to have a session.</p>
 <h2 id="steps">Steps</h2>
 <ol>
 <li>The UE connects and requests session release, the command is lost</li>

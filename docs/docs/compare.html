@@ -94,13 +94,13 @@
 </tr>
 <tr>
 <td>NAS 加密</td>
-<td>✗ 只有 NEA0</td>
+<td>部分：NEA2，已测，默认不加密</td>
 <td>✓ NEA1、2、3</td>
 <td>✓ NEA1、2、3</td>
 </tr>
 <tr>
 <td>NAS 完整性保护</td>
-<td>部分：NIA1</td>
+<td>部分：NIA1、2，已测</td>
 <td>✓ NIA1、2、3</td>
 <td>✓ NIA1、2、3</td>
 </tr>
@@ -112,7 +112,7 @@
 </tr>
 <tr>
 <td>IP 分片</td>
-<td>✗ 丢弃</td>
+<td>✓ 已测</td>
 <td>✓ 已测</td>
 <td>✓ 已测</td>
 </tr>
@@ -226,7 +226,7 @@
 </tr>
 <tr>
 <td>按用户固定 IP 地址</td>
-<td>✗</td>
+<td>✓ 已测</td>
 <td>✓ 已测</td>
 <td>✓ 已测</td>
 </tr>
@@ -298,7 +298,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>NRForge-5GC 适合什么：</strong> 和 NRForge-RAN 一起演示完整的流程，包括 Open5GS 和 free5GC 都没有的 RRC_INACTIVE 辅助信息；所有接口都能抓包，一台电脑上不用 root 就能运行。<strong>不适合什么：</strong> 要标准的网元接口（SBI、PFCP）、NAS 加密、多切片、IPv6 或大规模用户时，请用 Open5GS 或 free5GC。</p>
+<p><strong>NRForge-5GC 适合什么：</strong> 和 NRForge-RAN 一起演示完整的流程，包括 Open5GS 和 free5GC 都没有的 RRC_INACTIVE 辅助信息；所有接口都能抓包，一台电脑上不用 root 就能运行。<strong>不适合什么：</strong> 要标准的网元接口（SBI、PFCP）、多切片、IPv6 或大规模用户时，请用 Open5GS 或 free5GC。</p>
 <h2 id="基站">基站</h2>
 <p>UERANSIM 的基站没有物理层、MAC、RLC 和 PDCP，只在 UDP 上转交 RRC 消息和用户数据，所以不放进这张表，见<a href="#ueransim-%E6%A8%A1%E6%8B%9F%E4%BA%86%E4%BB%80%E4%B9%88">下面</a>。</p>
 <div class="table"><table>
@@ -379,13 +379,13 @@
 </tr>
 <tr>
 <td>FR1 带宽，FDD 15 kHz</td>
-<td>10 到 50 MHz</td>
+<td>5 到 50 MHz</td>
 <td>5 到 50 MHz</td>
 <td>5 到 50 MHz</td>
 </tr>
 <tr>
 <td>FR1 带宽，TDD 30 kHz</td>
-<td>15 到 100 MHz</td>
+<td>10 到 100 MHz</td>
 <td>10 到 100 MHz</td>
 <td>5 到 100 MHz</td>
 </tr>
@@ -681,7 +681,7 @@
 </tr>
 <tr>
 <td>带宽</td>
-<td>FDD 10 到 50 MHz，TDD 15 到 100 MHz</td>
+<td>FDD 5 到 50 MHz，TDD 10 到 100 MHz</td>
 <td>FR1 5 到 100 MHz，FR2</td>
 <td>–</td>
 </tr>
@@ -801,13 +801,13 @@
 </tr>
 <tr>
 <td>NAS 加密</td>
-<td>✗ 只有 NEA0</td>
+<td>NEA2，已测</td>
 <td>NEA1、2</td>
 <td>NEA1、2、3，已测</td>
 </tr>
 <tr>
 <td>NAS 完整性保护</td>
-<td>NIA1</td>
+<td>NIA1、2，已测</td>
 <td>NIA1、2</td>
 <td>NIA1、2、3，已测</td>
 </tr>

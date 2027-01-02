@@ -158,7 +158,7 @@
 </tbody>
 </table></div>
 <h2 id="切换和移动">切换和移动</h2>
-<p>47 个用例。</p>
+<p>53 个用例。</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -289,6 +289,36 @@
 <td>约 4 分钟</td>
 </tr>
 <tr>
+<td><a href="case-IF-PATTERN.html">IF-PATTERN</a></td>
+<td>在 5 ms 和 2.5 ms 周期的小区之间切换（真实 PHY）</td>
+<td>约 7 分钟</td>
+</tr>
+<tr>
+<td><a href="case-IF-WIDTH.html">IF-WIDTH</a></td>
+<td>在 40 MHz 和 100 MHz 小区之间切换（真实 PHY）</td>
+<td>约 8 分钟</td>
+</tr>
+<tr>
+<td><a href="case-IF-FDD-TDD.html">IF-FDD-TDD</a></td>
+<td>在 FDD 和 TDD 小区之间切换（真实 PHY）</td>
+<td>约 8 分钟</td>
+</tr>
+<tr>
+<td><a href="case-IF-WIDTH-SIM.html">IF-WIDTH-SIM</a></td>
+<td>在 40 MHz 和 100 MHz 小区之间切换（模拟 PHY）</td>
+<td>约 1 分钟</td>
+</tr>
+<tr>
+<td><a href="case-IF-PATTERN-SIM.html">IF-PATTERN-SIM</a></td>
+<td>在 5 ms 和 2.5 ms 周期的小区之间切换（模拟 PHY）</td>
+<td>约 1 分钟</td>
+</tr>
+<tr>
+<td><a href="case-IF-FDD-TDD-SIM.html">IF-FDD-TDD-SIM</a></td>
+<td>在 FDD 和 TDD 小区之间切换（模拟 PHY）</td>
+<td>约 1 分钟</td>
+</tr>
+<tr>
 <td><a href="case-IF-XN-TDD.html">IF-XN-TDD</a></td>
 <td>异频 Xn 切换，加密，TDD（真实 PHY）</td>
 <td>约 6 分钟</td>
@@ -406,7 +436,7 @@
 </tbody>
 </table></div>
 <h2 id="重建和故障恢复">重建和故障恢复</h2>
-<p>41 个用例。</p>
+<p>43 个用例。</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -522,9 +552,19 @@
 <td>约 3 分钟</td>
 </tr>
 <tr>
+<td><a href="case-REC-SMF-AGAIN.html">REC-SMF-AGAIN</a></td>
+<td>重启 SMF，会话自动重建（模拟 PHY）</td>
+<td>约 1 分钟</td>
+</tr>
+<tr>
 <td><a href="case-REC-UPF-RESTART.html">REC-UPF-RESTART</a></td>
 <td>只重启 UPF（模拟 PHY）</td>
 <td>约 3 分钟</td>
+</tr>
+<tr>
+<td><a href="case-REC-UPF-RESTORE.html">REC-UPF-RESTORE</a></td>
+<td>重启 UPF，会话自动恢复（模拟 PHY）</td>
+<td>约 1 分钟</td>
 </tr>
 <tr>
 <td><a href="case-REC-N2-CUT.html">REC-N2-CUT</a></td>
@@ -624,7 +664,7 @@
 </tbody>
 </table></div>
 <h2 id="异常情况">异常情况</h2>
-<p>40 个用例。</p>
+<p>43 个用例。</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -693,6 +733,11 @@
 <td><a href="case-ERR-UE-LIMIT.html">ERR-UE-LIMIT</a></td>
 <td>终端数到上限（模拟 PHY）</td>
 <td>约 3 分钟</td>
+</tr>
+<tr>
+<td><a href="case-ERR-CELL-LIMIT.html">ERR-CELL-LIMIT</a></td>
+<td>窄小区的终端数到上限（模拟 PHY）</td>
+<td>约 2 分钟</td>
 </tr>
 <tr>
 <td><a href="case-RACE-PDU-DEREG.html">RACE-PDU-DEREG</a></td>
@@ -825,6 +870,16 @@
 <td>约 3 分钟</td>
 </tr>
 <tr>
+<td><a href="case-LOST-MODIFY-CMD.html">LOST-MODIFY-CMD</a></td>
+<td>会话修改命令丢失（模拟 PHY）</td>
+<td>约 1 分钟</td>
+</tr>
+<tr>
+<td><a href="case-ERR-UNKNOWN-TUNNEL.html">ERR-UNKNOWN-TUNNEL</a></td>
+<td>UPF 收到未知隧道的数据（模拟 PHY）</td>
+<td>约 1 分钟</td>
+</tr>
+<tr>
 <td><a href="case-RAN-SETUP-LOST.html">RAN-SETUP-LOST</a></td>
 <td>RRCSetupComplete 丢失（模拟 PHY）</td>
 <td>约 1 分钟</td>
@@ -837,7 +892,7 @@
 </tbody>
 </table></div>
 <h2 id="空闲-寻呼和-inactive">空闲、寻呼和 INACTIVE</h2>
-<p>41 个用例。</p>
+<p>42 个用例。</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -940,6 +995,11 @@
 <tr>
 <td><a href="case-IDLE-PDU.html">IDLE-PDU</a></td>
 <td>空闲后请求新会话（模拟 PHY）</td>
+<td>约 2 分钟</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-PDU-CONNECTED.html">IDLE-PDU-CONNECTED</a></td>
+<td>已连接时恢复另一个会话（模拟 PHY）</td>
 <td>约 2 分钟</td>
 </tr>
 <tr>
@@ -1055,7 +1115,7 @@
 </tbody>
 </table></div>
 <h2 id="会话和-qos">会话和 QoS</h2>
-<p>45 个用例。</p>
+<p>46 个用例。</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -1119,6 +1179,11 @@
 <td><a href="case-SES-AGAIN.html">SES-AGAIN</a></td>
 <td>会话释放后再建立，10 次（模拟 PHY）</td>
 <td>约 2 分钟</td>
+</tr>
+<tr>
+<td><a href="case-SES-SAME-ID.html">SES-SAME-ID</a></td>
+<td>用核心网还在用的会话编号请求会话（模拟 PHY）</td>
+<td>约 1 分钟</td>
 </tr>
 <tr>
 <td><a href="case-SES-RELEASE-DATA.html">SES-RELEASE-DATA</a></td>
@@ -1293,7 +1358,7 @@
 </tbody>
 </table></div>
 <h2 id="安全">安全</h2>
-<p>34 个用例。</p>
+<p>35 个用例。</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -1426,6 +1491,11 @@
 <tr>
 <td><a href="case-SEC-NEGOTIATE.html">SEC-NEGOTIATE</a></td>
 <td>安全算法协商，两个能力不同的 UE（模拟 PHY）</td>
+<td>约 1 分钟</td>
+</tr>
+<tr>
+<td><a href="case-SEC-NAS-NEA2.html">SEC-NAS-NEA2</a></td>
+<td>NAS 信令用 128-NEA2 加密（模拟 PHY）</td>
 <td>约 1 分钟</td>
 </tr>
 <tr>
@@ -1677,7 +1747,7 @@
 </tbody>
 </table></div>
 <h2 id="物理信道和波形">物理信道和波形</h2>
-<p>26 个用例。</p>
+<p>32 个用例。</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -1748,6 +1818,11 @@
 <td>约 2 分钟</td>
 </tr>
 <tr>
+<td><a href="case-TDD-2P5-SIM.html">TDD-2P5-SIM</a></td>
+<td>2.5 毫秒周期的 TDD（模拟 PHY）</td>
+<td>约 2 分钟</td>
+</tr>
+<tr>
 <td><a href="case-DFTS-FDD.html">DFTS-FDD</a></td>
 <td>上行 DFT-s-OFDM，FDD（真实 PHY）</td>
 <td>约 3 分钟</td>
@@ -1783,6 +1858,21 @@
 <td>约 2 分钟</td>
 </tr>
 <tr>
+<td><a href="case-CELL-FDD-5M.html">CELL-FDD-5M</a></td>
+<td>FDD 5 MHz 小区（真实 PHY）</td>
+<td>约 2 分钟</td>
+</tr>
+<tr>
+<td><a href="case-CELL-TDD-2P5.html">CELL-TDD-2P5</a></td>
+<td>TDD 周期 2.5 ms（真实 PHY）</td>
+<td>约 2 分钟</td>
+</tr>
+<tr>
+<td><a href="case-CELL-TDD-2P5-2P5.html">CELL-TDD-2P5-2P5</a></td>
+<td>TDD 周期 2.5+2.5 ms（真实 PHY）</td>
+<td>约 2 分钟</td>
+</tr>
+<tr>
 <td><a href="case-CELL-FDD-10M.html">CELL-FDD-10M</a></td>
 <td>FDD 10 MHz 小区（真实 PHY）</td>
 <td>约 2 分钟</td>
@@ -1790,6 +1880,16 @@
 <tr>
 <td><a href="case-CELL-FDD-50M.html">CELL-FDD-50M</a></td>
 <td>FDD 50 MHz 小区（真实 PHY）</td>
+<td>约 2 分钟</td>
+</tr>
+<tr>
+<td><a href="case-CELL-TDD-10M.html">CELL-TDD-10M</a></td>
+<td>TDD 10 MHz 小区（真实 PHY）</td>
+<td>约 2 分钟</td>
+</tr>
+<tr>
+<td><a href="case-CELL-NARROW-SIM.html">CELL-NARROW-SIM</a></td>
+<td>最窄的小区，FDD 5 MHz 和 TDD 10 MHz（模拟 PHY）</td>
 <td>约 2 分钟</td>
 </tr>
 <tr>
@@ -2235,7 +2335,7 @@
 </tbody>
 </table></div>
 <h2 id="与外部系统互通">与外部系统互通</h2>
-<p>439 个用例。</p>
+<p>446 个用例。</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -3701,6 +3801,11 @@
 <td>约 1 分钟</td>
 </tr>
 <tr>
+<td><a href="case-X2-OAI-NAS-NEA2.html">X2-OAI-NAS-NEA2</a></td>
+<td>NRForge-5GC 接 OAI 基站和 OAI 终端：NAS 信令用 NEA2 加密</td>
+<td>约 1 分钟</td>
+</tr>
+<tr>
 <td><a href="case-X2-OAI-UPI.html">X2-OAI-UPI</a></td>
 <td>NRForge-5GC 接 OAI 基站和 OAI 终端：用户数据完整性保护</td>
 <td>约 1 分钟</td>
@@ -4136,6 +4241,11 @@
 <td>约 3 分钟</td>
 </tr>
 <tr>
+<td><a href="case-X5-CELL-FDD-5M.html">X5-CELL-FDD-5M</a></td>
+<td>NRForge-5GC 和 NRForge-RAN 接 OAI 终端：FDD 5 MHz（真实 PHY）</td>
+<td>约 3 分钟</td>
+</tr>
+<tr>
 <td><a href="case-X5-CELL-FDD-20M.html">X5-CELL-FDD-20M</a></td>
 <td>NRForge-5GC 和 NRForge-RAN 接 OAI 终端：FDD 20 MHz（真实 PHY）</td>
 <td>约 3 分钟</td>
@@ -4158,6 +4268,11 @@
 <tr>
 <td><a href="case-X5-TDD-4D5U.html">X5-TDD-4D5U</a></td>
 <td>NRForge-5GC 和 NRForge-RAN 接 OAI 终端：TDD 上行多：4 下 5 上（真实 PHY）</td>
+<td>约 3 分钟</td>
+</tr>
+<tr>
+<td><a href="case-X5-TDD-2P5.html">X5-TDD-2P5</a></td>
+<td>NRForge-5GC 和 NRForge-RAN 接 OAI 终端：TDD 周期 2.5 ms（真实 PHY）</td>
 <td>约 3 分钟</td>
 </tr>
 <tr>
@@ -4271,6 +4386,11 @@
 <td>约 3 分钟</td>
 </tr>
 <tr>
+<td><a href="case-X6-CELL-FDD-5M.html">X6-CELL-FDD-5M</a></td>
+<td>NRForge-5GC 和 NRForge-UE 接 OCUDU 基站：FDD 5 MHz（真实 PHY）</td>
+<td>约 3 分钟</td>
+</tr>
+<tr>
 <td><a href="case-X6-CELL-FDD-20M.html">X6-CELL-FDD-20M</a></td>
 <td>NRForge-5GC 和 NRForge-UE 接 OCUDU 基站：FDD 20 MHz（真实 PHY）</td>
 <td>约 3 分钟</td>
@@ -4293,6 +4413,11 @@
 <tr>
 <td><a href="case-X6-TDD-4D5U.html">X6-TDD-4D5U</a></td>
 <td>NRForge-5GC 和 NRForge-UE 接 OCUDU 基站：TDD 上行多：4 下 5 上（真实 PHY）</td>
+<td>约 3 分钟</td>
+</tr>
+<tr>
+<td><a href="case-X6-TDD-2P5.html">X6-TDD-2P5</a></td>
+<td>NRForge-5GC 和 NRForge-UE 接 OCUDU 基站：TDD 周期 2.5 ms（真实 PHY）</td>
 <td>约 3 分钟</td>
 </tr>
 <tr>
@@ -4376,6 +4501,11 @@
 <td>约 3 分钟</td>
 </tr>
 <tr>
+<td><a href="case-X7-CELL-FDD-5M.html">X7-CELL-FDD-5M</a></td>
+<td>NRForge-5GC 和 NRForge-UE 接 OAI 基站：FDD 5 MHz（真实 PHY）</td>
+<td>约 3 分钟</td>
+</tr>
+<tr>
 <td><a href="case-X7-CELL-FDD-20M.html">X7-CELL-FDD-20M</a></td>
 <td>NRForge-5GC 和 NRForge-UE 接 OAI 基站：FDD 20 MHz（真实 PHY）</td>
 <td>约 3 分钟</td>
@@ -4398,6 +4528,11 @@
 <tr>
 <td><a href="case-X7-TDD-4D5U.html">X7-TDD-4D5U</a></td>
 <td>NRForge-5GC 和 NRForge-UE 接 OAI 基站：TDD 上行多：4 下 5 上（真实 PHY）</td>
+<td>约 3 分钟</td>
+</tr>
+<tr>
+<td><a href="case-X7-TDD-2P5.html">X7-TDD-2P5</a></td>
+<td>NRForge-5GC 和 NRForge-UE 接 OAI 基站：TDD 周期 2.5 ms（真实 PHY）</td>
 <td>约 3 分钟</td>
 </tr>
 <tr>
@@ -4510,36 +4645,52 @@
 </tbody>
 </table></div>
 <p>检查的名称保留脚本里的英文原文，方便和日志对照。</p>
-<h2 id="1-0-3-的结果">1.0.3 的结果</h2>
-<p>2026-12-31 在 WSL2 上，从安装包运行：</p>
+<h2 id="1-0-4-的结果">1.0.4 的结果</h2>
+<p>2027-01-02 在 WSL2 上，用安装包里的程序运行，没有通过的重跑一次：</p>
 <div class="table"><table>
 <thead>
 <tr>
 <th>用例</th>
 <th>运行</th>
-<th>通过</th>
+<th>第一次通过</th>
+<th>重跑通过</th>
+<th>没有通过</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>NRForge 用例，模拟 PHY</td>
-<td>216</td>
-<td>216</td>
+<td>228</td>
+<td>227</td>
+<td>1</td>
+<td>0</td>
 </tr>
 <tr>
-<td>NRForge 用例，真实 PHY，每种测试脚本至少一个</td>
-<td>48</td>
-<td>48</td>
+<td>NRForge 用例，真实 PHY</td>
+<td>197</td>
+<td>196</td>
+<td>1</td>
+<td>0</td>
 </tr>
 <tr>
-<td>接第三方软件，每种组合一到三个</td>
-<td>17</td>
-<td>17</td>
+<td>互通用例，用到 NRForge-RAN</td>
+<td>273</td>
+<td>258</td>
+<td>1</td>
+<td>14（原因已知）</td>
+</tr>
+<tr>
+<td>定制系统的预设</td>
+<td>103</td>
+<td>101</td>
+<td>0</td>
+<td>2</td>
 </tr>
 </tbody>
 </table></div>
-<p>有 6 个第一次失败，重跑通过：5 个因为测试目录的路径太长，没有启动；<code>UPI-REQ-LOAD</code> 运行时同一块硬盘上正在删除约 80 GB 文件，上行丢了数据，之后连续跑 10 次都通过。跑用例时不要同时大量读写硬盘。</p>
-<p>其余 134 个真实 PHY 用例和其他互通用例没有从安装包再跑，它们同一天用相同提交编译的程序跑过。NRForge 用例全部通过，互通用例的结果见<a href="interop.html#%E5%85%A8%E9%83%A8%E4%BA%92%E9%80%9A%E7%94%A8%E4%BE%8B%E7%9A%84%E7%BB%93%E6%9E%9C-2026-12-31">互通</a>。</p>
+<p>没有通过的两个预设是 OCUDU 基站和 OAI 终端接 free5GC，以及 NRForge 真实 PHY 的 TDD 40 MHz 接 Open5GS，以前都通过过。它们和三个重跑才通过的用例原因都写在<a href="failures.html#1-0-4-%E9%87%8C%E9%87%8D%E8%B7%91%E8%BF%87%E7%9A%84%E7%94%A8%E4%BE%8B">重跑过的用例</a>里；14 个已知原因的失败见<a href="failures.html#1-0-4-%E9%87%8C%E5%A4%B1%E8%B4%A5%E7%9A%84%E7%94%A8%E4%BE%8B">失败的用例</a>。</p>
+<p>另外 222 个互通用例前一天跑过，没有再跑：它们只用 NRForge-5GC、NRForge-UE 和 NRForge-PHY，这些程序后来没有变。所有互通用例的结果见<a href="interop.html#%E5%85%A8%E9%83%A8%E4%BA%92%E9%80%9A%E7%94%A8%E4%BE%8B%E7%9A%84%E7%BB%93%E6%9E%9C-2027-01-02">互通</a>。</p>
+<p>跑用例时不要同时大量读写硬盘。</p>
 <h2 id="加一个用例">加一个用例</h2>
 <p>在 <code>cases/</code> 里加一个 TOML 文件，测试页面和本文档会自动出现它，不用改代码：</p>
 <pre><code class="language-toml">id = &quot;S1&quot;                    # 和文件名相同
@@ -4571,7 +4722,7 @@ core_changes = [&quot;small_pool&quot;]         # 可选：核心网配置的临
 restarts_core = { cpp = [&quot;udm&quot;], open5gs = [&quot;udr&quot;] }   # 可选：用例会重启的程序；true 是全部
 </code></pre>
 <p><code>late = true</code> 时步骤自己请求会话，<code>waits = true</code> 时步骤自己发起注册。</p>
-<p>空闲寻呼、会话和故障恢复的步骤在 <code>nrlab/core_steps.py</code>，注册和安全、拒绝和上限、数据面、流程冲突的步骤在 <code>nrlab/core_more.py</code>，NAS 消息丢失的步骤在 <code>nrlab/core_lost.py</code>，三家核心网共用。只测 RAN 的步骤（接口中断、对方不回答、切换中途失败、拒绝接入、重建、空口丢包）在 <code>nrlab/ran_steps.py</code>，只用 NRForge-5GC；<code>move_s</code> 是终端从一个小区移动到另一个要几秒，不写是 6 秒；<code>air_loss</code> 是空口丢包的百分比，要用 <code>tc</code> 和内核模块 <code>sch_netem</code>。正常流程的组合（两个会话或传数据时切换，INACTIVE 下的各种操作，小区禁止接入，程序晚启动）在 <code>nrlab/ran_normal.py</code>；<code>no_service = true</code> 是终端一开始找不到可用的小区，<code>late_du2 = true</code> 是 DU2 可以晚启动。从真实 PHY 移植的流程（专用前导、PDCCH order、SR 丢失、换小区恢复、DRX、两段式 TDD、短 PUCCH、保证速率）在 <code>nrlab/ran_ported.py</code>，编号以 <code>-SIM</code> 结尾。<code>fade_s</code> 是终端收不到信号的秒数，模拟空口的速度是实际的十分之一，所以 1.5 秒是空口时间 150 毫秒。<code>cells</code> 是几种小区配置，基站依次用每一种启动：<code>name</code> 是报告里的名称，<code>preset</code> 是网管的无线预设，其他键是要改的值。丢掉、改坏或插入一条 F1、E1、Xn 消息的步骤在 <code>nrlab/ran_messages.py</code>；<code>relays = [&quot;f1&quot;]</code> 是在哪些接口中间放转发程序（<code>nrlab/ran_relay.py</code>，可以是 <code>f1</code>、<code>e1</code>、<code>xn</code>）。转发程序只改这次运行的基站配置里的地址，不改产品。RRC 消息都经过 F1，所以也能丢掉或改坏一条 RRC 消息。丢消息的用例写 <code>lossy = [0]</code>（哪个终端）、<code>message</code>（<code>core_lost.py</code> 的 <code>MESSAGES</code> 里的名称）和 <code>times</code>（丢几次，99 是一直丢到核心网放弃）。用例编号写进 <code>nrlab/config.py</code> 的 <code>WITH_CORE</code>，就自动有接 Open5GS 和 free5GC 的两个用例。</p>
+<p>空闲寻呼、会话和故障恢复的步骤在 <code>nrlab/core_steps.py</code>，注册和安全、拒绝和上限、数据面、流程冲突的步骤在 <code>nrlab/core_more.py</code>，NAS 消息丢失的步骤在 <code>nrlab/core_lost.py</code>，三家核心网共用。只测 RAN 的步骤（接口中断、对方不回答、切换中途失败、拒绝接入、重建、空口丢包）在 <code>nrlab/ran_steps.py</code>，只用 NRForge-5GC；<code>move_s</code> 是终端从一个小区移动到另一个要几秒，不写是 6 秒；<code>air_loss</code> 是空口丢包的百分比，要用 <code>tc</code> 和内核模块 <code>sch_netem</code>。正常流程的组合（两个会话或传数据时切换，INACTIVE 下的各种操作，小区禁止接入，程序晚启动）在 <code>nrlab/ran_normal.py</code>；<code>no_service = true</code> 是终端一开始找不到可用的小区，<code>late_du2 = true</code> 是 DU2 可以晚启动。从真实 PHY 移植的流程（专用前导、PDCCH order、SR 丢失、换小区恢复、DRX、两段式 TDD、短 PUCCH、保证速率）在 <code>nrlab/ran_ported.py</code>，编号以 <code>-SIM</code> 结尾。<code>fade_s</code> 是终端收不到信号的秒数，模拟空口的速度是实际的十分之一，所以 1.5 秒是空口时间 150 毫秒。<code>cells</code> 是几种小区配置，基站依次用每一种启动：<code>name</code> 是报告里的名称，<code>preset</code> 是网管的无线预设，其他键是要改的值；<code>carriers</code> 是每种小区在 DU 配置里应有的一行，用来确认配置生效。丢掉、改坏或插入一条 F1、E1、Xn 消息的步骤在 <code>nrlab/ran_messages.py</code>；<code>relays = [&quot;f1&quot;]</code> 是在哪些接口中间放转发程序（<code>nrlab/ran_relay.py</code>，可以是 <code>f1</code>、<code>e1</code>、<code>xn</code>）。转发程序只改这次运行的基站配置里的地址，不改产品。RRC 消息都经过 F1，所以也能丢掉或改坏一条 RRC 消息。丢消息的用例写 <code>lossy = [0]</code>（哪个终端）、<code>message</code>（<code>core_lost.py</code> 的 <code>MESSAGES</code> 里的名称）和 <code>times</code>（丢几次，99 是一直丢到核心网放弃）。用例编号写进 <code>nrlab/config.py</code> 的 <code>WITH_CORE</code>，就自动有接 Open5GS 和 free5GC 的两个用例。</p>
 <p>接第三方软件的用例，写用到的软件和互通脚本的用例编号：</p>
 <pre><code class="language-toml">core = &quot;open5gs&quot;             # 核心网：不写是 NRForge-5GC，或者 open5gs、free5gc（要 root）
 thirdparty = [&quot;open5gs&quot;, &quot;ocudu&quot;, &quot;oai&quot;]   # 名称在 nrlab/config.py 的 PRODUCTS 里，版本在 combo.toml 里
@@ -4584,7 +4735,7 @@ restarts_core = true         # 可选：用例会重启 5GC，它中途退出不
 </code></pre>
 <p><code>[scenario]</code> 里不写 <code>steps</code> 而写 <code>ue_e2e = [...]</code> 时，用这些选项运行产品的 <code>ue_e2e.py</code>，只有基站配置由本仓库给出。</p>
 </main>
-<aside aria-label="本页内容"><a href="#接入和多用户">接入和多用户</a><a href="#切换和移动">切换和移动</a><a href="#重建和故障恢复">重建和故障恢复</a><a href="#异常情况">异常情况</a><a href="#空闲-寻呼和-inactive">空闲、寻呼和 INACTIVE</a><a href="#会话和-qos">会话和 QoS</a><a href="#安全">安全</a><a href="#吞吐-调制和链路自适应">吞吐、调制和链路自适应</a><a href="#mimo-和多天线">MIMO 和多天线</a><a href="#物理信道和波形">物理信道和波形</a><a href="#csi-trs-和定时跟踪">CSI、TRS 和定时跟踪</a><a href="#多径衰落">多径衰落</a><a href="#rlc-um-和-rohc">RLC UM 和 ROHC</a><a href="#功率控制和-drx">功率控制和 DRX</a><a href="#组合回归">组合回归</a><a href="#与外部系统互通">与外部系统互通</a><a href="#怎样看结果">怎样看结果</a><a href="#检查了什么">检查了什么</a><a href="#1-0-3-的结果">1.0.3 的结果</a><a href="#加一个用例">加一个用例</a></aside>
+<aside aria-label="本页内容"><a href="#接入和多用户">接入和多用户</a><a href="#切换和移动">切换和移动</a><a href="#重建和故障恢复">重建和故障恢复</a><a href="#异常情况">异常情况</a><a href="#空闲-寻呼和-inactive">空闲、寻呼和 INACTIVE</a><a href="#会话和-qos">会话和 QoS</a><a href="#安全">安全</a><a href="#吞吐-调制和链路自适应">吞吐、调制和链路自适应</a><a href="#mimo-和多天线">MIMO 和多天线</a><a href="#物理信道和波形">物理信道和波形</a><a href="#csi-trs-和定时跟踪">CSI、TRS 和定时跟踪</a><a href="#多径衰落">多径衰落</a><a href="#rlc-um-和-rohc">RLC UM 和 ROHC</a><a href="#功率控制和-drx">功率控制和 DRX</a><a href="#组合回归">组合回归</a><a href="#与外部系统互通">与外部系统互通</a><a href="#怎样看结果">怎样看结果</a><a href="#检查了什么">检查了什么</a><a href="#1-0-4-的结果">1.0.4 的结果</a><a href="#加一个用例">加一个用例</a></aside>
 </div>
 <script src="docs.js"></script>
 </body>

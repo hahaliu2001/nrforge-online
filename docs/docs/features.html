@@ -28,15 +28,15 @@
 </tr>
 <tr>
 <td>注册</td>
-<td>首次、周期性和移动性注册；终端或网络发起的去注册；更新配置和临时标识</td>
+<td>首次、周期性和移动性注册；终端或网络发起的去注册，长时间没有消息时隐式去注册；更新配置和临时标识</td>
 </tr>
 <tr>
 <td>安全</td>
-<td>5G-AKA，重新同步；NAS 完整性保护 NIA1，不加密；可以下发用户面安全策略</td>
+<td>5G-AKA，重新同步；NAS 加密 NEA2，完整性保护 NIA1、NIA2，默认 NIA1、不加密；可以下发用户面安全策略</td>
 </tr>
 <tr>
 <td>会话</td>
-<td>IPv4；一个终端多个会话、多个数据网（DNN）；多条 QoS 流，包括 GBR；网络发起的总速率修改</td>
+<td>IPv4，可以按签约给固定地址；IP 分片；一个终端多个会话、多个数据网（DNN）；多条 QoS 流，包括 GBR；网络发起的总速率修改</td>
 </tr>
 <tr>
 <td>空闲</td>
@@ -49,6 +49,10 @@
 <tr>
 <td>基站管理</td>
 <td>NG Setup、NG Reset（接收）、双方的配置更新、Error Indication</td>
+</tr>
+<tr>
+<td>故障恢复</td>
+<td>AMF、SMF、UPF 可以单独重启，终端随后恢复或重新建立会话</td>
 </tr>
 <tr>
 <td>规模</td>
@@ -71,7 +75,7 @@
 </tr>
 <tr>
 <td>小区</td>
-<td>FDD 15 kHz，10 到 50 MHz；TDD 30 kHz，15 到 100 MHz；多种 TDD 比例和双周期；SSB 周期可选</td>
+<td>FDD 15 kHz，5 到 50 MHz；TDD 30 kHz，10 到 100 MHz；多种 TDD 比例和双周期，周期 2.5、5、10 ms；各小区可以用不同的载波；SSB 周期可选</td>
 </tr>
 <tr>
 <td>调度</td>
@@ -91,7 +95,7 @@
 </tr>
 <tr>
 <td>移动</td>
-<td>DU 之间、经 Xn、经核心网的切换；异频测量和切换；无竞争随机接入</td>
+<td>DU 之间、经 Xn、经核心网的切换；异频测量和切换，包括带宽、TDD 图案不同的小区，以及 FDD 和 TDD 小区之间；无竞争随机接入</td>
 </tr>
 <tr>
 <td>规模</td>
@@ -193,7 +197,7 @@
 </tbody>
 </table></div>
 <hr />
-<p>下面的表整理自各仓库 2026-12-27 的记录，2026-12-31 按 1.0.3 的用例结果更新，只列已经验收的功能。当前的版本组合包含这些功能。</p>
+<p>下面的表整理自各仓库 2026-12-27 的记录，2027-01-02 按 1.0.4 的用例结果更新，只列已经验收的功能。当前的版本组合包含这些功能。</p>
 <p><strong>出处怎么看：</strong> “PHY 27”是 NRForge-PHY <code>planning/ROADMAP.md</code> 功能表的第 27 行，“RAN H-29”是 NRForge-RAN <code>TASKS.md</code> 的任务编号，“5GC 3”是 NRForge-5GC <code>docs/interop-features.md</code> 的第 3 节。日期是验收日期。</p>
 <p><strong>“默认”怎么看：</strong> “关”表示要在小区配置里打开，用例说明里没有提到的都按默认运行。</p>
 <p>本测试系统的用例按功能分类，见<a href="tests.html">测试用例</a>。</p>
@@ -229,6 +233,20 @@
 <td></td>
 <td>2026-12-12</td>
 <td>PHY 3</td>
+</tr>
+<tr>
+<td>TDD 周期 2.5 ms，一段或两段</td>
+<td>可选</td>
+<td>用例 CELL-TDD-2P5、CELL-TDD-2P5-2P5、IF-PATTERN、TDD-2P5-SIM；接 OAI 和 OCUDU：X5、X6、X7-TDD-2P5</td>
+<td>2027-01-01</td>
+<td>RAN PR 242</td>
+</tr>
+<tr>
+<td>FDD 5 MHz、TDD 10 MHz</td>
+<td>可选</td>
+<td>最多 2 个终端；用例 CELL-FDD-5M、CELL-TDD-10M、ERR-CELL-LIMIT；接 OAI 和 OCUDU：X5、X6、X7-CELL-FDD-5M</td>
+<td>2027-01-01</td>
+<td>RAN PR 241</td>
 </tr>
 <tr>
 <td>大带宽调度</td>
@@ -468,6 +486,13 @@
 <td>2026-12-23</td>
 <td>PHY 34</td>
 </tr>
+<tr>
+<td>带宽或 TDD 图案不同的小区之间切换，FDD 和 TDD 小区之间切换</td>
+<td>关</td>
+<td>要打开异频测量；用例 IF-WIDTH、IF-PATTERN、IF-FDD-TDD</td>
+<td>2027-01-01</td>
+<td>RAN PR 243、245</td>
+</tr>
 </tbody>
 </table></div>
 <p>切换测试用两条独立的物理层链，能验证流程和目标小区的真实接入，不能验证小区之间的干扰。</p>
@@ -535,9 +560,16 @@
 <tr>
 <td>5G-AKA 鉴权，NAS 完整性保护</td>
 <td>开</td>
-<td>NIA1；NAS 不加密</td>
+<td>NIA1，可选 NIA2</td>
 <td>–</td>
 <td>5GC 4、5</td>
+</tr>
+<tr>
+<td>NAS 加密</td>
+<td>关</td>
+<td>NEA2；用例 SEC-NAS-NEA2、X2-OAI-NAS-NEA2</td>
+<td>2027-01-01</td>
+<td>5GC PR 130</td>
 </tr>
 <tr>
 <td>空口信令完整性保护</td>
@@ -592,13 +624,38 @@
 </tr>
 <tr>
 <td>PDU 会话</td>
-<td>只有 IPv4</td>
-<td>5GC 4</td>
+<td>只有 IPv4；签约里可以写固定地址，用于第一个数据网</td>
+<td>5GC 4、PR 131</td>
 </tr>
 <tr>
 <td>Xn 和 N2 切换</td>
 <td>N2 切换支持直接和间接转发</td>
 <td>5GC 3</td>
+</tr>
+<tr>
+<td>IP 分片</td>
+<td>上下行都转发</td>
+<td>5GC PR 128</td>
+</tr>
+<tr>
+<td>隐式去注册</td>
+<td>空闲的终端长时间没有消息时删除；默认 T3512 加 4 分钟后开始计时</td>
+<td>5GC PR 129</td>
+</tr>
+<tr>
+<td>单独重启 UPF</td>
+<td>会话保留；停机期间失败的操作不恢复；用例 REC-UPF-RESTORE</td>
+<td>5GC PR 132</td>
+</tr>
+<tr>
+<td>单独重启 SMF</td>
+<td>终端保持注册，会话重新建立；用例 REC-SMF-AGAIN</td>
+<td>5GC PR 133</td>
+</tr>
+<tr>
+<td>单独重启 AMF</td>
+<td>终端重新注册，再建立会话；空闲的终端到下次联系网络时才发现</td>
+<td>5GC PR 134</td>
 </tr>
 <tr>
 <td>C++ 版</td>
@@ -610,7 +667,7 @@
 <h2 id="不支持">不支持</h2>
 <p><strong>物理层和空口：</strong> FR2（毫米波）、多个 BWP、载波聚合、双连接、PT-RS、DM-RS 类型 2 和双符号、波束管理、配置授权和 SPS、时隙聚合、PUCCH 格式 4、子带 CSI（评估后不做）、覆盖增强。</p>
 <p><strong>移动性：</strong> 跨基站的 RRC 重建、条件切换、DAPS 切换、两步随机接入、L1/L2 触发的移动性、INACTIVE 态小数据传输、与 LTE 互操作。</p>
-<p><strong>核心网：</strong> NRF、AUSF、PCF、NSSF、标准的 PFCP 和 SBI、NAS 加密、SUCI 加密（Profile A、B）、EAP-AKA'、IPv6、多切片、IMS、短信、紧急注册、多个 AMF、IP 分片、固定 IP 地址、UPF 限速。</p>
+<p><strong>核心网：</strong> NRF、AUSF、PCF、NSSF、标准的 PFCP 和 SBI、NAS 算法 NEA1、NEA3、NIA3、SUCI 加密（Profile A、B）、EAP-AKA'、IPv6、多切片、IMS、短信、紧急注册、多个 AMF、UPF 限速。</p>
 <p><strong>系统：</strong> 真实射频、商用手机、实时运行、RedCap、NTN、定位、侧链路、多播广播、非授权频谱。</p>
 <p>出处：NRForge-PHY <code>planning/ROADMAP.md</code>“不支持”一节，NRForge-5GC <code>docs/interop-features.md</code> 第 10 节。</p>
 </main>

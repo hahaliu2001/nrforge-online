@@ -14,7 +14,7 @@
 <h1 id="x1-algorithms-mixed-nrforge-5gc-with-ueransim-6-combinations-with-different-integrity-and-ciphering-algorithm-numbers">X1-ALGORITHMS-MIXED: NRForge-5GC with UERANSIM: 6 combinations with different integrity and ciphering algorithm numbers</h1>
 <p>Category: Interworking with other systems</p>
 <p>6 UEs each support only one integrity algorithm and one ciphering algorithm, with different numbers.</p>
-<p><strong>Cannot run:</strong> The NAS signalling of NRForge-5GC always uses 128-NIA1 without ciphering, and no other algorithm can be selected; use Open5GS or free5GC as the core instead</p>
+<p><strong>Cannot run:</strong> NRForge-5GC has NEA0, NEA2, NIA1 and NIA2 for NAS signalling, but not NEA1, NEA3 or NIA3; use Open5GS or free5GC as the core</p>
 <h2 id="steps">Steps</h2>
 <ol>
 <li>6 combinations with one UE each: the core selects the right algorithms, register, establish a session, ping 10 times</li>

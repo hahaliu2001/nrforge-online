@@ -159,7 +159,7 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 </tbody>
 </table></div>
 <h2 id="handover-and-mobility">Handover and mobility</h2>
-<p>47 cases.</p>
+<p>53 cases.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -290,6 +290,36 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 <td>about 4 minutes</td>
 </tr>
 <tr>
+<td><a href="case-IF-PATTERN.html">IF-PATTERN</a></td>
+<td>Handover between cells with periods of 5 ms and 2.5 ms (real PHY)</td>
+<td>about 7 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IF-WIDTH.html">IF-WIDTH</a></td>
+<td>Handover between cells of 40 MHz and 100 MHz (real PHY)</td>
+<td>about 8 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IF-FDD-TDD.html">IF-FDD-TDD</a></td>
+<td>Handover between an FDD and a TDD cell (real PHY)</td>
+<td>about 8 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IF-WIDTH-SIM.html">IF-WIDTH-SIM</a></td>
+<td>Handover between cells of 40 MHz and 100 MHz (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-IF-PATTERN-SIM.html">IF-PATTERN-SIM</a></td>
+<td>Handover between cells with periods of 5 ms and 2.5 ms (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-IF-FDD-TDD-SIM.html">IF-FDD-TDD-SIM</a></td>
+<td>Handover between an FDD and a TDD cell (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
 <td><a href="case-IF-XN-TDD.html">IF-XN-TDD</a></td>
 <td>Inter-frequency Xn handover, ciphering, TDD (real PHY)</td>
 <td>about 6 minutes</td>
@@ -407,7 +437,7 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 </tbody>
 </table></div>
 <h2 id="re-establishment-and-recovery">Re-establishment and recovery</h2>
-<p>41 cases.</p>
+<p>43 cases.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -523,9 +553,19 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 <td>about 3 minutes</td>
 </tr>
 <tr>
+<td><a href="case-REC-SMF-AGAIN.html">REC-SMF-AGAIN</a></td>
+<td>SMF restart, the sessions are set up again by themselves (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
 <td><a href="case-REC-UPF-RESTART.html">REC-UPF-RESTART</a></td>
 <td>Restart of the UPF only (simulated PHY)</td>
 <td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-REC-UPF-RESTORE.html">REC-UPF-RESTORE</a></td>
+<td>UPF restart, the sessions are restored by themselves (simulated PHY)</td>
+<td>about 1 minute</td>
 </tr>
 <tr>
 <td><a href="case-REC-N2-CUT.html">REC-N2-CUT</a></td>
@@ -625,7 +665,7 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 </tbody>
 </table></div>
 <h2 id="abnormal-cases">Abnormal cases</h2>
-<p>40 cases.</p>
+<p>43 cases.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -694,6 +734,11 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 <td><a href="case-ERR-UE-LIMIT.html">ERR-UE-LIMIT</a></td>
 <td>Number of UEs reaches the limit (simulated PHY)</td>
 <td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-ERR-CELL-LIMIT.html">ERR-CELL-LIMIT</a></td>
+<td>Narrow cell at its UE limit (simulated PHY)</td>
+<td>about 2 minutes</td>
 </tr>
 <tr>
 <td><a href="case-RACE-PDU-DEREG.html">RACE-PDU-DEREG</a></td>
@@ -826,6 +871,16 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 <td>about 3 minutes</td>
 </tr>
 <tr>
+<td><a href="case-LOST-MODIFY-CMD.html">LOST-MODIFY-CMD</a></td>
+<td>Session modification command lost (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-ERR-UNKNOWN-TUNNEL.html">ERR-UNKNOWN-TUNNEL</a></td>
+<td>UPF gets data for an unknown tunnel (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
 <td><a href="case-RAN-SETUP-LOST.html">RAN-SETUP-LOST</a></td>
 <td>RRCSetupComplete lost (simulated PHY)</td>
 <td>about 1 minute</td>
@@ -838,7 +893,7 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 </tbody>
 </table></div>
 <h2 id="idle-paging-and-inactive">Idle, paging and INACTIVE</h2>
-<p>41 cases.</p>
+<p>42 cases.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -941,6 +996,11 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 <tr>
 <td><a href="case-IDLE-PDU.html">IDLE-PDU</a></td>
 <td>New session requested after idle (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-IDLE-PDU-CONNECTED.html">IDLE-PDU-CONNECTED</a></td>
+<td>Another session resumed while connected (simulated PHY)</td>
 <td>about 2 minutes</td>
 </tr>
 <tr>
@@ -1056,7 +1116,7 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 </tbody>
 </table></div>
 <h2 id="sessions-and-qos">Sessions and QoS</h2>
-<p>45 cases.</p>
+<p>46 cases.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -1120,6 +1180,11 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 <td><a href="case-SES-AGAIN.html">SES-AGAIN</a></td>
 <td>Session released and established again, 10 times (simulated PHY)</td>
 <td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-SES-SAME-ID.html">SES-SAME-ID</a></td>
+<td>Session request with an ID that the core still uses (simulated PHY)</td>
+<td>about 1 minute</td>
 </tr>
 <tr>
 <td><a href="case-SES-RELEASE-DATA.html">SES-RELEASE-DATA</a></td>
@@ -1294,7 +1359,7 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 </tbody>
 </table></div>
 <h2 id="security">Security</h2>
-<p>34 cases.</p>
+<p>35 cases.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -1427,6 +1492,11 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 <tr>
 <td><a href="case-SEC-NEGOTIATE.html">SEC-NEGOTIATE</a></td>
 <td>Security algorithm negotiation, two UEs with different capabilities (simulated PHY)</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
+<td><a href="case-SEC-NAS-NEA2.html">SEC-NAS-NEA2</a></td>
+<td>NAS signalling ciphered with 128-NEA2 (simulated PHY)</td>
 <td>about 1 minute</td>
 </tr>
 <tr>
@@ -1678,7 +1748,7 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 </tbody>
 </table></div>
 <h2 id="physical-channels-and-waveforms">Physical channels and waveforms</h2>
-<p>26 cases.</p>
+<p>32 cases.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -1749,6 +1819,11 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 <td>about 2 minutes</td>
 </tr>
 <tr>
+<td><a href="case-TDD-2P5-SIM.html">TDD-2P5-SIM</a></td>
+<td>TDD with a period of 2.5 ms (simulated PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
 <td><a href="case-DFTS-FDD.html">DFTS-FDD</a></td>
 <td>Uplink DFT-s-OFDM, FDD (real PHY)</td>
 <td>about 3 minutes</td>
@@ -1784,6 +1859,21 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 <td>about 2 minutes</td>
 </tr>
 <tr>
+<td><a href="case-CELL-FDD-5M.html">CELL-FDD-5M</a></td>
+<td>FDD 5 MHz cell (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-CELL-TDD-2P5.html">CELL-TDD-2P5</a></td>
+<td>TDD period 2.5 ms (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-CELL-TDD-2P5-2P5.html">CELL-TDD-2P5-2P5</a></td>
+<td>TDD period 2.5+2.5 ms (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
 <td><a href="case-CELL-FDD-10M.html">CELL-FDD-10M</a></td>
 <td>FDD 10 MHz cell (real PHY)</td>
 <td>about 2 minutes</td>
@@ -1791,6 +1881,16 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 <tr>
 <td><a href="case-CELL-FDD-50M.html">CELL-FDD-50M</a></td>
 <td>FDD 50 MHz cell (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-CELL-TDD-10M.html">CELL-TDD-10M</a></td>
+<td>TDD 10 MHz cell (real PHY)</td>
+<td>about 2 minutes</td>
+</tr>
+<tr>
+<td><a href="case-CELL-NARROW-SIM.html">CELL-NARROW-SIM</a></td>
+<td>The narrowest cells, FDD 5 MHz and TDD 10 MHz (simulated PHY)</td>
 <td>about 2 minutes</td>
 </tr>
 <tr>
@@ -2236,7 +2336,7 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 </tbody>
 </table></div>
 <h2 id="interworking-with-other-systems">Interworking with other systems</h2>
-<p>439 cases.</p>
+<p>446 cases.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -3702,6 +3802,11 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 <td>about 1 minute</td>
 </tr>
 <tr>
+<td><a href="case-X2-OAI-NAS-NEA2.html">X2-OAI-NAS-NEA2</a></td>
+<td>NRForge-5GC with OAI gNB and OAI UE: NAS signalling ciphered with NEA2</td>
+<td>about 1 minute</td>
+</tr>
+<tr>
 <td><a href="case-X2-OAI-UPI.html">X2-OAI-UPI</a></td>
 <td>NRForge-5GC with OAI gNB and OAI UE: User data integrity protection</td>
 <td>about 1 minute</td>
@@ -4137,6 +4242,11 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 <td>about 3 minutes</td>
 </tr>
 <tr>
+<td><a href="case-X5-CELL-FDD-5M.html">X5-CELL-FDD-5M</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: FDD 5 MHz (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
 <td><a href="case-X5-CELL-FDD-20M.html">X5-CELL-FDD-20M</a></td>
 <td>NRForge-5GC and NRForge-RAN with OAI UE: FDD 20 MHz (real PHY)</td>
 <td>about 3 minutes</td>
@@ -4159,6 +4269,11 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 <tr>
 <td><a href="case-X5-TDD-4D5U.html">X5-TDD-4D5U</a></td>
 <td>NRForge-5GC and NRForge-RAN with OAI UE: TDD, more uplink: 4 downlink, 5 uplink (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X5-TDD-2P5.html">X5-TDD-2P5</a></td>
+<td>NRForge-5GC and NRForge-RAN with OAI UE: TDD period 2.5 ms (real PHY)</td>
 <td>about 3 minutes</td>
 </tr>
 <tr>
@@ -4272,6 +4387,11 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 <td>about 3 minutes</td>
 </tr>
 <tr>
+<td><a href="case-X6-CELL-FDD-5M.html">X6-CELL-FDD-5M</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: FDD 5 MHz (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
 <td><a href="case-X6-CELL-FDD-20M.html">X6-CELL-FDD-20M</a></td>
 <td>NRForge-5GC and NRForge-UE with OCUDU gNB: FDD 20 MHz (real PHY)</td>
 <td>about 3 minutes</td>
@@ -4294,6 +4414,11 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 <tr>
 <td><a href="case-X6-TDD-4D5U.html">X6-TDD-4D5U</a></td>
 <td>NRForge-5GC and NRForge-UE with OCUDU gNB: TDD, more uplink: 4 downlink, 5 uplink (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X6-TDD-2P5.html">X6-TDD-2P5</a></td>
+<td>NRForge-5GC and NRForge-UE with OCUDU gNB: TDD period 2.5 ms (real PHY)</td>
 <td>about 3 minutes</td>
 </tr>
 <tr>
@@ -4377,6 +4502,11 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 <td>about 3 minutes</td>
 </tr>
 <tr>
+<td><a href="case-X7-CELL-FDD-5M.html">X7-CELL-FDD-5M</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: FDD 5 MHz (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
 <td><a href="case-X7-CELL-FDD-20M.html">X7-CELL-FDD-20M</a></td>
 <td>NRForge-5GC and NRForge-UE with OAI gNB: FDD 20 MHz (real PHY)</td>
 <td>about 3 minutes</td>
@@ -4399,6 +4529,11 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 <tr>
 <td><a href="case-X7-TDD-4D5U.html">X7-TDD-4D5U</a></td>
 <td>NRForge-5GC and NRForge-UE with OAI gNB: TDD, more uplink: 4 downlink, 5 uplink (real PHY)</td>
+<td>about 3 minutes</td>
+</tr>
+<tr>
+<td><a href="case-X7-TDD-2P5.html">X7-TDD-2P5</a></td>
+<td>NRForge-5GC and NRForge-UE with OAI gNB: TDD period 2.5 ms (real PHY)</td>
 <td>about 3 minutes</td>
 </tr>
 <tr>
@@ -4511,37 +4646,52 @@ The cases are sorted by function. The name states whether the simulated PHY or t
 </tbody>
 </table></div>
 <p>The names of the checks keep the original English text of the scripts, so that they are easy to compare with the logs.</p>
-<h2 id="results-with-1-0-3">Results with 1.0.3</h2>
-<p>2026-12-31 on WSL2, run from the installation packages:</p>
+<h2 id="results-with-1-0-4">Results with 1.0.4</h2>
+<p>2027-01-02 on WSL2, run with the programs of the installation packages; those that did not pass were run once more:</p>
 <div class="table"><table>
 <thead>
 <tr>
 <th>Cases</th>
 <th>Run</th>
-<th>Passed</th>
+<th>Passed the first time</th>
+<th>Passed when run again</th>
+<th>Not passed</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>NRForge cases, simulated PHY</td>
-<td>216</td>
-<td>216</td>
+<td>228</td>
+<td>227</td>
+<td>1</td>
+<td>0</td>
 </tr>
 <tr>
-<td>NRForge cases, real PHY, at least one for each test script</td>
-<td>48</td>
-<td>48</td>
+<td>NRForge cases, real PHY</td>
+<td>197</td>
+<td>196</td>
+<td>1</td>
+<td>0</td>
 </tr>
 <tr>
-<td>With third-party software, one to three for each combination</td>
-<td>17</td>
-<td>17</td>
+<td>Interworking cases that use NRForge-RAN</td>
+<td>273</td>
+<td>258</td>
+<td>1</td>
+<td>14 (reasons known)</td>
+</tr>
+<tr>
+<td>Presets of the custom system</td>
+<td>103</td>
+<td>101</td>
+<td>0</td>
+<td>2</td>
 </tr>
 </tbody>
 </table></div>
-<p>6 of them failed the first time and passed when run again: 5 did not start because the path of the test directory was too long; while <code>UPI-REQ-LOAD</code> was running, about 80 GB of files were being deleted on the same disk and uplink data was lost; after that it passed 10 times in a row.
-Do not read or write large amounts of data on the disk while cases are running.</p>
-<p>The other 134 cases with the real PHY and the other interworking cases were not run again from the installation packages; they were run on the same day with programs built from the same commits. All NRForge cases passed; for the results of the interworking cases see <a href="interop.html#results-of-all-interworking-cases-2026-12-31">interworking</a>.</p>
+<p>The two presets that did not pass are the OCUDU gNB and the OAI UE with free5GC, and TDD 40 MHz with the real PHY of NRForge and Open5GS; both had passed before. They and the three cases that passed only when run again are explained in <a href="failures.html#cases-that-were-run-again-with-1-0-4">cases that were run again</a>; for the 14 failures with known reasons see <a href="failures.html#cases-that-failed-with-1-0-4">cases that failed</a>.</p>
+<p>222 interworking cases, run the day before, were not run again: they use only NRForge-5GC, NRForge-UE and NRForge-PHY, and these programs have not changed since. For the results of all interworking cases see <a href="interop.html#results-of-all-interworking-cases-2027-01-02">interworking</a>.</p>
+<p>Do not read or write large amounts of data on the disk while cases are running.</p>
 <h2 id="add-a-case">Add a case</h2>
 <p>Add a TOML file in <code>cases/</code>. The test page and this document show it automatically, without a change to the code:</p>
 <pre><code class="language-toml">id = &quot;S1&quot;                    # same as the file name
@@ -4576,7 +4726,7 @@ restarts_core = { cpp = [&quot;udm&quot;], open5gs = [&quot;udr&quot;] }   # opt
 </code></pre>
 <p>With <code>late = true</code> the steps request the session themselves; with <code>waits = true</code> the steps start the registration themselves.</p>
 <p>The steps for idle and paging, sessions and failure recovery are in <code>nrlab/core_steps.py</code>; those for registration and security, rejections and limits, the data plane and colliding procedures are in <code>nrlab/core_more.py</code>; those for lost NAS messages are in <code>nrlab/core_lost.py</code>. The three cores share them. The steps that test only the RAN (interface loss, no answer from the other side, failure in the middle of a handover, access refused, re-establishment, packet loss on the air interface) are in <code>nrlab/ran_steps.py</code> and use only NRForge-5GC; <code>move_s</code> is how many seconds the UE takes to move from one cell to another, 6 seconds if not given; <code>air_loss</code> is the percentage of packets lost on the air interface and needs <code>tc</code> and the kernel module <code>sch_netem</code>. Combinations of normal procedures (handover with two sessions or while carrying data, various operations in INACTIVE, barred cells, programs started late) are in <code>nrlab/ran_normal.py</code>; <code>no_service = true</code> means that the UE finds no usable cell at first, <code>late_du2 = true</code> means that DU2 may start late.
-The procedures ported from the real PHY (dedicated preamble, PDCCH order, lost SR, recovery in another cell, DRX, two-part TDD, short PUCCH, guaranteed rate) are in <code>nrlab/ran_ported.py</code>; their IDs end with <code>-SIM</code>. <code>fade_s</code> is the number of seconds in which the UE receives no signal; the simulated air interface runs at one tenth of the actual speed, so 1.5 seconds are 150 milliseconds of air interface time. <code>cells</code> is several cell configurations, and the gNB is started with each of them in turn: <code>name</code> is the name in the report, <code>preset</code> is the radio preset of the network management, and the other keys are the values to change.
+The procedures ported from the real PHY (dedicated preamble, PDCCH order, lost SR, recovery in another cell, DRX, two-part TDD, short PUCCH, guaranteed rate) are in <code>nrlab/ran_ported.py</code>; their IDs end with <code>-SIM</code>. <code>fade_s</code> is the number of seconds in which the UE receives no signal; the simulated air interface runs at one tenth of the actual speed, so 1.5 seconds are 150 milliseconds of air interface time. <code>cells</code> is several cell configurations, and the gNB is started with each of them in turn: <code>name</code> is the name in the report, <code>preset</code> is the radio preset of the network management, and the other keys are the values to change; <code>carriers</code> has, for each cell, a line that the DU configuration must contain, to confirm that the configuration took effect.
 The steps that drop, corrupt or insert an F1, E1 or Xn message are in <code>nrlab/ran_messages.py</code>; <code>relays = [&quot;f1&quot;]</code> states on which interfaces a relay program is placed (<code>nrlab/ran_relay.py</code>; <code>f1</code>, <code>e1</code> and <code>xn</code> are possible). For the relay, only the addresses in the gNB configuration of this run are changed, not the product. All RRC messages pass over F1, so an RRC message can also be dropped or corrupted.
 A case with lost messages has <code>lossy = [0]</code> (which UE), <code>message</code> (a name in <code>MESSAGES</code> of <code>core_lost.py</code>) and <code>times</code> (how many times it is lost; 99 means until the core gives up). When the case ID is written into <code>WITH_CORE</code> of <code>nrlab/config.py</code>, the two cases with Open5GS and free5GC exist automatically.</p>
 <p>A case with third-party software names the software it uses and the case ID of the interworking script:</p>
@@ -4591,7 +4741,7 @@ restarts_core = true         # optional: the case restarts the 5GC, so its exit 
 </code></pre>
 <p>If <code>[scenario]</code> has <code>ue_e2e = [...]</code> instead of <code>steps</code>, the <code>ue_e2e.py</code> of the product is run with these options, and only the gNB configuration comes from this repository.</p>
 </main>
-<aside aria-label="On this page"><a href="#access-and-several-ues">Access and several UEs</a><a href="#handover-and-mobility">Handover and mobility</a><a href="#re-establishment-and-recovery">Re-establishment and recovery</a><a href="#abnormal-cases">Abnormal cases</a><a href="#idle-paging-and-inactive">Idle, paging and INACTIVE</a><a href="#sessions-and-qos">Sessions and QoS</a><a href="#security">Security</a><a href="#throughput-modulation-and-link-adaptation">Throughput, modulation and link adaptation</a><a href="#mimo-and-antennas">MIMO and antennas</a><a href="#physical-channels-and-waveforms">Physical channels and waveforms</a><a href="#csi-trs-and-time-tracking">CSI, TRS and time tracking</a><a href="#multipath-fading">Multipath fading</a><a href="#rlc-um-and-rohc">RLC UM and ROHC</a><a href="#power-control-and-drx">Power control and DRX</a><a href="#combined-regression">Combined regression</a><a href="#interworking-with-other-systems">Interworking with other systems</a><a href="#how-to-read-the-results">How to read the results</a><a href="#what-is-checked">What is checked</a><a href="#results-with-1-0-3">Results with 1.0.3</a><a href="#add-a-case">Add a case</a></aside>
+<aside aria-label="On this page"><a href="#access-and-several-ues">Access and several UEs</a><a href="#handover-and-mobility">Handover and mobility</a><a href="#re-establishment-and-recovery">Re-establishment and recovery</a><a href="#abnormal-cases">Abnormal cases</a><a href="#idle-paging-and-inactive">Idle, paging and INACTIVE</a><a href="#sessions-and-qos">Sessions and QoS</a><a href="#security">Security</a><a href="#throughput-modulation-and-link-adaptation">Throughput, modulation and link adaptation</a><a href="#mimo-and-antennas">MIMO and antennas</a><a href="#physical-channels-and-waveforms">Physical channels and waveforms</a><a href="#csi-trs-and-time-tracking">CSI, TRS and time tracking</a><a href="#multipath-fading">Multipath fading</a><a href="#rlc-um-and-rohc">RLC UM and ROHC</a><a href="#power-control-and-drx">Power control and DRX</a><a href="#combined-regression">Combined regression</a><a href="#interworking-with-other-systems">Interworking with other systems</a><a href="#how-to-read-the-results">How to read the results</a><a href="#what-is-checked">What is checked</a><a href="#results-with-1-0-4">Results with 1.0.4</a><a href="#add-a-case">Add a case</a></aside>
 </div>
 <script src="../docs.js"></script>
 </body>

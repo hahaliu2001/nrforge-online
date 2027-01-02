@@ -14,7 +14,6 @@
 <h1 id="x1-err-no-ciphering-nrforge-5gc-接-ueransim-没有共同的加密算法">X1-ERR-NO-CIPHERING：NRForge-5GC 接 UERANSIM：没有共同的加密算法</h1>
 <p>分类：与外部系统互通</p>
 <p>核心网只提供 NEA2，终端只支持 NEA1 和 NEA3。核心网可以拒绝，也可以不加密（终端都支持），但不能选终端没有的算法。实际做法只显示，不判定。</p>
-<p><strong>不能运行：</strong> NRForge-5GC 的 NAS 信令固定用 128-NIA1，不加密，没有别的算法可选；请改用 Open5GS 或 free5GC 作核心网</p>
 <h2 id="步骤">步骤</h2>
 <ol>
 <li>核心网作出决定，没有选终端不支持的算法</li>

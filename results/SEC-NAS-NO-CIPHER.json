@@ -1,0 +1,1 @@
+{"started":1798901721.4524112,"seconds":12,"case":"SEC-NAS-NO-CIPHER","state":"PASS","combo":{"name":"1.0.4","ran":"7d920eb8","phy":"c65ba36","fivegc":"ec68b18"},"size":45883,"checks":[{"status":"PASS","text":"decision: the core decides"},{"status":"PASS","text":"algorithm: no ciphering that the UE does not have"},{"status":"PASS","text":"outcome: UE1 is refused"}],"problems":[]}

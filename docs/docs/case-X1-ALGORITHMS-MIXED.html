@@ -14,7 +14,7 @@
 <h1 id="x1-algorithms-mixed-nrforge-5gc-接-ueransim-完整性和加密算法编号不同的-6-种组合">X1-ALGORITHMS-MIXED：NRForge-5GC 接 UERANSIM：完整性和加密算法编号不同的 6 种组合</h1>
 <p>分类：与外部系统互通</p>
 <p>6 个终端各只支持一种完整性算法和一种加密算法，两个编号不同。</p>
-<p><strong>不能运行：</strong> NRForge-5GC 的 NAS 信令固定用 128-NIA1，不加密，没有别的算法可选；请改用 Open5GS 或 free5GC 作核心网</p>
+<p><strong>不能运行：</strong> NRForge-5GC 的 NAS 信令有 NEA0、NEA2 和 NIA1、NIA2，没有 1、3 号加密和 3 号完整性；请改用 Open5GS 或 free5GC 作核心网</p>
 <h2 id="步骤">步骤</h2>
 <ol>
 <li>6 种组合各一个终端：核心网选对算法，注册、建立会话，ping 10 次</li>

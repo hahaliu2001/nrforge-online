@@ -29,15 +29,15 @@ For the comparison with Open5GS, free5GC, OCUDU, OAI and UERANSIM, see <a href="
 </tr>
 <tr>
 <td>Registration</td>
-<td>Initial, periodic and mobility registration; deregistration started by the UE or the network; update of the configuration and the temporary identity</td>
+<td>Initial, periodic and mobility registration; deregistration started by the UE or the network, implicit deregistration after a long silence; update of the configuration and the temporary identity</td>
 </tr>
 <tr>
 <td>Security</td>
-<td>5G-AKA, resynchronisation; NAS integrity protection NIA1, no ciphering; can send a user plane security policy</td>
+<td>5G-AKA, resynchronisation; NAS ciphering NEA2 and integrity protection NIA1, NIA2, by default NIA1 without ciphering; can send a user plane security policy</td>
 </tr>
 <tr>
 <td>Sessions</td>
-<td>IPv4; several sessions and several data networks (DNN) per UE; several QoS flows, including GBR; change of the aggregate rate started by the network</td>
+<td>IPv4, with a fixed address from the subscription if wanted; IP fragments; several sessions and several data networks (DNN) per UE; several QoS flows, including GBR; change of the aggregate rate started by the network</td>
 </tr>
 <tr>
 <td>Idle</td>
@@ -50,6 +50,10 @@ For the comparison with Open5GS, free5GC, OCUDU, OAI and UERANSIM, see <a href="
 <tr>
 <td>gNB management</td>
 <td>NG Setup, NG Reset (receiving), configuration update from both sides, Error Indication</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>AMF, SMF and UPF can be restarted one by one; the UEs then resume or re-establish their sessions</td>
 </tr>
 <tr>
 <td>Scale</td>
@@ -72,7 +76,7 @@ For the comparison with Open5GS, free5GC, OCUDU, OAI and UERANSIM, see <a href="
 </tr>
 <tr>
 <td>Cell</td>
-<td>FDD 15 kHz, 10 to 50 MHz; TDD 30 kHz, 15 to 100 MHz; several TDD ratios and dual periods; selectable SSB period</td>
+<td>FDD 15 kHz, 5 to 50 MHz; TDD 30 kHz, 10 to 100 MHz; several TDD ratios and dual periods, with periods of 2.5, 5 and 10 ms; cells can have different carriers; selectable SSB period</td>
 </tr>
 <tr>
 <td>Scheduling</td>
@@ -92,7 +96,7 @@ For the comparison with Open5GS, free5GC, OCUDU, OAI and UERANSIM, see <a href="
 </tr>
 <tr>
 <td>Mobility</td>
-<td>Handover between DUs, over Xn and through the core; inter-frequency measurement and handover; contention-free random access</td>
+<td>Handover between DUs, over Xn and through the core; inter-frequency measurement and handover, also between cells of different bandwidth or TDD pattern and between FDD and TDD cells; contention-free random access</td>
 </tr>
 <tr>
 <td>Scale</td>
@@ -194,7 +198,7 @@ For the comparison with Open5GS, free5GC, OCUDU, OAI and UERANSIM, see <a href="
 </tbody>
 </table></div>
 <hr />
-<p>The tables below are compiled from the records of each repository of 2026-12-27, and were updated on 2026-12-31 with the case results of 1.0.3. They list only features that have been accepted. The current version set contains these features.</p>
+<p>The tables below are compiled from the records of each repository of 2026-12-27, and were updated on 2027-01-02 with the case results of 1.0.4. They list only features that have been accepted. The current version set contains these features.</p>
 <p><strong>How to read the source:</strong> &quot;PHY 27&quot; is row 27 of the feature table in NRForge-PHY <code>planning/ROADMAP.md</code>, &quot;RAN H-29&quot; is a task number in NRForge-RAN <code>TASKS.md</code>,
 and &quot;5GC 3&quot; is section 3 of NRForge-5GC <code>docs/interop-features.md</code>. The date is the acceptance date.</p>
 <p><strong>How to read &quot;Default&quot;:</strong> &quot;Off&quot; means that the feature must be turned on in the cell configuration. Whatever a case description does not mention runs with the default.</p>
@@ -231,6 +235,20 @@ and &quot;5GC 3&quot; is section 3 of NRForge-5GC <code>docs/interop-features.md
 <td></td>
 <td>2026-12-12</td>
 <td>PHY 3</td>
+</tr>
+<tr>
+<td>TDD period of 2.5 ms, one or two patterns</td>
+<td>Selectable</td>
+<td>Cases CELL-TDD-2P5, CELL-TDD-2P5-2P5, IF-PATTERN, TDD-2P5-SIM; with OAI and OCUDU: X5-, X6-, X7-TDD-2P5</td>
+<td>2027-01-01</td>
+<td>RAN PR 242</td>
+</tr>
+<tr>
+<td>FDD 5 MHz, TDD 10 MHz</td>
+<td>Selectable</td>
+<td>At most 2 UEs; cases CELL-FDD-5M, CELL-TDD-10M, ERR-CELL-LIMIT; with OAI and OCUDU: X5-, X6-, X7-CELL-FDD-5M</td>
+<td>2027-01-01</td>
+<td>RAN PR 241</td>
 </tr>
 <tr>
 <td>Large bandwidth scheduling</td>
@@ -470,6 +488,13 @@ and &quot;5GC 3&quot; is section 3 of NRForge-5GC <code>docs/interop-features.md
 <td>2026-12-23</td>
 <td>PHY 34</td>
 </tr>
+<tr>
+<td>Handover between cells of different bandwidth or TDD pattern, and between FDD and TDD cells</td>
+<td>Off</td>
+<td>Needs inter-frequency measurement; cases IF-WIDTH, IF-PATTERN, IF-FDD-TDD</td>
+<td>2027-01-01</td>
+<td>RAN PR 243, 245</td>
+</tr>
 </tbody>
 </table></div>
 <p>The handover tests use two independent physical layer chains. They can verify the procedure and the real access to the target cell. They cannot verify interference between cells.</p>
@@ -537,9 +562,16 @@ and &quot;5GC 3&quot; is section 3 of NRForge-5GC <code>docs/interop-features.md
 <tr>
 <td>5G-AKA authentication, NAS integrity protection</td>
 <td>On</td>
-<td>NIA1; NAS is not ciphered</td>
+<td>NIA1, NIA2 selectable</td>
 <td>–</td>
 <td>5GC 4, 5</td>
+</tr>
+<tr>
+<td>NAS ciphering</td>
+<td>Off</td>
+<td>NEA2; cases SEC-NAS-NEA2, X2-OAI-NAS-NEA2</td>
+<td>2027-01-01</td>
+<td>5GC PR 130</td>
 </tr>
 <tr>
 <td>Integrity protection of air interface signalling</td>
@@ -594,13 +626,38 @@ and &quot;5GC 3&quot; is section 3 of NRForge-5GC <code>docs/interop-features.md
 </tr>
 <tr>
 <td>PDU session</td>
-<td>IPv4 only</td>
-<td>5GC 4</td>
+<td>IPv4 only; the subscription can have a fixed address, used for the first data network</td>
+<td>5GC 4, PR 131</td>
 </tr>
 <tr>
 <td>Xn and N2 handover</td>
 <td>N2 handover supports direct and indirect forwarding</td>
 <td>5GC 3</td>
+</tr>
+<tr>
+<td>IP fragments</td>
+<td>Forwarded in both directions</td>
+<td>5GC PR 128</td>
+</tr>
+<tr>
+<td>Implicit deregistration</td>
+<td>Removes an idle UE after a long silence; by default its timer starts at T3512 plus 4 minutes</td>
+<td>5GC PR 129</td>
+</tr>
+<tr>
+<td>Restart of the UPF alone</td>
+<td>Sessions are kept; operations that failed while it was down are not restored; case REC-UPF-RESTORE</td>
+<td>5GC PR 132</td>
+</tr>
+<tr>
+<td>Restart of the SMF alone</td>
+<td>UEs stay registered and establish their sessions again; case REC-SMF-AGAIN</td>
+<td>5GC PR 133</td>
+</tr>
+<tr>
+<td>Restart of the AMF alone</td>
+<td>UEs register again and then establish their sessions; an idle UE notices only when it next contacts the network</td>
+<td>5GC PR 134</td>
 </tr>
 <tr>
 <td>C++ version</td>
@@ -613,7 +670,7 @@ and &quot;5GC 3&quot; is section 3 of NRForge-5GC <code>docs/interop-features.md
 <p><strong>Physical layer and air interface:</strong> FR2 (millimetre wave), several BWPs, carrier aggregation, dual connectivity, PT-RS, DM-RS type 2 and double-symbol DM-RS, beam management, configured grant and SPS,
 slot aggregation, PUCCH format 4, subband CSI (evaluated, will not be done), coverage enhancement.</p>
 <p><strong>Mobility:</strong> RRC re-establishment across gNBs, conditional handover, DAPS handover, two-step random access, L1/L2 triggered mobility, small data transmission in INACTIVE, interworking with LTE.</p>
-<p><strong>Core:</strong> NRF, AUSF, PCF, NSSF, standard PFCP and SBI, NAS ciphering, SUCI encryption (Profile A, B), EAP-AKA', IPv6, several slices, IMS, SMS, emergency registration, several AMFs, IP fragmentation, fixed IP addresses, rate limiting in the UPF.</p>
+<p><strong>Core:</strong> NRF, AUSF, PCF, NSSF, standard PFCP and SBI, the NAS algorithms NEA1, NEA3 and NIA3, SUCI encryption (Profile A, B), EAP-AKA', IPv6, several slices, IMS, SMS, emergency registration, several AMFs, rate limiting in the UPF.</p>
 <p><strong>System:</strong> real radio, commercial phones, real-time operation, RedCap, NTN, positioning, sidelink, multicast and broadcast, unlicensed spectrum.</p>
 <p>Source: the section &quot;Not supported&quot; of NRForge-PHY <code>planning/ROADMAP.md</code>, and section 10 of NRForge-5GC <code>docs/interop-features.md</code>.</p>
 </main>

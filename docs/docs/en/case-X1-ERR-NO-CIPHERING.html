@@ -14,7 +14,6 @@
 <h1 id="x1-err-no-ciphering-nrforge-5gc-with-ueransim-no-common-ciphering-algorithm">X1-ERR-NO-CIPHERING: NRForge-5GC with UERANSIM: No common ciphering algorithm</h1>
 <p>Category: Interworking with other systems</p>
 <p>The core offers only NEA2 and the UE supports only NEA1 and NEA3. The core may reject, or may not cipher (which all UEs support), but must not choose an algorithm the UE does not have. The actual behaviour is shown only, not used to decide pass or fail.</p>
-<p><strong>Cannot run:</strong> The NAS signalling of NRForge-5GC always uses 128-NIA1 without ciphering, and no other algorithm can be selected; use Open5GS or free5GC as the core instead</p>
 <h2 id="steps">Steps</h2>
 <ol>
 <li>The core makes its decision and does not select an algorithm that the UE does not support</li>
