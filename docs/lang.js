@@ -81,7 +81,7 @@ else {
     root.lang = 'en';
     root.style.visibility = 'hidden';  // until the words are here, so the page does not change under the eyes of the reader
     window.confirm = text => ask(inEnglish(text));
-    Promise.all([fetch('/nrforge-online/english.json').then(reply => reply.json()), ready]).then(([lines]) => {
+    Promise.all([fetch('/nrforge-online/english.json?c1babc3286').then(reply => reply.json()), ready]).then(([lines]) => {
       globalThis.inEnglish = translator(lines);
       rewrite(root);
       new MutationObserver(changes => changes.forEach(c => c.type === 'attributes' ? attributes(c.target) : c.addedNodes.forEach(rewrite)))

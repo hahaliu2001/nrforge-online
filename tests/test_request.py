@@ -165,6 +165,10 @@ class Request(unittest.TestCase):
                 self.assertIsNone(re.search(r'(href|src)="/(?!nrforge-online/)', text), path)
 
     def test_english_is_the_language_of_a_first_visit(self):
+        for page in (ROOT / 'docs').glob('*.html'):  # a new file has a new address
+            self.assertEqual(re.findall(r'(?:src|href)="[^"?]*\.(?:js|css)"', page.read_text()), [], page)
+        self.assertRegex((ROOT / 'docs/lang.js').read_text(), r'english\.json\?[0-9a-f]{10}\'')
+        self.assertRegex((ROOT / 'docs/online.js').read_text(), r'state\.json\?[0-9a-f]{10}`')
         self.assertIn("ENGLISH = localStorage.getItem(KEPT) !== 'zh'", (ROOT / 'docs/lang.js').read_text())
 
     def test_every_link_of_the_documents_has_a_page(self):

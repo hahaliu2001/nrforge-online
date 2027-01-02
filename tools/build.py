@@ -7,6 +7,7 @@ web/custom.* let the visitor choose a preset and the operations before the start
 """
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import re
@@ -105,6 +106,19 @@ def again(archive) -> bytes:
             info.compress_type, info.external_attr = zipfile.ZIP_DEFLATED, 0o644 << 16
             new.writestr(info, old.read(name))
     return file.getvalue()
+
+
+def marked(files: dict[str, bytes]) -> None:
+    """Browsers keep a file for 10 minutes. The address of a new one is new too, so that a new page does not take the old words or scripts."""
+    def mark(name: str, used: str) -> None:
+        digest = hashlib.sha256(files[used]).hexdigest()[:10]
+        files[name] = re.sub(rf'(["\'`](?:{re.escape(BASE)}|\$\{{BASE\}})/{re.escape(used)})(?=["\'`])', rf'\1?{digest}', files[name].decode()).encode()
+    for data in 'english.json', 'state.json', 'radio.json':  # first: they change the scripts
+        for name in 'lang.js', 'online.js':
+            mark(name, data)
+    for name in [n for n in files if '/' not in n and n.endswith('.html')]:
+        for used in [n for n in files if '/' not in n and n.endswith(('.js', '.css'))]:
+            mark(name, used)
 
 
 def choices(one: dict) -> dict:
@@ -212,6 +226,7 @@ def build(lab: Path, site: Path) -> int:
             files[name] = again(archive)
     files['.nojekyll'] = b''
     files |= {f'results/{f.name}': f.read_bytes() for f in captures.RESULTS.glob('*.json') if f.stem in cases or f.stem.startswith('system-')}
+    marked(files)
     if site.exists():
         shutil.rmtree(site)
     for name, data in files.items():

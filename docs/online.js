@@ -57,7 +57,7 @@
   }
 
   async function answer(path) {
-    fixed ??= await (await real(`${BASE}/state.json`)).json();
+    fixed ??= await (await real(`${BASE}/state.json?e20e4ee580`)).json();
     if (path === '/api/state') {
       await look();
       const runs = issues.map(run).filter(Boolean), last = {};
@@ -69,7 +69,7 @@
       await look();
       return {presets: fixed.presets.filter(p => p.open || p.ready), pairs: fixed.pairs, combo: fixed.combo, runs: issues.map(system).filter(Boolean).slice(0, 30), message};
     }
-    if (path === '/api/radio') return (await real(`${BASE}/radio.json`)).json();
+    if (path === '/api/radio') return (await real(`${BASE}/radio.json?9c03bb0db8`)).json();
     const ready = fixed.cases.find(c => c.ready && path === `/api/runs/ready-${c.id}`);
     if (ready) return {...await (await real(`${BASE}/results/${ready.id}.json`)).json(), id: `ready-${ready.id}`, title: ready.title, capture: capture(ready)};
     const tried = fixed.presets.find(p => p.ready && path === `/api/runs/ready-${named(p)}`);
