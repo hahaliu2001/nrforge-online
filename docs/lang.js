@@ -62,14 +62,16 @@ else {
     b.addEventListener('click', () => { localStorage.setItem(KEPT, ENGLISH ? 'zh' : 'en'); location.reload(); });
     document.querySelector('header').append(b);
   };
-  const NAMES = ['title', 'aria-label', 'placeholder'];
+  const NAMES = ['title', 'aria-label', 'placeholder', 'alt'];
   const attributes = node => { for (const name of NAMES) { const old = node.getAttribute(name); if (old && CHINESE.test(old)) node.setAttribute(name, inEnglish(old)); } };
   function rewrite(node) {
     if (node.nodeType === Node.TEXT_NODE) { if (CHINESE.test(node.data) && !node.parentElement?.closest('pre, #language')) node.data = inEnglish(node.data); return; }
     if (node.nodeType !== Node.ELEMENT_NODE || node.matches('pre, script, #language')) return;
     attributes(node);
-    const link = node.getAttribute('href');
-    if (link?.startsWith('/nrforge-online/docs/') && !link.startsWith('/nrforge-online/docs/en/')) node.setAttribute('href', `/nrforge-online/docs/en/${link.slice(21)}`);
+    for (const name of ['href', 'src']) {
+      const link = node.getAttribute(name);
+      if (link?.startsWith('/nrforge-online/docs/') && !link.startsWith('/nrforge-online/docs/en/')) node.setAttribute(name, `/nrforge-online/docs/en/${link.slice(21)}`);
+    }
     node.childNodes.forEach(rewrite);
   }
   const ready = document.readyState === 'loading' ? new Promise(done => addEventListener('DOMContentLoaded', done)) : Promise.resolve();

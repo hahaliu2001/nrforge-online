@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1064" font-family="system-ui,'Segoe UI','Noto Sans SC','Microsoft YaHei',sans-serif" role="img">
+<title>NRForge 架构图</title>
+<style>
+.g{stroke-width:2}.p{stroke-width:2.5}.l{fill:none;stroke:#5b6780;stroke-width:3}.o{fill:none;stroke:#1b8a5a;stroke-width:2;stroke-dasharray:8 6}
+.b,.s,.i{text-anchor:middle}.b{fill:#14213d;font-size:25px;font-weight:700}.m{font-size:20px}.s{fill:#4a5670;font-size:18px}.i{fill:#4a5670;font-size:17px;font-weight:700}.n{font-size:22px;font-weight:700}
+.c{fill:#e8f0fe;stroke:#2f6fde}.r{fill:#e6f6ef;stroke:#1b8a5a}.y{fill:#fff3df;stroke:#c97a00}.u{fill:#f2eafc;stroke:#7a48c9}.p{fill:#fff}.w{fill:#f6f7f9}.f{stroke:none}
+.ct{fill:#2f6fde}.rt{fill:#1b8a5a}.ut{fill:#7a48c9}
+@media (prefers-color-scheme:dark){.c{fill:#16233a;stroke:#6b9df2}.r{fill:#12291f;stroke:#45b985}.y{fill:#2e2413;stroke:#e0a040}.u{fill:#241a36;stroke:#ab84ec}.p{fill:#1a2028}.w{fill:#12161c}.f{stroke:none}.o{stroke:#45b985}
+.l{stroke:#8b97ab}.b{fill:#e4e8ee}.s,.i{fill:#b3bdcb}.ct{fill:#6b9df2}.rt{fill:#45b985}.ut{fill:#ab84ec}}
+</style>
+<rect class="w f" width="1100" height="1064"/>
+<rect class="g c" x="2" y="2" width="1096" height="210" rx="18"/>
+<text class="n ct" x="24" y="35">5G 核心网</text>
+<rect class="p c" x="25" y="56" width="225" height="132" rx="12"/>
+<text class="b" x="137.5" y="118.5">UDM</text>
+<text class="s" x="137.5" y="146.5">签约和鉴权数据</text>
+<rect class="p c" x="295" y="56" width="240" height="132" rx="12"/>
+<text class="b" x="415" y="106">AMF</text>
+<text class="s" x="415" y="134">注册、移动性管理、</text>
+<text class="s" x="415" y="159">鉴权、寻呼</text>
+<rect class="p c" x="580" y="56" width="215" height="132" rx="12"/>
+<text class="b" x="687.5" y="118.5">SMF</text>
+<text class="s" x="687.5" y="146.5">会话管理</text>
+<rect class="p c" x="840" y="56" width="235" height="132" rx="12"/>
+<text class="b" x="957.5" y="118.5">UPF</text>
+<text class="s" x="957.5" y="146.5">用户面转发</text>
+<path class="l" d="M250 122H295M535 122H580M795 122H840"/>
+<rect class="g r" x="2" y="258" width="1096" height="420" rx="18"/>
+<text class="n rt" x="24" y="291">RAN（基站）</text>
+<rect class="p r" x="250" y="312" width="330" height="120" rx="12"/>
+<text class="b" x="415" y="356">CU-CP</text>
+<text class="s" x="415" y="384">RRC、连接和</text>
+<text class="s" x="415" y="409">移动控制</text>
+<rect class="p r" x="745" y="312" width="330" height="120" rx="12"/>
+<text class="b" x="910" y="356">CU-UP</text>
+<text class="s" x="910" y="384">用户数据的</text>
+<text class="s" x="910" y="409">SDAP、PDCP</text>
+<rect class="o" x="25" y="312" width="135" height="120" rx="12"/>
+<text class="b m" x="92" y="378">其他基站</text>
+<rect class="p r" x="25" y="530" width="300" height="122" rx="12"/>
+<text class="b" x="175" y="587.5">DU</text>
+<text class="s" x="175" y="615.5">RLC、MAC、调度</text>
+<rect class="p r" x="420" y="530" width="270" height="122" rx="12"/>
+<text class="b" x="555" y="575">DU PHY</text>
+<text class="s" x="555" y="603">编码、MIMO、</text>
+<text class="s" x="555" y="628">信道估计</text>
+<rect class="p r" x="825" y="530" width="250" height="122" rx="12"/>
+<text class="b" x="950" y="587.5">O-RU</text>
+<text class="s" x="950" y="615.5">OFDM、PRACH 前端</text>
+<path class="l" d="M415 188V312M957 188V312M580 372H745M160 372H250M272 432V530M910 432V496H305V530M325 591H420M690 591H825"/>
+<rect class="f w" x="388" y="222" width="54" height="26"/>
+<text class="i" x="415" y="241">NG-C</text>
+<rect class="f w" x="930" y="222" width="54" height="26"/>
+<text class="i" x="957" y="241">NG-U</text>
+<rect class="f r" x="645.5" y="359" width="33" height="26"/>
+<text class="i" x="662" y="378">E1</text>
+<rect class="f r" x="188.5" y="359" width="33" height="26"/>
+<text class="i" x="205" y="378">Xn</text>
+<rect class="f r" x="245" y="453" width="54" height="26"/>
+<text class="i" x="272" y="472">F1-C</text>
+<rect class="f r" x="583" y="483" width="54" height="26"/>
+<text class="i" x="610" y="502">F1-U</text>
+<rect class="f r" x="345" y="578" width="54" height="26"/>
+<text class="i" x="372" y="597">FAPI</text>
+<rect class="f r" x="698.5" y="578" width="117" height="26"/>
+<text class="i" x="757" y="597">O-RAN 7.2x</text>
+<path class="l" d="M950 652V722"/>
+<rect class="g y" x="2" y="722" width="1096" height="96" rx="18"/>
+<text class="b" x="550" y="763">射频模拟器</text>
+<text class="s" x="550" y="793">噪声 · 时延 · 频偏 · 多径衰落 · 干扰</text>
+<rect class="f w" x="928.25" y="687" width="43.5" height="26"/>
+<text class="i" x="950" y="706">I/Q</text>
+<rect class="g u" x="2" y="862" width="1096" height="200" rx="18"/>
+<text class="n ut" x="24" y="895">终端</text>
+<path class="l" d="M950 818V916"/>
+<rect class="f w" x="928.25" y="827" width="43.5" height="26"/>
+<text class="i" x="950" y="846">I/Q</text>
+<rect class="p u" x="25" y="916" width="395" height="122" rx="12"/>
+<text class="b" x="222.5" y="973.5">终端协议栈</text>
+<text class="s" x="222.5" y="1001.5">NAS, RRC, SDAP, PDCP, RLC, MAC</text>
+<rect class="p u" x="490" y="916" width="265" height="122" rx="12"/>
+<text class="b" x="622.5" y="961">UE PHY</text>
+<text class="s" x="622.5" y="989">小区搜索、</text>
+<text class="s" x="622.5" y="1014">信道估计、译码</text>
+<rect class="p u" x="825" y="916" width="250" height="122" rx="12"/>
+<text class="b" x="950" y="973.5">UE RU</text>
+<text class="s" x="950" y="1001.5">OFDM、采样</text>
+<path class="l" d="M420 977H490M755 977H825"/>
+</svg>

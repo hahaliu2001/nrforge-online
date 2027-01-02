@@ -33,6 +33,7 @@
     <dt>NRForge-UE</dt><dd>终端：从 NAS、RRC 到 MAC 的协议栈，有两种运行方式
       <ul><li><strong>不带物理层：</strong> 传输块经模拟 PHY 直接和 DU 交换，没有波形。启动快、占用资源少，特别适合测试 5GC、CU 和 DU 的 MAC 层。</li><li><strong>带物理层：</strong> 加上终端自己的物理层，经射频模拟器收发真实的波形，用来测试包括 PHY 在内的整条链路，例如 MIMO 和衰落信道。</li></ul></dd>
   </dl>
+  <a class="figure" href="/nrforge-online/docs/img/architecture.svg"><img src="/nrforge-online/docs/img/architecture.svg" width="1100" height="1064" alt="NRForge 架构图：上面是 5G 核心网，中间是基站的 CU-CP、CU-UP、DU、DU PHY 和 O-RU，经过射频模拟器，最后到终端"></a>
   <p>整个系统做过端到端测试，包括接入、数据传输、切换、寻呼和异常处理；也和第三方软件实现了互通：</p>
   <ul>
     <li>核心网：Open5GS 和 free5GC</li>
