@@ -25,6 +25,18 @@
 <div id="home">
   <h2>NRForge：从核心网到终端的完整 5G 系统</h2>
   <p>NRForge 是一套端到端的 5G 独立组网（SA）系统。设计、实现、测试和文档，全部工作都由我在 Claude AI 的辅助下独自完成。从核心网、基站到终端，包括两端的物理层和射频模拟器，都是自己的代码，不依赖第三方的 5G 软件。</p>
+  <h2 class="next">在网上运行完整的 5G 系统</h2>
+  <p>核心网、基站和终端都在 GitHub 的一台电脑上运行，空口由软件模拟，不需要无线电设备。每次测试用一台新的电脑，互不影响，结束后给出检查结果和抓包。</p>
+  <p id="now" class="quiet"></p>
+  <div class="cards">
+    <a class="card" href="/nrforge-online/tests.html"><strong>NRForge 系统测试用例</strong><span>核心网、基站和终端都用 NRForge 的：接入、切换、寻呼、QoS、安全、MIMO、衰落信道等。</span><span id="own" class="quiet"></span></a>
+    <a class="card" href="/nrforge-online/interop.html"><strong>第三方互通</strong><span>核心网、基站、终端分别选 NRForge 或第三方软件，看这种组合有哪些用例。</span><span id="external" class="quiet"></span></a>
+    <a class="card" href="/nrforge-online/custom.html"><strong>定制系统</strong><span>选一个验证过的预设，再选要做的操作和顺序：接入、ping、切换、寻呼等。系统自动启动、逐个操作，然后给出结果和抓包。</span></a>
+    <a class="card" href="/nrforge-online/docs/compare.html"><strong>功能和对比</strong><span>NRForge 的核心网、基站和终端支持哪些功能，和 Open5GS、free5GC、OCUDU、OAI、UERANSIM 有什么不同。</span></a>
+    <a class="card" href="/nrforge-online/docs/failures.html"><strong>失败的用例</strong><span>哪些用例会失败或不能运行，原因是什么，是哪个软件的问题。</span></a>
+    <a class="card" href="/nrforge-online/docs/index.html"><strong>文档</strong><span>系统介绍、功能、每个用例的说明，以及怎样用 Wireshark 看抓包。</span></a>
+  </div>
+  <h2 class="next">系统组成</h2>
   <dl class="parts">
     <dt>NRForge-5GC</dt><dd>核心网：AMF（注册、鉴权和移动性管理）、SMF（会话管理）、UDM（签约和鉴权数据）、UPF（用户面转发）</dd>
     <dt>NRForge-RAN</dt><dd>基站：CU-CP、CU-UP 和 DU，从 RRC 到 MAC 和调度</dd>
@@ -41,17 +53,6 @@
     <li>终端：OpenAirInterface（OAI）-UE 和 UERANSIM</li>
   </ul>
   <p>NRForge 用于学习、仿真、开发和互通测试。它不是商用设备。</p>
-  <h2 class="next">在网上运行完整的 5G 系统</h2>
-  <p>核心网、基站和终端都在 GitHub 的一台电脑上运行，空口由软件模拟，不需要无线电设备。每次测试用一台新的电脑，互不影响，结束后给出检查结果和抓包。</p>
-  <p id="now" class="quiet"></p>
-  <div class="cards">
-    <a class="card" href="/nrforge-online/tests.html"><strong>NRForge 系统测试用例</strong><span>核心网、基站和终端都用 NRForge 的：接入、切换、寻呼、QoS、安全、MIMO、衰落信道等。</span><span id="own" class="quiet"></span></a>
-    <a class="card" href="/nrforge-online/interop.html"><strong>第三方互通</strong><span>核心网、基站、终端分别选 NRForge 或第三方软件，看这种组合有哪些用例。</span><span id="external" class="quiet"></span></a>
-    <a class="card" href="/nrforge-online/custom.html"><strong>定制系统</strong><span>选一个验证过的预设，再选要做的操作和顺序：接入、ping、切换、寻呼等。系统自动启动、逐个操作，然后给出结果和抓包。</span></a>
-    <a class="card" href="/nrforge-online/docs/compare.html"><strong>功能和对比</strong><span>NRForge 的核心网、基站和终端支持哪些功能，和 Open5GS、free5GC、OCUDU、OAI、UERANSIM 有什么不同。</span></a>
-    <a class="card" href="/nrforge-online/docs/failures.html"><strong>失败的用例</strong><span>哪些用例会失败或不能运行，原因是什么，是哪个软件的问题。</span></a>
-    <a class="card" href="/nrforge-online/docs/index.html"><strong>文档</strong><span>系统介绍、功能、每个用例的说明，以及怎样用 Wireshark 看抓包。</span></a>
-  </div>
 </div>
 <script src="/nrforge-online/home.js"></script>
 </body>
